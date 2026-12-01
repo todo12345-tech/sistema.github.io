@@ -1168,6 +1168,9 @@ body { max-width:100%; overflow-x:clip; }
 @media(max-width:600px){#autocompleteList .teus-precios-buscador{max-width:98px;padding-left:3px;gap:2px}#autocompleteList .teus-precio-unidad{font-size:10px}}
 @media(max-width:360px){#autocompleteList .teus-precios-buscador{max-width:78px}#autocompleteList .teus-precio-unidad{font-size:9px}}
 </style>
+<style id="teus-v2693-estilos-caja">
+.teus-v2693-preclose{margin:12px 0;border:1px solid #d6e5f2;border-radius:10px;background:#f8fbff;padding:11px;color:#24435c;font-size:12px}.teus-v2693-preclose>b{display:block;font-size:13px;margin:0 0 7px}.teus-v2693-preclose>div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #e2ebf4;align-items:center}.teus-v2693-preclose strong{text-align:right}.teus-v2693-preclose p{color:#ab5a00;font-size:11px;margin-top:7px}.teus-v2693-diario{margin:10px 0 15px}.teus-v2693-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 13px}.teus-v2693-metric{padding:13px 12px;background:#fff;border:1px solid #dce5ed;border-top:3px solid #2e86c1;border-radius:11px;min-width:0;text-align:left}.teus-v2693-metric span{display:block;font-size:11px;color:#5b7084;font-weight:700}.teus-v2693-metric strong{display:block;color:#243a52;font-size:20px;margin:8px 0;overflow-wrap:anywhere}.teus-v2693-metric small{font-size:10px;color:#547186;line-height:1.4}.teus-v2693-concilia{border:1px solid #e0e8f1;border-radius:10px;background:#fff;overflow:hidden}.teus-v2693-concilia>div{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;border-bottom:1px solid #e9edf2;gap:12px;font-size:12px;color:#52647b;text-align:left}.teus-v2693-concilia>div:last-child{border-bottom:0}.teus-v2693-concilia b{color:#1b3b55;text-align:right}.teus-v2693-concilia .teus-v2693-diferencia{background:#f0f8ff;font-weight:800}.teus-v2693-nota{color:#65788b;font-size:11px;line-height:1.55;margin:10px 0!important;text-align:left}.teus-v2693-cierre{text-align:left;max-height:75vh;overflow:auto;padding:3px}.swal2-html-container .teus-v2693-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#teusReporteDiaV2693 .teus-v2693-grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:850px){#teusReporteDiaV2693 .teus-v2693-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){#teusReporteDiaV2693 .teus-v2693-grid,.swal2-html-container .teus-v2693-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.teus-v2693-metric{padding:9px}.teus-v2693-metric strong{font-size:16px}.teus-v2693-concilia>div{padding:9px 8px;font-size:11px}}
+</style>
 </head>
 <body>
 <div id="imageLightbox" class="lightbox" aria-hidden="true">
@@ -1392,6 +1395,7 @@ body { max-width:100%; overflow-x:clip; }
                     <button type="button" id="reintentarPendientesV2619" style="width:auto;background:#226e9e;padding:8px 12px;font-size:12px;margin:5px 0 8px;"><i class="fas fa-cloud-upload-alt"></i> Subir pendientes a Sheets</button>
                     <div class="resumen-ventas-dia">
                         <h3>Resumen del Día</h3>
+                        <div id="teusReporteDiaV2693" class="teus-v2693-diario" aria-live="polite"></div>
                         <div class="resumen-fila"><strong><i class="fas fa-cash-register"></i> Apertura de Caja:</strong><span class="resumen-valor-dia"><span id="aperturaCajaDia">0.00</span> Bs</span></div>
                         <div class="resumen-fila"><strong><i class="fas fa-chart-line"></i> Total Recaudado:</strong><span class="resumen-valor-dia"><span id="totalRecaudadoDia">0.00</span> Bs</span></div>
                         <div class="resumen-fila"><strong><i class="fas fa-money-bill-wave"></i> Ventas en Efectivo:</strong><span class="resumen-valor-dia"><span id="ventasEfectivoDia">0.00</span> Bs</span></div>
@@ -4542,6 +4546,15 @@ function mostrarModalCierreCaja() {
     montoCierreCaja.addEventListener('input',pintarCajaDesdeVentasV2617);
   }
   pintarCajaDesdeVentasV2617();
+  // V26.93: vista previa desde ventas del turno, no desde la lista local del navegador.
+  let detalle=document.getElementById('teusCierrePrevioV2693');
+  if(!detalle){
+    detalle=document.createElement('div');detalle.id='teusCierrePrevioV2693';detalle.className='teus-v2693-preclose';
+    const ancla=document.getElementById('teusCierreAperturaV2668');
+    if(ancla)ancla.insertAdjacentElement('afterend',detalle);
+    montoCierreCaja.addEventListener('input',teusPintarPreCierreV2693);
+  }
+  teusPintarPreCierreV2693();
   cierreCajaModal.style.display = 'flex';
 }
 
@@ -4591,6 +4604,16 @@ async function cerrarCaja() {
     if(sinCajaV2666()){terminarSinCajaV2666();return;}
     if(ventasDelDia.some(v=>v&&fechaVentaV2617(v)&&perteneceVentaASucursal(v)&&esCierreV2617(v)&&!esAnuladaV2620(v)&&(!horaAperturaCaja||horaVentaV2617(v)>=(inicioSesionSegundosV2617()??0)))){Notificaciones.mostrar('Ya existe un cierre registrado o pendiente para este turno.','warning',6000);return;}
     if (!cajaAbierta || estadoCajaHoyV2620!=='OPERANDO') { Notificaciones.mostrar('La caja no está operando actualmente', 'warning'); return; }
+    // V26.93: conciliación con la misma fuente del resumen del día; no confiar en ventasCajaActual.
+    const lecturaCierreV2693=await cargarVentasDiaDesdeSheet({notificar:false,forzar:true,silencioso:true});
+    if(!lecturaCierreV2693){Notificaciones.mostrar('No se pudo comprobar la jornada en Google Sheets. Por seguridad no se registró el cierre.','error',8000);return;}
+    await consultarMovimientosCajaV2617({forzar:true});
+    const reporteCierreV2693=teusResumenContableV2693(true);
+    if(!reporteCierreV2693.apertura){Notificaciones.mostrar('Falta una apertura de caja verificable para este turno. No se registró el cierre.','error',8000);return;}
+    if(reporteCierreV2693.pendientes>0){
+      const r=await Swal.fire({icon:'warning',title:'Ventas aún sin confirmar en Sheets',text:'Hay '+reporteCierreV2693.pendientes+' venta(s) pendiente(s) de sincronizar. Para que el cierre cuadre es necesario subirlas primero.',confirmButtonText:'Entendido'});
+      return;
+    }
     const datosSucursal = obtenerDatosSucursal();
     const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
     const diaSemana = dias[new Date().getDay()];
@@ -4598,18 +4621,7 @@ async function cerrarCaja() {
         asegurarIdVentaCajaV2619(registroCierre);
     ventasDelDia.push(registroCierre);
     guardarVentasLocalSeguro();
-    const resumen = { efectivo: 0, qr: 0, tarjeta: 0, total: 0, numeroVentas: ventasCajaActual.length, horaApertura: horaAperturaCaja, horaCierre: new Date().toISOString(), montoApertura: montoApertura, montoCierre: montoCierre };
-    ventasCajaActual.forEach(venta => {
-        const monto = parseFloat(venta.total_venta);
-        resumen.total += monto;
-        switch(venta.metodo_pago) {
-            case 'Efectivo': resumen.efectivo += monto; break;
-            case 'QR': resumen.qr += monto; break;
-            case 'Tarjeta': resumen.tarjeta += monto; break;
-            case 'Mixto': resumen.efectivo += venta.monto_efectivo || 0; resumen.qr += venta.monto_qr || 0; break;
-        }
-    });
-    mostrarResumenCierre(resumen);
+    mostrarResumenCierre({...reporteCierreV2693, montoCierre:montoCierre, horaCierre:new Date().toISOString()});
     cajaAbierta = false; horaAperturaCaja = null; ventasCajaActual = [];
     montoApertura = 0; montoCierre = 0;
     localStorage.removeItem('cajaAbierta'); localStorage.removeItem('horaAperturaCaja');
@@ -5000,6 +5012,7 @@ function actualizarVentasDelDia() {
     const totalEnCaja = aperturaMonto + ventasEfectivo + monedasAgregadas;
     const monedasAgregadasDia = document.getElementById('monedasAgregadasDia');
     if (monedasAgregadasDia) monedasAgregadasDia.textContent = monedasAgregadas.toFixed(2);
+    teusActualizarReporteDiarioV2693(ventasNormales, todasVentasHoy, aperturaMonto, cierreMonto);
     totalVentasDia.textContent = ventasNormales.length;
     totalRecaudadoDia.textContent = totalRecaudado.toFixed(2);
     promedioVentaDia.textContent = promedio.toFixed(2);
@@ -6199,26 +6212,70 @@ async function cambiarUsuario() {
     Notificaciones.mostrar(`Usuario cambiado a: ${currentUser.nombre || currentUser.username}`, 'success', 3000);
 }
 
-function mostrarResumenCierre(resumen) {
-    const fechaApertura = new Date(resumen.horaApertura);
-    const fechaCierre = new Date(resumen.horaCierre);
-    const duracion = Math.round((fechaCierre - fechaApertura) / (1000 * 60));
-    const efectivoEsperado = resumen.montoApertura + resumen.efectivo;
-    const qrEsperado = resumen.qr;
-    const resumenHTML = `<div class="info-box"><p><strong>Período:</strong> ${fechaApertura.toLocaleString()} - ${fechaCierre.toLocaleString()}</p><p><strong>Duración:</strong> ${duracion} minutos</p><p><strong>Número de Ventas:</strong> ${resumen.numeroVentas}</p></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0;"><div style="background: #e8f5e9; padding: 15px; border-radius: 8px; border-left: 4px solid #4caf50;"><div style="font-weight: bold; margin-bottom: 8px;">EFECTIVO</div><p><strong>Apertura:</strong> ${resumen.montoApertura.toFixed(2)} Bs</p><p><strong>Ventas efectivo:</strong> ${resumen.efectivo.toFixed(2)} Bs</p><p><strong>Total esperado:</strong> ${efectivoEsperado.toFixed(2)} Bs</p></div><div style="background: #e3f2fd; padding: 15px; border-radius: 8px; border-left: 4px solid #2196f3;"><div style="font-weight: bold; margin-bottom: 8px;">QR</div><p><strong>Ventas QR:</strong> ${resumen.qr.toFixed(2)} Bs</p><p><strong>Total esperado:</strong> ${qrEsperado.toFixed(2)} Bs</p></div></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0;"><div class="resumen-total total-contado"><div class="stat-label">EFECTIVO CONTADO</div><input type="number" id="efectivoContado" class="resumen-valor-input" value="${efectivoEsperado.toFixed(2)}" step="0.01" min="0"></div><div class="resumen-total total-contado"><div class="stat-label">QR CONTADO</div><input type="number" id="qrContado" class="resumen-valor-input" value="${qrEsperado.toFixed(2)}" step="0.01" min="0"></div></div><div id="resultadoCierre" style="display: none; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;"><h4>Resultado del Cierre</h4><p id="resultadoEfectivo"></p><p id="resultadoQR"></p><p id="resultadoTotal" style="font-weight: bold; font-size: 16px;"></p></div><div style="display: flex; gap: 10px; margin-top: 20px;"><button type="button" id="calcularCierreBtn" class="agregar-btn" style="width: auto; padding: 12px 20px;"><i class="fas fa-calculator"></i> Calcular</button><button type="button" id="cerrarResumenBtn" class="logout-btn" style="width: auto; padding: 12px 20px;"><i class="fas fa-times"></i> Cerrar</button></div>`;
-    Swal.fire({ title: 'Cierre de Caja - Resumen', html: resumenHTML, width: 800, showCloseButton: true, showConfirmButton: false });
-    document.getElementById('calcularCierreBtn').addEventListener('click', function() {
-        const efectivoContado = parseFloat(document.getElementById('efectivoContado').value) || 0;
-        const qrContado = parseFloat(document.getElementById('qrContado').value) || 0;
-        const dEf = efectivoContado - efectivoEsperado;
-        const dQR = qrContado - qrEsperado;
-        const dTotal = dEf + dQR;
-        document.getElementById('resultadoEfectivo').innerHTML = `<strong>Efectivo:</strong> ${dEf === 0 ? 'CUADRADO' : (dEf > 0 ? `<span class="diferencia-positiva">SOBRANTE ${dEf.toFixed(2)} Bs</span>` : `<span class="diferencia-negativa">FALTANTE ${Math.abs(dEf).toFixed(2)} Bs</span>`)}`;
-        document.getElementById('resultadoQR').innerHTML = `<strong>QR:</strong> ${dQR === 0 ? 'CUADRADO' : (dQR > 0 ? `<span class="diferencia-positiva">SOBRANTE ${dQR.toFixed(2)} Bs</span>` : `<span class="diferencia-negativa">FALTANTE ${Math.abs(dQR).toFixed(2)} Bs</span>`)}`;
-        document.getElementById('resultadoTotal').innerHTML = `<span class="${dTotal > 0 ? 'diferencia-positiva' : dTotal < 0 ? 'diferencia-negativa' : ''}">TOTAL: ${dTotal === 0 ? 'CUADRADO' : (dTotal > 0 ? 'SOBRANTE ' + dTotal.toFixed(2) : 'FALTANTE ' + Math.abs(dTotal).toFixed(2))} Bs</span>`;
-        document.getElementById('resultadoCierre').style.display = 'block';
-    });
-    document.getElementById('cerrarResumenBtn').addEventListener('click', function() { Swal.close(); });
+function teusV2693Moneda(v){return numeroCajaV2617(v).toLocaleString('es-BO',{minimumFractionDigits:2,maximumFractionDigits:2})+' Bs';}
+function teusV2693Fecha(fecha){const d=new Date(fecha);return Number.isNaN(d.valueOf())?'—':d.toLocaleString('es-BO',{timeZone:'America/La_Paz'});}
+function teusV2693Pago(v){
+ const total=numeroCajaV2617(v.total_venta),m=normalizarTextoCatalogo(v.metodo_pago||'');
+ let cash=0,qr=0,tarjeta=0,desconocido=0,mixto=false;
+ if(m.includes('mixto')){mixto=true;cash=numeroCajaV2617(v.monto_efectivo);qr=numeroCajaV2617(v.monto_qr);}
+ else if(m.includes('qr'))qr=total;
+ else if(m.includes('tarjeta'))tarjeta=total;
+ else if(m.includes('efectivo'))cash=total;
+ else desconocido=total;
+ return {total,cash,qr,tarjeta,desconocido,mixto};
+}
+function teusV2693Unidad(v){
+ // Detectar SOLO unidades sueltas como presentación inicial. "paquete de 12 unidades" NO es unitario.
+ const lineas=String(v.productos||'').split(/\s*\|\s*/);
+ return lineas.some(t=>/^\s*(?:\d+\s*)?(?:unidad(?:es)?|pieza(?:s)?)\b/i.test(t)||/\+\s*\d+\s*unidad(?:es)?\b/i.test(t));
+}
+function teusResumenContableV2693(soloTurno=false){
+ const hoy=(Array.isArray(ventasDelDia)?ventasDelDia:[]).filter(fechaVentaV2617).filter(perteneceVentaASucursal).filter(v=>!esAnuladaV2620(v));
+ const orden=[...hoy].sort((a,b)=>(horaVentaV2617(a)??-1)-(horaVentaV2617(b)??-1));
+ const aperturas=orden.filter(esAperturaV2617),apertura=aperturas.length?aperturas[aperturas.length-1]:null;
+ const desde=apertura?(horaVentaV2617(apertura)??-1):null;
+ const ultimoCierre=[...orden].reverse().find(v=>esCierreV2617(v)&&apertura&&(horaVentaV2617(v)??-1)>=desde);
+ const hasta=ultimoCierre?(horaVentaV2617(ultimoCierre)??86400):null;
+ const incluidos=soloTurno?(apertura?orden.filter(v=>(horaVentaV2617(v)??-1)>=desde&&(hasta===null||(horaVentaV2617(v)??-1)<=hasta)):[]):orden;
+ const normales=incluidos.filter(v=>!esAperturaV2617(v)&&!esCierreV2617(v)&&!esMonedasV2620(v));
+ const monedas=incluidos.filter(esMonedasV2620).reduce((s,v)=>s+numeroCajaV2617(v.INGRESO_EFECTIVO),0);
+ const r={apertura,fin:ultimoCierre,desde, hasta, ventas:normales.length, total:0,cash:0,qr:0,tarjeta:0,desconocido:0,mixtas:0,soloEfectivo:0,soloQR:0,soloTarjeta:0,unitarias:0,monedas,pendientes:0,turno:soloTurno,aperturaMonto:apertura?numeroCajaV2617(apertura.monto_efectivo):0,registros:normales};
+ for(const v of normales){const p=teusV2693Pago(v);r.total+=p.total;r.cash+=p.cash;r.qr+=p.qr;r.tarjeta+=p.tarjeta;r.desconocido+=p.desconocido;if(p.mixto)r.mixtas++;else if(p.cash)r.soloEfectivo++;else if(p.qr)r.soloQR++;else if(p.tarjeta)r.soloTarjeta++;if(teusV2693Unidad(v))r.unitarias++;if(v.sincronizada===false)r.pendientes++;}
+ const manualOk=cajaManualV2617.estado==='ok' && cajaManualV2617.fecha===diaLocalV2617() && cajaManualV2617.sucursal===String(sucursalSeleccionada);
+ const retiros=manualOk&&apertura?cajaManualV2617.movimientos.filter(x=>x.tipo==='RETIRO_EFECTIVO'&&(horaVentaV2617(x)??-1)>=desde&&(hasta===null||(horaVentaV2617(x)??-1)<=hasta)).reduce((s,x)=>s+numeroCajaV2617(x.monto),0):0;
+ r.retiros=retiros;r.movimientosVerificados=manualOk;r.efectivoEsperado=r.aperturaMonto+r.cash+r.monedas-r.retiros;
+ r.cierreRegistrado=ultimoCierre?numeroCajaV2617(ultimoCierre.monto_efectivo):null;
+ return r;
+}
+function teusPintarPreCierreV2693(){
+ const el=document.getElementById('teusCierrePrevioV2693');if(!el)return;
+ const r=teusResumenContableV2693(true),f=teusV2693Moneda,valor=montoCierreCaja.value;
+ const contado=String(valor).trim()===''?null:numeroCajaV2617(valor);
+ const diferencia=contado===null?'Escribe el efectivo contado':(r.movimientosVerificados?f(contado-r.efectivoEsperado):'Provisional · retiros sin verificar');
+ el.innerHTML='<b>Resumen del turno verificado</b><div><span>Ventas: '+r.ventas+'</span><strong>'+f(r.total)+'</strong></div><div><span>QR recibido</span><strong>'+f(r.qr)+'</strong></div><div><span>Efectivo de ventas</span><strong>'+f(r.cash)+'</strong></div><div><span>Operaciones mixtas / con unidades sueltas</span><strong>'+r.mixtas+' / '+r.unitarias+'</strong></div><div><span>Monedas ingresadas</span><strong>'+f(r.monedas)+'</strong></div><div><span>Retiros</span><strong>'+(r.movimientosVerificados?f(r.retiros):'Sin verificar')+'</strong></div><div><span>Efectivo esperado</span><strong>'+f(r.efectivoEsperado)+(r.movimientosVerificados?'':' (provisional)')+'</strong></div><div><span>Diferencia con lo contado</span><strong>'+diferencia+'</strong></div>'+(r.pendientes?'<p>⚠ '+r.pendientes+' ventas sin sincronizar.</p>':'');
+}
+function teusActualizarReporteDiarioV2693(){
+ const el=document.getElementById('teusReporteDiaV2693');if(!el)return;
+ const r=teusResumenContableV2693(false),f=teusV2693Moneda;
+ const caja=r.apertura?(r.movimientosVerificados?f(r.efectivoEsperado):f(r.efectivoEsperado)+' · provisional'):'Sin apertura verificada';
+ el.innerHTML=`<div class="teus-v2693-grid">
+  <div class="teus-v2693-metric"><span>Ventas realizadas</span><strong>${r.ventas}</strong><small>${f(r.total)} cobrados</small></div>
+  <div class="teus-v2693-metric"><span>Ventas por QR</span><strong>${f(r.qr)}</strong><small>${r.soloQR} solo QR · incluye parte QR de mixtos</small></div>
+  <div class="teus-v2693-metric"><span>Efectivo de ventas</span><strong>${f(r.cash)}</strong><small>${r.soloEfectivo} solo efectivo · incluye parte efectivo de mixtos</small></div>
+  <div class="teus-v2693-metric"><span>Ventas mixtas / con unidades sueltas</span><strong>${r.mixtas} / ${r.unitarias}</strong><small>Operaciones, no importes adicionales</small></div>
+ </div><div class="teus-v2693-concilia"><div><span>Apertura de caja</span><b>${r.apertura?f(r.aperturaMonto):'Sin registro'}</b></div><div><span>Monedas o sencillo ingresado</span><b>+ ${f(r.monedas)}</b></div><div><span>Retiros registrados</span><b>${r.movimientosVerificados?'- '+f(r.retiros):'No verificados'}</b></div><div><span>Efectivo esperado (no incluye QR)</span><b>${caja}</b></div><div><span>Cierre contado</span><b>${r.cierreRegistrado===null?'Sin cierre':f(r.cierreRegistrado)}</b></div></div><p class="teus-v2693-nota">Solo operaciones de hoy en esta sucursal, excluyendo anulaciones. ${r.pendientes?'⚠ '+r.pendientes+' venta(s) aún sin sincronizar. ':''}Las unidades sueltas se identifican por el detalle escrito; no se contabilizan como otra venta. ${r.desconocido?'⚠ '+f(r.desconocido)+' sin método de pago identificable.':''}</p>`;
+}
+function mostrarResumenCierre(r){
+ const f=teusV2693Moneda,esc=escaparHTMLV268;
+ const contado=numeroCajaV2617(r.montoCierre),dif=contado-r.efectivoEsperado;
+ const diferencia=r.movimientosVerificados?(Math.abs(dif)<0.01?'Caja cuadrada':dif>0?'Sobrante de '+f(dif):'Faltante de '+f(-dif)):'Diferencia provisional: movimientos manuales no verificados';
+ const html=`<div class="teus-v2693-cierre">
+ <p class="teus-v2693-nota"><b>Sucursal:</b> ${esc(sucursalSeleccionada)} · <b>Apertura:</b> ${teusV2693Fecha(r.apertura?.timestamp||r.apertura?.fecha)} · <b>Cierre:</b> ${teusV2693Fecha(r.horaCierre)} · ${r.ventas} venta(s) del turno</p>
+ <div class="teus-v2693-grid"><div class="teus-v2693-metric"><span>Total ventas</span><strong>${f(r.total)}</strong><small>${r.ventas} operaciones</small></div><div class="teus-v2693-metric"><span>Cobrado por QR</span><strong>${f(r.qr)}</strong><small>${r.soloQR} pagos solo QR</small></div><div class="teus-v2693-metric"><span>Efectivo por ventas</span><strong>${f(r.cash)}</strong><small>${r.soloEfectivo} pagos solo efectivo</small></div><div class="teus-v2693-metric"><span>Ventas mixtas / unitarias</span><strong>${r.mixtas} / ${r.unitarias}</strong><small>Operaciones incluidas en el total</small></div></div>
+ <div class="teus-v2693-concilia"><div><span>Apertura</span><b>${f(r.aperturaMonto)}</b></div><div><span>+ Efectivo de ventas</span><b>${f(r.cash)}</b></div><div><span>+ Sencillo ingresado</span><b>${f(r.monedas)}</b></div><div><span>− Retiros</span><b>${r.movimientosVerificados?f(r.retiros):'No verificados'}</b></div><div><span>Efectivo esperado</span><b>${f(r.efectivoEsperado)} ${r.movimientosVerificados?'':'(provisional)'}</b></div><div><span>Efectivo contado al cerrar</span><b>${f(contado)}</b></div><div class="teus-v2693-diferencia"><span>Resultado</span><b>${esc(diferencia)}</b></div></div>
+ <p class="teus-v2693-nota">QR no es efectivo físico; no se suma a lo esperado en caja. ${r.desconocido?'Pagos sin clasificar: '+f(r.desconocido)+'. ':''}Los registros pendientes de sincronizar se excluyeron del cierre.</p>
+ <button type="button" id="teusCerrarReporteV2693" style="background:#234a6b;width:100%;padding:11px;margin-top:12px">Cerrar resumen</button></div>`;
+ Swal.fire({title:'Cierre de caja · Resumen del turno',html,width:880,showCloseButton:true,showConfirmButton:false,didOpen:()=>document.getElementById('teusCerrarReporteV2693')?.addEventListener('click',()=>Swal.close())});
 }
 
 function actualizarEstadoCaja() {
