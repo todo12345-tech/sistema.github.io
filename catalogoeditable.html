@@ -1,4 +1,4 @@
-<!-- Todoenuno Store · catalogoeditable.v27.buscador-recomendaciones-carrusel-skeleton.html -->
+<!-- Todoenuno Store · catalogoeditable.v28.ids-sincronizacion-suave.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-title" content="Catálogo Editable">
     <meta name="theme-color" content="#131921">
 
-    <title>Todoenuno Store | Catálogo Editable · v27</title>
+    <title>Todoenuno Store | Catálogo Editable · v28</title>
     <meta name="description" content="Catálogo mayorista con envíos a toda Bolivia. Accesorios, decants, maquillaje y más al mejor precio. Hacé tu pedido por WhatsApp.">
 
     <!-- Open Graph (WhatsApp, Facebook, Instagram) -->
@@ -2909,14 +2909,15 @@ function teusMapearPublicoV48(data){
    publicado:true,imagen:getImageUrl(String(p.imagenEditada||'')),imagenEditada:getImageUrl(String(p.imagenEditada||'')),imagenOriginal:'',
    imagenEditadaRaw:String(p.imagenEditada||''),imagenOriginalRaw:'',descripcion:'Sin descripción',
    ofertaDia:si(p.ofertaDia),ofertaSemana:si(p.ofertaSemana),oferta:si(p.ofertaDia)||si(p.ofertaSemana),
-   hastaFecha:String(p.hastaFecha||''),precioOferta:num(p.precioOferta),id_item:'',esBolsas:seccion.toLowerCase().includes('bolsas')};
+   hastaFecha:String(p.hastaFecha||''),precioOferta:num(p.precioOferta),id_item:/^ITM-\d{6}$/i.test(String(p.id_item||'').trim())?String(p.id_item).trim().toUpperCase():'',esBolsas:seccion.toLowerCase().includes('bolsas')};
  });
 }
-function teusMostrarProductosV48(productos){
+function teusMostrarProductosV48(productos, suaveV28=false){
  masterProducts=productos;allProducts=productos;
  homeCategoryOrder=[...new Set(allProducts.map(p=>p.seccion))].sort((a,b)=>a.localeCompare(b,'es',{sensitivity:'base'}));
  homeCache={};
  const catList=document.getElementById('categoryList');if(catList){catList.innerHTML='';homeCategoryOrder.forEach(cat=>{const li=document.createElement('li');li.textContent=cat;li.onclick=()=>{closeCategorySidebar();navigateToCategory(cat)};catList.appendChild(li)})}
+ if(suaveV28)return;
  if(teusCurrentMainView!=='cart'){
   renderHomeCards();
   const grid=document.getElementById('categoriesGrid');
@@ -2926,16 +2927,17 @@ function teusMostrarProductosV48(productos){
 function teusLoadingSkeletonV27(){
     return Array(6).fill('<div class="card teus-skeleton-v53" aria-hidden="true"><div class="sk-v53 sk-title-v53"></div><div class="sk-v53 sk-image-v53"></div><div class="sk-v53 sk-line-v53"></div><div class="sk-v53 sk-line-v53 short"></div></div>').join('');
 }
-async function loadProducts(){
+async function loadProducts(datosEnCacheV28=null, opcionesV28=null){
  const grid=document.getElementById('categoriesGrid');
  if(!adminActual){
   if(teusEditableLoadBusy)return;
   teusEditableLoadBusy=true;
   try{
    if(grid && !allProducts.length)grid.innerHTML=teusLoadingSkeletonV27();
-   const data=await teusLeerCatalogoPublicoV48();
+   const data=datosEnCacheV28 || await teusLeerCatalogoPublicoV48();
    if(!data||!data.ok)throw new Error((data&&data.error)||'ITEMS no entregó el catálogo público');
-   if(!adminActual)teusMostrarProductosV48(teusMapearPublicoV48(data));
+   if(!adminActual){teusMostrarProductosV48(teusMapearPublicoV48(data),!!(opcionesV28&&opcionesV28.suave));
+    if(!(opcionesV28&&opcionesV28.suave)){teusLastSignatureV28=teusFirmaDatosV28(data);teusLastAuthV28='publico';}}
   }catch(e){console.error('Catálogo visible:',e);if(grid)grid.innerHTML='<div style="grid-column:1/-1;padding:28px;background:white;border-radius:12px"><b>No se pudo cargar el catálogo público.</b><p>'+escapeHtml(e.message||String(e))+'</p><button type="button" class="add-btn" onclick="loadProducts()">Reintentar</button></div>'}
   finally{teusEditableLoadBusy=false}
   return;
@@ -2944,7 +2946,7 @@ async function loadProducts(){
  teusEditableLoadBusy=true;
  try{
   if(grid && !allProducts.length)grid.innerHTML=teusLoadingSkeletonV27();
-  const data=await adminPost({accion:'listarItemsAdmin'});
+  const data=datosEnCacheV28 || await adminPost({accion:'listarItemsAdmin'});
   const rows=Array.isArray(data.filas)?data.filas:[];
   const si=x=>['si','sí','true','yes','1'].includes(normalizeHeader(x));
   const num=x=>{const n=Number(String((x == null ? '' : x)).trim().replace(',','.'));return Number.isFinite(n)?n:0};
@@ -2965,10 +2967,12 @@ async function loadProducts(){
     id_item:String(r[15]||''),esBolsas:seccion.toLowerCase().includes('bolsas')});
   }
   masterProducts=productos;allProducts=productos;
+  if(!(opcionesV28&&opcionesV28.suave)){teusLastSignatureV28=teusFirmaDatosV28(data);teusLastAuthV28=String(adminActual.usuario||'')+'|'+String(adminActual.rol||'');}
   const uniqueCategories=[...new Set(allProducts.map(p=>p.seccion))].sort((a,b)=>a.localeCompare(b,'es',{sensitivity:'base'}));
   homeCategoryOrder=uniqueCategories;homeCache={};
   const catList=document.getElementById('categoryList');catList.innerHTML='';
   uniqueCategories.forEach(cat=>{const li=document.createElement('li');li.textContent=cat;li.onclick=()=>{closeCategorySidebar();navigateToCategory(cat)};catList.appendChild(li)});
+  if(opcionesV28 && opcionesV28.suave)return;
   if(teusCurrentMainView!=='cart'){
    renderHomeCards();
    if(!allProducts.length)grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px">No se encontraron ITEMS.</div>';
@@ -3463,6 +3467,7 @@ async function guardarAdminItem(i,box){
       if(box.isConnected)teusActualizarTarjetaV50(p,box,i);
       estadoTexto('✅ Guardado: '+nombre,'guardado');
       showNotif('✅ Cambios guardados: '+nombre);
+      teusEditorConCambiosV28=false;
     }catch(e){
       estadoTexto('❌ No se pudo guardar '+p.nombre+': '+(e.message||e),'error');
       showNotif('❌ Error al guardar '+p.nombre);
@@ -3788,10 +3793,26 @@ function packageDetailText(item) {
     }
     return (item && item.detail) ? String(item.detail) : `${qty} ${item && item.unitLabel ? item.unitLabel : 'paquete(s)'}`;
 }
+// V28: resolver por coincidencia única; nunca asignar un ID inventado.
+function teusIdCatalogoPorNombreV28(nombre){
+ const matches=(Array.isArray(allProducts)?allProducts:[]).filter(p=>String(p.nombre||'').trim()===String(nombre||'').trim() && /^ITM-\d{6}$/i.test(String(p.id_item||'').trim()));
+ const distinct=[...new Set(matches.map(p=>String(p.id_item).trim().toUpperCase()))];
+ return distinct.length===1?distinct[0]:'';
+}
+function teusIdCarritoV28(item){
+ const id=String(item&&item.id_item||'').trim().toUpperCase();
+ return /^ITM-\d{6}$/.test(id)?id:teusIdCatalogoPorNombreV28(item&&item.name);
+}
+function teusCompletarIDsCarritoV28(){
+ let n=0;
+ (Array.isArray(cart)?cart:[]).forEach(i=>{if(!i.id_item){const id=teusIdCatalogoPorNombreV28(i.name);if(id){i.id_item=id;n++;}}});
+ if(n)saveCart();
+}
 function addToCart(name, detail, price, qty = 1, unitLabel = 'paquete(s)', unitsPerPackage = 0) {
     qty = Math.max(1, Number(qty)||1);
     const unitPrice = Number(price||0) / qty;
     const key = `${String(name).trim().toLowerCase()}::${String(detail).trim().toLowerCase()}::${unitPrice.toFixed(4)}`;
+    const idItemV28=teusIdCatalogoPorNombreV28(name);
     const existing = cart.find(i => i.key === key || (!i.key && i.name===name && i.detail===detail && Math.abs((Number(i.unitPrice)||Number(i.price)||0)-unitPrice)<0.001));
     if(existing){
         existing.qty = Math.max(1, Number(existing.qty)||1) + qty;
@@ -3799,9 +3820,10 @@ function addToCart(name, detail, price, qty = 1, unitLabel = 'paquete(s)', units
         existing.price = unitPrice;
         existing.image = existing.image || productImageByName(name);
         existing.key = key;
+        if(idItemV28)existing.id_item=idItemV28;
         existing.unitsPerPackage = Number(unitsPerPackage)||Number(existing.unitsPerPackage)||packageUnitsByName(name);
     }else{
-        cart.push({ id: Date.now() + Math.random(), key, name, detail, unitPrice, price:unitPrice, qty, unitLabel, unitsPerPackage:Number(unitsPerPackage)||packageUnitsByName(name), image:productImageByName(name) });
+        cart.push({ id: Date.now() + Math.random(), key, name, detail, id_item:idItemV28, unitPrice, price:unitPrice, qty, unitLabel, unitsPerPackage:Number(unitsPerPackage)||packageUnitsByName(name), image:productImageByName(name) });
     }
     saveCart(); updateCartUI(); showNotif(`✓ ${name} agregado`);
 }
@@ -3811,7 +3833,7 @@ function normalizeCart(){
         const q=Math.max(1,Number(i.qty)||1);
         let up=Number(i.unitPrice);
         if(!Number.isFinite(up)) up=Number(i.price)||0;
-        return {...i,qty:q,unitPrice:up,price:up,unitsPerPackage:Number(i.unitsPerPackage)||packageUnitsByName(i.name),image:i.image||productImageByName(i.name)};
+        return {...i,qty:q,unitPrice:up,price:up,id_item:teusIdCarritoV28(i),unitsPerPackage:Number(i.unitsPerPackage)||packageUnitsByName(i.name),image:i.image||productImageByName(i.name)};
     });
 }
 function loadCart() {
@@ -3894,7 +3916,7 @@ function generarMensajePedido() {
     let mensaje = `PEDIDO AL POR MAYOR - Todoenuno_store\n\n👤 *Nombre:* ${fullName}\n📱 *Celular:* ${phone}\n📍 *Dirección:* ${address}\n🗺️ *Departamento:* ${department}\n\n📋 *DETALLE DEL PEDIDO:*\n`;
     cart.forEach(item => {
         const line=(Number(item.unitPrice)||0)*(Number(item.qty)||1); subtotal+=line;
-        mensaje += `➡️ ${item.qty} ${item.qty===1?'paquete':'paquetes'} · ${item.name} — Bs ${line.toFixed(2)}\n`;
+        mensaje += `➡️ ${packageDetailText(item)} - ${teusIdCarritoV28(item)?teusIdCarritoV28(item)+' - ':''}${item.name} - ${line.toFixed(2).replace(/\.00$/,'')} Bs\n`;
     });
     mensaje += `\n💵 *TOTAL PRODUCTOS:* Bs ${subtotal.toFixed(2)}\n`;
     mensaje += `🚚 *Envío:* A coordinar por WhatsApp\n`;
@@ -4363,7 +4385,7 @@ document.getElementById('inlineOrderForm').onsubmit=function(e){
         const monto=precio*qty;
         const nombreProducto=(item.name||'Producto').toString().trim();
         const presentacion=packageDetailText(item);
-        mensaje+=`➡️ ${presentacion} - ${nombreProducto} - ${monto.toFixed(2).replace(/\.00$/,'')} Bs\n`;
+        mensaje+=`➡️ ${presentacion} - ${teusIdCarritoV28(item)?teusIdCarritoV28(item)+' - ':''}${nombreProducto} - ${monto.toFixed(2).replace(/\.00$/,'')} Bs\n`;
     });
 
     mensaje+=`\n💰 *Subtotal:* ${subtotal.toFixed(2).replace(/\.00$/,'')} Bs\n`;
@@ -4429,32 +4451,85 @@ async function init() {
     }, { passive: true });
 }
 
-// V19: mantener el catálogo sincronizado con Google Sheets sin obligar al cliente a recargar.
-let teusLastAutoRefresh = 0;
-let teusAutoRefreshBusy = false;
-async function refreshCatalogFresh(force=false){
-    const now=Date.now();
-    if(teusAutoRefreshBusy || (!force && now-teusLastAutoRefresh<15000)) return;
-    teusAutoRefreshBusy=true;
-    teusLastAutoRefresh=now;
-    try{
-        const fullCartOpen=teusCurrentMainView==='cart' || (document.getElementById('fullCartView') && document.getElementById('fullCartView').style.display!=='none');
-        const checkoutOpen=fullCartOpen && document.getElementById('inlineCheckout') && document.getElementById('inlineCheckout').style.display!=='none';
-        const current = internalHistory[historyIndex] ? {...internalHistory[historyIndex]} : null;
-        await loadProducts();
-        if(fullCartOpen){
-            document.getElementById('home-view').style.display='none';
-            document.getElementById('results-view').style.display='none';
-            document.getElementById('fullCartView').style.display='block';
-            renderFullCartView();
-            if(checkoutOpen) document.getElementById('inlineCheckout').style.display='block';
-        } else if(current) restoreView(current); else showHomeView(false);
-    }catch(e){ console.warn('Autoactualización del catálogo:',e); }
-    finally{ teusAutoRefreshBusy=false; }
+// V28: actualización diferencial. La pantalla y los formularios nunca se recargan.
+// Solo se consultan fuentes autorizadas: catálogo público para visitantes;
+// listarItemsAdmin autenticado para administrador/encargado.
+const TEUS_EDITABLE_INTERVAL_V28=10000;
+let teusLiveBusyV28=false;
+let teusLastLiveV28=0;
+let teusLastSignatureV28=null;
+let teusEditorConCambiosV28=false;
+let teusLivePendingV28=null;
+let teusLastAuthV28='';
+// Nunca destruir una edición en curso, el carrito, una foto abierta o un formulario.
+function teusVistaProtegidaV28(){
+ if(document.hidden || teusEditableLoadBusy || teusLoginEnProceso)return true;
+ if(teusEditorConCambiosV28)return true;
+ if(document.querySelector('#imageModal[style*="flex"],#productModal[style*="flex"],#descModal[style*="flex"],#orderModal[style*="flex"],#loginModal[style*="flex"]'))return true;
+ const full=document.getElementById('fullCartView');
+ if(teusCurrentMainView==='cart'||(full&&full.style.display==='block'))return true;
+ const checkout=document.getElementById('inlineCheckout');
+ if(checkout&&checkout.style.display==='block')return true;
+ const foco=document.activeElement;
+ if(foco&&/^(INPUT|TEXTAREA|SELECT)$/.test(foco.tagName))return true;
+ return false;
 }
-// V8: navegación estable.
- // La actualización del catálogo queda bajo el botón ↻ para evitar que un
- // refresco automático reconstruya Inicio justo después de entrar a una categoría.
+function teusFirmaDatosV28(data){
+ return JSON.stringify(adminActual ? (data.filas||[]) : (data.productos||[]));
+}
+function teusRestaurarVistaSuaveV28(){
+ if(teusVistaProtegidaV28())return false;
+ const scroll=window.scrollY;
+ const state=internalHistory[historyIndex];
+ const vista=state ? {type:state.type,data:state.data} : {type:'home',data:null};
+ // Evitar reconstruir toda la aplicación, solo el área comercial actualmente visible.
+ if(vista.type==='category')showResultsByCategory(vista.data,false,scroll);
+ else if(vista.type==='search')showResultsBySearch(vista.data,false,scroll);
+ else if(vista.type==='offers')showOfertasView(false,scroll,vista.data||'dia');
+ else if(vista.type==='admin-filter' && adminActual){
+   // No sobrescribir un filtro de edición, aunque no tenga un campo enfocado.
+   return false;
+ } else if(vista.type==='home'){
+   renderHomeCards();
+ } else return false;
+ if(vista.type==='home')window.scrollTo(0,scroll);
+ if(typeof teusCompletarIDsCarritoV28==='function')teusCompletarIDsCarritoV28();
+ return true;
+}
+async function teusAplicarDatosV28(data,signature){
+ if(teusVistaProtegidaV28())return false;
+ await loadProducts(data,{suave:true});
+ if(!teusRestaurarVistaSuaveV28())return false;
+ teusLastSignatureV28=signature;
+ return true;
+}
+async function refreshCatalogFresh(force=false){
+ if(teusLiveBusyV28||document.hidden)return;
+ if(!force && Date.now()-teusLastLiveV28<2500)return;
+ if(teusVistaProtegidaV28())return;
+ teusLiveBusyV28=true;
+ teusLastLiveV28=Date.now();
+ try{
+  const auth=adminActual ? String(adminActual.usuario||'')+'|'+String(adminActual.rol||'') : 'publico';
+  if(teusLastAuthV28!==auth){teusLastAuthV28=auth;teusLastSignatureV28=null;teusLivePendingV28=null;}
+  const data=teusLivePendingV28 ? teusLivePendingV28.data : (adminActual ? await adminPost({accion:'listarItemsAdmin'}) : await teusLeerCatalogoPublicoV48());
+  if(!data||data.ok!==true || !(Array.isArray(adminActual?data.filas:data.productos)))return;
+  const signature=teusFirmaDatosV28(data);
+  if(signature===teusLastSignatureV28){teusLivePendingV28=null;return;}
+  if(teusVistaProtegidaV28()){teusLivePendingV28={data,signature};return;}
+  if(await teusAplicarDatosV28(data,signature))teusLivePendingV28=null;
+  else teusLivePendingV28={data,signature};
+ }catch(e){console.warn('Sincronización ITEMS V28 (se conserva la pantalla):',e);}
+ finally{teusLiveBusyV28=false;}
+}
+// Marcar edición no guardada en formularios administrativos, incluso si pierden el foco.
+document.addEventListener('input',function(e){if(e.target&&e.target.closest('.admin-editor'))teusEditorConCambiosV28=true;},true);
+document.addEventListener('change',function(e){if(e.target&&e.target.closest('.admin-editor'))teusEditorConCambiosV28=true;},true);
+window.setInterval(()=>refreshCatalogFresh(true),TEUS_EDITABLE_INTERVAL_V28);
+window.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCatalogFresh(true);});
+window.addEventListener('focus',()=>refreshCatalogFresh(false));
+document.addEventListener('focusout',()=>{if(teusLivePendingV28&&!teusVistaProtegidaV28())Promise.resolve().then(()=>refreshCatalogFresh(true));});
+// El botón manual de actualización continúa disponible.
 init();
 </script>
 <script>
