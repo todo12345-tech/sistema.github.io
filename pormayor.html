@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Todoenuno_store - Pedidos por Mayor V4.41 · Tarjetas Ventas + saldo estimado</title>
+<title>Todoenuno_store - Pedidos por Mayor V4.42 · Stock sin abreviaturas</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 * {
@@ -3140,11 +3140,11 @@ document.addEventListener('DOMContentLoaded', function() {
             const grupos=Object.keys(g.grupos).map(function(x){return g.grupos[x];});
             const partes=grupos.map(function(x){
                 const n=mayorEnteroStock(x.cantidad);
-                if(x.tipo==='unidad')return n+' u';
-                if(x.tipo==='caja')return n+' caja'+(x.cantidad===1?'':'s')+(x.tam?' ('+x.tam+' u/caja)':'');
-                if(x.tam===12)return n+' dc';
-                if(x.tam>0)return n+' pq x'+x.tam;
-                return n+' pq (sin equivalencia)';
+                if(x.tipo==='unidad')return n+' unidad'+(x.cantidad===1?'':'es');
+                if(x.tipo==='caja')return n+' caja'+(x.cantidad===1?'':'s')+(x.tam?' de '+mayorEnteroStock(x.tam)+' unidades cada una':'');
+                if(x.tam===12)return n+' paquete'+(x.cantidad===1?'':'s')+' de 12 unidades';
+                if(x.tam>0)return n+' paquete'+(x.cantidad===1?'':'s')+' de '+mayorEnteroStock(x.tam)+' unidades';
+                return n+' paquete'+(x.cantidad===1?'':'s')+' (unidades por paquete no definidas)';
             });
             return {nombre:g.nombre, partes:partes, total:g.unidades, completo:!g.incompleto, conteo:g.conteo};
         }).filter(function(g){return g.conteo>0;}).sort(function(a,b){return a.nombre.localeCompare(b.nombre,'es');});
@@ -3155,7 +3155,7 @@ document.addEventListener('DOMContentLoaded', function() {
             (mayorStockError?'Stock sin conexión nueva; verifica los datos.':mayorUltimaConsultaStock?'Sin existencia física registrada':'Consultando existencias de Stock…')+'</div>';
         return grupos.map(function(g){
             return '<div class="mayor-stock-ubicacion-linea"><b>'+mayorEscapar(g.nombre)+':</b> '+
-                mayorEscapar(g.partes.join(' + '))+ (g.completo?' <span class="mayor-stock-ubicacion-total">('+mayorEnteroStock(g.total)+' u)</span>':' <span class="mayor-stock-ubicacion-incompleto">· equivalencia incompleta</span>')+'</div>';
+                mayorEscapar(g.partes.join(' + '))+ (g.completo?' <span class="mayor-stock-ubicacion-total">('+mayorEnteroStock(g.total)+' unidades)</span>':' <span class="mayor-stock-ubicacion-incompleto">· equivalencia incompleta</span>')+'</div>';
         }).join('');
     }
     function mayorRefrescarBuscadorStockV432(){
@@ -3802,23 +3802,23 @@ document.addEventListener('DOMContentLoaded', function() {
         if(!mayorUltimaConsultaStock)return '<small>Consultando existencias físicas…</small>';
         if(mayorStockError)return '<small>Stock sin conexión actual: verifica existencias antes de confirmar.</small>';
         if(!lugares.length)return '<small>Sin existencias físicas registradas para este ITEM.</small>';
-        const lugaresTexto=lugares.map(l=>'<span class="mayor-v441-stock-line"><i class="fas fa-map-marker-alt"></i> '+esc(l.nombre)+': '+esc(l.partes.join(' + '))+(l.completo?' · '+mayorEnteroStock(l.total)+' u':' · equivalencias incompletas')+'</span>').join('');
+        const lugaresTexto=lugares.map(l=>'<span class="mayor-v441-stock-line"><i class="fas fa-map-marker-alt"></i> '+esc(l.nombre)+': '+esc(l.partes.join(' + '))+(l.completo?' · '+mayorEnteroStock(l.total)+' unidades en total':' · equivalencias incompletas')+'</span>').join('');
         if(pedidoTotal===null)return lugaresTexto+'<small>Saldo restante sin calcular: faltan equivalencias de la presentación solicitada.</small>';
         if(lugares.some(l=>!l.completo))return lugaresTexto+'<small>Saldo restante sin calcular: hay equivalencias físicas incompletas.</small>';
         const total=lugares.reduce((sum,l)=>sum+l.total,0),restante=total-pedidoTotal;
         // La ubicacion es cierta solo cuando hay una unica ubicacion fisica.
         const detalle=lugares.length===1?esc(lugares[0].nombre):'Todas las ubicaciones (origen por definir)';
-        let restanteTexto=mayorEnteroStock(Math.abs(restante))+' u';
+        let restanteTexto=mayorEnteroStock(Math.abs(restante))+' unidades';
         // Mostrar paquetes físicos solamente si todas las filas de un único origen
         // usan exactamente la misma presentación y no hay cajas ni unidades sueltas.
         if(lugares.length===1 && restante>=0){
             const filas=mayorStockFamilia(p),up=nStock(obtenerEmpaqueProducto(p).unidadesPorPaquete);
             if(up>0 && filas.length && filas.every(x=>nStock(x.cajas)===0 && nStock(x.unidades)===0 && nStock(x.unidades_por_paquete)===up) && restante%up===0){
                 const paquetes=restante/up;
-                restanteTexto=mayorEnteroStock(paquetes)+' paquete'+(paquetes===1?'':'s')+' de '+mayorEnteroStock(up)+' ('+mayorEnteroStock(restante)+' u)';
+                restanteTexto=mayorEnteroStock(paquetes)+' paquete'+(paquetes===1?'':'s')+' de '+mayorEnteroStock(up)+' ('+mayorEnteroStock(restante)+' unidades)';
             }
         }
-        const estado='<span class="mayor-v441-stock-line">'+(restante<0?'⚠️':'📦')+' '+detalle+' · En este pedido: '+mayorEnteroStock(pedidoTotal)+' u · <b>'+(restante<0?'Faltarían '+restanteTexto:'Quedarían '+restanteTexto)+'</b></span>';
+        const estado='<span class="mayor-v441-stock-line">'+(restante<0?'⚠️':'📦')+' '+detalle+' · En este pedido: '+mayorEnteroStock(pedidoTotal)+' unidades · <b>'+(restante<0?'Faltarían '+restanteTexto:'Quedarían '+restanteTexto)+'</b></span>';
         // Mostrar las presentaciones originales para no llamar paquete a cajas/unidades.
         return lugaresTexto+estado+'<small>Proyección únicamente: el pedido NO descuenta ni reserva Stock.</small>';
     }
@@ -3851,7 +3851,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 productoItem.innerHTML = `
                     ${imagen?'<img class="mayor-item-photo" alt="Foto del producto">':'<div class="mayor-item-photo" style="display:flex;align-items:center;justify-content:center;color:#aaa"><i class="fas fa-box"></i></div>'}
                     <div class="producto-info"><strong></strong><div class="mayor-item-sub">Precio editable</div><div class="mayor-v441-stock">${mayorV441ResumenSaldo(item)}</div>${item.excepcionMayor ? '<span class="mayor-excepcion-label">DISPONIBILIDAD NO CONFIRMADA EN ITEMS · VENTA EXCEPCIONAL · NO DESCUENTA STOCK</span>' : ''}
-                       ${simple?`<div class="mayor-item-controls"><button type="button" class="mayor-qty-btn mayor-qty-minus" data-index="${index}" aria-label="Quitar paquete">−</button><span class="mayor-qty-val">${simple.cantidad} paq.</span><button type="button" class="mayor-qty-btn mayor-qty-plus" data-index="${index}" aria-label="Agregar paquete">+</button><span class="mayor-item-mov-note">Mantén y arrastra con el asa</span></div>`:''}
+                       ${simple?`<div class="mayor-item-controls"><button type="button" class="mayor-qty-btn mayor-qty-minus" data-index="${index}" aria-label="Quitar paquete">−</button><span class="mayor-qty-val">${simple.cantidad} paquete${simple.cantidad===1?'':'s'}</span><button type="button" class="mayor-qty-btn mayor-qty-plus" data-index="${index}" aria-label="Agregar paquete">+</button><span class="mayor-item-mov-note">Mantén y arrastra con el asa</span></div>`:''}
                     </div>
                     <div class="producto-cantidad"><input type="text" inputmode="decimal" class="mayor-v441-price" data-index="${index}" value="${formatearPrecio(item.monto)}" aria-label="Precio total en bolivianos"> Bs</div>
                     <div class="producto-actions">
