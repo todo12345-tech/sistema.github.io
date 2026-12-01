@@ -742,6 +742,19 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     #stockForm #autocompleteList .autocomplete-item { min-height:66px!important; padding:9px!important; }
 }
 </style>
+
+<style id="stock-v57-stock-en-sugerencias">
+/* Cada resultado muestra existencias físicas verificadas por id_item (no sumamos unidades heterogéneas). */
+#stockForm #autocompleteList .stock-v57-existencias { display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin:8px 0 0;font-size:11px;line-height:1.4; }
+#stockForm #autocompleteList .stock-v57-estado { display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;font-weight:750;background:#eaf8ee;color:#176b3d; }
+#stockForm #autocompleteList .stock-v57-estado.empty { background:#f1f4f7;color:#596875; }
+#stockForm #autocompleteList .stock-v57-estado.loading { background:#fff8e7;color:#8b6400; }
+#stockForm #autocompleteList .stock-v57-lugar { display:inline-flex;gap:5px;align-items:center;max-width:100%;padding:4px 8px;background:#f4f7fb;color:#334e68;border:1px solid #e4eaf1;border-radius:7px;overflow-wrap:anywhere; }
+#stockForm #autocompleteList .stock-v57-lugar strong { font-weight:750; }
+#stockForm #autocompleteList .stock-v57-more { color:#62768b;font-size:10px;font-weight:600; }
+#stockForm #autocompleteList .autocomplete-item { align-items:flex-start!important; }
+@media(max-width:700px) {#stockForm #autocompleteList .stock-v57-existencias{font-size:10px;gap:5px;}#stockForm #autocompleteList .stock-v57-estado,#stockForm #autocompleteList .stock-v57-lugar{padding:4px 6px;} }
+</style>
 </head>
 <body>
 
@@ -2141,6 +2154,34 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         if (entry.section===q) score+=100;
         return score;
     }
+    // V57: usar exclusivamente id_item comercial exacto; no inferir stock por nombres
+    // ni reunir presentaciones que solo compartan id_item_maestro.
+    let stockV57InventarioListo=false;
+    const stockV57Cantidad = n => {
+        const v=Number(n);return Number.isInteger(v)?String(v):String(Math.round(v*100)/100);
+    };
+    function stockV57Detalle(p) {
+        if(!stockV57InventarioListo) return '<span class="stock-v57-estado loading"><i class="fas fa-clock"></i> Consultando existencias…</span>';
+        const id=String(p.id_item||'').trim().toUpperCase();
+        if(!/^ITM-\d{6}$/.test(id)) return '<span class="stock-v57-estado empty">Sin ID para consultar stock</span>';
+        const filas=todosProductos.filter(x=>String(getIdItem(x)||'').trim().toUpperCase()===id);
+        if(!filas.length) return '<span class="stock-v57-estado empty"><i class="fas fa-box-open"></i> Sin stock registrado</span>';
+        const ubicaciones=new Map();
+        filas.forEach(x=>{
+            const nombre=String(getUbicacion(x)||'Sin ubicación').trim();
+            if(!ubicaciones.has(nombre)) ubicaciones.set(nombre,{c:0,p:0,u:0});
+            const v=ubicaciones.get(nombre);
+            v.c+=getCajas(x);v.p+=getPaquetes(x);v.u+=getUnidades(x);
+        });
+        const activos=[...ubicaciones.entries()].filter(([k,v])=>v.c>0||v.p>0||v.u>0);
+        if(!activos.length) return '<span class="stock-v57-estado empty"><i class="fas fa-box-open"></i> Registrado sin existencias</span>';
+        const total=activos.reduce((a,[k,v])=>({c:a.c+v.c,p:a.p+v.p,u:a.u+v.u}),{c:0,p:0,u:0});
+        const etiquetas=v=>[v.c?stockV57Cantidad(v.c)+' caja'+(v.c===1?'':'s'):'',v.p?stockV57Cantidad(v.p)+' paq.':'',v.u?stockV57Cantidad(v.u)+' unid.':''].filter(Boolean).join(' · ');
+        const summary='<span class="stock-v57-estado"><i class="fas fa-boxes-stacked"></i> Total: '+etiquetas(total)+'</span>';
+        const places=activos.slice(0,4).map(([name,v])=>'<span class="stock-v57-lugar"><i class="fas fa-location-dot"></i> <strong>'+stockV55Escape(name)+'</strong>: '+etiquetas(v)+'</span>').join('');
+        const more=activos.length>4?'<span class="stock-v57-more">+'+(activos.length-4)+' ubicaciones</span>':'';
+        return summary+places+more;
+    }
     function mostrarSugerencias(query) {
         const q=String(query||'').trim();
         stockV55LastSearch=q;
@@ -2164,7 +2205,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             const imgUrl=convertirDriveAImagen(p.imagen_editada||p.imagen_original||p.imagen||'');
             const imgHtml=imgUrl?`<img src="${stockV55Escape(imgUrl)}" class="autocomplete-item-img" loading="lazy" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="autocomplete-item-img sin-foto" style="display:none">S/F</div>`:'<div class="autocomplete-item-img sin-foto">S/F</div>';
             const code=String(p.id_item||'').trim();
-            return `<div class="autocomplete-item" data-index="${i}" role="option" aria-selected="false">${imgHtml}<div class="autocomplete-item-info"><div class="autocomplete-item-nombre">${stockV55Escape(p.nombre)}</div><div class="stock-v55-meta"><span>${stockV55Escape(p.seccion||'Sin sección')}</span>${code?`<span class="stock-v55-code">${stockV55Escape(code)}</span>`:''}</div></div><i class="fas fa-chevron-right stock-v55-chevron" aria-hidden="true"></i></div>`;
+            return `<div class="autocomplete-item" data-index="${i}" role="option" aria-selected="false">${imgHtml}<div class="autocomplete-item-info"><div class="autocomplete-item-nombre">${stockV55Escape(p.nombre)}</div><div class="stock-v55-meta"><span>${stockV55Escape(p.seccion||'Sin sección')}</span>${code?`<span class="stock-v55-code">${stockV55Escape(code)}</span>`:''}</div><div class="stock-v57-existencias">${stockV57Detalle(p)}</div></div><i class="fas fa-chevron-right stock-v55-chevron" aria-hidden="true"></i></div>`;
         }).join('');
         autocompleteList.innerHTML=header+rows;
         autocompleteList.classList.add('active');
@@ -2513,6 +2554,9 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             if (!r.ok) throw new Error('Status ' + r.status);
             const texto = await r.text();
             todosProductos = parsearCSV(texto).filter(p => p.nombre && p.nombre.trim() !== '');
+            stockV57InventarioListo=true;
+            // Si el buscador está abierto, refrescar únicamente sus existencias.
+            if(autocompleteList.classList.contains('active') && nombreInput.value.trim().length>=2) mostrarSugerencias(nombreInput.value.trim());
             console.log('✅ Inventario cargado:', todosProductos.length);
             await cargarUbicaciones();
             actualizarFiltrosYDatalists();
