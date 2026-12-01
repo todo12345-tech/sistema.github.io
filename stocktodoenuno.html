@@ -1,4 +1,4 @@
-<!-- TEUS · Stock V48 · renombre de categorías, ITEMS y Stock · teus.stock.png -->
+<!-- TEUS · Stock V54 · arregla selector maestro al crear ITEMS · teus.stock.png -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="shortcut icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="apple-touch-icon" href="./teus.stock.png?v=40">
-    <title>Stock · Todoenuno Store · V49</title>
+    <title>Stock · Todoenuno Store · V54</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
@@ -1444,14 +1444,14 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
       <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:9px;padding:11px 13px;font-size:12px;line-height:1.5;margin-bottom:14px"><strong>Primero verificaremos que no exista.</strong> Este formulario crea el producto maestro. Después volverás automáticamente a Stock para registrar su primera cantidad física.</div>
       <form id="formCrearItem" class="form-grid" novalidate>
         <div class="item-form-section">0 · ¿Es un producto nuevo o una nueva presentación?</div>
-        <div class="form-group full"><label>Tipo de ITEM</label>
+        <div class="form-group full"><label for="itemTipoMaestroV46">Tipo de ITEM</label>
           <select id="itemTipoMaestroV46"><option value="nuevo">Producto físico completamente nuevo</option><option value="presentacion">Otra presentación / cantidad de un producto existente</option></select>
         </div>
         <div class="form-group full" id="itemMaestroSeleccionBoxV46" hidden>
           <label>Buscar el producto maestro existente *</label>
           <input id="itemMaestroBuscarV46" placeholder="Escribe nombre o ITM-000227" autocomplete="off">
           <select id="itemMaestroIdV46" size="5" style="min-height:135px" aria-label="Seleccionar producto maestro"><option value="">Busca y selecciona el ITEM maestro</option></select>
-          <div id="itemMaestroEstadoV46" class="item-file-note">Esta presentación tendrá su propio ID, pero apuntará al maestro que elijas.</div>
+          <div id="itemMaestroEstadoV46" class="item-file-note" role="status">Busca y selecciona un producto físico existente para vincular esta presentación.</div>
         </div>
         <div class="item-form-section">1 · Identidad del producto</div>
         <div class="form-group"><label>Sección <span class="req">*</span></label><div class="item-seccion-combo"><input id="itemSeccion" required autocomplete="off" placeholder="Ej: PILAS" style="text-transform:uppercase"><div id="itemSeccionesSugerencias" class="item-secciones-sugerencias"></div></div><span class="item-file-note">Escribe la sección. Te mostraremos pocas coincidencias debajo; si ninguna corresponde, puedes continuar creando una nueva.</span></div>
@@ -3354,10 +3354,52 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         const n=normalizarItemClave(nombre), sec=normalizarItemClave(seccion);
         return itemsMaestroReales.find(p=>normalizarItemClave(p.nombre)===n && (!sec || normalizarItemClave(p.seccion)===sec));
     }
+    // V54: el selector maestro del formulario estaba presente, pero NO tenía listeners.
+    // Al crear un producto nuevo no se necesita elegir otro maestro; la vinculación
+    // solamente es obligatoria cuando se elige explícitamente «Otra presentación».
+    function tipoCreacionItemV54(){
+        const e=document.getElementById('itemTipoMaestroV46');
+        return e && e.value==='presentacion'?'presentacion':'nuevo';
+    }
+    function renderMaestroCreacionV54(){
+        const tipo=tipoCreacionItemV54();
+        const box=document.getElementById('itemMaestroSeleccionBoxV46');
+        const busca=document.getElementById('itemMaestroBuscarV46');
+        const select=document.getElementById('itemMaestroIdV46');
+        const estado=document.getElementById('itemMaestroEstadoV46');
+        if(!box||!busca||!select||!estado)return;
+        box.hidden=tipo!=='presentacion';
+        if(tipo!=='presentacion'){
+            busca.value='';select.innerHTML='<option value="">Solo se requiere para otra presentación</option>';
+            estado.textContent='Producto nuevo: tendrá su propio identificador maestro.';
+            return;
+        }
+        const q=normalizarItemClave(busca.value);
+        const lista=(itemsMaestroReales||[]).filter(function(x){
+            return /^ITM-\d{6}$/i.test(String(x.id_item||'')) && (!q || normalizarItemClave([x.id_item,x.nombre,x.seccion].join(' ')).includes(q));
+        }).slice(0,70);
+        const seleccionado=select.value;
+        select.innerHTML='<option value="">— Selecciona el producto maestro —</option>';
+        const vistos={};
+        lista.forEach(function(p){
+            const codigo=String(p.id_item_maestro||p.id_item||'').trim().toUpperCase();
+            if(!/^ITM-\d{6}$/.test(codigo)||vistos[codigo])return;
+            vistos[codigo]=true;
+            const opt=document.createElement('option');opt.value=codigo;
+            opt.textContent=codigo+' · '+String(p.nombre||'')+' · '+String(p.seccion||'');
+            select.appendChild(opt);
+        });
+        if(seleccionado && Array.from(select.options).some(function(o){return o.value===seleccionado;}))select.value=seleccionado;
+        estado.textContent=select.value?'Maestro seleccionado: '+select.value+' · la nueva presentación tendrá otro ID propio.':
+            (lista.length?'Selecciona en la lista el producto físico correspondiente.':'No se encontraron coincidencias. Busca otro nombre o código.');
+    }
     function abrirCrearItem(){
         document.getElementById('formCrearItem').reset();
+        document.getElementById('itemTipoMaestroV46').value='nuevo';
+        document.getElementById('itemMaestroBuscarV46').value='';
+        document.getElementById('itemMaestroIdV46').innerHTML='<option value="">— Selecciona el producto maestro —</option>';
+        renderMaestroCreacionV54();
         if(typeof stockV46Render==='function') stockV46Render();
-        document.getElementById('itemMaestroSeleccionBoxV46').hidden=true;
         refrescarSeccionesCrearItem();
         document.getElementById('itemDuplicadoAviso').style.display='none';
         document.getElementById('itemParecidosAcciones').style.display='none';
@@ -3367,7 +3409,9 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         fotosCandidatasItem=[]; fotoPreviaItem=null; usarFotoPreviaItem=false; document.getElementById('fotoPreviaItemBox').style.display='none'; document.getElementById('fotosCandidatasItemGrid').innerHTML=''; document.getElementById('fotoPreviaItemEstado').textContent='';
         limpiarVistaPreviaItemNueva();
         document.getElementById('modalCrearItem').classList.add('active');
-        setTimeout(()=>document.getElementById('itemSeccion').focus(),120);
+        const modalBodyItem=document.querySelector('#modalCrearItem .modal-card');
+        if(modalBodyItem)modalBodyItem.scrollTop=0;
+        setTimeout(()=>document.getElementById('itemSeccion').focus({preventScroll:true}),120);
     }
     function cerrarCrearItem(){document.getElementById('modalCrearItem').classList.remove('active');}
     function palabrasItem(v){return normalizarItemClave(v).replace(/[^A-ZÁÉÍÓÚÜÑ0-9 ]/g,' ').split(/\s+/).filter(x=>x.length>1);}
@@ -3591,7 +3635,11 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         const tipoV46=document.getElementById('itemTipoMaestroV46').value;
         const maestroV46=tipoV46==='presentacion'?document.getElementById('itemMaestroIdV46').value:'';
         if(tipoV46==='presentacion'&&!/^ITM-\d{6}$/i.test(maestroV46)){
-            Notificaciones.mostrar('Selecciona primero el ITEM maestro de esta presentación.','warning',6500);return;
+            renderMaestroCreacionV54();
+            const box=document.getElementById('itemMaestroSeleccionBoxV46');
+            if(box){box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'center'});}
+            Notificaciones.mostrar('Elegiste OTRA PRESENTACIÓN: selecciona el maestro existente. Si es un producto nuevo, cambia el tipo a «Producto físico completamente nuevo».','warning',8500);
+            return;
         }
         btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Creando item...';
         try{
@@ -3633,6 +3681,13 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         el.value=String(el.value||'').toLocaleUpperCase('es-BO');
         try{el.setSelectionRange(ini,fin)}catch(_){}
     }
+    document.getElementById('itemTipoMaestroV46').addEventListener('change',function(){
+        document.getElementById('itemMaestroBuscarV46').value='';
+        document.getElementById('itemMaestroIdV46').value='';
+        renderMaestroCreacionV54();
+    });
+    document.getElementById('itemMaestroBuscarV46').addEventListener('input',renderMaestroCreacionV54);
+    document.getElementById('itemMaestroIdV46').addEventListener('change',renderMaestroCreacionV54);
     document.getElementById('btnCrearNuevoItem').addEventListener('click',abrirCrearItem);
     document.getElementById('btnEnfocarItemExistente').addEventListener('click',()=>{document.getElementById('nombre').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>document.getElementById('nombre').focus(),300);});
     document.getElementById('cerrarCrearItemBtn').addEventListener('click',cerrarCrearItem); document.getElementById('cancelarCrearItemBtn').addEventListener('click',cerrarCrearItem);
