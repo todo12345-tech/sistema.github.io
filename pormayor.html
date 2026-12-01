@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Pedidos por Mayor V4.32: stock compacto por ubicación en buscador y modal, sin mezclar presentaciones -->
+<!-- Pedidos por Mayor V4.36: stock compacto por ubicación en buscador y modal, sin mezclar presentaciones -->
 <link rel="icon" type="image/png" href="./teus-pedidos-mayor-icono2.png?v=428">
 <link rel="shortcut icon" type="image/png" href="./teus-pedidos-mayor-icono2.png?v=428">
 <link rel="apple-touch-icon" href="./teus-pedidos-mayor-icono2.png?v=428">
@@ -1602,6 +1602,33 @@ input,select,textarea {min-width:0;max-width:100%;}
   .side-panel{gap:10px;}
 }
 </style>
+<style id="teus-precio-unitario-buscador-v1">
+/* Precio unitario únicamente cuando ITEMS H habilita venta por unidad. */
+#autocompleteList .teus-precios-buscador{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;flex:0 0 auto;max-width:125px;min-width:0;padding-left:6px;text-align:right}
+#autocompleteList .teus-precios-buscador .autocomplete-item-precio{padding-left:0!important;max-width:100%!important;white-space:normal!important}
+#autocompleteList .teus-precio-unidad{font-size:11px;line-height:1.2;color:#137a45;font-weight:750;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){#autocompleteList .teus-precios-buscador{max-width:98px;padding-left:3px;gap:2px}#autocompleteList .teus-precio-unidad{font-size:10px}}
+@media(max-width:360px){#autocompleteList .teus-precios-buscador{max-width:78px}#autocompleteList .teus-precio-unidad{font-size:9px}}
+</style>
+
+<style id="mayor-detalle-precio-v438">
+.mayor-desglose-v438{font-size:12px;font-weight:750;color:#176d46;background:#ecfaf2;border:1px solid #a4dfc0;border-radius:9px;padding:7px 10px;line-height:1.45;margin:0 0 7px;display:none}
+@media(max-width:730px){
+ .mayor-modal-grid{gap:4px!important}
+ .mayor-modal-izq #modalProductoImagen{max-width:52px!important;max-height:52px!important}
+ .mayor-modal-izq #modalProductoNombre{font-size:13px!important;margin:2px 0!important}
+ .mayor-modal-izq #modalEquivalencias{padding:5px!important;margin:3px 0!important;font-size:11px!important}
+ .mayor-modal-izq #stockConsultaBox{padding:5px!important;margin:4px 0!important}
+ .mayor-modal-izq #stockConsultaContenido{max-height:88px;overflow-y:auto;font-size:11px!important}
+ .mayor-modal-der #modalCantidadDesc{margin:3px 0!important;font-size:12px!important}
+ .mayor-modal-der [data-ptipo]{width:30px!important;min-width:30px!important;min-height:30px!important;padding:2px!important}
+ #resumenPresentacionPedido{font-size:11px!important;margin:4px 0!important}
+ #mayorPrecioModal{width:105px!important;max-width:42%!important;font-size:15px!important;padding:6px!important}
+ .mayor-precio-modal{flex-wrap:nowrap!important;padding:7px!important}
+ .mayor-modal-acciones{position:sticky!important;bottom:0!important;background:#fff!important}
+}
+@media(max-width:370px){#mayorPrecioModal{width:85px!important;max-width:38%!important}}
+</style>
 </head>
 <body>
 <div id="loginMayorOverlay">
@@ -2042,6 +2069,7 @@ input,select,textarea {min-width:0;max-width:100%;}
                 <button type="button" id="resetCantidadPedidoBtn" class="btn-danger" style="width:auto;padding:7px 14px;"><i class="fas fa-rotate-left"></i> Resetear</button>
             </div>
             <div id="resumenPresentacionPedido" style="text-align:center;font-weight:bold;color:#2c3e50;min-height:22px;margin-bottom:12px;">Selecciona una cantidad</div>
+            <div id="mayorDetallePrecioV438" class="mayor-desglose-v438" aria-live="polite"></div>
             <div class="mayor-precio-modal">
                 <div><b>Precio total de este producto (Bs)</b><small>Puedes cambiarlo para este pedido.</small></div>
                 <input type="number" id="mayorPrecioModal" min="1" step="1" inputmode="numeric" pattern="[0-9]*" aria-label="Precio total del producto en bolivianos">
@@ -2819,7 +2847,10 @@ document.addEventListener('DOMContentLoaded', function() {
                                 ? '<span class="mayor-agotado-aviso mayor-estado-agotado"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> PAQUETE AGOTADO</span>'
                                 : ''))}
                 </div>
-                <div class="autocomplete-item-precio">${p.precioPaquete > 0 ? formatearPrecio(p.precioPaquete)+' Bs' : 'Precio por consultar'}</div>
+                <div class="teus-precios-buscador">
+                    <div class="autocomplete-item-precio">${p.precioPaquete > 0 ? formatearPrecio(p.precioPaquete)+' Bs' : 'Precio por consultar'}</div>
+                    ${p.disponibleUnidad === true && Number(p.precioUnidad) > 0 ? `<div class="teus-precio-unidad">Unidad: ${formatearPrecio(p.precioUnidad)} Bs</div>` : ''}
+                </div>
             </div>`;
         });
         autocompleteList.innerHTML = html;
@@ -3237,6 +3268,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
         document.getElementById('resumenPresentacionPedido').textContent =
             partes.length ? `${partes.join(' + ')}${eq ? ` = ${eq} unidades equivalentes` : ''}` : 'Selecciona una cantidad';
+        const detallePrecio=document.getElementById('mayorDetallePrecioV438');
+        if(detallePrecio){
+          const paquete=Number(productoSeleccionado.precioPaquete)||0;
+          const unidad=Number(productoSeleccionado.precioUnidad)||0;
+          const n=cantidadesPedido.unidades;
+          const piezas=[];
+          if(cantidadesPedido.paquetes && paquete>0)piezas.push('Paquetes: Bs '+paquete.toFixed(2)+' × '+cantidadesPedido.paquetes+' = Bs '+(paquete*cantidadesPedido.paquetes).toFixed(2));
+          if(n && unidad>0)piezas.push('Unidades: Bs '+unidad.toFixed(2)+' × '+n+' = Bs '+(unidad*n).toFixed(2));
+          if(n && !(unidad>0) && paquete>0 && e.unidadesPorPaquete>0)piezas.push('Unidades (precio proporcional estimado): Bs '+(paquete/e.unidadesPorPaquete).toFixed(2)+' × '+n+' = Bs '+(paquete/e.unidadesPorPaquete*n).toFixed(2));
+          if(cantidadesPedido.cajas && e.paquetesPorCaja>0 && paquete>0)piezas.push('Cajas: Bs '+(paquete*e.paquetesPorCaja).toFixed(2)+' × '+cantidadesPedido.cajas+' = Bs '+(paquete*e.paquetesPorCaja*cantidadesPedido.cajas).toFixed(2));
+          detallePrecio.textContent=piezas.join(' · ');
+          detallePrecio.style.display=piezas.length?'block':'none';
+        }
         actualizarPrecioModalMayor();
         mayorActualizarAvisoPresentacion();
     }
@@ -4607,6 +4651,22 @@ document.addEventListener('DOMContentLoaded', function() {
             imprimirFormatoDatos();
         });
 
+        // V4.36: botón de copia para Sistema de Ventas, separado de WhatsApp.
+        // La nota al cliente continúa sin IDs visibles.
+        if(copyBtn && !document.getElementById('mayorCopiarVentasV436')){
+          const b=document.createElement('button');b.type='button';b.id='mayorCopiarVentasV436';
+          b.style.cssText='width:auto;background:#2366a8;padding:10px 14px;font-size:13px;margin:8px 0;border-radius:9px';
+          b.innerHTML='<i class="fas fa-link"></i> Copiar para Sistema de Ventas (con IDs)';
+          copyBtn.insertAdjacentElement('afterend',b);
+          b.addEventListener('click',function(){
+            const referencias=items.map(function(item,i){
+              const p=item.productoRef||encontrarProductoEnDescripcion(item.descripcion);
+              return p&&p.id_item?(i+1)+'='+String(p.id_item).toUpperCase():'';
+            }).filter(Boolean);
+            const contenido=generarMensaje(false,true)+(referencias.length?'\n🔖 ITEMS INTERNOS: '+referencias.join('; '):'');
+            copiarAlPortapapeles(contenido,'Pedido interno copiado con referencias de ITEMS.');
+          });
+        }
         copyBtn.addEventListener('click', function() {
             const textoParaCopiar = generarMensaje(false, false);
             copiarAlPortapapeles(textoParaCopiar, 'Texto copiado (sin números)');
