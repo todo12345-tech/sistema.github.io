@@ -755,6 +755,28 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 #stockForm #autocompleteList .autocomplete-item { align-items:flex-start!important; }
 @media(max-width:700px) {#stockForm #autocompleteList .stock-v57-existencias{font-size:10px;gap:5px;}#stockForm #autocompleteList .stock-v57-estado,#stockForm #autocompleteList .stock-v57-lugar{padding:4px 6px;} }
 </style>
+
+<style id="stock-v58-resumen-interactivo-css">
+#statsGrid .stat-card[data-resumen-v58]{cursor:pointer;position:relative;transition:box-shadow .15s,transform .15s,border-color .15s;outline-offset:3px}
+#statsGrid .stat-card[data-resumen-v58]:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(38,56,75,.15)}
+#statsGrid .stat-card[data-resumen-v58]:focus-visible{outline:3px solid #237bd1}
+#statsGrid .stat-card[data-resumen-v58]::after{content:'Ver detalle ›';display:block;color:#3174b4;font-size:11px;font-weight:700;margin-top:9px}
+#stockV58SeccionesModal{position:fixed;inset:0;background:rgba(15,23,42,.65);display:none;align-items:center;justify-content:center;z-index:110010;padding:14px}
+#stockV58SeccionesModal.abierto{display:flex}
+#stockV58SeccionesModal .v58-panel{width:min(620px,100%);max-height:min(82vh,700px);overflow:hidden;display:flex;flex-direction:column;border-radius:15px;background:#fff;box-shadow:0 18px 65px rgba(0,0,0,.22)}
+#stockV58SeccionesModal .v58-encabezado{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid #e6edf4}
+#stockV58SeccionesModal h3{margin:0;color:#23374e;font-size:19px}
+#stockV58SeccionesModal .v58-cerrar{background:#eef2f6;color:#344456;width:35px;height:35px;border:0;border-radius:50%;padding:0;margin:0;grid-column:auto;flex:0 0 35px}
+#stockV58SeccionesModal .v58-descripcion{font-size:12px;color:#637589;padding:12px 20px 0}
+#stockV58SeccionesModal .v58-lista{padding:12px 18px 20px;overflow:auto;display:grid;gap:8px;min-height:0}
+#stockV58SeccionesModal .v58-seccion{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f8fbff;color:#1d344d;border:1px solid #dfe8f2;border-radius:10px;text-align:left;padding:13px;min-height:54px;margin:0;grid-column:auto;width:100%;font-size:14px;font-weight:700}
+#stockV58SeccionesModal .v58-seccion:hover{background:#e9f3ff;transform:none;box-shadow:none;border-color:#9ac6f5}
+#stockV58SeccionesModal .v58-count{white-space:nowrap;background:#e5f0ff;border-radius:99px;padding:5px 10px;color:#215c99;font-size:12px}
+#stockV58AvisoFiltro{display:none;background:#e9f4ff;border:1px solid #b5d9ff;border-radius:9px;margin:0 0 10px;padding:9px 12px;color:#194d80;font-size:12px;align-items:center;justify-content:space-between;gap:8px}
+#stockV58AvisoFiltro.activo{display:flex}
+#stockV58AvisoFiltro button{background:#fff;color:#17649f;border:1px solid #a0c9f0;border-radius:7px;padding:6px 10px;margin:0;width:auto;grid-column:auto;font-size:12px}
+@media(max-width:480px){#stockV58SeccionesModal .v58-encabezado{padding:14px}#stockV58SeccionesModal .v58-lista{padding:10px}#stockV58SeccionesModal .v58-seccion{font-size:12px}}
+</style>
 </head>
 <body>
 
@@ -831,27 +853,27 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
         <section class="stock-v40-panel" id="stockV40Resumen" data-panel="resumen" hidden>
         <div class="stats-grid" id="statsGrid">
-            <div class="stat-card">
+            <div class="stat-card" data-resumen-v58="total" role="button" tabindex="0" aria-label="Ver todos los registros de inventario" title="Ver registros">
                 <div class="stat-icon"><i class="fas fa-cubes"></i></div>
                 <div class="stat-value" id="statTotalProductos">0</div>
                 <div class="stat-label">Total Productos</div>
             </div>
-            <div class="stat-card success">
+            <div class="stat-card success" data-resumen-v58="fisico" role="button" tabindex="0" aria-label="Ver existencias físicas" title="Ver existencias">
                 <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
                 <div class="stat-value" id="statTotalUnidades">0</div>
                 <div class="stat-label">Existencias físicas</div>
             </div>
-            <div class="stat-card warning">
+            <div class="stat-card warning" data-resumen-v58="bajo" role="button" tabindex="0" aria-label="Ver productos con stock bajo" title="Ver productos con stock bajo">
                 <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
                 <div class="stat-value" id="statStockBajo">0</div>
                 <div class="stat-label">Stock Bajo</div>
             </div>
-            <div class="stat-card danger">
+            <div class="stat-card danger" data-resumen-v58="vencer" role="button" tabindex="0" aria-label="Ver registros por vencer o vencidos" title="Ver próximos a vencer">
                 <div class="stat-icon"><i class="fas fa-calendar-times"></i></div>
                 <div class="stat-value" id="statPorVencer">0</div>
                 <div class="stat-label">Por Vencer / Vencidos</div>
             </div>
-            <div class="stat-card">
+            <div class="stat-card" data-resumen-v58="secciones" role="button" tabindex="0" aria-label="Explorar secciones registradas" title="Explorar secciones">
                 <div class="stat-icon"><i class="fas fa-tags"></i></div>
                 <div class="stat-value" id="statSecciones">0</div>
                 <div class="stat-label">Secciones</div>
@@ -1037,6 +1059,8 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             </div>
             <button class="filtro-btn-limpiar" id="limpiarFiltrosBtn"><i class="fas fa-times"></i> Limpiar</button>
         </div>
+
+        <div id="stockV58AvisoFiltro"><span>Mostrando solo registros por vencer o vencidos.</span><button type="button" id="stockV58QuitarFiltro">Mostrar todos</button></div>
 
         <div class="acciones-bar oculto" id="accionesBar">
             <span class="acciones-bar-info"><i class="fas fa-check-square"></i> <span id="contadorSeleccionados">0</span> producto(s) seleccionado(s)</span>
@@ -2474,6 +2498,12 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         fu.value = vu;
     }
 
+    let stockV58SoloVencimiento = false;
+    function stockV58ActualizarAviso() {
+        const aviso=document.getElementById('stockV58AvisoFiltro');
+        if(aviso) aviso.classList.toggle('activo',stockV58SoloVencimiento);
+    }
+
     function aplicarFiltros() {
         const busqueda = document.getElementById('buscarInput').value.toLowerCase().trim();
         const filtroSeccion = document.getElementById('filtroSeccion').value;
@@ -2485,6 +2515,10 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             if (busqueda) {
                 const texto = `${getNombre(p)} ${getDescripcion(p)} ${getUbicacion(p)} ${getSeccion(p)} ${getContenido(p)} ${getCajas(p)} ${getPaquetes(p)} ${getUnidades(p)} ${getIdItem(p)} ${getCodigoCaja(p)}`.toLowerCase();
                 if (!texto.includes(busqueda)) return false;
+            }
+            if (stockV58SoloVencimiento) {
+                const ev = estadoVencimiento(getFechaVencimiento(p));
+                if (!ev || (ev.clase !== 'proximo' && ev.clase !== 'vencido')) return false;
             }
             if (filtroSeccion && getSeccion(p) !== filtroSeccion) return false;
             if (filtroUbicacion && getUbicacion(p) !== filtroUbicacion) return false;
@@ -2519,6 +2553,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         paginaActual = 1;
         renderizarTabla();
         actualizarContadorTabla();
+        stockV58ActualizarAviso();
     }
 
     function actualizarContadorTabla() {
@@ -4019,12 +4054,72 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     document.getElementById('filtroStock').addEventListener('change', aplicarFiltros);
     document.getElementById('ordenarPor').addEventListener('change', aplicarFiltros);
     document.getElementById('limpiarFiltrosBtn').addEventListener('click', function() {
+        stockV58SoloVencimiento=false;
         document.getElementById('buscarInput').value = '';
         document.getElementById('filtroSeccion').value = '';
         document.getElementById('filtroUbicacion').value = '';
         document.getElementById('filtroStock').value = '';
         document.getElementById('ordenarPor').value = 'vencimiento';
         aplicarFiltros();
+    });
+
+    // V58: navegación desde tarjetas del resumen sin alterar el inventario.
+    function stockV58VerInventario(tipo, seccion='') {
+        const buscar=document.getElementById('buscarInput');
+        const fs=document.getElementById('filtroSeccion');
+        const fu=document.getElementById('filtroUbicacion');
+        const fe=document.getElementById('filtroStock');
+        const orden=document.getElementById('ordenarPor');
+        if(buscar) buscar.value='';
+        if(fs) fs.value=seccion;
+        if(fu) fu.value='';
+        if(fe) fe.value=tipo==='bajo'?'bajo':'';
+        if(orden) orden.value=tipo==='vencer'?'vencimiento_solo':'vencimiento';
+        stockV58SoloVencimiento=tipo==='vencer';
+        const nav=document.querySelector('#stockV40Nav [data-view="inventario"]');
+        if(nav) nav.click();
+        if(typeof aplicarFiltros==='function') aplicarFiltros();
+        const tabla=document.querySelector('#stockV40Inventario .filtros-bar');
+        if(tabla) tabla.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function stockV58CerrarSecciones(){
+        const modal=document.getElementById('stockV58SeccionesModal');
+        if(modal) modal.classList.remove('abierto');
+    }
+    function stockV58VerSecciones(){
+        const modal=document.getElementById('stockV58SeccionesModal');
+        const lista=document.getElementById('stockV58ListaSecciones');
+        if(!modal||!lista) return;
+        const mapa=new Map();
+        todosProductos.forEach(p=>{const nombre=String(getSeccion(p)||'').trim();if(!nombre)return; mapa.set(nombre,(mapa.get(nombre)||0)+1);});
+        lista.replaceChildren();
+        [...mapa.entries()].sort((a,b)=>a[0].localeCompare(b[0],'es',{sensitivity:'base'})).forEach(([nombre,cantidad])=>{
+            const boton=document.createElement('button');boton.type='button';boton.className='v58-seccion';
+            const texto=document.createElement('span');texto.textContent=nombre;
+            const cuenta=document.createElement('span');cuenta.className='v58-count';cuenta.textContent=cantidad+' registro'+(cantidad===1?'':'s');
+            boton.append(texto,cuenta);
+            boton.addEventListener('click',()=>{stockV58CerrarSecciones();stockV58VerInventario('seccion',nombre);});
+            lista.appendChild(boton);
+        });
+        if(!mapa.size){const vacio=document.createElement('p');vacio.textContent='No hay secciones registradas todavía.';lista.appendChild(vacio);}
+        modal.classList.add('abierto');
+        document.getElementById('stockV58Cerrar')?.focus();
+    }
+    document.querySelectorAll('#statsGrid [data-resumen-v58]').forEach(tarjeta=>{
+        const accion=()=>{
+            const tipo=tarjeta.dataset.resumenV58;
+            if(tipo==='secciones') stockV58VerSecciones();
+            else stockV58VerInventario(tipo);
+        };
+        tarjeta.addEventListener('click',accion);
+        tarjeta.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();accion();}});
+    });
+    document.getElementById('stockV58Cerrar')?.addEventListener('click',stockV58CerrarSecciones);
+    document.getElementById('stockV58SeccionesModal')?.addEventListener('click',e=>{if(e.target.id==='stockV58SeccionesModal')stockV58CerrarSecciones();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')stockV58CerrarSecciones();});
+    document.getElementById('stockV58QuitarFiltro')?.addEventListener('click',()=>{
+        stockV58SoloVencimiento=false;
+        if(typeof aplicarFiltros==='function') aplicarFiltros();
     });
 
     // ============================================================
@@ -5109,5 +5204,13 @@ function stockV45EtiquetaCategoria(v){return stockV45LimpiarCategoria(v).toLocal
  <div class="stock-v47-actions"><button type="button" id="stockV46Guardar" style="background:#137b54"><i class="fas fa-check-circle"></i> Guardar y ejecutar en ITEMS</button><button type="button" id="stockV53Separate" class="stock-v53-unlink"><i class="fas fa-unlink"></i> Desunificar seleccionados</button><button type="button" id="stockV46Limpiar" style="background:#6c757d"><i class="fas fa-eraser"></i> Limpiar selección</button></div>
  <div class="stock-v47-note"><strong>Seguridad:</strong> Se conservan todos los <code>id_item</code> comerciales. Solo se actualiza <code>id_item_maestro</code> en ITEMS. No se modifican precios ni existencias de Stock.</div>
 </section>
+
+<div id="stockV58SeccionesModal" role="dialog" aria-modal="true" aria-labelledby="stockV58SeccionesTitulo">
+  <div class="v58-panel">
+    <div class="v58-encabezado"><h3 id="stockV58SeccionesTitulo">Secciones del inventario</h3><button type="button" class="v58-cerrar" id="stockV58Cerrar" aria-label="Cerrar">×</button></div>
+    <p class="v58-descripcion">Selecciona una categoría para ver todos sus registros de Stock, con ubicaciones y cantidades.</p>
+    <div class="v58-lista" id="stockV58ListaSecciones"></div>
+  </div>
+</div>
 </body>
 </html>
