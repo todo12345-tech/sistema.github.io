@@ -590,6 +590,27 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   #loginScreen .login-card { margin: 8px auto !important; }
 }
 
+/* V59 · entrada aditiva y bitácora, sin ocultar formularios */
+.stock-v59-panel{padding:15px;border:1px solid #bbd9f0;background:#f6fbff;border-radius:12px;gap:9px;}
+.stock-v59-panel[hidden],.stock-v59-selected[hidden],#stockV59Bitacora[hidden]{display:none!important}
+.stock-v59-panel-head{display:flex;align-items:center;gap:8px;font-size:15px;color:#234260}
+.stock-v59-panel-help{font-size:12px;line-height:1.55;color:#52677c;margin:7px 0}
+.stock-v59-match{border:1px solid #d6e0ea;border-radius:10px;background:white;padding:12px;margin:7px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:11px;align-items:center}
+.stock-v59-match strong{font-size:13px;color:#17344a}.stock-v59-match small{display:block;color:#5e7083;line-height:1.45;margin-top:4px}
+.stock-v59-match button{grid-column:auto;margin:0;width:auto;padding:9px 13px;min-height:37px;background:#16744a;font-size:12px}
+.stock-v59-selected{padding:10px 12px;border-radius:9px;background:#e4f8ec;border:1px solid #91d4ab;font-size:12px;line-height:1.5;color:#155532;margin:8px 0}
+.stock-v59-filtros{display:grid;grid-template-columns:minmax(240px,2fr) minmax(160px,1fr) minmax(155px,1fr) auto;gap:11px;align-items:end;background:#f6f8fb;padding:13px;border-radius:11px}
+.stock-v59-filtros label{font-size:12px}.stock-v59-filtros input,.stock-v59-filtros select{min-height:43px}
+.stock-v59-refresh{grid-column:auto;margin:0;width:auto;padding:11px 14px;background:#285f94;font-size:13px}
+.stock-v59-rows{display:grid;gap:9px}.stock-v59-event{border:1px solid #e0e6ed;border-radius:11px;background:#fff;padding:13px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(180px,1fr);gap:10px}
+.stock-v59-event-head{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:12px;color:#53667b}
+.stock-v59-event-type{background:#eaf2fc;color:#174f82;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:800}
+.stock-v59-event-name{font-size:14px;font-weight:750;color:#20384d;margin:7px 0;overflow-wrap:anywhere}
+.stock-v59-event-info{font-size:12px;line-height:1.6;color:#506376;overflow-wrap:anywhere}
+.stock-v59-event-qty{background:#f5f8fc;border-radius:8px;padding:10px;font-size:12px;line-height:1.65;color:#344c60}
+.stock-v59-pager{display:flex;gap:12px;align-items:center;justify-content:center;padding:15px;font-size:12px}
+.stock-v59-pager button{grid-column:auto;margin:0;width:auto;background:#edf3fa;color:#23445f;border:1px solid #b9cfdf;padding:8px 12px;font-size:12px}
+@media(max-width:750px){.stock-v59-match,.stock-v59-event{grid-template-columns:1fr}.stock-v59-match button{width:100%}.stock-v59-filtros{grid-template-columns:1fr}.stock-v59-refresh{width:100%}}
 </style>
 
 <style id="stock-v40-ui">
@@ -831,7 +852,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     </div>
 
     <div class="container">
-        <h1><i class="fas fa-boxes"></i> Todoenuno_store - Inventario V42</h1>
+        <h1><i class="fas fa-boxes"></i> Todoenuno_store - Inventario V59</h1>
         <p class="subtitulo">Stock por ubicación · Inventario físico · Traspasos</p>
 
         <!-- STOCK V40: navegación modular sin modificar la lógica de los formularios -->
@@ -845,6 +866,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
               <button type="button" class="stock-v40-navbtn" data-view="inventario"><i class="fas fa-clipboard-list"></i> Inventario</button>
               <button type="button" class="stock-v40-navbtn" data-view="ubicaciones"><i class="fas fa-map-marked-alt"></i> Ubicaciones y movimientos</button>
               <button type="button" class="stock-v40-navbtn stock-v40-admin-locked" data-view="organizacion"><i class="fas fa-sitemap"></i> Organizar productos</button>
+              <button type="button" class="stock-v40-navbtn" data-view="bitacora"><i class="fas fa-book-open"></i> Bitácora</button>
             </nav>
             <button type="button" class="stock-v40-arrow" id="stockV40ArrowR" aria-label="Ver más módulos">&#10095;</button>
           </div>
@@ -880,6 +902,19 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             </div>
         </div>
 
+        </section>
+        <section class="stock-v40-panel" id="stockV59Bitacora" data-panel="bitacora" hidden>
+          <h2><i class="fas fa-book-open"></i> Bitácora de movimientos de Stock</h2>
+          <p style="color:#64748b;font-size:13px;line-height:1.5;margin-bottom:13px">Historial registrado en Google Sheets, hoja <b>movimientos</b>: entradas, ventas, traslados, ajustes y anulaciones. No altera existencias. Las ediciones de categorías en ITEMS no forman parte de esta hoja.</p>
+          <div class="stock-v59-filtros">
+            <div><label for="stockV59Search">Buscar producto, ID, referencia o usuario</label><input id="stockV59Search" placeholder="Ej.: LABIAL, ITM-000299, milan..."></div>
+            <div><label for="stockV59Tipo">Tipo de movimiento</label><select id="stockV59Tipo"><option value="">Todos</option></select></div>
+            <div><label for="stockV59Fecha">Fecha</label><input id="stockV59Fecha" type="date"></div>
+            <div><button type="button" id="stockV59Refrescar" class="stock-v59-refresh"><i class="fas fa-sync-alt"></i> Actualizar bitácora</button></div>
+          </div>
+          <div id="stockV59Estado" style="font-size:12px;color:#56677b;margin:10px 0" role="status">Abre esta sección para consultar el historial.</div>
+          <div id="stockV59Rows" class="stock-v59-rows"></div>
+          <div class="stock-v59-pager"><button type="button" id="stockV59Prev">Anterior</button><span id="stockV59Pagina">—</span><button type="button" id="stockV59Next">Siguiente</button></div>
         </section>
         <section class="stock-v40-panel" id="stockV40Registro" data-panel="registro">
         <div class="item-main-actions">
@@ -987,6 +1022,16 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
                 <input type="number" id="precio_compra_china" name="data[precio_de_compra_china]" placeholder="Precio en China" min="0" step="0.01">
             </div>
 
+            <!-- V59: selección explícita de la fila física en esta ubicación -->
+            <div class="form-group full stock-v59-panel" id="stockV59Panel" hidden aria-live="polite">
+              <div class="stock-v59-panel-head"><i class="fas fa-boxes-stacked"></i><strong>Existencias registradas en esta ubicación</strong></div>
+              <div class="stock-v59-panel-help">Elige el registro exacto para <b>SUMAR</b> lo encontrado, sin volver a ingresar código de caja, precio de China ni equivalencias. Si es otra caja, lote o código, registra una existencia separada.</div>
+              <div id="stockV59Matches"></div>
+              <div id="stockV59Selected" class="stock-v59-selected" hidden></div>
+              <label for="stockV59Motivo" style="margin-top:10px">Motivo o procedencia de lo encontrado (opcional)</label>
+              <input id="stockV59Motivo" type="text" maxlength="110" placeholder="Ej.: mercadería encontrada en otra caja" autocomplete="off">
+              <div class="stock-v59-panel-help">Al confirmar, se registrará una <b>ENTRADA</b> en Movimientos con el usuario, fecha, referencia y cantidades antes/después.</div>
+            </div>
             <div class="preview" id="previewContainer" style="display: none;">
                 <img id="previewImg" src="" alt="Vista previa" title="Toca para ver en grande" style="cursor:zoom-in">
                 <span><i class="fas fa-eye"></i> Vista previa de la imagen</span>
@@ -2245,7 +2290,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     function seleccionarSugerencia(idx) {
         const p = sugerenciasActuales[idx];
         if (!p) return;
-        itemSeleccionadoMaestro=p;
+        itemSeleccionadoMaestro=p;stockV59Elegido=null;
         document.getElementById('nombre').value = p.nombre || '';
         document.getElementById('seccion').value = p.seccion || '';
         document.getElementById('id_item').value = p.id_item || '';
@@ -2265,12 +2310,14 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         autocompleteList.classList.remove('active');
         autocompleteList.innerHTML = '';
         Notificaciones.mostrar(`✅ Datos autocompletados: ${p.nombre}`, 'success', 2500);
+        if(typeof stockV59RefreshMatches==='function') stockV59RefreshMatches();
         document.getElementById('cajas').focus();
     }
 
     nombreInput.addEventListener('input', function() {
         const actual=normalizarItemClave(this.value);
         if(!itemSeleccionadoMaestro || normalizarItemClave(itemSeleccionadoMaestro.nombre)!==actual){ itemSeleccionadoMaestro=null; document.getElementById('id_item').value=''; }
+        if(typeof stockV59RefreshMatches==='function')stockV59RefreshMatches();
         clearTimeout(stockV55SearchTimer);
         stockV55SearchTimer=setTimeout(()=>mostrarSugerencias(this.value.trim()),75);
     });
@@ -2590,6 +2637,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             const texto = await r.text();
             todosProductos = parsearCSV(texto).filter(p => p.nombre && p.nombre.trim() !== '');
             stockV57InventarioListo=true;
+            if(typeof stockV59RefreshMatches==='function')stockV59RefreshMatches();
             // Si el buscador está abierto, refrescar únicamente sus existencias.
             if(autocompleteList.classList.contains('active') && nombreInput.value.trim().length>=2) mostrarSugerencias(nombreInput.value.trim());
             console.log('✅ Inventario cargado:', todosProductos.length);
@@ -3308,6 +3356,22 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         dataObj.id_item=maestro.id_item||dataObj.id_item||'';
         if(!dataObj.id_item){Notificaciones.mostrar('Este ITEM todavía no tiene id_item. Actualiza ITEMS antes de registrar Stock.','error',8000);return null;}
         dataObj.codigo_caja=String(dataObj.codigo_caja||'').trim().toLocaleUpperCase('es-BO');
+        // V59: elección explícita; jamás sumar a una fila distinta por accidente.
+        const filasIguales=todosProductos.filter(p=>normalizarMayus(getIdItem(p))===normalizarMayus(dataObj.id_item) && normalizarMayus(getUbicacion(p))===normalizarMayus(dataObj.ubicacion));
+        const claveCodigo=v=>String(v||'').trim().toLocaleUpperCase('es').replace(/\s*[,;|]+\s*/g,' | ').replace(/\s+/g,' ');
+        const objetivo=filasIguales.filter(p=>claveCodigo(getCodigoCaja(p))===claveCodigo(dataObj.codigo_caja));
+        if(objetivo.length>1){Notificaciones.mostrar('Hay dos filas físicas con el mismo ITEM/ubicación/código. Revisa el inventario antes de sumar; no se eligió una al azar.','error',9000);return null;}
+        if(objetivo.length===1 && (!stockV59Elegido || stockV59Elegido.id_stock!==getIdStock(objetivo[0]))){
+            Notificaciones.mostrar('Este ITEM ya existe aquí. Elige primero «Aumentar este registro» para evitar duplicados.','warning',8000);
+            stockV59RefreshMatches();document.getElementById('stockV59Panel').scrollIntoView({behavior:'smooth',block:'center'});return null;
+        }
+        if(stockV59Elegido && (!objetivo.length || getIdStock(objetivo[0])!==stockV59Elegido.id_stock)){
+            Notificaciones.mostrar('Cambió el código o la ubicación después de elegir. Selecciona nuevamente el registro.','warning',7000);
+            stockV59Elegido=null;stockV59RefreshMatches();return null;
+        }
+        dataObj.__v59_existente=objetivo.length===1?getIdStock(objetivo[0]):'';
+        dataObj.__v59_motivo=String(document.getElementById('stockV59Motivo').value||'').trim().slice(0,110);
+
         dataObj.cajas=dataObj.cajas||'0'; dataObj.paquetes=dataObj.paquetes||'0'; dataObj.unidades=dataObj.unidades||'0';
         if((numeroStock(dataObj.cajas)+numeroStock(dataObj.paquetes)+numeroStock(dataObj.unidades))<=0)faltantes.push('al menos una existencia');
         if(faltantes.length){Notificaciones.mostrar('Completa: '+faltantes.join(', '),'warning',5000);return null;}
@@ -3358,10 +3422,18 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         const btn=document.getElementById('guardarRegistroConfirmadoBtn');btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Registrando...';
         try{
             const stockPayload={...dataObj};delete stockPayload.__crear_auxiliar;delete stockPayload.__sumar_existente;
-            const res=await stockApi('registrarStock',{...stockPayload,origen:'CONTEO FISICO',referencia:generarReferenciaOperacion('INVENTARIO'),sucursal:dataObj.ubicacion});
+            delete stockPayload.__v59_existente;delete stockPayload.__v59_motivo;
+            // Motivo dentro de referencia: la hoja Movimientos actual no tiene columna «motivo».
+            const motivoV59=String(dataObj.__v59_motivo||'').replace(/[\r\n|]/g,' ').trim();
+            const refV59=generarReferenciaOperacion(dataObj.__v59_existente?'AUMENTO':'INVENTARIO')+(motivoV59?' | MOTIVO: '+motivoV59:'');
+            const res=await stockApi('registrarStock',{...stockPayload,origen:dataObj.__v59_existente?'HALLAZGO / AUMENTO':'CONTEO FISICO',referencia:refV59,sucursal:dataObj.ubicacion});
+            if(dataObj.__v59_existente && (res.modo!=='sumado_a_existente' || String(res.id_stock||'')!==String(dataObj.__v59_existente))){
+              Notificaciones.mostrar('⚠️ El servidor no confirmó la suma al registro elegido. Verifica en Inventario y Movimientos antes de repetir.','warning',10000);
+              cerrarConfirmarRegistro();registroPendienteConfirmacion=null;await cargarInventario();return;
+            }
             const msg=res.modo==='sumado_a_existente'?`✅ Mercadería sumada al stock existente: ${dataObj.nombre}`:`✅ "${dataObj.nombre}" registrado por ${currentUser.username}`;
             Notificaciones.mostrar(msg,'success',5500);
-            cerrarConfirmarRegistro();registroPendienteConfirmacion=null;document.getElementById('stockForm').reset();document.getElementById('previewContainer').style.display='none';setTimeout(cargarInventario,1200);
+            cerrarConfirmarRegistro();registroPendienteConfirmacion=null;document.getElementById('stockForm').reset();stockV59Elegido=null;document.getElementById('stockV59Motivo').value='';stockV59RefreshMatches();document.getElementById('previewContainer').style.display='none';setTimeout(cargarInventario,1200);
         }catch(e){console.error(e);Notificaciones.mostrar('No se pudo registrar: '+e.message,'error',7000);}
         finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-check"></i> Confirmar y registrar';}
     }
@@ -4295,6 +4367,195 @@ function stockV45ClaveCategoria(v){
 function stockV45EtiquetaCategoria(v){return stockV45LimpiarCategoria(v).toLocaleUpperCase('es');}
 </script>
 
+
+<style id="stock-v60-bitacora-legible">
+#stockV59Rows{gap:0;}
+.stock-v60-day{margin:19px 0 10px;padding:8px 12px;background:#eef2f7;color:#263c51;border-radius:9px;font-size:13px;font-weight:800;}
+.stock-v60-event{background:white;border:1px solid #dbe4ec;border-left:4px solid #63829f;border-radius:12px;padding:15px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(20,38,58,.04);}
+.stock-v60-event.alta{border-left-color:#21a46c}.stock-v60-event.baja{border-left-color:#e35e59}.stock-v60-event.ajuste{border-left-color:#d99120}.stock-v60-event.traslado{border-left-color:#6a63bc}
+.stock-v60-top{display:flex;justify-content:space-between;gap:15px;align-items:start;}
+.stock-v60-type{font-size:12px;font-weight:800;color:#3b5671;}.stock-v60-type i{margin-right:5px;}
+.stock-v60-product{font-size:15px;font-weight:800;margin:6px 0 3px;color:#162f47;overflow-wrap:anywhere}.stock-v60-small{color:#6b7c8e;font-size:11px;}
+.stock-v60-actor{text-align:right;display:flex;flex-direction:column;gap:5px;color:#64748b;font-size:12px;white-space:nowrap}.stock-v60-actor b{color:#243d55;}
+.stock-v60-diffs{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.stock-v60-diff{border-radius:8px;background:#f1f5f9;padding:8px 10px;font-size:12px;display:inline-flex;gap:7px;align-items:center;color:#30495c}.stock-v60-diff.sube strong{color:#087b51}.stock-v60-diff.baja strong{color:#c13f3f}.stock-v60-diff.sin{color:#6c7b88;}
+.stock-v60-details{border-top:1px solid #e6ecf1;margin-top:12px;padding-top:10px;color:#53677c;font-size:12px;}.stock-v60-details summary{color:#2165a5;font-weight:700;cursor:pointer;list-style:revert;}.stock-v60-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:10px 0;line-height:1.5;overflow-wrap:anywhere}.stock-v60-detail-grid b{color:#283e54;}
+.stock-v60-head{display:flex;gap:14px;align-items:flex-start;}.stock-v60-thumb{width:72px;height:72px;border-radius:12px;overflow:hidden;flex:0 0 72px;background:#eef2f7;border:1px solid #dbe5ef;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}.stock-v60-thumb img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}.stock-v60-noimg{font-size:11px;font-weight:800;color:#7a8a9b;text-align:center;line-height:1.15;padding:6px;text-transform:uppercase}.stock-v60-main{flex:1;min-width:0}.stock-v60-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.stock-v60-chip{display:inline-flex;align-items:center;gap:6px;background:#f8fbff;border:1px solid #d8e8f6;color:#29516f;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:700;line-height:1.1}.stock-v60-chip.codigo{background:#fff8ee;border-color:#f5d7a6;color:#8a5b10}.stock-v60-chip.seccion{background:#f6fbff;border-color:#d5e8ff;color:#265b8f}.stock-v60-product{margin-top:4px}.stock-v60-top{gap:14px}.stock-v60-actor{align-self:flex-start}
+@media(max-width:650px){.stock-v60-head{gap:10px}.stock-v60-thumb{width:58px;height:58px;flex-basis:58px}.stock-v60-top{gap:8px}.stock-v60-actor{white-space:normal;min-width:90px;font-size:11px}.stock-v60-event{padding:12px}.stock-v60-detail-grid{grid-template-columns:1fr}.stock-v60-diff{flex:1 1 135px}}
+</style>
+
+<script id="stock-v59-bitacora-y-aumento">
+/* V59 · Registros físicos exactos y consulta de movimientos de sólo lectura.
+   Toda escritura continúa en stockApi('registrarStock'), que es quien decide/suma
+   bajo la validación del servidor. Nunca sumar desde el navegador. */
+let stockV59Elegido=null;
+function stockV59Esc(v){return String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function stockV59Key(v){return String(v||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ');}
+function stockV59Codigo(v){return stockV59Key(v).replace(/\s*[,;|]+\s*/g,' | ');}
+function stockV59Iguales(){
+ const id=stockV59Key(document.getElementById('id_item').value),ubi=stockV59Key(document.getElementById('ubicacion').value);
+ if(!id||!ubi||!Array.isArray(todosProductos))return [];
+ return todosProductos.filter(p=>stockV59Key(getIdItem(p))===id && stockV59Key(getUbicacion(p))===ubi);
+}
+function stockV59RefreshMatches(){
+ const panel=document.getElementById('stockV59Panel'),box=document.getElementById('stockV59Matches'),sel=document.getElementById('stockV59Selected');
+ if(!panel||!box)return;
+ const matches=stockV59Iguales();
+ if(!document.getElementById('id_item').value||!document.getElementById('ubicacion').value){panel.hidden=true;stockV59Elegido=null;return;}
+ panel.hidden=false;
+ if(stockV59Elegido&&!matches.some(p=>getIdStock(p)===stockV59Elegido.id_stock))stockV59Elegido=null;
+ if(!matches.length){box.innerHTML='<div class="stock-v59-panel-help">No tienes registros físicos de este ITEM en la ubicación seleccionada. Puedes registrar una nueva existencia.</div>';sel.hidden=true;return;}
+ box.innerHTML=matches.map((p,i)=>{
+  const code=getCodigoCaja(p)||'Sin código';const full=[getCajas(p)+' cajas',getPaquetes(p)+' paquetes',getUnidades(p)+' unidades'].join(' · ');
+  return '<div class="stock-v59-match"><div><strong>'+stockV59Esc(code)+'</strong><small>'+stockV59Esc(full)+' · '+stockV59Esc(getIdStock(p)||'Registro sin ID')+'</small><small>'+(getFechaVencimiento(p)?'Vence: '+stockV59Esc(getFechaVencimiento(p))+' · ':'')+'Precio China: '+stockV59Esc(getPrecioChina(p)||'Sin dato')+'</small></div><button type="button" data-v59-index="'+i+'" '+(!getIdStock(p)?'disabled':'')+'><i class="fas fa-plus-circle"></i> Aumentar este registro</button></div>';
+ }).join('');
+ box.querySelectorAll('[data-v59-index]').forEach(btn=>btn.addEventListener('click',()=>stockV59Elegir(matches[Number(btn.dataset.v59Index)])));
+ if(stockV59Elegido){const chosen=matches.find(x=>getIdStock(x)===stockV59Elegido.id_stock);if(chosen){sel.hidden=false;sel.textContent='✓ Sumarás al registro '+getIdStock(chosen)+' ('+(getCodigoCaja(chosen)||'sin código')+'). Introduce SOLO las cantidades adicionales en Cajas, Paquetes y Unidades.';}else sel.hidden=true;}
+ else{sel.hidden=true;}
+}
+function stockV59Elegir(p){
+ if(!p||!getIdStock(p))return;
+ const duplicates=stockV59Iguales().filter(x=>stockV59Codigo(getCodigoCaja(x))===stockV59Codigo(getCodigoCaja(p)));
+ if(duplicates.length!==1){Notificaciones.mostrar('Existen registros duplicados con el mismo código. Revisa el inventario antes de sumar.','warning',8000);return;}
+ stockV59Elegido={id_stock:getIdStock(p)};
+ document.getElementById('codigo_caja').value=getCodigoCaja(p);
+ const fields=[['unidades_por_paquete',getUnidadesPorPaquete(p)],['paquetes_por_caja',getPaquetesPorCaja(p)],['imagen',getImagen(p)],['fecha_vencimiento',getFechaVencimiento(p)],['precio_compra_china',getPrecioChina(p)]];
+ fields.forEach(([id,value])=>{const field=document.getElementById(id);if(field&&value!==''&&value!==null&&value!==undefined){if(id==='fecha_vencimiento'){let date=String(value).trim();const m=date.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)date=m[3]+'-'+m[2]+'-'+m[1];if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;value=date;}field.value=value;}});
+ // Solo lo recibido ahora. Los totales antiguos permanecen intactos en Sheets.
+ ['cajas','paquetes','unidades'].forEach(id=>{document.getElementById(id).value='0';});
+ stockV59RefreshMatches();document.getElementById('paquetes').focus();
+ Notificaciones.mostrar('✅ Registro seleccionado. Introduce solo las cantidades nuevas.','success',4500);
+}
+window.stockV59RefreshMatches=stockV59RefreshMatches;
+(function(){
+ const ubi=document.getElementById('ubicacion'),codigo=document.getElementById('codigo_caja');
+ if(ubi)ubi.addEventListener('change',()=>{stockV59Elegido=null;stockV59RefreshMatches();});
+ if(codigo)codigo.addEventListener('input',()=>{if(stockV59Elegido){stockV59Elegido=null;stockV59RefreshMatches();}});
+ // Cambio manual del ID o ubicación también invalida la selección.
+ document.getElementById('id_item')?.addEventListener('change',()=>{stockV59Elegido=null;stockV59RefreshMatches();});
+})();
+const stockV59Bitacora={rows:[],filtered:[],page:0,loaded:false,loading:false};
+function stockV60Numero(x){const n=Number(String(x==null?'':x).replace(',','.'));return Number.isFinite(n)?n:0;}
+function stockV60Txt(v){return String(v==null?'':v).trim();}
+function stockV60Drive(u){u=stockV60Txt(u);return u&&typeof convertirDriveAImagen==='function'?convertirDriveAImagen(u):u;}
+function stockV60BuscarRelacion(m){
+ const id=stockV59Key(m.id_item),nombre=stockV59Key(m.producto),seccion=stockV59Key(m.seccion);
+ const grupos=[];
+ if(Array.isArray(todosProductos))grupos.push(todosProductos);
+ if(typeof itemsMaestroReales!=='undefined'&&Array.isArray(itemsMaestroReales))grupos.push(itemsMaestroReales);
+ for(const arr of grupos){
+   const exactId=id?arr.find(p=>stockV59Key((typeof getIdItem==='function'?getIdItem(p):p.id_item))===id):null;
+   if(exactId)return exactId;
+ }
+ for(const arr of grupos){
+   const exactName=arr.find(p=>stockV59Key(p.nombre)===nombre && (!seccion || stockV59Key(p.seccion)===seccion));
+   if(exactName)return exactName;
+ }
+ for(const arr of grupos){
+   const loose=arr.find(p=>{
+     const np=stockV59Key(p.nombre);
+     return np && nombre && (np.includes(nombre)||nombre.includes(np)) && (!seccion || stockV59Key(p.seccion)===seccion);
+   });
+   if(loose)return loose;
+ }
+ return null;
+}
+function stockV60FotoMovimiento(m){
+ const directa=stockV60Drive(m.imagen_editada||m.imagen_original||m.imagen||'');
+ if(directa)return directa;
+ const p=stockV60BuscarRelacion(m);
+ if(!p)return '';
+ return stockV60Drive((typeof getImagen==='function'?getImagen(p):'') || p.imagen_editada || p.imagen_original || p.imagen || p.foto || '');
+}
+function stockV60CodigoMovimiento(m){
+ const p=stockV60BuscarRelacion(m)||{};
+ return stockV60Txt(m.codigo_caja||p.codigo_caja||(typeof getCodigoCaja==='function'?getCodigoCaja(p):''));
+}
+function stockV60ResumenMovimiento(m){
+ const old=['cajas','paquetes','unidades'].map(k=>stockV60Numero(m[k+'_anterior']));
+ const now=['cajas','paquetes','unidades'].map(k=>stockV60Numero(m[k+'_nueva']));
+ const unidades=['caja','paquete','unidad'];
+ const cambios=unidades.map((u,i)=>({u,antes:old[i],despues:now[i],dif:now[i]-old[i]})).filter(x=>x.dif!==0);
+ const t=stockV59Key(m.tipo),from=String(m.origen||'').trim(),to=String(m.destino||'').trim();
+ let titulo='Se registró un movimiento';let estilo='neutro';let icon='fa-clock';
+ if(t.includes('ELIMINACION')){titulo='Se eliminó un registro de Stock';estilo='baja';icon='fa-trash-alt';}
+ else if(t.includes('ANULACION')){titulo='Se anuló o devolvió una operación';estilo='ajuste';icon='fa-undo';}
+ else if(t.includes('TRASPASO')||t.includes('TRASLADO')){titulo='Se trasladó mercadería';estilo='traslado';icon='fa-exchange-alt';}
+ else if(t.includes('SALIDA')||t.includes('VENTA')){titulo='Se retiró mercadería del stock';estilo='baja';icon='fa-arrow-down';}
+ else if(t.includes('AJUSTE')){titulo='Se corrigieron las existencias';estilo='ajuste';icon='fa-edit';}
+ else if(t.includes('ENTRADA')){titulo='Se agregó mercadería al stock';estilo='alta';icon='fa-plus-circle';}
+ const f=stockV59Esc;
+ let diferencias=cambios.map(c=>'<span class="stock-v60-diff '+(c.dif>0?'sube':'baja')+'"><b>'+f(c.u.toUpperCase()+'S')+'</b> '+f(c.antes)+' → '+f(c.despues)+' <strong>('+(c.dif>0?'+':'')+f(c.dif)+')</strong></span>').join('');
+ if(!diferencias)diferencias='<span class="stock-v60-diff sin">No hay variación numérica registrada en esta fila.</span>';
+ let lugar='';
+ if(from||to){if(from&&to&&stockV59Key(from)!==stockV59Key(to))lugar=f(from)+' <i class="fas fa-long-arrow-alt-right" aria-hidden="true"></i> '+f(to);else lugar=f(to||from);}
+ const ref=String(m.referencia||'').trim();
+ const motivo=(ref.match(/(?:MOTIVO|RAZON|OBSERVACION)\s*:\s*(.*)$/i)||[])[1]||'';
+ const etiquetaMotivo=motivo?motivo:(t.includes('AJUSTE')?'Ajuste administrativo (sin motivo específico registrado)':t.includes('VENTA')?'Salida asociada a venta':t.includes('ELIMINACION')?'Eliminación desde Stock':'No se registró un motivo específico');
+ return {titulo,estilo,icon,diferencias,lugar,etiquetaMotivo};
+}
+function stockV59RenderBitacora(){
+ const q=stockV59Key(document.getElementById('stockV59Search').value),type=document.getElementById('stockV59Tipo').value,fecha=document.getElementById('stockV59Fecha').value;
+ const normalFecha=v=>{const x=String(v||'').trim(),m=x.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:x;};
+ const data=stockV59Bitacora.rows.filter(m=>(!type||m.tipo===type)&&(!fecha||normalFecha(m.fecha)===fecha)&&(!q||stockV59Key([m.producto,m.id_item,m.usuario,m.referencia,m.codigo_caja,m.tipo,m.origen,m.destino,m.seccion,m.id].join(' ')).includes(q)));
+ stockV59Bitacora.filtered=data;const pages=Math.max(1,Math.ceil(data.length/20));stockV59Bitacora.page=Math.max(0,Math.min(pages-1,stockV59Bitacora.page));
+ const cur=data.slice(stockV59Bitacora.page*20,(stockV59Bitacora.page+1)*20),container=document.getElementById('stockV59Rows');
+ const f=stockV59Esc;let previous='';
+ container.innerHTML=cur.length?cur.map(m=>{
+ const info=stockV60ResumenMovimiento(m);let head='';const dia=String(m.fecha||'Sin fecha');
+ if(dia!==previous){head='<div class="stock-v60-day"><i class="far fa-calendar-alt"></i> '+f(dia)+'</div>';previous=dia;}
+ const old=f(m.cajas_anterior||0)+' cajas · '+f(m.paquetes_anterior||0)+' paquetes · '+f(m.unidades_anterior||0)+' unidades';
+ const after=f(m.cajas_nueva||0)+' cajas · '+f(m.paquetes_nueva||0)+' paquetes · '+f(m.unidades_nueva||0)+' unidades';
+ const foto=stockV60FotoMovimiento(m);
+ const fotoOnClick=(foto && typeof abrirLightbox==='function') ? ' onclick="abrirLightbox(\''+String(foto).replace(/'/g,"\\'")+'\')"' : '';
+ const fotoHtml=foto?'<img src="'+f(foto)+'" alt="" loading="lazy"'+fotoOnClick+' onerror="this.parentNode.innerHTML=\'<div class=&quot;stock-v60-noimg&quot;>Sin foto</div>\'">':'<div class="stock-v60-noimg">Sin foto</div>';
+ const codigo=stockV60CodigoMovimiento(m);
+ const chips=[m.seccion?'<span class="stock-v60-chip seccion"><i class="fas fa-tag"></i> '+f(m.seccion)+'</span>':'',m.id_item?'<span class="stock-v60-chip"><i class="fas fa-fingerprint"></i> '+f(m.id_item)+'</span>':'',codigo?'<span class="stock-v60-chip codigo"><i class="fas fa-barcode"></i> '+f(codigo)+'</span>':''].filter(Boolean).join('');
+ return head+'<article class="stock-v60-event '+info.estilo+'">'+
+ '<div class="stock-v60-top"><div class="stock-v60-head"><div class="stock-v60-thumb">'+fotoHtml+'</div><div class="stock-v60-main"><span class="stock-v60-type"><i class="fas '+info.icon+'"></i> '+f(info.titulo)+'</span><div class="stock-v60-product">'+f(m.producto||'Producto no indicado')+'</div><div class="stock-v60-meta">'+chips+'</div></div></div><div class="stock-v60-actor"><b>'+f(m.hora||'Hora no indicada')+'</b><span><i class="fas fa-user-circle"></i> '+f(m.usuario||'Usuario no informado')+'</span></div></div>'+
+ '<div class="stock-v60-diffs">'+info.diferencias+'</div>'+
+ '<details class="stock-v60-details"><summary>Ver detalle, ubicación y referencia</summary><div class="stock-v60-detail-grid"><div><b>Antes:</b> '+old+'</div><div><b>Después:</b> '+after+'</div><div><b>Ubicación:</b> '+(info.lugar||'No indicada')+'</div><div><b>Operación:</b> '+f(m.tipo||'—')+'</div><div><b>Cantidad registrada:</b> '+f(m.cantidad||'—')+' · '+f(m.presentacion||'—')+'</div><div><b>Motivo:</b> '+f(info.etiquetaMotivo)+'</div><div><b>Referencia:</b> '+f(m.referencia||'—')+'</div><div><b>ID movimiento:</b> '+f(m.id||'—')+'</div>'+(codigo?'<div><b>Código:</b> '+f(codigo)+'</div>':'')+'</div></details></article>';
+ }).join(''):'<div class="no-datos">No hay movimientos para los filtros seleccionados.</div>';
+ document.getElementById('stockV59Pagina').textContent=data.length?'Página '+(stockV59Bitacora.page+1)+' de '+pages+' · '+data.length+' movimientos':'0 movimientos';
+ document.getElementById('stockV59Prev').disabled=stockV59Bitacora.page<=0;
+ document.getElementById('stockV59Next').disabled=stockV59Bitacora.page>=pages-1;
+}
+async function stockV59CargarBitacora(){
+ if(stockV59Bitacora.loading)return;stockV59Bitacora.loading=true;
+ const estado=document.getElementById('stockV59Estado'),b=document.getElementById('stockV59Refrescar');b.disabled=true;
+ estado.textContent='Consultando la hoja movimientos…';
+ try{
+  // V60: el identificador correcto del inventario es SHEET_ID, no INVENTARIO_SHEET_ID.
+  const id=SHEET_ID;
+  const urls=[
+    'https://docs.google.com/spreadsheets/d/'+encodeURIComponent(id)+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(SHEET_MOVIMIENTOS)+'&_='+Date.now(),
+    'https://docs.google.com/spreadsheets/d/'+encodeURIComponent(id)+'/export?format=csv&sheet='+encodeURIComponent(SHEET_MOVIMIENTOS)+'&_='+Date.now()
+  ];
+  let parsed=null,ultimoError=null;
+  for(const url of urls){try{
+    const resp=await fetch(url,{cache:'no-store'});if(!resp.ok)throw new Error('HTTP '+resp.status);
+    const body=await resp.text();if(/^\s*</.test(body))throw new Error('Google devolvió HTML en lugar de CSV.');
+    const rows=parseCsvSimple(body);const hdr=(rows[0]||[]).map(x=>String(x||'').replace(/^\uFEFF/,'').trim().toLowerCase());
+    if(!hdr.includes('tipo')||!hdr.includes('producto')||!hdr.includes('fecha'))throw new Error('No se encontraron las columnas de movimientos.');
+    parsed=rows;break;
+  }catch(err){ultimoError=err;}}
+  if(!parsed)throw ultimoError||new Error('No se pudieron leer movimientos.');
+  const headers=parsed[0].map(x=>String(x||'').replace(/^\uFEFF/,'').trim().toLowerCase());
+  stockV59Bitacora.rows=parsed.slice(1).filter(r=>r.some(v=>String(v||'').trim())).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||'']))).reverse();
+  stockV59Bitacora.page=0;stockV59Bitacora.loaded=true;
+  const types=[...new Set(stockV59Bitacora.rows.map(m=>m.tipo).filter(Boolean))].sort();
+  const select=document.getElementById('stockV59Tipo'),actual=select.value;
+  select.innerHTML='<option value="">Todos los movimientos</option>'+types.map(v=>'<option value="'+stockV59Esc(v)+'">'+stockV59Esc(v)+'</option>').join('');select.value=types.includes(actual)?actual:'';
+  estado.textContent=stockV59Bitacora.rows.length+' movimientos reales encontrados en Google Sheets · Últimos arriba';stockV59RenderBitacora();
+ }catch(e){console.error('Bitácora:',e);estado.textContent='No se pudo consultar movimientos: '+e.message+'. Revisa los permisos de lectura del archivo o del despliegue.';document.getElementById('stockV59Rows').innerHTML='';}
+ finally{stockV59Bitacora.loading=false;b.disabled=false;}
+}
+window.stockV59AbrirBitacora=function(){if(!stockV59Bitacora.loaded)stockV59CargarBitacora();};
+['stockV59Search','stockV59Tipo','stockV59Fecha'].forEach(id=>document.getElementById(id).addEventListener(id==='stockV59Search'?'input':'change',()=>{stockV59Bitacora.page=0;stockV59RenderBitacora();}));
+document.getElementById('stockV59Refrescar').addEventListener('click',stockV59CargarBitacora);
+document.getElementById('stockV59Prev').addEventListener('click',()=>{stockV59Bitacora.page--;stockV59RenderBitacora();});
+document.getElementById('stockV59Next').addEventListener('click',()=>{stockV59Bitacora.page++;stockV59RenderBitacora();});
+</script>
+
 <script id="stock-v40-organizacion">
 /* Stock V42: organización y renombrado de categorías confirmados en ITEMS, metadatos en Stock. */
 (function () {
@@ -4330,6 +4591,7 @@ function stockV45EtiquetaCategoria(v){return stockV45LimpiarCategoria(v).toLocal
     document.querySelectorAll('.stock-v40-panel[data-panel]').forEach(function(p){p.hidden=p.getAttribute('data-panel')!==v;});
     var second=el('stockV40SecondContainer');if(second)second.hidden=!(v==='ubicaciones'||v==='inventario');
     var org=el('viewOrganizacionV40');if(org)org.hidden=v!=='organizacion';
+    if(v==='bitacora' && typeof stockV59AbrirBitacora==='function')stockV59AbrirBitacora();
     if(v==='organizacion'){renderOrganizacionV40();if(!v40.cargadaOrganizacion){v40.cargadaOrganizacion=true;v41ListarGuardados();}}
     if(v==='inventario' && typeof aplicarFiltros==='function') aplicarFiltros();
     if(v==='ubicaciones' && typeof renderizarSliderUbicaciones==='function') renderizarSliderUbicaciones();
