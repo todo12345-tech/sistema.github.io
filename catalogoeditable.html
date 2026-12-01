@@ -2130,8 +2130,111 @@ input,textarea,select{font-size:16px;}
 @media(max-width:700px){#resultsList .teus-search-related-title{font-size:18px}}
 </style>
 
-<style id="teus-v29-publico-visual-unificado">
 
+<!-- V30: CSS del catálogo público V68 verificado e integrado al editable -->
+<style id="teus-v35-lightbox-exclusivo">
+/* Fotografía ampliada siempre por encima de buscador, carrito y navegación. */
+#imageModal.modal.lightbox-modal {
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  z-index:2147483000 !important;
+  background:rgba(8,12,18,.97) !important;
+  padding:52px 12px 24px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+  overscroll-behavior:contain;
+}
+#imageModal .lightbox-content {
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+#imageModal #lightboxImage {
+  display:block !important;
+  width:auto !important;
+  height:auto !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  border-radius:7px !important;
+}
+#imageModal #closeImageModal {
+  position:absolute !important;
+  top:max(9px,env(safe-area-inset-top)) !important;
+  right:max(12px,env(safe-area-inset-right)) !important;
+  width:42px !important;
+  height:42px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.2) !important;
+  color:white !important;
+  font-size:30px !important;
+  line-height:1 !important;
+  z-index:2147483001 !important;
+}
+@media(max-width:767px){
+  #imageModal.modal.lightbox-modal {padding:64px 10px 32px !important;}
+  #imageModal #lightboxImage {max-height:100% !important;}
+}
+</style>
+<style id="teus-v39-layout-guard">
+/* V39: escritorio: carrito SOLO en la cabecera; nunca barra inferior gigante. */
+@media (min-width:769px){
+  #cartToggleBtn.cart-toggle-btn {display:none !important;visibility:hidden !important;}
+  #cartSidebar.cart-sidebar {width:185px !important;min-width:185px !important;max-width:185px !important;}
+  .hero {height:clamp(170px,17vw,255px) !important; margin:0 auto !important;}
+  .hero-slide img {object-fit:cover !important;width:100% !important;height:100% !important;}
+}
+/* Móvil: botón flotante compacto; banner de la proporción REAL del archivo. */
+@media (max-width:768px){
+  #cartToggleBtn.cart-toggle-btn {
+    position:fixed !important; width:50px !important; height:50px !important;
+    min-width:50px !important;max-width:50px !important;min-height:50px !important;
+    padding:0 6px !important;left:auto !important;right:10px !important;
+    top:auto !important;bottom:64px !important;margin:0 !important;
+    display:flex !important;align-items:center !important;justify-content:center !important;
+    border-radius:999px !important;z-index:10021 !important;
+  }
+  #cartToggleBtn.cart-toggle-btn i{flex:0 0 auto;}
+  .hero {width:100% !important;max-width:100% !important;height:auto !important;
+    aspect-ratio:var(--teus-banner-ratio, 3 / 1) !important;
+    margin:0 !important;background:#f4f5f7 !important;}
+  .hero-slides,.hero-slide {height:100% !important;}
+  .hero-slide img{width:100% !important;height:100% !important;object-fit:contain !important;}
+  .main-content {margin-top:8px !important;}
+}
+/* Evita una pantalla blanca enorme en el primer arranque. */
+.hero:empty{background:#f4f5f7 !important;}
+</style>
+<style id="teus-v49-busqueda-carrito-directo-desktop">
+/* Misma experiencia de carrito directo en búsqueda y categorías, también en PC */
+@media (min-width:768px){
+  #results-view .product-row .teus-mobile-cart-direct{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  #results-view .product-row .teus-mobile-cart-direct .category-add{background:#ffd814;color:#111;border:1px solid #fcd200;border-radius:22px;padding:9px 16px;font-size:13px;font-weight:750;cursor:pointer}
+  #results-view .product-row .teus-mobile-cart-direct .category-qty-btn{width:34px;height:34px;min-width:34px;border:1px solid #d5d9d9;border-radius:50%;background:#fff;color:#111;font-size:18px;cursor:pointer}
+  #results-view .product-row .teus-mobile-cart-direct .category-qty-num{min-width:22px;text-align:center;font-size:15px;font-weight:750}
+  #results-view .product-row .teus-mobile-cart-direct .category-added-label{color:#067d62;font-size:12px;font-weight:700}
+  #results-view .product-row .teus-mobile-cart-direct .category-desc{background:#f0f0f0;border:1px solid #d5d9d9;color:#111;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer}
+}
+</style>
+<style id="teus-v51-search-groups">
+/* V51: solo separar visualmente los resultados, sin alterar fichas ni acciones. */
+#resultsList .teus-search-related-heading{margin:26px 0 8px;padding:19px 0 12px;border-top:2px solid #e8edf2;}
+#resultsList .teus-search-related-title{font-size:21px;font-weight:800;color:#233245;display:block;margin-bottom:5px;}
+#resultsList .teus-search-related-description{font-size:13px;color:#65717b;line-height:1.45;}
+@media(max-width:700px){#resultsList .teus-search-related-heading{margin-top:20px;padding-top:14px}#resultsList .teus-search-related-title{font-size:18px}}
+</style>
+<style id="teus-v57-recomendaciones-completas">
 /* V57: tarjetas de sugerencias tan completas como las del catálogo principal. */
 #teusRecommendationsResultsV50.teus-recommendations-v50{margin-top:14px;padding-top:20px;margin-bottom:26px;}
 .teus-recommendations-v50 .teus-rec-track{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;}
@@ -2158,8 +2261,8 @@ input,textarea,select{font-size:16px;}
  .teus-recommendations-v50 .teus-rec-now{font-size:22px;}
  .browser-nav-bar,body.cart-open .browser-nav-bar,#cartSidebar.open ~ .browser-nav-bar{bottom:max(7px, env(safe-area-inset-bottom, 0px))!important;}
 }
-
-
+</style>
+<style id="teus-v58-tarjetas-uniformes-relevancia">
 /* V58: Las fichas de categoría y búsqueda mantienen las MISMAS dimensiones
    y presentación premium que «También podría gustarte». La portada no cambia. */
 #results-view .category-horizontal-track,
@@ -2285,8 +2388,8 @@ input,textarea,select{font-size:16px;}
     width:100%!important;flex:0 0 auto!important;height:210px!important;min-height:210px!important;
   }
 }
-
-
+</style>
+<style id="teus-v59-movil-compacto-familias">
 /* V59 · En móvil vuelve la vista legible horizontal: imagen izquierda, datos derecha.
    Escritorio mantiene las cuatro tarjetas uniformes de V58. */
 @media (max-width:767px) {
@@ -2415,33 +2518,12 @@ input,textarea,select{font-size:16px;}
   #resultsList .teus-search-grid-v58>.product-row,
   #results-view .teus-recommendations-v50 .teus-rec-card {gap:8px!important;padding:7px!important;}
 }
-
-
-/* V29 · Unificación VISUAL con catálogo público V68. No modifica lógica ni permisos. */
-/* Modo edición: preserva legibilidad y altura propia de cada formulario de administración. */
-#results-view .category-product-card .admin-editor,
-#resultsList .product-row .admin-editor {width:100%!important;max-width:100%!important;min-width:0!important;margin:12px 0 0!important;flex:0 0 auto!important;}
-#results-view .category-product-card .admin-editor *,
-#resultsList .product-row .admin-editor * {box-sizing:border-box;}
-#resultsList .teus-search-grid-v58 .product-row .info-col .teus-local-commerce {display:flex;flex-direction:column;flex:1 1 auto;min-width:0;}
-#resultsList .teus-search-grid-v58 .product-row .teus-mobile-cart-direct {display:flex!important;gap:7px!important;align-items:center!important;flex-wrap:wrap!important;margin-top:auto!important;padding-top:9px!important;}
-#resultsList .teus-search-grid-v58 .product-row .add-btn,
-#resultsList .teus-search-grid-v58 .product-row .desc-btn {width:auto!important;max-width:100%!important;min-height:36px!important;border-radius:22px!important;padding:9px 12px!important;margin:0!important;line-height:1.25!important;font-size:12px!important;white-space:normal!important;flex:0 1 auto!important;}
-#resultsList .teus-search-grid-v58 .product-row .add-btn {background:#ffd814!important;border:1px solid #fcd200!important;color:#111!important;}
-#resultsList .teus-search-grid-v58 .product-row .desc-btn {background:#f0f0f0!important;border:1px solid #ccc!important;color:#333!important;}
-#resultsList .teus-search-grid-v58 .product-row .teus-local-commerce .price-container {margin:7px 0!important;}
-#resultsList .teus-search-grid-v58 .product-row .teus-local-commerce .delivery-info {margin:5px 0!important;}
-/* En el modo editable se conservan los estados de producto y el resaltado de fotografía pendiente. */
-body.admin-mode #results-view .category-product-card.admin-foto-original,
-body.admin-mode #resultsList .product-row.admin-foto-original-row {border-color:#cbd5e1!important;}
-@media(max-width:767px){
-  #resultsList .teus-search-grid-v58 .product-row .teus-mobile-cart-direct{gap:5px!important;padding-top:4px!important;}
-  #resultsList .teus-search-grid-v58 .product-row .add-btn,
-  #resultsList .teus-search-grid-v58 .product-row .desc-btn{font-size:10px!important;min-height:29px!important;padding:6px 8px!important;}
-  #resultsList .teus-search-grid-v58 .product-row .admin-editor,
-  #results-view .category-product-card .admin-editor {flex-basis:100%!important;max-width:100%!important;}
-}
-
+</style>
+<style id="teus-edit-v30-admin-guard">
+/* No alterar panel admin: las reglas de catálogo público se aplican a la zona comercial. */
+.admin-editor,.admin-grid,.admin-actions,.admin-field,.admin-photo-link,.admin-checks{box-sizing:border-box;}
+.admin-editor input,.admin-editor select,.admin-editor textarea{max-width:100%;}
+@media(max-width:767px){.admin-grid{grid-template-columns:minmax(0,1fr)!important;}.admin-editor{max-width:100%;}}
 </style>
 </head>
 <body>
@@ -5112,32 +5194,86 @@ document.addEventListener('DOMContentLoaded',function(){
    No lee registros privados, no altera precios ni reglas de Stock. */
 (function(){
  'use strict';
- var STOP={de:1,del:1,la:1,el:1,los:1,las:1,para:1,por:1,con:1,una:1,uno:1,un:1,und:1,unidad:1,unidades:1,cm:1,mm:1,ml:1,pcs:1,pack:1};
+ var STOP={de:1,del:1,la:1,el:1,los:1,las:1,para:1,por:1,con:1,una:1,uno:1,un:1,und:1,unidad:1,unidades:1,cm:1,mm:1,ml:1,pcs:1,pack:1,
+  cod:1,codigo:1,numero:1,modelo:1,grande:1,chico:1,chica:1,mediano:1,mediana:1,plastico:1,metal:1,metalico:1,negro:1,blanco:1,color:1, colores:1,varios:1,
+  accesorios:1,accesorio:1,producto:1,productos:1,tienda:1,cinta:1,articulo:1,set:1,kit:1};
  var pools={results:[],modal:[],description:[],cart:[]};
  function key(p){return normalizeSearchText((p&&p.seccion||'')+'|'+(p&&p.nombre||''));}
- function tokens(v){return searchTokens(v).filter(function(w){return w.length>=3&&!STOP[w];});}
+ function tokens(v){return searchTokens(v).filter(function(w){return w.length>=4&&!STOP[w]&&!/^\d+$/.test(w);});}
+ // Familias precisas: se recomienda por TIPO/USO, no por compartir la palabra «bazar».
+ // Son reglas locales sobre los productos existentes, sin servicios externos ni inventario ficticio.
+ // V59: Familias explícitas por función/uso (nombre comercial y descripciones cortas).
+ // Un atomizador puede complementar un decant o un envase, pero NO un llavero.
+ var FAMILIES=[
+  ['medicion', /\b(cinta metrica|cintas metricas|cinta de medir|metro de costura|flexometro|metro retractil|reglas?|escuadras?|calibrador(?:es)?)\b/],
+  ['llaveros', /\b(llaveros?|argollas? para llaveros?|argollas? llaveros?|mosqueton(?:es)?|porta retrato llavero)\b/],
+  ['abanicos', /\b(abanicos?|estuche para abanico|ventilador manual)\b/],
+  ['atomizadores', /\b(atomizador(?:es)?|pulverizador(?:es)?|rociador(?:es)?|difuminador(?:es)?|vaporizador(?:es)?|sprays?)\b/],
+  ['decants', /\b(decants?|frascos? (?:para |de )?perfume|envases? (?:para |de )?perfume)\b/],
+  ['envases', /\b(envases?|frascos?|botellas?|recipientes?|tarros?|potes?|cremeras?)\b/],
+  ['dosificadores', /\b(dispensador(?:es)?|dosificador(?:es)?|bombas? de espuma|envases? para espuma|envases? para crema)\b/],
+  ['pestanas', /\b(pestanas?|rizador(?:es)? de pestanas|encrespador(?:es)?|pegamento de pestanas)\b/],
+  ['peines', /\b(peines?|cepillos? para cabello|cepillos? para pelo|ruleros?|bigudies|peinillas?)\b/],
+  ['bolsas', /\b(bolsas?|celofan|autoadhesivas?|empaques? adhesivos?)\b/],
+  ['manicura', /\b(unas?|manicura|esmaltes?|cortaunas|limas? de unas|acetoneros?)\b/],
+  ['bisuteria', /\b(aretes?|collar(?:es)?|pulseras?|bisuteria|anillos?)\b/],
+  ['costura', /\b(agujas? de coser|hilos? de coser|dedales?|alfileres?|costura|bordado)\b/],
+  ['juguetes', /\b(rompecabezas|puzzles?|juegos? didacticos?|encajes? de madera)\b/],
+  ['billar', /\b(billar|tizas? para billar|tacos? de billar)\b/]
+ ];
+ // Sólo relaciones comerciales justificables. No hay relleno aleatorio para completar cuatro.
+ var COMPLEMENTS={
+  atomizadores:['decants','envases','dosificadores'],
+  decants:['atomizadores','envases'],
+  envases:['atomizadores','decants','dosificadores'],
+  dosificadores:['envases','atomizadores']
+ };
+ function familyIds(p){
+   var n=normalizeSearchText(p.nombre||''), section=normalizeSearchText(p.seccion||''),result=[];
+   FAMILIES.forEach(function(f){
+     // El nombre es la señal principal; una categoría general (BAZAR, COSMÉTICOS)
+     // nunca basta por sí sola para relacionar productos.
+     if(f[1].test(n))result.push(f[0]);
+   });
+   // Categorías especializadas: permiten reconocer otros términos de un mismo rubro.
+   if(/\b(atomizador|pulverizador|pulverizadores|atomizadores)\b/.test(section) && result.indexOf('atomizadores')<0)result.push('atomizadores');
+   if(/\bdecants?\b/.test(section) && result.indexOf('decants')<0)result.push('decants');
+   return result;
+ }
+ function isSpecialtySection(sec){
+    if(!sec||/^(bazar|cosmeticos|novedades|otros|ofertas|accesorios de belleza|accesorios de peluqueria|accesorio lo mas buscado)$/.test(sec))return false;
+    return sec.length>=10 && sec.split(' ').length>=2;
+ }
  function getScore(p,anchor){
-   var pSection=normalizeSearchText(p.seccion), aSection=normalizeSearchText(anchor.seccion);
+   if(!p||!anchor||key(p)===key(anchor))return 0;
+   var pSection=normalizeSearchText(p.seccion),aSection=normalizeSearchText(anchor.seccion);
    var pt=tokens(p.nombre),at=tokens(anchor.nombre);
-   var common=0;for(var i=0;i<pt.length;i++)if(at.indexOf(pt[i])>=0)common++;
-   var related=pSection===aSection && pSection!=='';
-   var pParts=tokens(p.seccion),aParts=tokens(anchor.seccion),sectionOverlap=0;
-   for(var j=0;j<pParts.length;j++)if(aParts.indexOf(pParts[j])>=0)sectionOverlap++;
-   if(!related && common===0 && sectionOverlap===0)return 0;
-   return (related?48:0)+common*32+sectionOverlap*12;
+   var pFam=familyIds(p),aFam=familyIds(anchor);
+   var shared=pFam.filter(function(f){return aFam.indexOf(f)>=0;}).length;
+   var complements=0;
+   aFam.forEach(function(f){(COMPLEMENTS[f]||[]).forEach(function(other){if(pFam.indexOf(other)>=0)complements++;});});
+   var common=0;pt.forEach(function(t){if(at.indexOf(t)>=0)common++;});
+   var sameSpecificSection=pSection===aSection && isSpecialtySection(pSection);
+   // Prohibido rellenar con productos ajenos. Dos palabras compartidas en rubros
+   // distintos (como "tapa negra") tampoco bastan para crear una recomendación.
+   if(!shared&&!complements&&!(sameSpecificSection&&common>=1))return 0;
+   return shared*180+Math.min(complements,2)*75+common*16+(sameSpecificSection?28:0);
  }
  function recommended(anchors,excluded){
-   var base=(anchors||[]).filter(Boolean);
-   var used={};(excluded||[]).concat(base).forEach(function(p){if(p)used[key(p)]=true;});
+   var base=(anchors||[]).filter(Boolean),used={};
+   (excluded||[]).concat(base).forEach(function(p){if(p)used[key(p)]=true;});
    if(!base.length||!Array.isArray(allProducts)||!allProducts.length)return [];
-   var list=allProducts.filter(function(p){return p && p.publicado !== false && p.dispPaquete && Number(p.precioPaquete)>0 && p.imagen && !used[key(p)];});
-   return list.map(function(p){
-      var score=0;base.forEach(function(a){score=Math.max(score,getScore(p,a));});
-      if(score>0 && typeof offerIsActive==='function' && offerIsActive(p))score+=6;
-      return {product:p,score:score};
-   }).filter(function(x){return x.score>0;})
-     .sort(function(a,b){return b.score-a.score || String(a.product.nombre).localeCompare(String(b.product.nombre),'es');})
-     .slice(0,4).map(function(x){return x.product;});
+   var candidates=allProducts.filter(function(p){
+     return p&&p.publicado!==false&&p.dispPaquete&&Number(p.precioPaquete)>0&&(p.imagenEditada||p.imagen)&&!used[key(p)];
+   });
+   var ranking=candidates.map(function(p){
+     var score=0;base.forEach(function(a){score=Math.max(score,getScore(p,a));});
+     if(score>0&&typeof offerIsActive==='function'&&offerIsActive(p))score+=4;
+     return {product:p,score:score};
+   }).filter(function(x){return x.score>0;}).sort(function(a,b){
+     return b.score-a.score||String(a.product.nombre).localeCompare(String(b.product.nombre),'es');
+   });
+   return ranking.slice(0,4).map(function(x){return x.product;});
  }
  function render(kind,anchors,excluded){
    var id={results:'teusRecommendationsResultsV50',modal:'teusRecommendationsModalV50',cart:'teusRecommendationsCartV50',description:'teusRecommendationsDescriptionV27'}[kind];
@@ -5148,10 +5284,29 @@ document.addEventListener('DOMContentLoaded',function(){
    if(!products.length){box.hidden=true;box.replaceChildren();return;}
    box.hidden=false;
    var title=kind==='cart'?'Completa tu pedido':'También podría gustarte';
-   box.innerHTML='<div class="teus-rec-header"><strong class="teus-rec-title">'+title+'</strong><span class="teus-rec-subtitle">Productos relacionados de Todoenuno Store</span></div><div class="teus-rec-track">'+products.map(function(p,i){
-      var price=Number(effectivePrice(p))||Number(p.precioPaquete)||0;
-      var offer=(typeof offerIsActive==='function' && offerIsActive(p));
-      return '<article class="teus-rec-card"><div class="teus-rec-photo" data-photo="'+i+'" role="button" tabindex="0" aria-label="Ampliar imagen">'+'<img src="'+escapeHtml(p.imagenEditada||p.imagen)+'" alt="'+escapeHtml(p.nombre)+'" loading="lazy">'+'</div><div class="teus-rec-name">'+escapeHtml(p.nombre)+'</div><div class="teus-rec-category">'+escapeHtml(p.seccion)+'</div><div class="teus-rec-price">Bs '+price.toFixed(2)+'</div>'+(offer?'<div class="teus-rec-offer">Oferta disponible</div>':'')+'<div class="teus-rec-actions"><button class="teus-rec-add" data-add="'+i+'" type="button">Agregar al carrito</button><button class="teus-rec-details" data-details="'+i+'" type="button">Ver descripción</button></div></article>';
+   var hayRelacion=products.some(function(p){return (anchors||[]).some(function(a){return a && getScore(p,a)>0;});});
+   var subtitle=kind==='cart'?'Productos que complementan tu selección':'Productos realmente relacionados de Todoenuno Store';
+   box.innerHTML='<div class="teus-rec-header"><strong class="teus-rec-title">'+title+'</strong><span class="teus-rec-subtitle">'+subtitle+'</span></div><div class="teus-rec-track">'+products.map(function(p,i){
+      // Precio y ahorro: misma lógica y referencia visual que las fichas normales.
+      var regular=Number(p.precioPaquete)||0;
+      var price=Number(effectivePrice(p))||regular;
+      var visual=getVisualPrice(regular);
+      var useSpecial=!!(browsingOfferMode && offerIsActive(p) && offerHasSpecialPrice(p));
+      var antes=Number(visual.before)||regular;
+      var ahorro=Math.max(0,antes-price);
+      var unidades=escapeHtml(p.unidadesTexto||'');
+      var antesLabel=useSpecial?'Referencia':'Antes';
+      return '<article class="teus-rec-card">'
+       +'<div class="teus-rec-photo" data-photo="'+i+'" role="button" tabindex="0" aria-label="Ampliar imagen">'+'<img src="'+escapeHtml(p.imagenEditada||p.imagen)+'" alt="'+escapeHtml(p.nombre)+'" loading="lazy" decoding="async">'+'</div>'
+       +'<div class="teus-rec-name">'+escapeHtml(p.nombre)+'</div>'
+       +'<div class="teus-rec-category">'+escapeHtml(p.seccion)+'</div>'
+       +'<div class="teus-rec-before">'+antesLabel+': Bs '+antes.toFixed(2)+'</div>'
+       +'<div class="teus-rec-now">Ahora: Bs '+price.toFixed(2)+'</div>'
+       +'<span class="teus-rec-saving">💰 Ahorras Bs '+ahorro.toFixed(2)+'</span>'
+       +'<div class="teus-rec-pack">📦 Cantidad: '+unidades+' por paquete</div>'
+       +'<div class="teus-rec-delivery">🚚 Entrega rápida a toda Bolivia</div>'
+       +'<div class="teus-rec-actions"><button class="teus-rec-add" data-add="'+i+'" type="button">Agregar al carrito</button><button class="teus-rec-details" data-details="'+i+'" type="button">Ver descripción</button></div>'
+       +'</article>';
    }).join('')+'</div>';
    box.querySelectorAll('[data-add]').forEach(function(button){button.addEventListener('click',function(){
      var p=pools[kind][Number(button.dataset.add)];if(!p)return;
