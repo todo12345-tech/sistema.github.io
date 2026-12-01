@@ -1,4 +1,4 @@
-<!-- Todoenuno Store · Ventas V26.87 · Precios por unidad, medio paquete e importación por ID · Ventas del Día completamente visible en iPad · menú incrustado -->
+<!-- Todoenuno Store · Ventas V26.89 · Precios por unidad, medio paquete e importación por ID · Ventas del Día completamente visible en iPad · menú incrustado -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -2891,12 +2891,24 @@ function interpretarLineaProductoPedido(linea) {
             s = s.slice(0, pm.index).trim();
         }
 
+        // V26.89: cada producto puede traer su propio ID dentro de la línea.
+        // Ej.: 5 paquetes de 100 unidades - ITM-000379 - LLAVERO ... - 600 Bs.
+        // El ID no forma parte del nombre comercial ni de la presentación.
+        let idItemEnLinea = '';
+        const patronIdEnLinea = /(?:^|\s+-\s+)(ITM-\d{6})(?=\s+-\s+|$)/i;
+        const matchIdEnLinea = s.match(patronIdEnLinea);
+        if (matchIdEnLinea) {
+            idItemEnLinea = matchIdEnLinea[1].toUpperCase();
+            s = s.replace(patronIdEnLinea, function(bloque){
+                return bloque.indexOf(' - ') === 0 ? '' : '';
+            }).replace(/\s+-\s+-\s+/g, ' - ').replace(/\s+/g,' ').trim();
+        }
         const limpio = s.replace(/\s+/g, ' ').trim();
         let cajas = 0, paquetes = 0, unidades = 0;
 
         // Formato abreviado usado en pedidos: 1p Producto, 2u Producto, 1c Producto.
         // "p" = paquete, "u" = unidad, "c" = caja.
-        const abreviado = limpio.match(/^(\d+(?:[.,]\d+)?)\s*([puc])(?:\s+|(?=[A-Za-zÁÉÍÓÚÑáéíóúñ]))(.+)$/i);
+        const abreviado = limpio.match(/^(\d+(?:[.,]\d+)?)\s*([pPuUcC])(?:\s+|(?=[A-ZÁÉÍÓÚÑ]))(.+)$/);
         let nombreAbreviado = '';
         if (abreviado) {
             const cantidad = Number(abreviado[1].replace(',', '.')) || 0;
@@ -2939,6 +2951,7 @@ function interpretarLineaProductoPedido(linea) {
             descripcion: limpio,
             nombreProducto: nombre,
             monto,
+            id_item: idItemEnLinea,
             detalleFisico: { cajas, paquetes, unidades }
         };
     }
@@ -3239,7 +3252,8 @@ async function extraerDatosDelPedido() {
     try {
         // Actualiza fuentes de fotos antes de buscar; si una fuente falla, continúa con el resto.
         await Promise.allSettled([
-            (catalogoProductos.length ? Promise.resolve() : cargarCatalogoV2640()),
+            // Renovar ITEMS incluso si existía caché: una foto o nombre pudo cambiar.
+            cargarCatalogoV2640(),
             (productosAgregadosCache.length ? Promise.resolve() : cargarProductosAgregadosVenta()),
             (stockCache.length ? Promise.resolve() : cargarStockInventario())
         ]);
@@ -3263,6 +3277,9 @@ async function extraerDatosDelPedido() {
         if(refs){refs[1].split(/[;,]/).forEach(par=>{const mm=par.trim().match(/(\d+)\s*=\s*(ITM-\d{6})/i);if(mm)idInternosV2685[Number(mm[1])]=mm[2].toUpperCase();});}
 
         let productosEncontrados = 0;
+        let idsSinResolver = [];
+        const nuevosItems = [];
+        const fuentesPorId = fuentesProductosVenta();
         lineasProductos.forEach(linea => {
             const prod = interpretarLineaProductoPedido(linea);
             if (!prod || !prod.descripcion || !(prod.monto > 0)) return;
@@ -3270,8 +3287,13 @@ async function extraerDatosDelPedido() {
             const d = prod.detalleFisico || {cajas:0, paquetes:0, unidades:0};
             // Buscar en las mismas fuentes del autocompletado, preservando foto y metadatos.
             // No se asume ubicación física de Stock al importar un pedido.
-            const idReferenciado=idInternosV2685[productosEncontrados+1]||'';
-            const encontrado = (idReferenciado ? catalogoProductos.find(p=>String(p.id_item||'').toUpperCase()===idReferenciado) : null) || buscarProductoPedidoV2640(prod.nombreProducto || prod.descripcion);
+            const idReferenciado=String(prod.id_item||idInternosV2685[productosEncontrados+1]||'').toUpperCase();
+            // Prioridad absoluta: ID de la misma línea; segundo: IDs al final (pedidos anteriores).
+            // Si el ID existe pero no carga, nunca escoger otro ITEM solo por parecido.
+            const encontrado = idReferenciado
+                ? fuentesPorId.find(p=>String(p.id_item||'').toUpperCase()===idReferenciado)
+                : buscarProductoPedidoV2640(prod.nombreProducto || prod.descripcion);
+            if(idReferenciado && !encontrado)idsSinResolver.push(idReferenciado);
 
             let item = {
                 id: Date.now() + productosEncontrados,
@@ -3287,6 +3309,7 @@ async function extraerDatosDelPedido() {
                 origenTipo: 'PENDIENTE_ORIGEN',
                 pedidoImportado: true, origenRevisado: false,
                 id_item_importado: idReferenciado,
+                id_item: idReferenciado || '',
                 unidadesEquivalentes: (d.unidades||0)
             };
 
@@ -3302,19 +3325,24 @@ async function extraerDatosDelPedido() {
                     ? ((d.unidades||0) + (d.paquetes||0)*upp + (ppc ? (d.cajas||0)*ppc*upp : 0))
                     : (d.unidades||0);
             }
-            items.push(item);
+            nuevosItems.push(item);
             productosEncontrados++;
         });
-        if (nombre) { nombreClienteActual = nombre; clienteNombreInput.value = nombre; }
-        if (telefono) { telefonoClienteActual = telefono; clienteTelefonoInput.value = telefono; }
-        if (direccion) { direccionClienteActual = direccion; clienteDireccionInput.value = direccion; }
-        if (departamento) { departamentoClienteActual = departamento; clienteDepartamentoInput.value = departamento; }
-        if (cumpleanos) { cumpleanosClienteActual = cumpleanos; clienteCumpleanosInput.value = cumpleanos; }
         if (productosEncontrados > 0) {
+            // Nuevo pedido = nuevo borrador. No sumar artículos ni heredar datos del cliente.
+            items = nuevosItems;
+            limpiarDatosClienteBorradorV2689();
+            nombreClienteActual = nombre; clienteNombreInput.value = nombre;
+            telefonoClienteActual = telefono; clienteTelefonoInput.value = telefono;
+            direccionClienteActual = direccion; clienteDireccionInput.value = direccion;
+            departamentoClienteActual = departamento; clienteDepartamentoInput.value = departamento;
+            cumpleanosClienteActual = cumpleanos; clienteCumpleanosInput.value = cumpleanos;
             actualizarListaItems(); actualizarPrevisualizacion();
             if (!productosContent.classList.contains('expanded')) { productosContent.classList.add('expanded'); productosHeader.querySelector('.collapsible-icon').classList.add('rotated'); }
             Notificaciones.mostrar(`${productosEncontrados} productos importados · Revisar origen antes de guardar`, 'info');
             cargarPedidoTextarea.value = '';
+            guardarBorradorVentaV26();
+            if(idsSinResolver.length)Notificaciones.mostrar('IDs no encontrados en ITEMS: '+idsSinResolver.join(', ')+'. Revisa esos productos antes de guardar.', 'warning',8000);
             await abrirRevisionMayorV2653();
         } else Notificaciones.mostrar('No se pudieron extraer productos', 'warning');
     } catch (error) { Notificaciones.mostrar('Error al procesar el texto', 'error'); }
@@ -5684,7 +5712,17 @@ function cambiarPaquetesV2641(index,delta){
 // V26.42: operaciones de pedido en preparación (no modifican ventas en Sheets).
 function teusConfirmar(texto){return window.confirm(texto)}
 function teusRefrescarCarrito(){actualizarListaItems();actualizarPrevisualizacion();guardarBorradorVentaV26()}
-function teusVaciarPedido(){if(!items.length)return;if(!teusConfirmar(`¿Vaciar los ${items.length} productos del pedido actual? No afecta ventas guardadas.`))return;items=[];teusRefrescarCarrito();Notificaciones.mostrar('Pedido en preparación vaciado','info',2300)}
+function limpiarDatosClienteBorradorV2689(){
+ nombreClienteActual='';telefonoClienteActual='';direccionClienteActual='';departamentoClienteActual='';cumpleanosClienteActual='';
+ [clienteNombreInput,clienteTelefonoInput,clienteDireccionInput,clienteDepartamentoInput,clienteCumpleanosInput].forEach(function(el){if(el)el.value='';});
+}
+function teusVaciarPedido(){
+ if(!items.length && !nombreClienteActual && !telefonoClienteActual && !direccionClienteActual && !departamentoClienteActual && !cumpleanosClienteActual)return;
+ if(!teusConfirmar('¿Vaciar el pedido actual y todos los datos del cliente? No afecta ventas guardadas.'))return;
+ items=[];limpiarDatosClienteBorradorV2689();
+ cargarPedidoTextarea.value='';teusRefrescarCarrito();limpiarBorradorVentaV26();
+ Notificaciones.mostrar('Pedido y datos del cliente eliminados','info',2300);
+}
 function teusMostrarDetalleItem(index){const a=items[index];if(!a)return;if(a.imagen){abrirLightbox(a.imagen);return;}
  teusModalItem(index,true)}
 function teusModalItem(index,soloLectura=false){
@@ -5801,9 +5839,16 @@ function actualizarListaItems() {
     document.querySelectorAll('.eliminar-btn').forEach(btn => {
         btn.addEventListener('click', function() {
             const index = parseInt(this.getAttribute('data-index'));
+            if(!Number.isInteger(index) || index<0 || index>=items.length)return;
             items.splice(index, 1);
-            actualizarListaItems(); actualizarPrevisualizacion();guardarBorradorVentaV26();
-            Notificaciones.mostrar('Producto eliminado', 'info', 2000);
+            if(items.length===0){
+                limpiarDatosClienteBorradorV2689();
+                cargarPedidoTextarea.value='';
+                limpiarBorradorVentaV26();
+            }
+            actualizarListaItems(); actualizarPrevisualizacion();
+            if(items.length)guardarBorradorVentaV26();
+            Notificaciones.mostrar(items.length?'Producto eliminado':'Último producto eliminado: datos del cliente limpiados', 'info', 2400);
         });
     });
 }
