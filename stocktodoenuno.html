@@ -1,4 +1,4 @@
-<!-- TEUS · Stock V54 · arregla selector maestro al crear ITEMS · teus.stock.png -->
+<!-- TEUS · Stock V55 · buscador inteligente para registrar existencias · teus.stock.png -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="shortcut icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="apple-touch-icon" href="./teus.stock.png?v=40">
-    <title>Stock · Todoenuno Store · V54</title>
+    <title>Stock · Todoenuno Store · V55</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
@@ -685,6 +685,33 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 @media(max-width:360px){#viewOrganizacionV40 .stock-v44-uppercase-box{padding:9px}}
 </style>
 
+
+<style id="stock-v55-smart-search">
+/* Buscador de ITEMS para registrar stock · legible en laptop y iPhone */
+#stockForm .autocomplete-wrapper { position:relative; isolation:isolate; }
+#stockForm #nombre { padding-right:42px; border-color:#b5c9da; background:#fff; font-weight:600; }
+#stockForm #nombre:focus { border-color:#2477bd; box-shadow:0 0 0 3px rgba(36,119,189,.14); }
+#stockForm #autocompleteList { position:absolute; left:0;right:0;top:calc(100% + 5px);width:100%;max-width:100%;box-sizing:border-box;border:1px solid #cbd7e3;border-radius:12px;background:#fff;box-shadow:0 14px 36px rgba(25,43,62,.19);max-height:min(490px,56vh);overflow-y:auto;overscroll-behavior:contain;z-index:30000;padding:0; }
+#stockForm .stock-v55-search-header { position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 13px;background:#f1f6fa;border-bottom:1px solid #dfe8ef;color:#34546f;font-size:11px;font-weight:700; }
+#stockForm #autocompleteList .autocomplete-item { display:flex;align-items:center!important;gap:12px;min-height:76px!important;padding:10px 12px;border-bottom:1px solid #eef1f4;cursor:pointer; }
+#stockForm #autocompleteList .autocomplete-item:last-child { border:0; }
+#stockForm #autocompleteList .autocomplete-item:hover,#stockForm #autocompleteList .autocomplete-item.highlighted { background:#e8f4ff; }
+#stockForm #autocompleteList .autocomplete-item-img { width:56px;height:56px;flex:0 0 56px;object-fit:contain;background:#f7f8fa;border:1px solid #ebeff3;border-radius:9px; }
+#stockForm #autocompleteList .sin-foto { display:flex;align-items:center;justify-content:center;color:#8a97a3;font-size:10px; }
+#stockForm #autocompleteList .autocomplete-item-info { flex:1 1 auto;min-width:0;width:auto!important;overflow:visible; }
+#stockForm #autocompleteList .autocomplete-item-nombre { font-size:14px;line-height:1.32;white-space:normal;word-break:normal;overflow-wrap:anywhere;color:#172e43;font-weight:750; }
+#stockForm #autocompleteList .stock-v55-meta { margin-top:6px;display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;font-size:11px;color:#687987; }
+#stockForm #autocompleteList .stock-v55-code { display:inline-flex;background:#eaf3fd;color:#1260a0;padding:3px 7px;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:.2px; }
+#stockForm #autocompleteList .stock-v55-chevron { flex:0 0 auto;color:#92a2b1;font-size:11px;margin-left:3px; }
+#stockForm #autocompleteList .autocomplete-sin-resultados { padding:20px 14px;font-size:13px;line-height:1.5; }
+@media(max-width:700px){
+ #stockForm #autocompleteList { max-height:48vh; border-radius:11px; }
+ #stockForm #autocompleteList .autocomplete-item { padding:10px 9px;min-height:73px!important;gap:9px; }
+ #stockForm #autocompleteList .autocomplete-item-img { width:48px;height:48px;flex-basis:48px; }
+ #stockForm #autocompleteList .autocomplete-item-nombre { font-size:13px; }
+ #stockForm #autocompleteList .stock-v55-search-header { font-size:10px; }
+}
+</style>
 </head>
 <body>
 
@@ -2022,6 +2049,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
             // El selector de STOCK usa únicamente productos físicos.
             catalogoProductos = filtrarItemsFisicosParaStock(itemsMaestroReales);
+            if(typeof stockV55BuildIndex==='function')stockV55BuildIndex();
 
             console.log('✅ ITEMS reales cargados:', itemsMaestroReales.length);
             console.log('📦 Productos físicos mostrados en STOCK:', catalogoProductos.length);
@@ -2042,49 +2070,79 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     let sugerenciasActuales = [];
     let indiceHighlight = -1;
 
-    function mostrarSugerencias(query) {
-        if (query.length < 2) {
-            autocompleteList.classList.remove('active');
-            autocompleteList.innerHTML = '';
-            return;
-        }
-        const q = query.toLowerCase();
-        sugerenciasActuales = catalogoProductos.filter(p => {
-            const nombre = (p.nombre || '').toLowerCase();
-            const seccion = (p.seccion || '').toLowerCase();
-            const idItem=(p.id_item||'').toLowerCase();
-            return nombre.includes(q) || seccion.includes(q) || idItem.includes(q);
-        }).slice(0, 30);
-        if (sugerenciasActuales.length === 0) {
-            autocompleteList.innerHTML = '<div class="autocomplete-sin-resultados">No se encontraron productos en ITEMS</div>';
-            autocompleteList.classList.add('active');
-            return;
-        }
-        let html = '';
-        sugerenciasActuales.forEach((p, i) => {
-            const imgUrl = convertirDriveAImagen(p.imagen_editada || p.imagen_original || p.imagen || '');
-            const imgHtml = imgUrl
-                ? `<img src="${imgUrl}" class="autocomplete-item-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="autocomplete-item-img sin-foto" style="display:none; font-size:8px;">S/F</div>`
-                : `<div class="autocomplete-item-img sin-foto" style="display:flex; font-size:8px;">S/F</div>`;
-            html += `<div class="autocomplete-item" data-index="${i}">
-                ${imgHtml}
-                <div class="autocomplete-item-info">
-                    <div class="autocomplete-item-nombre">${p.nombre || ''}</div>
-                    <div class="autocomplete-item-seccion">${p.seccion || ''}</div>
-                </div>
-            </div>`;
+    // V55: búsqueda inteligente local: palabras en cualquier orden, acentos e ID exacto.
+    const stockV55Normalize = v => String(v == null ? '' : v).normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es-BO')
+        .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+    const stockV55Escape = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let stockV55SearchIndex = [];
+    let stockV55SearchTimer = null;
+    let stockV55LastSearch = '';
+    function stockV55BuildIndex() {
+        stockV55SearchIndex = catalogoProductos.map((p, index) => {
+            const name = stockV55Normalize(p.nombre);
+            const section = stockV55Normalize(p.seccion);
+            const id = stockV55Normalize(p.id_item).replace(/\s/g,'');
+            return {p, index, name, section, id, all:name+' '+section+' '+id, words:name.split(' ').filter(Boolean)};
         });
-        autocompleteList.innerHTML = html;
+    }
+    function stockV55Rank(entry, query) {
+        const q = stockV55Normalize(query);
+        if (!q) return -1;
+        const compact=q.replace(/\s/g,'');
+        if (entry.id && compact===entry.id) return 10000;
+        if (entry.name===q) return 9000;
+        if (entry.name.startsWith(q)) return 7500;
+        if (entry.id && entry.id.startsWith(compact)) return 7200;
+        if (entry.name.includes(q)) return 6500;
+        const tokens=q.split(' ').filter(Boolean);
+        const meaningful=tokens.filter(t=>!['de','del','la','el','los','las','con','para','por','y'].includes(t));
+        const needed=meaningful.length?meaningful:tokens;
+        if (!needed.every(t=>entry.all.includes(t))) return -1;
+        let score=2100;
+        for (const t of needed) {
+            if (entry.words.some(w=>w===t)) score+=430;
+            else if (entry.words.some(w=>w.startsWith(t))) score+=280;
+            else if (entry.name.includes(t)) score+=130;
+            else if (entry.id.includes(t)) score+=100;
+            else score+=25;
+        }
+        if (entry.words.length && needed.length && entry.words[0].startsWith(needed[0])) score+=450;
+        if (entry.section===q) score+=100;
+        return score;
+    }
+    function mostrarSugerencias(query) {
+        const q=String(query||'').trim();
+        stockV55LastSearch=q;
+        const normalized=stockV55Normalize(q);
+        if (normalized.length<2 && !/^\d$/.test(normalized)) {
+            autocompleteList.classList.remove('active');
+            autocompleteList.innerHTML=''; sugerenciasActuales=[]; indiceHighlight=-1;
+            return;
+        }
+        if (!stockV55SearchIndex.length || stockV55SearchIndex.length!==catalogoProductos.length) stockV55BuildIndex();
+        const sorted=stockV55SearchIndex.map(e=>({p:e.p,score:stockV55Rank(e,q),index:e.index}))
+            .filter(e=>e.score>=0).sort((a,b)=>b.score-a.score || String(a.p.nombre||'').localeCompare(String(b.p.nombre||''),'es'));
+        sugerenciasActuales=sorted.slice(0,24).map(e=>e.p);
+        indiceHighlight=-1;
+        if (!sorted.length) {
+            autocompleteList.innerHTML='<div class="stock-v55-search-header">0 coincidencias</div><div class="autocomplete-sin-resultados">No se encontró en ITEMS. Prueba otras palabras del nombre o el código ITM.<br><small>Para registrar un artículo realmente nuevo, utiliza «CREAR NUEVO ITEM».</small></div>';
+            autocompleteList.classList.add('active');return;
+        }
+        const header=`<div class="stock-v55-search-header"><span><i class="fas fa-magnifying-glass"></i> ${sorted.length} coincidencia${sorted.length===1?'':'s'}</span><span>${sorted.length>24?'Mostrando las 24 mejores':'Selecciona el producto correcto'}</span></div>`;
+        const rows=sugerenciasActuales.map((p,i)=>{
+            const imgUrl=convertirDriveAImagen(p.imagen_editada||p.imagen_original||p.imagen||'');
+            const imgHtml=imgUrl?`<img src="${stockV55Escape(imgUrl)}" class="autocomplete-item-img" loading="lazy" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="autocomplete-item-img sin-foto" style="display:none">S/F</div>`:'<div class="autocomplete-item-img sin-foto">S/F</div>';
+            const code=String(p.id_item||'').trim();
+            return `<div class="autocomplete-item" data-index="${i}" role="option" aria-selected="false">${imgHtml}<div class="autocomplete-item-info"><div class="autocomplete-item-nombre">${stockV55Escape(p.nombre)}</div><div class="stock-v55-meta"><span>${stockV55Escape(p.seccion||'Sin sección')}</span>${code?`<span class="stock-v55-code">${stockV55Escape(code)}</span>`:''}</div></div><i class="fas fa-chevron-right stock-v55-chevron" aria-hidden="true"></i></div>`;
+        }).join('');
+        autocompleteList.innerHTML=header+rows;
         autocompleteList.classList.add('active');
-        indiceHighlight = -1;
-        autocompleteList.querySelectorAll('.autocomplete-item').forEach(el => {
-            el.addEventListener('click', function() {
-                seleccionarSugerencia(parseInt(this.getAttribute('data-index')));
-            });
-            el.addEventListener('mouseenter', function() {
-                autocompleteList.querySelectorAll('.autocomplete-item').forEach(e => e.classList.remove('highlighted'));
-                this.classList.add('highlighted');
-                indiceHighlight = parseInt(this.getAttribute('data-index'));
+        autocompleteList.querySelectorAll('.autocomplete-item').forEach(el=>{
+            el.addEventListener('click',()=>seleccionarSugerencia(Number(el.dataset.index)));
+            el.addEventListener('mouseenter',()=>{
+                autocompleteList.querySelectorAll('.autocomplete-item').forEach(x=>{x.classList.remove('highlighted');x.setAttribute('aria-selected','false');});
+                el.classList.add('highlighted');el.setAttribute('aria-selected','true');indiceHighlight=Number(el.dataset.index);
             });
         });
     }
@@ -2118,7 +2176,8 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     nombreInput.addEventListener('input', function() {
         const actual=normalizarItemClave(this.value);
         if(!itemSeleccionadoMaestro || normalizarItemClave(itemSeleccionadoMaestro.nombre)!==actual){ itemSeleccionadoMaestro=null; document.getElementById('id_item').value=''; }
-        mostrarSugerencias(this.value.trim());
+        clearTimeout(stockV55SearchTimer);
+        stockV55SearchTimer=setTimeout(()=>mostrarSugerencias(this.value.trim()),75);
     });
     nombreInput.addEventListener('focus', function() { if (this.value.trim().length >= 2) mostrarSugerencias(this.value.trim()); });
     nombreInput.addEventListener('keydown', function(e) {
@@ -2138,7 +2197,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             items.forEach((el, i) => el.classList.toggle('highlighted', i === indiceHighlight));
             items[indiceHighlight].scrollIntoView({ block: 'nearest' });
         } else if (e.key === 'Enter') {
-            if (indiceHighlight >= 0) { e.preventDefault(); seleccionarSugerencia(indiceHighlight); }
+            e.preventDefault(); seleccionarSugerencia(indiceHighlight >= 0 ? indiceHighlight : 0);
         } else if (e.key === 'Escape') { autocompleteList.classList.remove('active'); }
     });
     document.addEventListener('click', function(e) {
