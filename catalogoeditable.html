@@ -1,4 +1,4 @@
-<!-- Todoenuno Store · catalogoeditable.v28.ids-sincronizacion-suave.html -->
+<!-- Todoenuno Store · catalogoeditable.v29.diseno-igual-al-publico-v68.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-title" content="Catálogo Editable">
     <meta name="theme-color" content="#131921">
 
-    <title>Todoenuno Store | Catálogo Editable · v28</title>
+    <title>Todoenuno Store | Catálogo Editable · v29</title>
     <meta name="description" content="Catálogo mayorista con envíos a toda Bolivia. Accesorios, decants, maquillaje y más al mejor precio. Hacé tu pedido por WhatsApp.">
 
     <!-- Open Graph (WhatsApp, Facebook, Instagram) -->
@@ -2129,6 +2129,320 @@ input,textarea,select{font-size:16px;}
 #resultsList .category-horizontal-track>.teus-search-related-heading{grid-column:1/-1;width:100%;}
 @media(max-width:700px){#resultsList .teus-search-related-title{font-size:18px}}
 </style>
+
+<style id="teus-v29-publico-visual-unificado">
+
+/* V57: tarjetas de sugerencias tan completas como las del catálogo principal. */
+#teusRecommendationsResultsV50.teus-recommendations-v50{margin-top:14px;padding-top:20px;margin-bottom:26px;}
+.teus-recommendations-v50 .teus-rec-track{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;}
+.teus-recommendations-v50 .teus-rec-card{gap:6px;padding:12px;min-width:0;}
+.teus-recommendations-v50 .teus-rec-photo{height:190px;}
+.teus-recommendations-v50 .teus-rec-name{font-size:15px;font-weight:600;color:#007185;line-height:1.3;min-height:0;}
+.teus-recommendations-v50 .teus-rec-category{font-size:11px;color:#65727c;min-height:0;line-height:1.3;}
+.teus-recommendations-v50 .teus-rec-before{font-size:12px;color:#777;text-decoration:line-through;margin-top:2px;}
+.teus-recommendations-v50 .teus-rec-now{font-size:22px;line-height:1.18;font-weight:800;color:#b12704;overflow-wrap:anywhere;}
+.teus-recommendations-v50 .teus-rec-saving{display:inline-block;align-self:flex-start;background:#f59e0b;color:#fff;font-weight:700;font-size:11px;padding:4px 9px;border-radius:20px;margin:4px 0;}
+.teus-recommendations-v50 .teus-rec-pack,.teus-recommendations-v50 .teus-rec-delivery{font-size:12px;color:#565959;line-height:1.4;}
+.teus-recommendations-v50 .teus-rec-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:9px;align-items:center;}
+.teus-recommendations-v50 .teus-rec-add,.teus-recommendations-v50 .teus-rec-details{font-size:12px;padding:9px 12px;flex:0 1 auto;min-height:36px;}
+/* Barra inferior un poco más abajo; espacio de scroll para no cubrir el último producto. */
+.browser-nav-bar,body.cart-open .browser-nav-bar,#cartSidebar.open ~ .browser-nav-bar{bottom:6px!important;}
+#results-view{padding-bottom:120px!important;}
+#fullCartView{padding-bottom:110px!important;}
+@media(max-width:1100px){.teus-recommendations-v50 .teus-rec-track{grid-template-columns:repeat(2,minmax(0,1fr));}.teus-recommendations-v50 .teus-rec-photo{height:180px;}}
+@media(max-width:600px){
+ .teus-recommendations-v50 .teus-rec-track{grid-template-columns:1fr;gap:12px;}
+ .teus-recommendations-v50 .teus-rec-card{padding:12px;}
+ .teus-recommendations-v50 .teus-rec-photo{height:210px;}
+ .teus-recommendations-v50 .teus-rec-name{font-size:15px;}
+ .teus-recommendations-v50 .teus-rec-now{font-size:22px;}
+ .browser-nav-bar,body.cart-open .browser-nav-bar,#cartSidebar.open ~ .browser-nav-bar{bottom:max(7px, env(safe-area-inset-bottom, 0px))!important;}
+}
+
+
+/* V58: Las fichas de categoría y búsqueda mantienen las MISMAS dimensiones
+   y presentación premium que «También podría gustarte». La portada no cambia. */
+#results-view .category-horizontal-track,
+#resultsList .teus-search-grid-v58,
+#results-view .teus-recommendations-v50 .teus-rec-track {
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:14px!important;
+  align-items:stretch!important;
+  width:100%!important;
+}
+#results-view .category-horizontal-track>.category-product-card,
+#resultsList .teus-search-grid-v58>.product-row,
+#results-view .teus-recommendations-v50 .teus-rec-card {
+  min-width:0!important;max-width:100%!important;width:100%!important;
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+  gap:6px!important;padding:12px!important;margin:0!important;
+  border:1px solid #e3e6eb!important;border-radius:11px!important;
+  background:#fff!important;box-shadow:none!important;
+  align-items:stretch!important;
+}
+#results-view .category-horizontal-track>.category-product-card>.category-product-image,
+#resultsList .teus-search-grid-v58>.product-row>.image-col,
+#results-view .teus-recommendations-v50 .teus-rec-photo {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:100%!important;
+  height:190px!important;min-height:190px!important;
+  flex:0 0 auto!important;padding:6px!important;
+  border:0!important;border-radius:7px!important;
+  background:#f7f8fa!important;overflow:hidden!important;
+}
+#results-view .category-horizontal-track .category-product-image img,
+#resultsList .teus-search-grid-v58 .image-col img,
+#results-view .teus-recommendations-v50 .teus-rec-photo img {
+  width:100%!important;height:100%!important;max-width:100%!important;
+  max-height:100%!important;object-fit:contain!important;mix-blend-mode:normal!important;
+}
+#results-view .category-horizontal-track .category-product-body,
+#resultsList .teus-search-grid-v58 .info-col {
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  flex:1 1 auto!important;min-width:0!important;width:100%!important;
+}
+#results-view .category-horizontal-track .category-product-name,
+#resultsList .teus-search-grid-v58 .product-title,
+#results-view .teus-recommendations-v50 .teus-rec-name {
+  font:600 15px/1.32 Arial,sans-serif!important;color:#007185!important;
+  margin:2px 0 3px!important;min-height:0!important;
+  overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important;
+}
+#results-view .category-horizontal-track .category-price-before,
+#resultsList .teus-search-grid-v58 .price-container del,
+#results-view .teus-recommendations-v50 .teus-rec-before{
+  color:#777!important;font-size:12px!important;line-height:1.3!important;
+}
+#results-view .category-horizontal-track .category-price-now,
+#resultsList .teus-search-grid-v58 .price-now,
+#results-view .teus-recommendations-v50 .teus-rec-now {
+  font-size:22px!important;font-weight:800!important;line-height:1.18!important;
+  color:#b12704!important;margin:3px 0!important;overflow-wrap:anywhere!important;
+}
+#results-view .category-horizontal-track .category-save,
+#resultsList .teus-search-grid-v58 .savings-badge,
+#results-view .teus-recommendations-v50 .teus-rec-saving {
+  display:inline-block!important;align-self:flex-start!important;
+  background:#f59e0b!important;color:#fff!important;
+  font-size:11px!important;font-weight:700!important;line-height:1.35!important;
+  padding:5px 9px!important;margin:5px 0!important;border-radius:20px!important;
+  width:auto!important;max-width:100%!important;
+}
+#results-view .category-horizontal-track .category-pack,
+#results-view .category-horizontal-track .category-delivery,
+#resultsList .teus-search-grid-v58 .delivery-info,
+#results-view .teus-recommendations-v50 .teus-rec-pack,
+#results-view .teus-recommendations-v50 .teus-rec-delivery {
+  color:#565959!important;font-size:12px!important;line-height:1.4!important;
+  margin:5px 0 0!important;min-height:0!important;
+}
+#resultsList .teus-search-grid-v58 .delivery-info br{display:block;content:"";margin:5px 0;}
+#results-view .category-horizontal-track .category-inline-cart,
+#resultsList .teus-search-grid-v58 .teus-mobile-cart-direct,
+#results-view .teus-recommendations-v50 .teus-rec-actions {
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:7px!important;margin-top:auto!important;padding-top:9px!important;
+}
+#results-view .category-horizontal-track .category-add,
+#results-view .category-horizontal-track .category-desc,
+#resultsList .teus-search-grid-v58 .category-add,
+#resultsList .teus-search-grid-v58 .category-desc,
+#results-view .teus-recommendations-v50 .teus-rec-add,
+#results-view .teus-recommendations-v50 .teus-rec-details {
+  width:auto!important;min-width:0!important;min-height:36px!important;
+  padding:9px 12px!important;font-size:12px!important;
+  line-height:1.25!important;white-space:normal!important;
+  flex:0 1 auto!important;border-radius:22px!important;
+}
+#resultsList .teus-search-grid-v58>.teus-search-related-heading {
+  grid-column:1/-1!important;margin:12px 0 0!important;
+  padding:20px 0 10px!important;
+}
+#results-view .category-horizontal-wrap {margin-top:16px!important;}
+#results-view .category-horizontal-track {padding:4px 0 20px!important;}
+@media(max-width:1100px){
+  #results-view .category-horizontal-track,
+  #resultsList .teus-search-grid-v58,
+  #results-view .teus-recommendations-v50 .teus-rec-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  #results-view .category-horizontal-track>.category-product-card>.category-product-image,
+  #resultsList .teus-search-grid-v58>.product-row>.image-col,
+  #results-view .teus-recommendations-v50 .teus-rec-photo{height:180px!important;min-height:180px!important;}
+}
+@media(max-width:600px){
+  #results-view .category-horizontal-track,
+  #resultsList .teus-search-grid-v58,
+  #results-view .teus-recommendations-v50 .teus-rec-track{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;}
+  #results-view .category-horizontal-track>.category-product-card,
+  #resultsList .teus-search-grid-v58>.product-row,
+  #results-view .teus-recommendations-v50 .teus-rec-card {
+    width:100%!important;min-width:0!important;display:flex!important;
+    flex-direction:column!important;align-items:stretch!important;padding:12px!important;
+  }
+  #results-view .category-horizontal-track>.category-product-card>.category-product-image,
+  #resultsList .teus-search-grid-v58>.product-row>.image-col,
+  #results-view .teus-recommendations-v50 .teus-rec-photo{
+    width:100%!important;flex:0 0 auto!important;height:210px!important;min-height:210px!important;
+  }
+}
+
+
+/* V59 · En móvil vuelve la vista legible horizontal: imagen izquierda, datos derecha.
+   Escritorio mantiene las cuatro tarjetas uniformes de V58. */
+@media (max-width:767px) {
+  #results-view .category-horizontal-track,
+  #resultsList .teus-search-grid-v58,
+  #results-view .teus-recommendations-v50 .teus-rec-track {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;width:100%!important;max-width:100%!important;
+  }
+  #results-view .category-horizontal-track>.category-product-card,
+  #resultsList .teus-search-grid-v58>.product-row,
+  #results-view .teus-recommendations-v50 .teus-rec-card {
+    display:flex!important;flex-direction:row!important;align-items:flex-start!important;
+    gap:10px!important;padding:9px!important;margin:0!important;width:100%!important;
+    min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+    border:1px solid #e3e6eb!important;border-radius:10px!important;
+  }
+  #results-view .category-horizontal-track>.category-product-card>.category-product-image,
+  #resultsList .teus-search-grid-v58>.product-row>.image-col {
+    flex:0 0 112px!important;width:112px!important;max-width:112px!important;
+    height:145px!important;min-height:145px!important;align-self:flex-start!important;
+    padding:5px!important;margin:0!important;
+    background:#f7f8fa!important;
+  }
+  #results-view .category-horizontal-track>.category-product-card>.category-product-image img,
+  #resultsList .teus-search-grid-v58>.product-row>.image-col img {
+    object-fit:contain!important;width:100%!important;height:100%!important;
+    max-height:100%!important;max-width:100%!important;
+  }
+  #results-view .category-horizontal-track .category-product-body,
+  #resultsList .teus-search-grid-v58 .info-col {
+    flex:1 1 auto!important;min-width:0!important;width:auto!important;
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    gap:2px!important;
+  }
+  #results-view .category-horizontal-track .category-product-name,
+  #resultsList .teus-search-grid-v58 .product-title,
+  #results-view .teus-recommendations-v50 .teus-rec-name {
+    font-size:13px!important;line-height:1.27!important;margin:0 0 3px!important;
+    overflow-wrap:anywhere!important;word-break:normal!important;
+  }
+  #results-view .category-horizontal-track .category-price-now,
+  #resultsList .teus-search-grid-v58 .price-now,
+  #results-view .teus-recommendations-v50 .teus-rec-now {
+    font-size:18px!important;line-height:1.15!important;margin:2px 0!important;
+  }
+  #results-view .category-horizontal-track .category-price-before,
+  #resultsList .teus-search-grid-v58 .price-container del,
+  #results-view .teus-recommendations-v50 .teus-rec-before {
+    font-size:11px!important;
+  }
+  #resultsList .teus-search-grid-v58 .price-container {margin:2px 0!important;}
+  #results-view .category-horizontal-track .category-save,
+  #resultsList .teus-search-grid-v58 .savings-badge,
+  #results-view .teus-recommendations-v50 .teus-rec-saving {
+    font-size:10px!important;margin:3px 0!important;padding:3px 7px!important;
+  }
+  #results-view .category-horizontal-track .category-pack,
+  #results-view .category-horizontal-track .category-delivery,
+  #resultsList .teus-search-grid-v58 .delivery-info,
+  #results-view .teus-recommendations-v50 .teus-rec-pack,
+  #results-view .teus-recommendations-v50 .teus-rec-delivery {
+    font-size:11px!important;line-height:1.35!important;margin:2px 0!important;
+  }
+  #results-view .category-horizontal-track .category-inline-cart,
+  #resultsList .teus-search-grid-v58 .teus-mobile-cart-direct,
+  #results-view .teus-recommendations-v50 .teus-rec-actions {
+    display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+    gap:5px!important;margin-top:6px!important;padding-top:2px!important;
+    justify-content:flex-start!important;align-items:center!important;
+  }
+  #results-view .category-horizontal-track .category-add,
+  #results-view .category-horizontal-track .category-desc,
+  #resultsList .teus-search-grid-v58 .category-add,
+  #resultsList .teus-search-grid-v58 .category-desc,
+  #results-view .teus-recommendations-v50 .teus-rec-add,
+  #results-view .teus-recommendations-v50 .teus-rec-details {
+    flex:0 1 auto!important;min-height:29px!important;font-size:10px!important;
+    padding:6px 9px!important;line-height:1.2!important;
+  }
+  /* Recomendaciones: mismas dimensiones compactas; la foto ocupa la columna izquierda. */
+  #results-view .teus-recommendations-v50 .teus-rec-card {
+    display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;
+    grid-auto-rows:min-content!important;column-gap:10px!important;row-gap:3px!important;
+  }
+  #results-view .teus-recommendations-v50 .teus-rec-photo {
+    grid-column:1!important;grid-row:1 / span 9!important;
+    align-self:start!important;flex:none!important;width:112px!important;max-width:112px!important;
+    height:145px!important;min-height:145px!important;padding:5px!important;margin:0!important;
+  }
+  #results-view .teus-recommendations-v50 .teus-rec-name,
+  #results-view .teus-recommendations-v50 .teus-rec-category,
+  #results-view .teus-recommendations-v50 .teus-rec-before,
+  #results-view .teus-recommendations-v50 .teus-rec-now,
+  #results-view .teus-recommendations-v50 .teus-rec-saving,
+  #results-view .teus-recommendations-v50 .teus-rec-pack,
+  #results-view .teus-recommendations-v50 .teus-rec-delivery,
+  #results-view .teus-recommendations-v50 .teus-rec-actions {
+    grid-column:2!important;min-width:0!important;max-width:100%!important;
+  }
+  #results-view .teus-recommendations-v50 .teus-rec-category{font-size:10px!important;}
+  #results-view .teus-recommendations-v50 .teus-rec-saving{
+    justify-self:start!important;width:max-content!important;max-width:100%!important;
+  }
+  #results-view .teus-recommendations-v50 .teus-rec-actions{margin-top:4px!important;padding-top:2px!important;}
+  #results-view .teus-recommendations-v50 .teus-rec-add,
+  #results-view .teus-recommendations-v50 .teus-rec-details{flex:0 1 auto!important;}
+  /* Recomendaciones del modal mantienen su layout original. */
+  #results-view{padding-bottom:110px!important;}
+}
+@media (max-width:359px) {
+  #results-view .category-horizontal-track>.category-product-card>.category-product-image,
+  #resultsList .teus-search-grid-v58>.product-row>.image-col,
+  #results-view .teus-recommendations-v50 .teus-rec-photo{
+    width:96px!important;max-width:96px!important;flex-basis:96px!important;
+    height:128px!important;min-height:128px!important;
+  }
+  #results-view .teus-recommendations-v50 .teus-rec-card{grid-template-columns:96px minmax(0,1fr)!important;}
+  #results-view .teus-recommendations-v50 .teus-rec-category{display:none!important;}
+  #results-view .category-horizontal-track .category-inline-cart button,
+  #resultsList .teus-search-grid-v58 .teus-mobile-cart-direct button,
+  #results-view .teus-recommendations-v50 .teus-rec-actions button {
+    font-size:9px!important;min-height:28px!important;padding:5px 6px!important;
+  }
+  #results-view .category-horizontal-track>.category-product-card,
+  #resultsList .teus-search-grid-v58>.product-row,
+  #results-view .teus-recommendations-v50 .teus-rec-card {gap:8px!important;padding:7px!important;}
+}
+
+
+/* V29 · Unificación VISUAL con catálogo público V68. No modifica lógica ni permisos. */
+/* Modo edición: preserva legibilidad y altura propia de cada formulario de administración. */
+#results-view .category-product-card .admin-editor,
+#resultsList .product-row .admin-editor {width:100%!important;max-width:100%!important;min-width:0!important;margin:12px 0 0!important;flex:0 0 auto!important;}
+#results-view .category-product-card .admin-editor *,
+#resultsList .product-row .admin-editor * {box-sizing:border-box;}
+#resultsList .teus-search-grid-v58 .product-row .info-col .teus-local-commerce {display:flex;flex-direction:column;flex:1 1 auto;min-width:0;}
+#resultsList .teus-search-grid-v58 .product-row .teus-mobile-cart-direct {display:flex!important;gap:7px!important;align-items:center!important;flex-wrap:wrap!important;margin-top:auto!important;padding-top:9px!important;}
+#resultsList .teus-search-grid-v58 .product-row .add-btn,
+#resultsList .teus-search-grid-v58 .product-row .desc-btn {width:auto!important;max-width:100%!important;min-height:36px!important;border-radius:22px!important;padding:9px 12px!important;margin:0!important;line-height:1.25!important;font-size:12px!important;white-space:normal!important;flex:0 1 auto!important;}
+#resultsList .teus-search-grid-v58 .product-row .add-btn {background:#ffd814!important;border:1px solid #fcd200!important;color:#111!important;}
+#resultsList .teus-search-grid-v58 .product-row .desc-btn {background:#f0f0f0!important;border:1px solid #ccc!important;color:#333!important;}
+#resultsList .teus-search-grid-v58 .product-row .teus-local-commerce .price-container {margin:7px 0!important;}
+#resultsList .teus-search-grid-v58 .product-row .teus-local-commerce .delivery-info {margin:5px 0!important;}
+/* En el modo editable se conservan los estados de producto y el resaltado de fotografía pendiente. */
+body.admin-mode #results-view .category-product-card.admin-foto-original,
+body.admin-mode #resultsList .product-row.admin-foto-original-row {border-color:#cbd5e1!important;}
+@media(max-width:767px){
+  #resultsList .teus-search-grid-v58 .product-row .teus-mobile-cart-direct{gap:5px!important;padding-top:4px!important;}
+  #resultsList .teus-search-grid-v58 .product-row .add-btn,
+  #resultsList .teus-search-grid-v58 .product-row .desc-btn{font-size:10px!important;min-height:29px!important;padding:6px 8px!important;}
+  #resultsList .teus-search-grid-v58 .product-row .admin-editor,
+  #results-view .category-product-card .admin-editor {flex-basis:100%!important;max-width:100%!important;}
+}
+
+</style>
 </head>
 <body>
 
@@ -3636,7 +3950,7 @@ function renderResultsList(products, options = {}) {
                        ? publicOfferPriceHtml(prod)
                        : `<div class="price-now">Ahora: Bs ${visual.now.toFixed(2)}</div><div class="savings-badge">💰 Ahorras Bs ${visual.save.toFixed(2)}</div>`}</div>
                      <div class="delivery-info">📦 Cantidad: ${escapeHtml(prod.unidadesTexto)} por paquete<br>🚚 Entrega rápida a toda Bolivia</div>
-                     <div>
+                     <div class="teus-mobile-cart-direct">
                          <button class="add-btn" data-idx="${i}">Agregar al carrito</button>
                          <button class="desc-btn" data-idx="${i}">Ver descripción</button>
                      </div>`;
@@ -3647,7 +3961,7 @@ function renderResultsList(products, options = {}) {
         if(adminActual) html += adminEditorHtml(prod,i);
         html += `</div></div>`;
     });
-    container.innerHTML = html;
+    container.innerHTML = '<div class="teus-search-grid-v58">' + html + '</div>';
 
     container.querySelectorAll('.image-col[data-img]').forEach(el => {
         el.addEventListener('click', () => openImageModal(el.dataset.img));
