@@ -1259,7 +1259,7 @@ body.mayor-solo-alistar #loginMayorOverlay{display:none!important}
 @media(max-width:620px){#mayorPickerList{grid-template-columns:1fr;padding:8px;gap:7px;}.mayor-picker-product{min-height:82px;}.mayor-picker-photo,.mayor-picker-ph{width:68px;height:68px;flex-basis:68px;}.mayor-picker-top{padding:9px 10px;}.mayor-picker-label{font-size:13px;}.mayor-picker-viewtools>span{display:none;}.mayor-picker-footer button{flex:1!important;}.mayor-picker-summary{padding:10px;}.mayor-picker-summary-item{grid-template-columns:1fr;gap:4px;}.mayor-picker-summary-price{justify-self:start;}}
 </style>
 <style id="teus-v432-pedido-rapido">
-/* V4.32 — Pedido rápido: solo rellena datos; no modifica la lista de productos. */
+/* V4.40 — Pedido rápido prepara siempre una lista nueva, sin productos anteriores. */
 .mayor-quick-action-row{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;margin-bottom:25px}
 .mayor-quick-action-row #agregarProductoBtn{margin-bottom:0!important;max-width:none!important;width:auto!important;min-width:220px}
 .mayor-pedido-rapido-btn{background:linear-gradient(135deg,#7c3aed,#4f46e5)!important;color:white!important;
@@ -4642,32 +4642,36 @@ document.addEventListener('DOMContentLoaded', function() {
         zonaCiudadSelect.addEventListener('change', function() { actualizarGpsCiudad(); calcularCostoEnvio(); actualizarListaItems(); });
         gpsCiudadLink.addEventListener('input', function() { actualizarListaItems(); });
 
-        // V4.32: acceso rápido, sin eliminar los ítems ni cambiar sus importes.
+        // V4.40: Pedido rápido siempre inicia un pedido nuevo, sin arrastrar
+        // artículos, productos en edición ni la vista del segundo monitor.
         document.getElementById('pedidoRapidoBtn').addEventListener('click', function() {
+            // El usuario elige expresamente iniciar un pedido rápido: limpiar
+            // únicamente el pedido EN CURSO, nunca pedidos ya guardados.
+            const cantidadAnterior = items.length;
+            items.length = 0;
+            cancelarEdicion();
+            try { window.__teusLimpiarMonitores?.(); } catch (e) {}
+
             const nombre = document.getElementById('fullName');
             const telefono = document.getElementById('phone');
             const direccion = document.getElementById('address');
-            const yaIngresados = [nombre.value.trim(),telefono.value.trim(),direccion.value.trim()];
-            const distintos = (yaIngresados[0] && yaIngresados[0].toLowerCase() !== 'cliente general') ||
-                (yaIngresados[1] && yaIngresados[1] !== '0') ||
-                (yaIngresados[2] && yaIngresados[2].toLowerCase() !== 'recoge en tienda') ||
-                (departmentSelect.value && departmentSelect.value !== 'Santa Cruz') ||
-                provinciaRadio.checked || ciudadRadio.checked;
-            if (distintos && !window.confirm('¿Aplicar Pedido rápido? Se reemplazarán los datos del cliente y la modalidad de entrega. Los productos y sus cantidades se conservarán.')) return;
             nombre.value = 'Cliente general';
             telefono.value = '0';
             direccion.value = 'Recoge en tienda';
             departmentSelect.value = 'Santa Cruz';
-            // Ejecutar los handlers existentes para mostrar las secciones correctas.
-            departmentSelect.dispatchEvent(new Event('change',{bubbles:true}));
+            // Utilizar los eventos existentes para mantener la lógica de entrega.
+            departmentSelect.dispatchEvent(new Event('change', {bubbles:true}));
             recogerRadio.checked = true;
-            recogerRadio.dispatchEvent(new Event('change',{bubbles:true}));
+            recogerRadio.dispatchEvent(new Event('change', {bubbles:true}));
             diaRecogida.value = '';
             calcularCostoEnvio();
             actualizarListaItems();
+            // Sobrescribir el borrador para que una recarga no restaure el pedido anterior.
             guardarPedidoMayorEnCurso();
             descripcionProducto.focus();
-            Notificaciones.mostrar('Pedido rápido listo. Agrega los productos y previsualiza la nota.', 'success');
+            Notificaciones.mostrar(cantidadAnterior
+                ? `Pedido rápido listo: ${cantidadAnterior} producto(s) anterior(es) retirado(s). Agrega la nueva lista.`
+                : 'Pedido rápido listo. Agrega los productos de la nueva lista.', 'success');
         });
 
         agregarProductoBtn.addEventListener('click', function() {
