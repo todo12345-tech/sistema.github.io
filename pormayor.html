@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Pedidos por Mayor V4.36: stock compacto por ubicación en buscador y modal, sin mezclar presentaciones -->
+<!-- Pedidos por Mayor V4.39: stock compacto por ubicación en buscador y modal, sin mezclar presentaciones -->
 <link rel="icon" type="image/png" href="./teus-pedidos-mayor-icono2.png?v=428">
 <link rel="shortcut icon" type="image/png" href="./teus-pedidos-mayor-icono2.png?v=428">
 <link rel="apple-touch-icon" href="./teus-pedidos-mayor-icono2.png?v=428">
@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Todoenuno_store - Pedidos por Mayor V4.32 · Stock por ubicación y ITEM maestro</title>
+<title>Todoenuno_store - Pedidos por Mayor V4.39 · IDs junto a cada producto</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 * {
@@ -3965,6 +3965,41 @@ document.addEventListener('DOMContentLoaded', function() {
     function desmarcarTodos() { items.forEach(item => item.alistado = false); actualizarAlistamiento(); Notificaciones.mostrar('Todos los productos desmarcados', 'info'); }
 
 
+    // V4.39: los IDs se muestran junto al producto; no forman parte del nombre comercial.
+    function idItemExactoMayorV439(item) {
+        const raw=String(item && (item.id_item || (item.productoRef && item.productoRef.id_item)) || '').trim().toUpperCase();
+        if (/^ITM-\d{6}$/.test(raw)) return raw;
+        // Para pedidos antiguos sin referencia, únicamente se recupera un ITEM
+        // si su nombre coincide de forma inequívoca. No inventar identificadores.
+        const desc=String(item && item.descripcion || '');
+        const candidatos=productosData.filter(function(p){
+            return p.id_item && desc.toLowerCase().indexOf(String(p.nombre||'').toLowerCase())>=0;
+        });
+        candidatos.sort(function(a,b){return String(b.nombre||'').length-String(a.nombre||'').length;});
+        if(candidatos.length && (candidatos.length===1 || String(candidatos[0].nombre).length>String(candidatos[1].nombre).length))
+            return String(candidatos[0].id_item).trim().toUpperCase();
+        return '';
+    }
+    function descripcionConIdMayorV439(item) {
+        const original=String(item && item.descripcion || '').trim();
+        const id=idItemExactoMayorV439(item);
+        if(!id)return original;
+        // Se respeta exactamente la presentación y el nombre de la venta.
+        // Si tiene "cantidad - nombre", insertar el ID entre ambos.
+        const p=item.productoRef;
+        const nom=p && p.nombre ? String(p.nombre) : '';
+        const indice=nom ? original.toLowerCase().lastIndexOf(' - '+nom.toLowerCase()) : -1;
+        if(indice>=0)return original.slice(0,indice)+' - '+id+' -'+original.slice(indice+2);
+        const corte=original.lastIndexOf(' - ');
+        if(corte>0 && /(?:paquete|caja|unidad|docena|millar)/i.test(original.slice(0,corte)))
+            return original.slice(0,corte)+' - '+id+' - '+original.slice(corte+3);
+        return id+' - '+original;
+    }
+    function productoPorIdMayorV439(id) {
+        const key=String(id||'').trim().toUpperCase();
+        return productosData.find(function(p){return String(p.id_item||'').trim().toUpperCase()===key;})||null;
+    }
+
     function interpretarLineaProductoPedido(linea) {
         let s = String(linea || '').replace(/\*/g, '').trim();
         if (!s.includes('➡️')) return null;
@@ -3978,6 +4013,10 @@ document.addEventListener('DOMContentLoaded', function() {
             s = s.slice(0, pm.index).trim();
         }
 
+        // Extraer el ID exacto embebido entre guiones, sin tratarlo como nombre.
+        const codigoEnLinea=s.match(/(?:^|\s-\s)(ITM-\d{6})(?=\s-\s|$)/i);
+        const idItem=codigoEnLinea ? codigoEnLinea[1].toUpperCase() : '';
+        if(idItem)s=s.replace(/\s-\sITM-\d{6}(?=\s-\s|$)/i,'');
         const limpio = s.replace(/\s+/g, ' ').trim();
         let cajas = 0, paquetes = 0, unidades = 0;
 
@@ -4001,6 +4040,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return {
             descripcion: limpio,
             nombreProducto: nombre,
+            id_item: idItem,
             monto,
             detalleFisico: { cajas, paquetes, unidades }
         };
@@ -4013,6 +4053,15 @@ document.addEventListener('DOMContentLoaded', function() {
             resetFormularioCompleto();
             const lineas = texto.split('\n');
             let datos = { nombre: '', telefono: '', direccion: '', departamento: '', provincia: null, transportadora: null, zona: null, recoger: false, diaRecogida: '', productos: [], estadoPago: 'Pendiente', envioSinCosto: false };
+            const legacyIds={};
+            lineas.forEach(function(l){
+                const m=String(l).match(/ITEMS INTERNOS:\s*(.+)$/i);
+                if(m)String(m[1]).split(';').forEach(function(par){
+                    const im=par.trim().match(/^(\d+)\s*=\s*(ITM-\d{6})$/i);
+                    if(im)legacyIds[Number(im[1])]=im[2].toUpperCase();
+                });
+            });
+            let numeroLineaProducto=0;
             lineas.forEach(linea => {
                 linea = linea.trim();
                 linea = linea.replace(/\*/g, '');
@@ -4036,8 +4085,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 else if (linea.includes('➡️')) {
                     const prod = interpretarLineaProductoPedido(linea);
                     if (prod && prod.descripcion && prod.monto > 0) {
-                        const encontrado = encontrarProductoEnDescripcion(prod.nombreProducto || prod.descripcion);
+                        numeroLineaProducto++;
+                        const idPedido=prod.id_item || legacyIds[numeroLineaProducto] || '';
+                        const encontrado=idPedido ? productoPorIdMayorV439(idPedido) : encontrarProductoEnDescripcion(prod.nombreProducto || prod.descripcion);
                         const nuevo = { descripcion: prod.descripcion, monto: prod.monto };
+                        if(idPedido)nuevo.id_item=idPedido;
+                        if(idPedido && !encontrado) console.warn('ITEM no encontrado en catálogo para pedido importado:',idPedido);
                         if (encontrado) {
                             nuevo.productoRef = encontrado;
                             const e = obtenerEmpaqueProducto(encontrado);
@@ -4102,7 +4155,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (datos.envioSinCosto) { envioSinCostoCheck.checked = true; envioSinCostoCheck.dispatchEvent(new Event('change')); }
             }
             if (datos.productos.length > 0) {
-                items = datos.productos.map(p => ({ descripcion: p.descripcion, monto: p.monto, alistado: false, productoRef: p.productoRef || null, salidaPedido: p.salidaPedido || null }));
+                items = datos.productos.map(p => ({ descripcion: p.descripcion, monto: p.monto, alistado: false, id_item:p.id_item||'', productoRef: p.productoRef || null, salidaPedido: p.salidaPedido || null }));
                 actualizarListaItems();
             }
             registrarAjustePedido('PEDIDO CARGADO', `Pedido cargado desde texto · ${items.length} item(s)`); actualizarAjusteInteligente();
@@ -4213,8 +4266,9 @@ document.addEventListener('DOMContentLoaded', function() {
         if (nota) textContent += `📝 *Nota:* ${nota}${saltoLinea}`;
         textContent += `${saltoLinea}📋 *DETALLE DEL PEDIDO:*${saltoLinea}`;
         items.forEach((item, idx) => {
-            if (incluirNumeros) textContent += `➡️ (${idx+1}) ${item.descripcion} - ${formatearPrecio(item.monto)} Bs${saltoLinea}`;
-            else textContent += `➡️ ${item.descripcion} - ${formatearPrecio(item.monto)} Bs${saltoLinea}`;
+            const descripcionConCodigo=descripcionConIdMayorV439(item);
+            if (incluirNumeros) textContent += `➡️ (${idx+1}) ${descripcionConCodigo} - ${formatearPrecio(item.monto)} Bs${saltoLinea}`;
+            else textContent += `➡️ ${descripcionConCodigo} - ${formatearPrecio(item.monto)} Bs${saltoLinea}`;
         });
         textContent += `${saltoLinea}💰 *Subtotal:* ${formatearPrecio(subtotal)} Bs${saltoLinea}`;
         if (costoEnvio > 0 && !(department === 'Santa Cruz' && (ciudadRadio.checked || recogerRadio.checked))) textContent += `🚚 *Costo de envío (hasta terminal):* ${formatearPrecio(costoEnvio)} Bs${saltoLinea}`;
@@ -4330,7 +4384,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <thead><tr><th style="width:15%;">N°</th><th style="width:50%;">DESCRIPCIÓN</th><th style="width:15%;">CANT.</th><th style="width:20%;">PRECIO</th></tr></thead>
                     <tbody>`;
         items.forEach((item, idx) => {
-            html += `<tr><td>${idx+1}</td><td>${item.descripcion}</td><td>1</td><td>${formatearPrecio(item.monto)} Bs</td></tr>`;
+            html += `<tr><td>${idx+1}</td><td>${descripcionConIdMayorV439(item)}</td><td>1</td><td>${formatearPrecio(item.monto)} Bs</td></tr>`;
         });
         html += `</tbody></table></div>
             <div class="nota-total">
@@ -4651,25 +4705,9 @@ document.addEventListener('DOMContentLoaded', function() {
             imprimirFormatoDatos();
         });
 
-        // V4.36: botón de copia para Sistema de Ventas, separado de WhatsApp.
-        // La nota al cliente continúa sin IDs visibles.
-        if(copyBtn && !document.getElementById('mayorCopiarVentasV436')){
-          const b=document.createElement('button');b.type='button';b.id='mayorCopiarVentasV436';
-          b.style.cssText='width:auto;background:#2366a8;padding:10px 14px;font-size:13px;margin:8px 0;border-radius:9px';
-          b.innerHTML='<i class="fas fa-link"></i> Copiar para Sistema de Ventas (con IDs)';
-          copyBtn.insertAdjacentElement('afterend',b);
-          b.addEventListener('click',function(){
-            const referencias=items.map(function(item,i){
-              const p=item.productoRef||encontrarProductoEnDescripcion(item.descripcion);
-              return p&&p.id_item?(i+1)+'='+String(p.id_item).toUpperCase():'';
-            }).filter(Boolean);
-            const contenido=generarMensaje(false,true)+(referencias.length?'\n🔖 ITEMS INTERNOS: '+referencias.join('; '):'');
-            copiarAlPortapapeles(contenido,'Pedido interno copiado con referencias de ITEMS.');
-          });
-        }
         copyBtn.addEventListener('click', function() {
-            const textoParaCopiar = generarMensaje(false, false);
-            copiarAlPortapapeles(textoParaCopiar, 'Texto copiado (sin números)');
+            const textoParaCopiar = generarMensaje(false, true);
+            copiarAlPortapapeles(textoParaCopiar, 'Pedido copiado con los IDs de cada producto.');
         });
 
         previewWhatsappBtn.addEventListener('click', enviarWhatsApp);
