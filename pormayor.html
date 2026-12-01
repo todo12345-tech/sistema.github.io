@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Todoenuno_store - Pedidos por Mayor V4.39 · IDs junto a cada producto</title>
+<title>Todoenuno_store - Pedidos por Mayor V4.41 · Tarjetas Ventas + saldo estimado</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 * {
@@ -1629,6 +1629,40 @@ input,select,textarea {min-width:0;max-width:100%;}
 }
 @media(max-width:370px){#mayorPrecioModal{width:85px!important;max-width:38%!important}}
 </style>
+
+<style id="mayor-v441-ventas-style">
+/* V4.41: estilo de buscador y tarjetas inspirado en Sistema de Ventas, sin alterar su lógica. */
+#autocompleteList.autocomplete-list{border:1px solid #bcd5f2!important;border-top:0!important;box-shadow:0 10px 24px rgba(35,64,96,.16)!important;border-radius:0 0 12px 12px!important;background:#fff!important}
+#autocompleteList .mayor-grupo-resultados{background:#f0f5fa!important;font-size:11px!important;letter-spacing:.01em!important;padding:7px 12px!important;color:#253f58!important}
+#autocompleteList .autocomplete-item{background:#fff!important;border-bottom:1px solid #edf1f5!important;padding:10px 12px!important;min-height:69px!important;gap:12px!important;align-items:center!important}
+#autocompleteList .autocomplete-item:hover,#autocompleteList .autocomplete-item.highlighted{background:#edf7ff!important}
+#autocompleteList .autocomplete-item-img{height:49px!important;width:49px!important;flex:0 0 49px!important;object-fit:cover!important;border:1px solid #e2e9f1;border-radius:7px!important;background:#edf1f4}
+#autocompleteList .autocomplete-item-nombre{font-size:13px!important;line-height:1.3!important;font-weight:750!important;color:#2e455b!important}
+#autocompleteList .autocomplete-item-seccion{color:#8693a0!important;font-size:11px!important;margin-top:3px!important}
+#autocompleteList .mayor-estado-disponibilidad{font-size:10px!important;color:#48687b!important}
+#autocompleteList .mayor-stock-por-ubicacion{color:#117249!important;font-size:11px!important;line-height:1.35!important;margin-top:4px!important}
+#autocompleteList .autocomplete-item-precio{font-size:14px!important;color:#f26b4d!important;font-weight:800!important}
+#autocompleteList .teus-precio-unidad{font-size:11px!important;color:#078051!important}
+#productosLista .producto-item{background:#fff!important;border:1px solid #e5eaf1;border-left:4px solid #4a90e2!important;box-shadow:0 2px 5px rgba(0,0,0,.08)!important;border-radius:10px!important;gap:10px!important;padding:12px!important;margin-bottom:10px!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+#productosLista .mayor-item-photo{height:72px!important;width:58px!important;flex:0 0 58px!important;object-fit:contain!important;background:white!important;border-radius:8px!important}
+#productosLista .producto-info{flex:1 1 260px!important;max-width:none!important;min-width:0!important;font-weight:400!important}
+#productosLista .producto-info strong{display:block;font-size:13px!important;color:#2c3e50!important;font-weight:650!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#productosLista .mayor-item-controls{margin-top:6px!important;gap:8px!important}
+#productosLista .mayor-qty-btn{width:30px!important;height:30px!important;padding:0!important;font-size:16px!important;border-radius:8px!important}
+#productosLista .mayor-item-sub{margin-top:4px!important}
+#productosLista .mayor-item-mov-note{font-size:10px;color:#8391a0;font-weight:500}
+#productosLista .mayor-v441-stock{font-size:11px;line-height:1.5;margin:5px 0 2px;color:#16704b;font-weight:650;overflow-wrap:anywhere}
+#productosLista .mayor-v441-stock-line{display:block}
+#productosLista .mayor-v441-stock.warn{color:#aa6910}
+#productosLista .mayor-v441-stock.error{color:#b91c1c}
+#productosLista .mayor-v441-stock small{font-size:10px;display:block;color:#788897;font-weight:500;line-height:1.4}
+#productosLista .producto-cantidad{display:flex!important;align-items:center!important;gap:5px!important;min-width:124px!important;color:#f26b4d!important;font-weight:800!important;font-size:13px!important;justify-content:flex-end!important}
+#productosLista .mayor-v441-price{border:1px solid #d7dee6!important;background:#fff!important;border-radius:7px!important;padding:8px!important;width:90px!important;height:38px!important;text-align:right!important;color:#f26b4d!important;font-size:14px!important;font-weight:800!important}
+#productosLista .producto-actions{display:flex!important;gap:6px!important;align-items:center!important;flex-wrap:nowrap!important}
+#productosLista .producto-actions button{height:36px!important;width:36px!important;border-radius:7px!important;padding:0!important;flex:0 0 36px!important}
+@media(max-width:700px){#autocompleteList .autocomplete-item{padding:9px 8px!important;gap:8px!important}#autocompleteList .autocomplete-item-img{height:44px!important;width:44px!important;flex-basis:44px!important}#autocompleteList .autocomplete-item-precio{font-size:12px!important}#productosLista .producto-item{padding:10px!important;align-items:flex-start!important}#productosLista .mayor-item-photo{height:62px!important;width:52px!important;flex-basis:52px!important}#productosLista .producto-info{flex:1 1 calc(100% - 70px)!important}#productosLista .producto-cantidad{margin-left:0!important;justify-content:flex-start!important}#productosLista .producto-actions{margin-left:auto!important}}
+@media(max-width:360px){#productosLista .producto-actions button{width:32px!important;flex-basis:32px!important}#productosLista .mayor-v441-price{width:80px!important}}
+</style>
 </head>
 <body>
 <div id="loginMayorOverlay">
@@ -2966,6 +3000,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         mayorUltimaConsultaStock = Date.now();
                         mayorStockError = '';
                         mayorRefrescarBuscadorStockV432();
+                        if(typeof mayorV441ActualizarSaldoVisual==='function')mayorV441ActualizarSaldoVisual();
                     }
                     return true;
                 } catch (e) {error=e;}
@@ -3731,6 +3766,68 @@ document.addEventListener('DOMContentLoaded', function() {
         actualizarListaItems();
         Notificaciones.mostrar('Pedido vaciado','info');
     });
+    // V4.41 · Saldo ilustrativo en el pedido: NO reserva ni descuenta inventario.
+    // Nunca asignamos una ubicacion sin que el operador haya indicado origen.
+    function mayorV441Producto(item){
+        if(item.productoRef && item.productoRef.nombre)return item.productoRef;
+        if(item.id_item){
+            const porId=productosData.find(p=>mayorIdNormalizado(p.id_item)===mayorIdNormalizado(item.id_item));
+            if(porId)return porId;
+        }
+        return encontrarProductoEnDescripcion(item.descripcion)||null;
+    }
+    function mayorV441UnidadesPedido(item,producto){
+        if(!producto)return null;
+        const d=item.salidaPedido;
+        if(d){
+            const up=nStock(d.unidades_por_paquete)||obtenerEmpaqueProducto(producto).unidadesPorPaquete;
+            const pc=nStock(d.paquetes_por_caja)||obtenerEmpaqueProducto(producto).paquetesPorCaja;
+            const c=nStock(d.cajas),p=nStock(d.paquetes),u=nStock(d.unidades);
+            if((p>0||c>0)&&!(up>0 && (!c||pc>0)))return null;
+            return u+p*up+c*pc*up;
+        }
+        const parsed=presentacionSimpleMayor(item.descripcion);
+        if(parsed && parsed.unidades>0)return parsed.cantidad*parsed.unidades;
+        return null;
+    }
+    function mayorV441ResumenSaldo(item){
+        const p=mayorV441Producto(item);
+        if(!p)return '<small>Sin ITEM identificado: stock por confirmar.</small>';
+        const familias=mayorMaestroProducto(p);
+        const related=items.filter(it=>{const other=mayorV441Producto(it);return other && mayorMaestroProducto(other)===familias;});
+        const demanda=related.map(it=>mayorV441UnidadesPedido(it,mayorV441Producto(it)));
+        const pedidoTotal=demanda.every(x=>x!==null)?demanda.reduce((a,b)=>a+b,0):null;
+        const lugares=mayorResumenUbicacionesV432(p);
+        const esc=mayorEscapar;
+        if(!mayorUltimaConsultaStock)return '<small>Consultando existencias físicas…</small>';
+        if(mayorStockError)return '<small>Stock sin conexión actual: verifica existencias antes de confirmar.</small>';
+        if(!lugares.length)return '<small>Sin existencias físicas registradas para este ITEM.</small>';
+        const lugaresTexto=lugares.map(l=>'<span class="mayor-v441-stock-line"><i class="fas fa-map-marker-alt"></i> '+esc(l.nombre)+': '+esc(l.partes.join(' + '))+(l.completo?' · '+mayorEnteroStock(l.total)+' u':' · equivalencias incompletas')+'</span>').join('');
+        if(pedidoTotal===null)return lugaresTexto+'<small>Saldo restante sin calcular: faltan equivalencias de la presentación solicitada.</small>';
+        if(lugares.some(l=>!l.completo))return lugaresTexto+'<small>Saldo restante sin calcular: hay equivalencias físicas incompletas.</small>';
+        const total=lugares.reduce((sum,l)=>sum+l.total,0),restante=total-pedidoTotal;
+        // La ubicacion es cierta solo cuando hay una unica ubicacion fisica.
+        const detalle=lugares.length===1?esc(lugares[0].nombre):'Todas las ubicaciones (origen por definir)';
+        let restanteTexto=mayorEnteroStock(Math.abs(restante))+' u';
+        // Mostrar paquetes físicos solamente si todas las filas de un único origen
+        // usan exactamente la misma presentación y no hay cajas ni unidades sueltas.
+        if(lugares.length===1 && restante>=0){
+            const filas=mayorStockFamilia(p),up=nStock(obtenerEmpaqueProducto(p).unidadesPorPaquete);
+            if(up>0 && filas.length && filas.every(x=>nStock(x.cajas)===0 && nStock(x.unidades)===0 && nStock(x.unidades_por_paquete)===up) && restante%up===0){
+                const paquetes=restante/up;
+                restanteTexto=mayorEnteroStock(paquetes)+' paquete'+(paquetes===1?'':'s')+' de '+mayorEnteroStock(up)+' ('+mayorEnteroStock(restante)+' u)';
+            }
+        }
+        const estado='<span class="mayor-v441-stock-line">'+(restante<0?'⚠️':'📦')+' '+detalle+' · En este pedido: '+mayorEnteroStock(pedidoTotal)+' u · <b>'+(restante<0?'Faltarían '+restanteTexto:'Quedarían '+restanteTexto)+'</b></span>';
+        // Mostrar las presentaciones originales para no llamar paquete a cajas/unidades.
+        return lugaresTexto+estado+'<small>Proyección únicamente: el pedido NO descuenta ni reserva Stock.</small>';
+    }
+    function mayorV441ActualizarSaldoVisual(){
+        document.querySelectorAll('#productosLista .producto-item').forEach(el=>{
+            const it=items[Number(el.dataset.index)],target=el.querySelector('.mayor-v441-stock');
+            if(it&&target){target.innerHTML=mayorV441ResumenSaldo(it);target.classList.toggle('warn',target.textContent.includes('por confirmar')||target.textContent.includes('Faltarían')||target.textContent.includes('incompletas'));}
+        });
+    }
     function actualizarListaItems() {
         if(items.length===0){try{window.__teusLimpiarMonitores?.()}catch(e){}}
         // V7.1: toda modificación real del pedido devuelve el monitor al alistamiento.
@@ -3747,16 +3844,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 productoItem.className = 'producto-item';
                 if(item.excepcionMayor) productoItem.classList.add('mayor-item-excepcion');
                 productoItem.dataset.index=String(index);
-                // Imagen desde el artículo importado o el catálogo; no generar imágenes ficticias.
-                const encontrado=item.productoRef || encontrarProductoEnDescripcion(item.descripcion);
+                // Foto de la presentacion exacta, igual que Ventas; usar ITEMS como respaldo por ID.
+                const encontrado=mayorV441Producto(item);
                 const imagen=encontrado?.imagen || '';
                 const simple=presentacionSimpleMayor(item.descripcion);
                 productoItem.innerHTML = `
                     ${imagen?'<img class="mayor-item-photo" alt="Foto del producto">':'<div class="mayor-item-photo" style="display:flex;align-items:center;justify-content:center;color:#aaa"><i class="fas fa-box"></i></div>'}
-                    <div class="producto-info"><strong></strong><div class="mayor-item-sub">Precio editable</div>${item.excepcionMayor ? '<span class="mayor-excepcion-label">DISPONIBILIDAD NO CONFIRMADA EN ITEMS · VENTA EXCEPCIONAL · NO DESCUENTA STOCK</span>' : ''}
-                       ${simple?`<div class="mayor-item-controls"><button type="button" class="mayor-qty-btn mayor-qty-minus" data-index="${index}" aria-label="Quitar paquete">−</button><span class="mayor-qty-val">${simple.cantidad} paq.</span><button type="button" class="mayor-qty-btn mayor-qty-plus" data-index="${index}" aria-label="Agregar paquete">+</button></div>`:''}
+                    <div class="producto-info"><strong></strong><div class="mayor-item-sub">Precio editable</div><div class="mayor-v441-stock">${mayorV441ResumenSaldo(item)}</div>${item.excepcionMayor ? '<span class="mayor-excepcion-label">DISPONIBILIDAD NO CONFIRMADA EN ITEMS · VENTA EXCEPCIONAL · NO DESCUENTA STOCK</span>' : ''}
+                       ${simple?`<div class="mayor-item-controls"><button type="button" class="mayor-qty-btn mayor-qty-minus" data-index="${index}" aria-label="Quitar paquete">−</button><span class="mayor-qty-val">${simple.cantidad} paq.</span><button type="button" class="mayor-qty-btn mayor-qty-plus" data-index="${index}" aria-label="Agregar paquete">+</button><span class="mayor-item-mov-note">Mantén y arrastra con el asa</span></div>`:''}
                     </div>
-                    <div class="producto-cantidad">${formatearPrecio(item.monto)} Bs</div>
+                    <div class="producto-cantidad"><input type="text" inputmode="decimal" class="mayor-v441-price" data-index="${index}" value="${formatearPrecio(item.monto)}" aria-label="Precio total en bolivianos"> Bs</div>
                     <div class="producto-actions">
                         <button type="button" class="mayor-drag-handle" data-index="${index}" title="Mantén y arrastra para reordenar" aria-label="Arrastrar producto"><i class="fas fa-grip-vertical"></i></button>
                         <button type="button" class="ver-detalle-btn" data-index="${index}" title="Ver detalle"><i class="fas fa-eye"></i></button>
@@ -3776,6 +3873,18 @@ document.addEventListener('DOMContentLoaded', function() {
             }));
             productosLista.querySelectorAll('.editar-btn').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();editarProducto(Number(btn.dataset.index))}));
             productosLista.querySelectorAll('.eliminar-btn').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();eliminarProducto(Number(btn.dataset.index))}));
+            productosLista.querySelectorAll('.mayor-v441-price').forEach(inp=>{
+                inp.addEventListener('change',()=>{
+                    const idx=Number(inp.dataset.index),it=items[idx];if(!it)return;
+                    const raw=String(inp.value).trim().replace(/\s/g,'').replace(',','.');
+                    const nuevo=Number(raw);
+                    if(!/^[0-9]+(?:\.[0-9]{1,2})?$/.test(raw)||!Number.isFinite(nuevo)||nuevo<=0){
+                        Notificaciones.mostrar('Ingresa un precio válido mayor a cero','warning');inp.value=formatearPrecio(it.monto);return;
+                    }
+                    it.monto=Math.round(nuevo*100)/100;actualizarListaItems();
+                });
+                inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();inp.blur();}});
+            });
             productosLista.querySelectorAll('.mayor-qty-minus').forEach(btn=>btn.addEventListener('click',()=>cambiarCantidadMayor(Number(btn.dataset.index),-1)));
             productosLista.querySelectorAll('.mayor-qty-plus').forEach(btn=>btn.addEventListener('click',()=>cambiarCantidadMayor(Number(btn.dataset.index),1)));
             conectarArrastreMayor();
