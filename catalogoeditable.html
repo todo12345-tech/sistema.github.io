@@ -6,9 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
 
-    <title>Todoenuno Store | Catálogo Mayorista V73</title>
+    <title>Todoenuno Store | Catálogo Editable V27</title>
     <!-- Versión activa: V58. Recomendaciones semánticas sin relleno al azar; tarjetas uniformes; conserva rutas V56 -->
-    <meta name="teus-version" content="73-skeleton-fotografias">
+    <meta name="teus-version" content="editable-v27-modalidades">
     <!-- V60 · botón visible de pedido, navegación alineada y eliminación sin volver a Inicio -->
     <!-- V53 · carruseles de 2/3 productos cada 2 segundos y carga skeleton -->
     <!-- V49: búsqueda por relevancia y tolerancia a errores; V48: fotografía ampliable con gesto y controles; V47: condiciones de entrega exclusivas de WhatsApp, conforme a Ventas por Mayor -->
@@ -242,7 +242,7 @@
         .share-btn:active { transform:scale(.97); }
         .share-btn.copied { background:#16a34a; }
         @media (max-width:768px){ .share-btn{ padding:8px 14px; font-size:12px; } }
-.admin-editor{padding:11px}.admin-actions button{width:100%}}
+
     
 /* ===== V15 BUSCADOR EN LISTA + CATEGORÍAS HORIZONTALES EN PC ===== */
 .search-bar{position:relative;}
@@ -3230,7 +3230,7 @@ body.admin-mode #results-view #resultsList .admin-photo-link{
 @media (max-height:510px){#loginModal{align-items:flex-start!important;}
 #loginModal .login-box{margin:auto;max-height:calc(100vh - 12px);}}
 .admin-editor{max-width:100%;min-width:0}.admin-grid{grid-template-columns:minmax(0,1fr)!important}.admin-editor input{min-width:0;max-width:100%}.admin-unit-info{font-size:12px;color:#365b7d;margin:6px 0}.admin-editor input:disabled{opacity:.65}.admin-editor .admin-actions button{white-space:normal}.admin-session #resultsList .category-product-card{min-width:0}.admin-session #resultsList .category-product-body{min-width:0}@media(max-width:767px){.admin-session #resultsList .category-product-card{flex-wrap:wrap!important}.admin-session #resultsList .category-product-body{min-width:0;flex:1 1 100%!important}.admin-session #resultsList .product-row{flex-wrap:wrap!important}.admin-session #resultsList .info-col{flex:1 1 100%!important}}
-</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Catálogo Editable"></head>
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Catálogo Editable"><style id="teus-v27-modalidades">.admin-modalidades-v27{display:grid;gap:9px;margin:10px 0;min-width:0}.admin-modalidades-v27 details{border:1px solid #b9cfc2;border-radius:9px;background:#fff;padding:9px;min-width:0}.admin-modalidades-v27 summary{cursor:pointer;font-weight:700;color:#254b3b;font-size:13px}.admin-modalidades-v27 label{display:block;font-size:12px;margin:8px 0;overflow-wrap:anywhere}.admin-modalidades-v27 input[type=checkbox]{width:auto;margin-right:5px}.admin-modalidades-v27 small{color:#54606a}</style></head>
 <body>
 
 <header id="mainHeader">
@@ -3303,7 +3303,7 @@ body.admin-mode #results-view #resultsList .admin-photo-link{
                     <option value="solo-original">Con original, pero sin editada</option>
                     <option value="sin-ambas">Sin ninguna fotografía</option>
                     <option value="sin-unitario">Sin precio unitario</option>
-                    <option value="unidad-lista">Listos para venta por unidad</option><option value="unidad-no-disponible">Sin disponibilidad por unidad</option><option value="sin-paquete">Sin precio de paquete</option>
+                    <option value="unidad-lista">Listos para venta por unidad</option><option value="unidad-no-disponible">Sin disponibilidad por unidad</option><option value="blis-listo">BLIS publicado y disponible</option><option value="caja-lista">Caja disponible</option><option value="sin-paquete">Sin precio de paquete</option>
                     <option value="no-publicados">No publicados</option>
                     <option value="sin-disponibilidad">Sin disponibilidad</option>
                     <option value="todos">Todos los productos</option>
@@ -5617,7 +5617,7 @@ document.addEventListener('focusout',()=>{
 
 const ITEMS_WEBAPP_URL=ITEMS_PUBLIC_API;
 let adminActual=null,teusEditableLoadBusy=false;
-function teusEstadoUnidad(p){return 'Unidad: '+(p.precioMayor>0?'Bs '+p.precioMayor:'sin precio')+' · '+(p.dispMayor?'disponible':'no disponible')+' · '+(p.publicado?'publicación general activa':'no publicado')+(p.publicado&&p.dispMayor&&p.precioMayor>0&&p.imagenEditada?' · listo para futuro catálogo unitario':'');}
+function teusEstadoUnidad(p){return 'Unidad: '+(p.precioMayor>0?'Bs '+p.precioMayor:'sin precio')+' · '+(p.dispMayor?'disponible':'no disponible')+' · '+(p.pubUnidad?'publicado en minorista':'no publicado en minorista')+(p.pubUnidad&&p.dispMayor&&p.precioMayor>0&&p.imagenEditada?' · listo para futuro catálogo unitario':'');}
 function teusMapPrivateV26(data){
   const rows=Array.isArray(data.filas)?data.filas:[];
   const si=x=>['si','sí','true','yes','1'].includes(normalizeHeader(x));
@@ -5636,6 +5636,7 @@ function teusMapPrivateV26(data){
     imagenEditada:getImageUrl(imagenEditadaRaw),imagenOriginal:getImageUrl(imagenOriginalRaw),
     imagenEditadaRaw,imagenOriginalRaw,descripcion:'Sin descripción',
     oferta:ofertaDia||ofertaSemana,ofertaDia,ofertaSemana,hastaFecha:String(r[13]||''),precioOferta:num(r[14]),
+    precio_blis:String(r[17]||''),cantidad_blis:String(r[18]||''),dispBlis:si(r[19]),precio_caja:String(r[20]||''),cantidad_caja:String(r[21]||''),dispCaja:si(r[22]),pubUnidad:si(r[23]),pubCaja:si(r[24]),pubBlisMayor:si(r[25]),pubBlisMenor:si(r[26]),id_item_maestro:String(r[16]||''),
     id_item:String(r[15]||''),idItem:teusNormalizarItemIdPublicoV64(r[15]),esBolsas:seccion.toLowerCase().includes('bolsas')});
   }
 return productos;}
@@ -5698,11 +5699,30 @@ function adminEditorHtml(prod,i){
         <div class="admin-field"><label>Precio especial de oferta (Bs)</label><input class="adm-precio-oferta adm-precio-entero" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${prod.precioOferta||''}"></div>
       </div>
       <div class="admin-checks">
-        <label><input type="checkbox" class="adm-publicar" ${prod.publicado?'checked':''}> Publicar en catálogo</label>
+        <label><input type="checkbox" class="adm-publicar" ${prod.publicado?'checked':''}> Publicar paquete en mayorista</label>
         <label><input type="checkbox" class="adm-disponible" ${prod.dispPaquete?'checked':''}> Disponible por paquete</label>
         <label><input type="checkbox" class="adm-disponible-unidad" ${prod.dispMayor?'checked':''}> Disponible por unidad</label>
         <label><input type="checkbox" class="adm-oferta-dia" ${prod.ofertaDia?'checked':''}> 🔥 Oferta del día</label>
         <label><input type="checkbox" class="adm-oferta-semana" ${prod.ofertaSemana?'checked':''}> ⚡ Oferta de la semana</label>
+      </div>
+      <div class="admin-modalidades-v27">
+        <label><input type="checkbox" class="adm-pub-unidad" ${prod.pubUnidad?'checked':''}> Publicar unidad en minorista</label>
+        <details ${prod.precio_blis||prod.cantidad_blis||prod.dispBlis||prod.pubBlisMayor||prod.pubBlisMenor?'open':''}>
+          <summary>BLIS / tira (opcional)</summary>
+          <div class="admin-field"><label>Precio de 1 BLIS (Bs)</label><input class="adm-precio-blis" inputmode="numeric" value="${escapeHtml(prod.precio_blis||'')}" placeholder="Sin precio"></div>
+          <div class="admin-field"><label>Cantidad por BLIS</label><input class="adm-cantidad-blis" value="${escapeHtml(prod.cantidad_blis||'')}" placeholder="Ej. 12 pinzas"></div>
+          <label><input type="checkbox" class="adm-disp-blis" ${prod.dispBlis?'checked':''}> Disponible por BLIS</label>
+          <label><input type="checkbox" class="adm-pub-blis-mayor" ${prod.pubBlisMayor?'checked':''}> Publicar BLIS en mayorista</label>
+          <label><input type="checkbox" class="adm-pub-blis-menor" ${prod.pubBlisMenor?'checked':''}> Publicar BLIS en minorista</label>
+        </details>
+        <details ${prod.precio_caja||prod.cantidad_caja||prod.dispCaja||prod.pubCaja?'open':''}>
+          <summary>Caja cerrada (opcional)</summary>
+          <div class="admin-field"><label>Precio de caja (Bs)</label><input class="adm-precio-caja" inputmode="numeric" value="${escapeHtml(prod.precio_caja||'')}" placeholder="Sin precio"></div>
+          <div class="admin-field"><label>Cantidad por caja</label><input class="adm-cantidad-caja" value="${escapeHtml(prod.cantidad_caja||'')}" placeholder="Ej. 20 paquetes"></div>
+          <label><input type="checkbox" class="adm-disp-caja" ${prod.dispCaja?'checked':''}> Disponible por caja</label>
+          <label><input type="checkbox" class="adm-pub-caja" ${prod.pubCaja?'checked':''}> Publicar caja en mayorista</label>
+        </details>
+        <small>Las ofertas actuales corresponden únicamente al paquete.</small>
       </div>
       ${prod.imagenOriginalRaw?`<div class="admin-photo-link"><strong>Original:</strong> ${escapeHtml(prod.imagenOriginalRaw)}</div>`:''}
       <div class="admin-save-state" role="status" aria-live="polite"></div>
@@ -5763,6 +5783,12 @@ async function guardarAdminItem(i,box){
     const precioUnidad=box.querySelector('.adm-precio-unidad').value.trim();
     const cantidadUnidad=box.querySelector('.adm-cantidad-unidad').value.trim();
     const precioOferta=box.querySelector('.adm-precio-oferta').value.trim();
+    const val=s=>box.querySelector(s).value.trim(), chk=s=>box.querySelector(s).checked;
+    const nuevas={precio_blis:val('.adm-precio-blis'),cantidad_blis:val('.adm-cantidad-blis'),'hay disponibilidad por blis':chk('.adm-disp-blis')?'si':'no',precio_caja:val('.adm-precio-caja'),cantidad_caja:val('.adm-cantidad-caja'),'hay disponibilidad por caja':chk('.adm-disp-caja')?'si':'no',publicar_catalogo_unitario:chk('.adm-pub-unidad')?'si':'no',publicar_caja_mayorista:chk('.adm-pub-caja')?'si':'no',publicar_blis_mayorista:chk('.adm-pub-blis-mayor')?'si':'no',publicar_blis_minorista:chk('.adm-pub-blis-menor')?'si':'no'};
+    for(const k of ['precio_blis','precio_caja'])if(nuevas[k]&&!/^\d+$/.test(nuevas[k])){alert('Precio inválido: '+k);return;}
+    for(const [n,flags] of [['blis',['hay disponibilidad por blis','publicar_blis_mayorista','publicar_blis_minorista']],['caja',['hay disponibilidad por caja','publicar_caja_mayorista']]])if(flags.some(k=>nuevas[k]==='si')&&(!(Number(nuevas['precio_'+n])>0)||!nuevas['cantidad_'+n])){alert('Configura precio y cantidad de '+n);return;}
+    if(nuevas.publicar_catalogo_unitario==='si'&&(!(Number(precioUnidad)>0)||!cantidadUnidad)){alert('Configura precio y cantidad de unidad');return;}
+
     const cantidad=box.querySelector('.adm-cantidad').value.trim();
     const imagenInput=box.querySelector('.adm-imagen');
     const fileInput=box.querySelector('.admin-photo-picker');
@@ -5802,15 +5828,16 @@ async function guardarAdminItem(i,box){
       }
       estadoTexto('⏳ Guardando '+p.nombre+' en Google Sheets…','guardando');
       const resultado=await adminPost({
-        accion:'editarCatalogoMayorista',seccionOriginal:p.seccion,nombreOriginal:p.nombre,seccion:p.seccion,nombre:p.nombre,
+        ...nuevas,id_item:p.id_item,accion:'editarCatalogoMayorista',seccionOriginal:p.seccion,nombreOriginal:p.nombre,seccion:p.seccion,nombre:p.nombre,
         nombreNuevo:nombre,precioPaquete:precio,cantidadPaquete:cantidad,
-        precioUnidad:precioUnidad||'0',cantidadUnidad:cantidadUnidad,dispUnidad:dispMayor?'si':'no',
+        precioUnidad:precioUnidad,cantidadUnidad:cantidadUnidad,dispUnidad:dispMayor?'si':'no',
         dispPaquete:dispPaquete?'si':'no',publicar:publicado?'si':'no',imagenEditada:imagen,
         ofertaDia:ofertaDia?'si':'no',ofertaSemana:ofertaSemana?'si':'no',hastaFecha,precioOferta
       });
       if(resultado.id_item&&p.id_item&&String(resultado.id_item)!==String(p.id_item))throw new Error('El servidor devolvió un ID de producto diferente; actualiza el catálogo antes de continuar.');
       // El servidor confirmó el producto: actualizar SOLO su objeto y su tarjeta.
       Object.assign(p,{
+        precio_blis:nuevas.precio_blis,cantidad_blis:nuevas.cantidad_blis,dispBlis:nuevas['hay disponibilidad por blis']==='si',precio_caja:nuevas.precio_caja,cantidad_caja:nuevas.cantidad_caja,dispCaja:nuevas['hay disponibilidad por caja']==='si',pubUnidad:nuevas.publicar_catalogo_unitario==='si',pubCaja:nuevas.publicar_caja_mayorista==='si',pubBlisMayor:nuevas.publicar_blis_mayorista==='si',pubBlisMenor:nuevas.publicar_blis_minorista==='si',
         nombre,precioPaquete:Number(precio)||0,unidadesTexto:cantidad,unidadesNumero:parseInt(cantidad,10)||1,
         precioMayor:Number(precioUnidad)||0,cantidadMayorTexto:cantidadUnidad,dispPaquete,dispMayor,publicado,
         imagenEditadaRaw:imagen,imagenEditada:getImageUrl(imagen),imagen:getImageUrl(imagen||p.imagenOriginalRaw),
@@ -5909,11 +5936,13 @@ function teusFiltroCumpleV54(p,tipo){
   case 'solo-original':return !!fotoOriginal&&!fotoEditada;
   case 'sin-ambas':return !fotoOriginal&&!fotoEditada;
   case 'sin-unitario':return !(Number(p.precioMayor)>0);
-  case 'unidad-lista':return p.publicado&&p.dispMayor&&Number(p.precioMayor)>0&&!!fotoEditada;
+  case 'unidad-lista':return p.pubUnidad&&p.dispMayor&&Number(p.precioMayor)>0&&!!fotoEditada;
   case 'unidad-no-disponible':return !p.dispMayor;
   case 'sin-paquete':return !(Number(p.precioPaquete)>0);
   case 'no-publicados':return !p.publicado;
-  case 'sin-disponibilidad':return !p.dispPaquete&&!p.dispMayor;
+  case 'sin-disponibilidad':return !p.dispPaquete&&!p.dispMayor&&!p.dispBlis&&!p.dispCaja;
+  case 'blis-listo':return p.dispBlis&&Number(p.precio_blis)>0&&(p.pubBlisMayor||p.pubBlisMenor);
+  case 'caja-lista':return p.dispCaja&&Number(p.precio_caja)>0;
   default:return true;
  }
 }
@@ -5953,7 +5982,7 @@ function teusLimpiarFiltroV54(){
 
 
 const teusRenderCategoryBaseV26=renderCategoryProducts,teusRenderSearchBaseV26=renderResultsList;
-function teusAdminBindV26(){if(!adminActual)return;document.querySelectorAll('#resultsList .admin-editor').forEach(box=>{if(adminActual.rol==='encargado')box.querySelectorAll('input').forEach(el=>{if(!el.matches('.adm-precio,.adm-precio-unidad,.adm-precio-oferta'))el.disabled=true;});box.querySelectorAll('.admin-save,.admin-delete,.admin-delete-photo').forEach(btn=>btn.onclick=ev=>{ev.stopPropagation();const i=Number(btn.dataset.idx);if(btn.classList.contains('admin-save'))guardarAdminItem(i,box);else eliminarAdminItem(i,btn.classList.contains('admin-delete-photo'));});});}
+function teusAdminBindV26(){if(!adminActual)return;document.querySelectorAll('#resultsList .admin-editor').forEach(box=>{if(adminActual.rol==='encargado')box.querySelectorAll('input').forEach(el=>{if(!el.matches('.adm-precio,.adm-precio-unidad,.adm-precio-oferta,.adm-precio-blis,.adm-precio-caja'))el.disabled=true;});box.querySelectorAll('.admin-save,.admin-delete,.admin-delete-photo').forEach(btn=>btn.onclick=ev=>{ev.stopPropagation();const i=Number(btn.dataset.idx);if(btn.classList.contains('admin-save'))guardarAdminItem(i,box);else eliminarAdminItem(i,btn.classList.contains('admin-delete-photo'));});});}
 renderCategoryProducts=function(...args){teusRenderCategoryBaseV26(...args);teusAdminBindV26();};
 renderResultsList=function(...args){teusRenderSearchBaseV26(...args);teusAdminBindV26();};
 document.getElementById('signInBtn').onclick=toggleLogin;
