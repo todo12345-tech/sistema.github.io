@@ -1,4 +1,4 @@
-<!-- TEUS · Stock V55 · buscador inteligente para registrar existencias · teus.stock.png -->
+<!-- TEUS · Stock V56 · BLIS opcional · buscador inteligente para registrar existencias · teus.stock.png -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="shortcut icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="apple-touch-icon" href="./teus.stock.png?v=40">
-    <title>Stock · Todoenuno Store · V55</title>
+    <title>Stock · Todoenuno Store · V56</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
@@ -976,6 +976,14 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
                 <label for="unidades"><i class="fas fa-cubes"></i> Unidades sueltas</label>
                 <input type="number" id="unidades" name="data[unidades]" placeholder="0" min="0" step="1" value="0"><span class="campo-alerta">UNIDAD = la cantidad mínima que vendemos, no siempre una pieza física. Ej.: si vendemos 2 pilas juntas, esas 2 pilas = 1 unidad de venta.</span>
             </div>
+            <div class="form-group full" style="background:#fff;border:1px solid #dbe4ec;padding:12px;border-radius:9px">
+                <label style="display:flex;align-items:center;gap:9px;margin:0"><input type="checkbox" id="stockBlisActivo" style="width:18px;height:18px" onchange="stockBlisToggle()"> Este producto también se registra por BLIS</label>
+                <span class="campo-ayuda">Solo para productos especiales. No cuentes los BLIS que siguen dentro de paquetes cerrados.</span>
+                <div id="stockBlisCampos" style="display:none;margin-top:10px" class="mov-grid">
+                  <div class="form-group"><label for="blis">BLIS completos fuera del paquete</label><input type="number" id="blis" name="data[blis]" value="0" min="0" step="1" disabled></div>
+                  <div class="form-group"><label for="unidades_por_blis">Unidades de venta por BLIS</label><input type="number" id="unidades_por_blis" name="data[unidades_por_blis]" min="2" step="1" placeholder="Ej: 12" disabled></div>
+                </div>
+            </div>
             <div class="form-group">
                 <label for="unidades_por_paquete"><i class="fas fa-layer-group"></i> Unidades por paquete</label>
                 <input type="number" id="unidades_por_paquete" name="data[unidades_por_paquete]" placeholder="Ej: 20" min="0" step="1"><span class="campo-ayuda">¿Cuántas unidades DE VENTA completas contiene 1 paquete? TOSHIBA: 40 pilas físicas vendidas de 2 en 2 = 20 unidades de venta.</span>
@@ -1263,7 +1271,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         </div>
         <div class="modal-body">
             <form id="formEditar" class="form-grid" novalidate>
-                <input type="hidden" id="editItemOriginal" value="">
+                <input type="hidden" id="editItemOriginal" value=""><input type="hidden" id="editIdStockBlis" value="">
                 <input type="hidden" id="editUbicacionOriginal" value="">
                 <input type="hidden" id="editSeccionOriginal" value="">
                 <input type="hidden" id="editFechaAgregacionOriginal" value="">
@@ -1291,6 +1299,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
                     <label for="editUnidadesPorPaquete"><i class="fas fa-layer-group"></i> Unidades por paquete</label>
                     <input type="number" id="editUnidadesPorPaquete" min="0" step="1">
                 </div>
+                <div class="form-group"><label for="editUnidadesPorBlis">Unidades por BLIS (opcional)</label><input type="number" id="editUnidadesPorBlis" min="2" step="1" placeholder="No aplica"><span class="campo-ayuda">Deja vacío si no corresponde. Las existencias BLIS se corrigen en Ajustar stock.</span></div>
                 <div class="form-group">
                     <label for="editPaquetesPorCaja"><i class="fas fa-box-open"></i> Paquetes por caja</label>
                     <input type="number" id="editPaquetesPorCaja" min="0" step="1">
@@ -1340,6 +1349,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
       <div class="mov-grid">
         <div class="form-group"><label>Cajas</label><input type="number" id="traspasoCajas" min="0" step="1" value="0"><div class="stock-disponible" id="dispCajas"></div></div>
         <div class="form-group"><label>Paquetes</label><input type="number" id="traspasoPaquetes" min="0" step="1" value="0"><div class="stock-disponible" id="dispPaquetes"></div></div>
+        <div class="form-group" id="traspasoBlisGrupo" style="display:none"><label for="traspasoBlis">BLIS a mover</label><input type="number" id="traspasoBlis" min="0" step="1" value="0"><div class="stock-disponible" id="traspasoBlisInfo"></div></div>
         <div class="form-group"><label>Unidades</label><input type="number" id="traspasoUnidades" min="0" step="1" value="0"><div class="stock-disponible" id="dispUnidades"></div></div>
       </div>
       <div class="form-group" style="margin-top:14px"><label>Motivo / nota</label><input type="text" id="traspasoMotivo" placeholder="Ej: Reposición para ventas del comercial"></div>
@@ -1390,7 +1400,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         • Entonces ese paquete tiene <strong>20 unidades de venta</strong> (40 ÷ 2 = 20).<br>
         • Si vendes 1 unidad, entregas 2 pilas físicas y el sistema baja de 20 a 19.<br>
         • Si un cajón contiene 5 de esos paquetes/cajas, se registra <strong>5 paquetes por caja</strong> y <strong>20 unidades por paquete</strong>.<br><br>
-        <strong>Regla:</strong> registra el producto según cómo realmente lo vendes. Así una “unidad” del sistema representa exactamente una venta mínima real.
+        <strong>BLIS (opcional):</strong> registra solo BLIS completos fuera de paquetes cerrados. Unidades por BLIS se mide en las mismas unidades de venta que Unidades por paquete. No conviertas registros antiguos automáticamente.<br><br><strong>Regla:</strong> registra el producto según cómo realmente lo vendes. Así una “unidad” del sistema representa exactamente una venta mínima real.
       </div>
       <h4 style="margin:16px 0 6px">7. ¿Qué pasa mientras todavía estoy inventariando?</h4>
       <p style="font-size:13px;line-height:1.6">Puedes vender aunque todavía no hayas contado una ubicación. Si el sistema conoce stock en Depósito 1 pero tú estás vendiendo en Comercial y todavía no registraste Comercial, <strong>no debe asumir que salió de Depósito 1</strong>. La venta puede existir sin modificar ese stock.</p>
@@ -1417,7 +1427,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     <div class="modal-body">
       <div class="ref-operacion">Referencia: <strong id="refTraspasoMultiple">-</strong></div>
       <div class="form-group"><label>Destino común</label><select id="traspasoMultipleDestino" class="ubicacion-select"></select></div>
-      <div style="overflow-x:auto"><table class="tabla-multiple"><thead><tr><th>Producto / origen</th><th>Cajas</th><th>Paquetes</th><th>Unidades</th></tr></thead><tbody id="traspasoMultipleBody"></tbody></table></div>
+      <div style="overflow-x:auto"><table class="tabla-multiple"><thead><tr><th>Producto / origen</th><th>Cajas</th><th>Paquetes</th><th>Unidades</th><th>BLIS</th></tr></thead><tbody id="traspasoMultipleBody"></tbody></table></div>
       <div class="form-group" style="margin-top:14px"><label>Motivo / nota</label><input type="text" id="traspasoMultipleMotivo" placeholder="Ej: Alistado para Feria"></div>
       <p style="font-size:11px;color:#7f8c8d;margin-top:10px">Cada fila conserva su origen real. El sistema no inventa de dónde salió la mercadería.</p>
     </div>
@@ -1452,6 +1462,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
       <div class="mov-grid" style="margin-top:12px">
         <div class="form-group"><label>Cajas</label><input type="number" id="entradaCajas" min="0" step="1" value="0"></div>
         <div class="form-group"><label>Paquetes</label><input type="number" id="entradaPaquetes" min="0" step="1" value="0"></div>
+        <div class="form-group" id="entradaBlisGrupo" style="display:none"><label for="entradaBlis">BLIS recibidos</label><input type="number" id="entradaBlis" min="0" step="1" value="0"><div class="stock-disponible" id="entradaBlisInfo"></div></div>
         <div class="form-group"><label>Unidades</label><input type="number" id="entradaUnidades" min="0" step="1" value="0"></div>
       </div>
       <div class="form-group" style="margin-top:12px"><label>Nota</label><input id="entradaNota" placeholder="Opcional"></div>
@@ -1520,6 +1531,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
       <div class="mov-grid">
         <div class="form-group"><label>Cajas reales</label><input type="number" id="ajusteCajas" min="0" step="1"></div>
         <div class="form-group"><label>Paquetes reales</label><input type="number" id="ajustePaquetes" min="0" step="1"></div>
+        <div class="form-group" id="ajusteBlisGrupo" style="display:none"><label for="ajusteBlis">BLIS reales</label><input type="number" id="ajusteBlis" min="0" step="1" value="0"><div class="stock-disponible" id="ajusteBlisInfo"></div></div>
         <div class="form-group"><label>Unidades reales</label><input type="number" id="ajusteUnidades" min="0" step="1"></div>
       </div>
       <div class="form-group" style="margin-top:12px"><label>Nota / explicación obligatoria (mínimo 12 caracteres)</label><input id="ajusteNota" placeholder="Ej: al contar encontré 2 unidades menos"></div>
@@ -1772,6 +1784,24 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         const n = parseFloat(String(valor ?? '').replace(',', '.'));
         return Number.isFinite(n) && n >= 0 ? n : 0;
     }
+    function getBlis(item){return numeroStock(item && item.blis);}
+    function getUnidadesPorBlis(item){return numeroStock(item && item.unidades_por_blis);}
+    function stockBlisToggle(){
+        const active=document.getElementById('stockBlisActivo').checked;
+        document.getElementById('stockBlisCampos').style.display=active?'grid':'none';
+        ['blis','unidades_por_blis'].forEach(id=>{const e=document.getElementById(id);e.disabled=!active;if(!active)e.value=id==='blis'?'0':'';});
+    }
+    function stockBlisConfigMain(upb){
+        document.getElementById('stockBlisActivo').checked=Number(upb)>0;
+        stockBlisToggle();document.getElementById('blis').value='0';document.getElementById('unidades_por_blis').value=upb||'';
+    }
+    function stockBlisModal(prefix,item,actual){
+        const activo=getUnidadesPorBlis(item)>0 || getBlis(item)>0;
+        document.getElementById(prefix+'BlisGrupo').style.display=activo?'flex':'none';
+        document.getElementById(prefix+'Blis').value=actual?getBlis(item):0;
+        document.getElementById(prefix+'BlisInfo').textContent=activo?getBlis(item)+' BLIS registrados · '+getUnidadesPorBlis(item)+' unidades por BLIS':'';
+    }
+    function stockBlisCantidad(prefix){return numeroStock(document.getElementById(prefix+'Blis').value);}
     function getCajas(item) { return numeroStock(item.cajas); }
     function getPaquetes(item) {
         if (item.paquetes !== undefined && item.paquetes !== '') return numeroStock(item.paquetes);
@@ -1797,6 +1827,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         const partes = [];
         if (getCajas(item)) partes.push(`${getCajas(item)} caja${getCajas(item) === 1 ? '' : 's'}`);
         if (getPaquetes(item)) partes.push(`${getPaquetes(item)} paquete${getPaquetes(item) === 1 ? '' : 's'}`);
+        if (getBlis(item)) partes.push(`${getBlis(item)} BLIS`);
         if (getUnidades(item)) partes.push(`${getUnidades(item)} unidad${getUnidades(item) === 1 ? '' : 'es'}`);
         return partes.join(' · ');
     }
@@ -1807,10 +1838,11 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     function getStockPrincipal(item) {
         if (getCajas(item) > 0) return { valor: getCajas(item), tipo: 'cajas' };
         if (getPaquetes(item) > 0) return { valor: getPaquetes(item), tipo: 'paquetes' };
+        if (getBlis(item)>0) return {valor:getBlis(item),tipo:'blis'};
         return { valor: getUnidades(item), tipo: 'unidades' };
     }
     function getCantidad(item) { return getStockPrincipal(item).valor; }
-    function estaAgotado(item) { return getCajas(item) === 0 && getPaquetes(item) === 0 && getUnidades(item) === 0; }
+    function estaAgotado(item) { return getCajas(item) === 0 && getPaquetes(item) === 0 && getUnidades(item) === 0 && getBlis(item) === 0; }
     function esStockBajo(item) {
         const s = getStockPrincipal(item);
         return !estaAgotado(item) && s.valor <= UMBRAL_STOCK_BAJO;
@@ -2238,14 +2270,14 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         const ubicaciones=new Map();
         filas.forEach(x=>{
             const nombre=String(getUbicacion(x)||'Sin ubicación').trim();
-            if(!ubicaciones.has(nombre)) ubicaciones.set(nombre,{c:0,p:0,u:0});
+            if(!ubicaciones.has(nombre)) ubicaciones.set(nombre,{c:0,p:0,u:0,b:0});
             const v=ubicaciones.get(nombre);
-            v.c+=getCajas(x);v.p+=getPaquetes(x);v.u+=getUnidades(x);
+            v.c+=getCajas(x);v.p+=getPaquetes(x);v.u+=getUnidades(x);v.b+=getBlis(x);
         });
-        const activos=[...ubicaciones.entries()].filter(([k,v])=>v.c>0||v.p>0||v.u>0);
+        const activos=[...ubicaciones.entries()].filter(([k,v])=>v.c>0||v.p>0||v.u>0||v.b>0);
         if(!activos.length) return '<span class="stock-v57-estado empty"><i class="fas fa-box-open"></i> Registrado sin existencias</span>';
-        const total=activos.reduce((a,[k,v])=>({c:a.c+v.c,p:a.p+v.p,u:a.u+v.u}),{c:0,p:0,u:0});
-        const etiquetas=v=>[v.c?stockV57Cantidad(v.c)+' caja'+(v.c===1?'':'s'):'',v.p?stockV57Cantidad(v.p)+' paq.':'',v.u?stockV57Cantidad(v.u)+' unid.':''].filter(Boolean).join(' · ');
+        const total=activos.reduce((a,[k,v])=>({c:a.c+v.c,p:a.p+v.p,u:a.u+v.u,b:a.b+v.b}),{c:0,p:0,u:0,b:0});
+        const etiquetas=v=>[v.c?stockV57Cantidad(v.c)+' caja'+(v.c===1?'':'s'):'',v.p?stockV57Cantidad(v.p)+' paq.':'',v.u?stockV57Cantidad(v.u)+' unid.':'',v.b?stockV57Cantidad(v.b)+' BLIS':''].filter(Boolean).join(' · ');
         const summary='<span class="stock-v57-estado"><i class="fas fa-boxes-stacked"></i> Total: '+etiquetas(total)+'</span>';
         const places=activos.slice(0,4).map(([name,v])=>'<span class="stock-v57-lugar"><i class="fas fa-location-dot"></i> <strong>'+stockV55Escape(name)+'</strong>: '+etiquetas(v)+'</span>').join('');
         const more=activos.length>4?'<span class="stock-v57-more">+'+(activos.length-4)+' ubicaciones</span>':'';
@@ -2290,7 +2322,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     function seleccionarSugerencia(idx) {
         const p = sugerenciasActuales[idx];
         if (!p) return;
-        itemSeleccionadoMaestro=p;stockV59Elegido=null;
+        itemSeleccionadoMaestro=p;stockV59Elegido=null;stockBlisConfigMain(0);
         document.getElementById('nombre').value = p.nombre || '';
         document.getElementById('seccion').value = p.seccion || '';
         document.getElementById('id_item').value = p.id_item || '';
@@ -2316,7 +2348,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
     nombreInput.addEventListener('input', function() {
         const actual=normalizarItemClave(this.value);
-        if(!itemSeleccionadoMaestro || normalizarItemClave(itemSeleccionadoMaestro.nombre)!==actual){ itemSeleccionadoMaestro=null; document.getElementById('id_item').value=''; }
+        if(!itemSeleccionadoMaestro || normalizarItemClave(itemSeleccionadoMaestro.nombre)!==actual){ itemSeleccionadoMaestro=null; document.getElementById('id_item').value=''; stockBlisConfigMain(0); }
         if(typeof stockV59RefreshMatches==='function')stockV59RefreshMatches();
         clearTimeout(stockV55SearchTimer);
         stockV55SearchTimer=setTimeout(()=>mostrarSugerencias(this.value.trim()),75);
@@ -2501,6 +2533,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         const totalCajas = todosProductos.reduce((sum, p) => sum + getCajas(p), 0);
         const totalPaquetes = todosProductos.reduce((sum, p) => sum + getPaquetes(p), 0);
         const totalUnidades = todosProductos.reduce((sum, p) => sum + getUnidades(p), 0);
+        const totalBlis=todosProductos.reduce((sum,p)=>sum+getBlis(p),0);
         const stockBajo = todosProductos.filter(p => esStockBajo(p)).length;
         const porVencer = todosProductos.filter(p => {
             const ev = estadoVencimiento(getFechaVencimiento(p));
@@ -2508,7 +2541,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         }).length;
         const secciones = new Set(todosProductos.map(p => getSeccion(p)).filter(s => s)).size;
         document.getElementById('statTotalProductos').textContent = totalProductos;
-        document.getElementById('statTotalUnidades').textContent = `${totalCajas}C · ${totalPaquetes}P · ${totalUnidades}U`;
+        document.getElementById('statTotalUnidades').textContent = `${totalCajas}C · ${totalPaquetes}P${totalBlis?` · ${totalBlis}B`:""} · ${totalUnidades}U`;
         document.getElementById('statStockBajo').textContent = stockBajo;
         document.getElementById('statPorVencer').textContent = porVencer;
         document.getElementById('statSecciones').textContent = secciones;
@@ -2520,14 +2553,14 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         const mapa = {};
         todosProductos.forEach(p => {
             const u = getUbicacion(p) || 'Sin ubicación';
-            if (!mapa[u]) mapa[u] = {filas:0,cajas:0,paquetes:0,unidades:0,bajos:0,vencer:0};
-            const m=mapa[u]; m.filas++; m.cajas+=getCajas(p); m.paquetes+=getPaquetes(p); m.unidades+=getUnidades(p);
+            if (!mapa[u]) mapa[u] = {filas:0,cajas:0,paquetes:0,unidades:0,blis:0,bajos:0,vencer:0};
+            const m=mapa[u]; m.filas++; m.cajas+=getCajas(p); m.paquetes+=getPaquetes(p); m.unidades+=getUnidades(p);m.blis+=getBlis(p);
             if (esStockBajo(p) || estaAgotado(p)) m.bajos++;
             const ev=estadoVencimiento(getFechaVencimiento(p)); if(ev && (ev.clase==='proximo'||ev.clase==='vencido')) m.vencer++;
         });
         const filtro=document.getElementById('filtroUbicacion')?.value || '';
         const nombres=[...new Set([...ubicacionesActivas(),...Object.keys(mapa)])];
-        cont.innerHTML=nombres.map(u=>{const m=mapa[u]||{filas:0,cajas:0,paquetes:0,unidades:0,bajos:0,vencer:0}; return `<div class="ubicacion-card ${filtro===u?'activa':''}" data-ubicacion="${u.replace(/"/g,'&quot;')}"><div class="u-titulo">${u}</div><div class="u-total">${m.filas} registro(s)</div><div class="u-stock">${m.cajas} cajas · ${m.paquetes} paquetes · ${m.unidades} unidades</div><div class="u-alerta">${m.bajos?`⚠ ${m.bajos} stock bajo/ag.: `:''}${m.vencer?`⏳ ${m.vencer} por vencer`:''}</div></div>`}).join('');
+        cont.innerHTML=nombres.map(u=>{const m=mapa[u]||{filas:0,cajas:0,paquetes:0,unidades:0,blis:0,bajos:0,vencer:0}; return `<div class="ubicacion-card ${filtro===u?'activa':''}" data-ubicacion="${u.replace(/"/g,'&quot;')}"><div class="u-titulo">${u}</div><div class="u-total">${m.filas} registro(s)</div><div class="u-stock">${m.cajas} cajas · ${m.paquetes} paquetes${m.blis?` · ${m.blis} BLIS`:""} · ${m.unidades} unidades</div><div class="u-alerta">${m.bajos?`⚠ ${m.bajos} stock bajo/ag.: `:''}${m.vencer?`⏳ ${m.vencer} por vencer`:''}</div></div>`}).join('');
         cont.querySelectorAll('.ubicacion-card').forEach(c=>c.addEventListener('click',()=>{document.getElementById('filtroUbicacion').value=c.dataset.ubicacion; paginaActual=1; aplicarFiltros(); renderizarSliderUbicaciones(); document.querySelector('.tabla-container').scrollIntoView({behavior:'smooth',block:'start'});}));
     }
 
@@ -2727,7 +2760,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
                 <td><span class="badge-seccion">${getSeccion(item)}</span></td>
                 <td><strong>${getNombre(item)}</strong>${getCodigoCaja(item)?`<br><small style="font-weight:800;color:#7f8c8d"><i class="fas fa-barcode"></i> ${getCodigoCaja(item)}</small>`:''}</td>
                 <td><span class="badge ${cajas > 0 ? badgeClase : ''}">${cajas}</span></td>
-                <td><span class="badge ${paquetes > 0 ? badgeClase : ''}">${paquetes}</span></td>
+                <td><span class="badge ${paquetes > 0 ? badgeClase : ''}">${paquetes}</span>${getUnidadesPorBlis(item)||getBlis(item)?`<div style="margin-top:5px;font-size:11px;font-weight:700;color:#365a78">${getBlis(item)} BLIS · ${getUnidadesPorBlis(item)||"?"} u./BLIS</div>`:""}</td>
                 <td><span class="badge ${unidades > 0 ? badgeClase : ''}">${unidades}</span></td>
                 <td>${unidadesPorPaquete || '—'}</td>
                 <td>${paquetesPorCaja || '—'}</td>
@@ -2868,11 +2901,11 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             lista.map(u=>`<option>${u}</option>`).join('');
     }
     function abrirModalTraspaso(item) {
-        document.getElementById('traspasoIdStock').value=getIdStock(item);
+        document.getElementById('traspasoIdStock').value=getIdStock(item);stockBlisModal('traspaso',item,false);
         document.getElementById('traspasoNombre').value=getNombre(item);
         document.getElementById('traspasoSeccion').value=getSeccion(item);
         document.getElementById('traspasoOrigen').value=getUbicacion(item);
-        document.getElementById('traspasoResumen').innerHTML=`<strong>${getNombre(item)}</strong><br>Origen: <b>${getUbicacion(item)}</b><br>Disponible: ${getCajas(item)} cajas · ${getPaquetes(item)} paquetes · ${getUnidades(item)} unidades`;
+        document.getElementById('traspasoResumen').innerHTML=`<strong>${getNombre(item)}</strong><br>Origen: <b>${getUbicacion(item)}</b><br>Disponible: ${getCajas(item)} cajas · ${getPaquetes(item)} paquetes · ${getUnidades(item)} unidades${getBlis(item)?` · ${getBlis(item)} BLIS`:""}`;
         document.getElementById('dispCajas').textContent=`Disponible: ${getCajas(item)}`;
         document.getElementById('dispPaquetes').textContent=`Disponible: ${getPaquetes(item)}`;
         document.getElementById('dispUnidades').textContent=`Disponible: ${getUnidades(item)}`;
@@ -2896,12 +2929,13 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         const id=document.getElementById('traspasoIdStock').value, destino=document.getElementById('traspasoDestino').value;
         const c=numeroStock(document.getElementById('traspasoCajas').value),p=numeroStock(document.getElementById('traspasoPaquetes').value),u=numeroStock(document.getElementById('traspasoUnidades').value);
         if(!destino){Notificaciones.mostrar('Selecciona destino','warning');return;}
-        if(c+p+u<=0){Notificaciones.mostrar('Indica qué cantidad mover','warning');return;}
+        const b=stockBlisCantidad('traspaso');
+        if(c+p+u+b<=0){Notificaciones.mostrar('Indica qué cantidad mover','warning');return;}
         const btn=document.getElementById('confirmarTraspasoBtn');btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Moviendo...';
         try{
             const origenItem=todosProductos.find(x=>getIdStock(x)===id);
             await stockApi('traspasarStock',{
-                id_stock:id,destino,cajas:c,paquetes:p,unidades:u,
+                id_stock:id,destino,cajas:c,paquetes:p,unidades:u,blis:b,
                 motivo:document.getElementById('traspasoMotivo').value.trim(),
                 sucursal:document.getElementById('traspasoOrigen').value,
                 id_item: origenItem?.id_item || '',
@@ -2931,16 +2965,17 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             <td><input class="multi-c" type="number" min="0" max="${getCajas(item)}" value="0"></td>
             <td><input class="multi-p" type="number" min="0" max="${getPaquetes(item)}" value="0"></td>
             <td><input class="multi-u" type="number" min="0" max="${getUnidades(item)}" value="0"></td>
+            <td>${getUnidadesPorBlis(item)?`<input class="multi-b" type="number" min="0" max="${getBlis(item)}" value="0" aria-label="BLIS disponibles: ${getBlis(item)}">`:"—"}</td>
         </tr>`).join('');
         document.getElementById('traspasoMultipleMotivo').value='';
         document.getElementById('modalTraspasoMultiple').classList.add('active');
     }
     function cerrarTraspasoMultiple(){document.getElementById('modalTraspasoMultiple').classList.remove('active');}
 
-    async function aplicarTraspasoItem(origenItem,destino,c,p,u,ref,motivo){
+    async function aplicarTraspasoItem(origenItem,destino,c,p,u,ref,motivo,b=0){
         const id=getIdStock(origenItem);
         if(!id) throw new Error(`${getNombre(origenItem)}: registro antiguo sin id_stock`);
-        return stockApi('traspasarStock',{id_stock:id,destino,cajas:c,paquetes:p,unidades:u,referencia:ref,motivo,sucursal:getUbicacion(origenItem)});
+        return stockApi('traspasarStock',{id_stock:id,destino,cajas:c,paquetes:p,unidades:u,blis:b,referencia:ref,motivo,sucursal:getUbicacion(origenItem)});
     }
 
     async function confirmarTraspasoMultiple(){
@@ -2953,13 +2988,13 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         for(const fila of filas){
             const item=todosProductos.find(p=>generarIdentificador(p)===fila.dataset.id); if(!item)continue;
             const c=numeroStock(fila.querySelector('.multi-c').value),p=numeroStock(fila.querySelector('.multi-p').value),u=numeroStock(fila.querySelector('.multi-u').value);
-            if(c+p+u>0)ops.push({item,c,p,u});
+            const b=numeroStock(fila.querySelector('.multi-b')?.value);if(c+p+u+b>0)ops.push({item,c,p,u,b});
         }
         if(!ops.length){Notificaciones.mostrar('Indica cantidades para al menos un producto','warning');return;}
         const btn=document.getElementById('confirmarTraspasoMultipleBtn');btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Moviendo...';
         let ok=0,errores=[];
         for(const op of ops){
-            try{await aplicarTraspasoItem(op.item,destino,op.c,op.p,op.u,ref,motivo);ok++;}
+            try{await aplicarTraspasoItem(op.item,destino,op.c,op.p,op.u,ref,motivo,op.b);ok++;}
             catch(e){console.error(e);errores.push(e.message);}
         }
         btn.disabled=false;btn.innerHTML='<i class="fas fa-exchange-alt"></i> Confirmar traslado';
@@ -2972,9 +3007,10 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     // 📥 ENTRADA EXTERNA / COMPRA / MAMÁ
     // ============================================================
     function abrirEntradaExterna(){
-        const mapa=new Map();
-        todosProductos.forEach(p=>{const k=getNombre(p);if(k&&!mapa.has(k))mapa.set(k,p);});
-        document.getElementById('entradaProducto').innerHTML='<option value="">Selecciona producto...</option>'+[...mapa.keys()].sort().map(n=>`<option value="${n}">${n}</option>`).join('');
+        const disponibles=todosProductos.filter(p=>getIdStock(p)).slice().sort((a,b)=>getNombre(a).localeCompare(getNombre(b),'es'));
+        document.getElementById('entradaProducto').innerHTML='<option value="">Selecciona producto...</option>'+disponibles.map(p=>`<option value="${stockV55Escape(getIdStock(p))}">${stockV55Escape(getNombre(p)+' · '+getUbicacion(p)+' · '+(getCodigoCaja(p)||'Sin código'))}</option>`).join('');
+        document.getElementById('entradaProducto').onchange=function(){stockBlisModal('entrada',todosProductos.find(p=>getIdStock(p)===this.value),false);};
+        stockBlisModal('entrada',null,false);
         document.getElementById('entradaDestino').innerHTML='<option value="">Selecciona destino...</option>'+ubicacionesActivas().map(u=>`<option value="${u}">${u}</option>`).join('');
         ['entradaCajas','entradaPaquetes','entradaUnidades'].forEach(id=>document.getElementById(id).value='0');
         document.getElementById('entradaNota').value='';
@@ -2982,15 +3018,16 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     }
     function cerrarEntradaExterna(){document.getElementById('modalEntradaExterna').classList.remove('active');}
     async function confirmarEntradaExterna(){
-        const nombre=document.getElementById('entradaProducto').value,destino=document.getElementById('entradaDestino').value,origen=document.getElementById('entradaOrigenTipo').value;
+        const stockId=document.getElementById('entradaProducto').value,destino=document.getElementById('entradaDestino').value,origen=document.getElementById('entradaOrigenTipo').value;
         const c=numeroStock(document.getElementById('entradaCajas').value),p=numeroStock(document.getElementById('entradaPaquetes').value),u=numeroStock(document.getElementById('entradaUnidades').value);
-        if(!nombre||!destino){Notificaciones.mostrar('Selecciona producto y destino','warning');return;}
-        if(c+p+u<=0){Notificaciones.mostrar('Indica la cantidad recibida','warning');return;}
-        const base=todosProductos.find(x=>getNombre(x)===nombre);
+        if(!stockId||!destino){Notificaciones.mostrar('Selecciona producto y destino','warning');return;}
+        const b=stockBlisCantidad('entrada');
+        if(c+p+u+b<=0){Notificaciones.mostrar('Indica la cantidad recibida','warning');return;}
+        const base=todosProductos.find(x=>getIdStock(x)===stockId);
         if(!base){Notificaciones.mostrar('El producto debe existir en ITEMS/Stock. Si es nuevo, usa CREAR NUEVO ITEM.','warning',7000);return;}
         const btn=document.getElementById('confirmarEntradaExternaBtn');btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Registrando...';
         try{
-            const res=await stockApi('registrarStock',{seccion:getSeccion(base),nombre,id_item:getIdItem(base),codigo_caja:getCodigoCaja(base),cajas:c,paquetes:p,unidades:u,unidades_por_paquete:getUnidadesPorPaquete(base)||'',paquetes_por_caja:getPaquetesPorCaja(base)||'',ubicacion:destino,imagen:getImagen(base),vencimiento:getFechaVencimiento(base),origen,referencia:generarReferenciaOperacion('ENTRADA'),sucursal:destino});
+            const res=await stockApi('registrarStock',{seccion:getSeccion(base),nombre:getNombre(base),id_item:getIdItem(base),codigo_caja:getCodigoCaja(base),cajas:c,paquetes:p,unidades:u,blis:b,unidades_por_blis:getUnidadesPorBlis(base)||'',unidades_por_paquete:getUnidadesPorPaquete(base)||'',paquetes_por_caja:getPaquetesPorCaja(base)||'',ubicacion:destino,imagen:getImagen(base),vencimiento:getFechaVencimiento(base),origen,referencia:generarReferenciaOperacion('ENTRADA'),sucursal:destino});
             Notificaciones.mostrar(`✅ Entrada registrada${res.id_stock?' · '+res.id_stock:''}`,'success',6000);cerrarEntradaExterna();setTimeout(cargarInventario,1200);
         }catch(e){Notificaciones.mostrar('No se pudo registrar entrada: '+e.message,'error',7000);}
         finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-plus-circle"></i> Registrar entrada';}
@@ -3036,7 +3073,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     // 📊 RESUMEN POR UBICACIÓN + ALERTAS DE STOCK
     // ============================================================
     function equivalentesAprox(p){
-        const c=getCajas(p),pa=getPaquetes(p),u=getUnidades(p);
+        const c=getCajas(p),pa=getPaquetes(p),u=getUnidades(p)+getBlis(p)*getUnidadesPorBlis(p);
         const upp=numeroStock(p.unidades_por_paquete),ppc=numeroStock(p.paquetes_por_caja);
         if(upp>0 && ppc>0)return c*ppc*upp+pa*upp+u;
         if(upp>0)return pa*upp+u+c;
@@ -3165,7 +3202,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         return todosProductos.find(p=>generarIdentificador(p)===id);
     }
     function cargarActualAjuste(){
-        const p=itemAjusteSeleccionado(); if(!p)return;
+        const p=itemAjusteSeleccionado(); stockBlisModal('ajuste',p,true);if(!p)return;
         document.getElementById('ajusteActualC').textContent=getCajas(p)+' C';
         document.getElementById('ajusteActualP').textContent=getPaquetes(p)+' P';
         document.getElementById('ajusteActualU').textContent=getUnidades(p)+' U';
@@ -3178,12 +3215,13 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         const item=itemAjusteSeleccionado();if(!item){Notificaciones.mostrar('Selecciona un producto','warning');return;}
         const nc=numeroStock(document.getElementById('ajusteCajas').value),np=numeroStock(document.getElementById('ajustePaquetes').value),nu=numeroStock(document.getElementById('ajusteUnidades').value);
         const ac=getCajas(item),ap=getPaquetes(item),au=getUnidades(item);
-        if(nc===ac&&np===ap&&nu===au){Notificaciones.mostrar('No hay ninguna diferencia para ajustar','info');return;}
+        const nb=stockBlisCantidad('ajuste');
+        if(nc===ac&&np===ap&&nu===au&&nb===getBlis(item)){Notificaciones.mostrar('No hay ninguna diferencia para ajustar','info');return;}
         const motivo=document.getElementById('ajusteMotivo').value;const nota=document.getElementById('ajusteNota').value.trim();
         if(nota.length<12){Notificaciones.mostrar('Explica la corrección (mínimo 12 caracteres)','warning');return;}
         const btn=document.getElementById('confirmarAjustarStockBtn');btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Ajustando...';
         try{
-            const res=await stockApi('ajustarStock',{id_stock:getIdStock(item),cajas:nc,paquetes:np,unidades:nu,motivo:motivo+' - '+nota+' | Responsable: '+currentUser.username+' ('+normalizarRolStock(currentUser.rol)+') | Antes: '+ac+'C/'+ap+'P/'+au+'U → Después: '+nc+'C/'+np+'P/'+nu+'U',sucursal:getUbicacion(item),referencia:generarReferenciaOperacion('AJUSTE')});
+            const res=await stockApi('ajustarStock',{id_stock:getIdStock(item),cajas:nc,paquetes:np,unidades:nu,blis:nb,motivo:motivo+' - '+nota+' | Responsable: '+currentUser.username+' ('+normalizarRolStock(currentUser.rol)+') | Antes: '+ac+'C/'+ap+'P/'+au+'U → Después: '+nc+'C/'+np+'P/'+nu+'U',sucursal:getUbicacion(item),referencia:generarReferenciaOperacion('AJUSTE')});
             Notificaciones.mostrar(`✅ Ajuste registrado · ${res.referencia||''}`,'success',6500);cerrarAjustarStock();setTimeout(cargarInventario,1200);
         }catch(e){console.error(e);Notificaciones.mostrar('No se pudo registrar el ajuste: '+e.message,'error',7000);}
         finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-check"></i> Registrar ajuste';}
@@ -3191,6 +3229,8 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
     function abrirModalEdicion(item) {
         document.getElementById('editItemOriginal').value = getNombre(item);
+        document.getElementById('editIdStockBlis').value=getIdStock(item);
+        document.getElementById('editUnidadesPorBlis').value=getUnidadesPorBlis(item)||'';
         document.getElementById('editUbicacionOriginal').value = getUbicacion(item);
         document.getElementById('editSeccionOriginal').value = getSeccion(item);
         document.getElementById('editFechaAgregacionOriginal').value = getFechaAgregacion(item);
@@ -3215,9 +3255,9 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     async function guardarCambios(){
         if(!esAdmin()){Notificaciones.mostrar('Solo ADMIN puede editar registros','warning');return;}
         const nombreOriginal=document.getElementById('editItemOriginal').value,ubicacionOriginal=document.getElementById('editUbicacionOriginal').value,seccionOriginal=document.getElementById('editSeccionOriginal').value;
-        const item=todosProductos.find(x=>getNombre(x)===nombreOriginal&&getUbicacion(x)===ubicacionOriginal&&getSeccion(x)===seccionOriginal);
+        const item=todosProductos.find(x=>getIdStock(x)===document.getElementById('editIdStockBlis').value);
         if(!item||!getIdStock(item)){Notificaciones.mostrar('No se encontró un id_stock válido para editar','error');return;}
-        const nuevos={seccion:document.getElementById('editSeccion').value.trim(),nombre:document.getElementById('editNombre').value.trim(),unidades_por_paquete:document.getElementById('editUnidadesPorPaquete').value.trim(),paquetes_por_caja:document.getElementById('editPaquetesPorCaja').value.trim(),vencimiento:document.getElementById('editFechaVencimiento').value,ubicacion:document.getElementById('editUbicacion').value.trim(),imagen:document.getElementById('editImagen').value.trim(),precio_de_compra_china:document.getElementById('editPrecioChina').value.trim(),codigo_caja:document.getElementById('editCodigoCaja').value.trim()};
+        const nuevos={unidades_por_blis:document.getElementById('editUnidadesPorBlis').value.trim(),seccion:document.getElementById('editSeccion').value.trim(),nombre:document.getElementById('editNombre').value.trim(),unidades_por_paquete:document.getElementById('editUnidadesPorPaquete').value.trim(),paquetes_por_caja:document.getElementById('editPaquetesPorCaja').value.trim(),vencimiento:document.getElementById('editFechaVencimiento').value,ubicacion:document.getElementById('editUbicacion').value.trim(),imagen:document.getElementById('editImagen').value.trim(),precio_de_compra_china:document.getElementById('editPrecioChina').value.trim(),codigo_caja:document.getElementById('editCodigoCaja').value.trim()};
         const nc=numeroStock(document.getElementById('editCajas').value),np=numeroStock(document.getElementById('editPaquetes').value),nu=numeroStock(document.getElementById('editUnidades').value);
         if(!nuevos.seccion||!nuevos.nombre||!nuevos.ubicacion){Notificaciones.mostrar('Completa sección, nombre y ubicación','warning');return;}
         const btn=document.getElementById('guardarEditarBtn');btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Guardando...';
@@ -3373,7 +3413,8 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         dataObj.__v59_motivo=String(document.getElementById('stockV59Motivo').value||'').trim().slice(0,110);
 
         dataObj.cajas=dataObj.cajas||'0'; dataObj.paquetes=dataObj.paquetes||'0'; dataObj.unidades=dataObj.unidades||'0';
-        if((numeroStock(dataObj.cajas)+numeroStock(dataObj.paquetes)+numeroStock(dataObj.unidades))<=0)faltantes.push('al menos una existencia');
+        if(document.getElementById('stockBlisActivo').checked){const b=Number(dataObj.blis),q=Number(dataObj.unidades_por_blis),p=Number(dataObj.unidades_por_paquete);if(!Number.isSafeInteger(b)||b<0||!Number.isSafeInteger(q)||q<2||!Number.isSafeInteger(p)||p<=q||p%q!==0){Notificaciones.mostrar('Verifica BLIS y unidades por paquete: deben ser cantidades enteras, y el paquete debe contener varios BLIS completos.','warning',8000);return null;}}
+        if((numeroStock(dataObj.cajas)+numeroStock(dataObj.paquetes)+numeroStock(dataObj.unidades)+numeroStock(dataObj.blis))<=0)faltantes.push('al menos una existencia');
         if(faltantes.length){Notificaciones.mostrar('Completa: '+faltantes.join(', '),'warning',5000);return null;}
         dataObj.id_stock=generarIdStock();
         dataObj.usuario_quien_agrego_o_edito=currentUser.username;
@@ -3397,8 +3438,8 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             <div class="confirm-registro-item"><strong>📂 Sección</strong><br>${dataObj.seccion}</div>
             <div class="confirm-registro-item"><strong>🆔 ID ITEM</strong><br>${dataObj.id_item}</div>
             <div class="confirm-registro-item"><strong>🏷️ Código caja</strong><br>${dataObj.codigo_caja||'Sin código'}</div>
-            <div class="confirm-registro-item"><strong>📦 Stock contado</strong><br>${numeroStock(dataObj.cajas)} cajas + ${numeroStock(dataObj.paquetes)} paquetes + ${numeroStock(dataObj.unidades)} unidades</div>
-            <div class="confirm-registro-item"><strong>🧩 Equivalencias</strong><br>${ppc?ppc+' paquetes por caja':'Sin paquetes/caja'} · ${upp?upp+' unidades de venta por paquete':'Sin unidades/paquete'}</div>
+            <div class="confirm-registro-item"><strong>📦 Stock contado</strong><br>${numeroStock(dataObj.cajas)} cajas + ${numeroStock(dataObj.paquetes)} paquetes${dataObj.unidades_por_blis?` + ${numeroStock(dataObj.blis)} BLIS`:""} + ${numeroStock(dataObj.unidades)} unidades</div>
+            <div class="confirm-registro-item"><strong>🧩 Equivalencias</strong><br>${ppc?ppc+' paquetes por caja':'Sin paquetes/caja'} · ${upp?upp+' unidades de venta por paquete':'Sin unidades/paquete'}${dataObj.unidades_por_blis?' · '+numeroStock(dataObj.unidades_por_blis)+' unidades por BLIS':''}</div>
             <div class="confirm-registro-item"><strong>👤 Registrado por</strong><br>${currentUser.username}</div>
             <div class="confirm-registro-item"><strong>🕒 Fecha y hora</strong><br>${dataObj.fecha_de_agregacion}</div>
           </div>
@@ -3433,7 +3474,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             }
             const msg=res.modo==='sumado_a_existente'?`✅ Mercadería sumada al stock existente: ${dataObj.nombre}`:`✅ "${dataObj.nombre}" registrado por ${currentUser.username}`;
             Notificaciones.mostrar(msg,'success',5500);
-            cerrarConfirmarRegistro();registroPendienteConfirmacion=null;document.getElementById('stockForm').reset();stockV59Elegido=null;document.getElementById('stockV59Motivo').value='';stockV59RefreshMatches();document.getElementById('previewContainer').style.display='none';setTimeout(cargarInventario,1200);
+            cerrarConfirmarRegistro();registroPendienteConfirmacion=null;document.getElementById('stockForm').reset();stockBlisConfigMain(0);stockV59Elegido=null;document.getElementById('stockV59Motivo').value='';stockV59RefreshMatches();document.getElementById('previewContainer').style.display='none';setTimeout(cargarInventario,1200);
         }catch(e){console.error(e);Notificaciones.mostrar('No se pudo registrar: '+e.message,'error',7000);}
         finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-check"></i> Confirmar y registrar';}
     }
@@ -3501,9 +3542,8 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
             const rows = items.map(item => {
                 const base = [
-                    getSeccion(item), getNombre(item), String(getCantidad(item)),
-                    getUnidades(item), getDescripcion(item).substring(0, 60),
-                    getUbicacion(item), getContenido(item),
+                    getSeccion(item), getNombre(item), getCajas(item), String(getPaquetes(item))+(getUnidadesPorBlis(item)?' / '+getBlis(item)+' BLIS':''),
+                    getUnidades(item), String(getUnidadesPorPaquete(item)||'-')+(getUnidadesPorBlis(item)?' / '+getUnidadesPorBlis(item)+' u./BLIS':''), getPaquetesPorCaja(item)||'-', getDescripcion(item).substring(0,60), getUbicacion(item),
                     getFechaVencimiento(item) ? formatearFechaParaMostrar(getFechaVencimiento(item)) : '-'
                 ];
                 if (admin) base.push(getPrecioChina(item) || '-');
@@ -4405,7 +4445,7 @@ function stockV59RefreshMatches(){
  if(stockV59Elegido&&!matches.some(p=>getIdStock(p)===stockV59Elegido.id_stock))stockV59Elegido=null;
  if(!matches.length){box.innerHTML='<div class="stock-v59-panel-help">No tienes registros físicos de este ITEM en la ubicación seleccionada. Puedes registrar una nueva existencia.</div>';sel.hidden=true;return;}
  box.innerHTML=matches.map((p,i)=>{
-  const code=getCodigoCaja(p)||'Sin código';const full=[getCajas(p)+' cajas',getPaquetes(p)+' paquetes',getUnidades(p)+' unidades'].join(' · ');
+  const code=getCodigoCaja(p)||'Sin código';const full=getContenido(p)||'Sin existencias';
   return '<div class="stock-v59-match"><div><strong>'+stockV59Esc(code)+'</strong><small>'+stockV59Esc(full)+' · '+stockV59Esc(getIdStock(p)||'Registro sin ID')+'</small><small>'+(getFechaVencimiento(p)?'Vence: '+stockV59Esc(getFechaVencimiento(p))+' · ':'')+'Precio China: '+stockV59Esc(getPrecioChina(p)||'Sin dato')+'</small></div><button type="button" data-v59-index="'+i+'" '+(!getIdStock(p)?'disabled':'')+'><i class="fas fa-plus-circle"></i> Aumentar este registro</button></div>';
  }).join('');
  box.querySelectorAll('[data-v59-index]').forEach(btn=>btn.addEventListener('click',()=>stockV59Elegir(matches[Number(btn.dataset.v59Index)])));
@@ -4417,6 +4457,7 @@ function stockV59Elegir(p){
  const duplicates=stockV59Iguales().filter(x=>stockV59Codigo(getCodigoCaja(x))===stockV59Codigo(getCodigoCaja(p)));
  if(duplicates.length!==1){Notificaciones.mostrar('Existen registros duplicados con el mismo código. Revisa el inventario antes de sumar.','warning',8000);return;}
  stockV59Elegido={id_stock:getIdStock(p)};
+ stockBlisConfigMain(getUnidadesPorBlis(p));
  document.getElementById('codigo_caja').value=getCodigoCaja(p);
  const fields=[['unidades_por_paquete',getUnidadesPorPaquete(p)],['paquetes_por_caja',getPaquetesPorCaja(p)],['imagen',getImagen(p)],['fecha_vencimiento',getFechaVencimiento(p)],['precio_compra_china',getPrecioChina(p)]];
  fields.forEach(([id,value])=>{const field=document.getElementById(id);if(field&&value!==''&&value!==null&&value!==undefined){if(id==='fecha_vencimiento'){let date=String(value).trim();const m=date.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)date=m[3]+'-'+m[2]+'-'+m[1];if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;value=date;}field.value=value;}});
@@ -4471,9 +4512,9 @@ function stockV60CodigoMovimiento(m){
  return stockV60Txt(m.codigo_caja||p.codigo_caja||(typeof getCodigoCaja==='function'?getCodigoCaja(p):''));
 }
 function stockV60ResumenMovimiento(m){
- const old=['cajas','paquetes','unidades'].map(k=>stockV60Numero(m[k+'_anterior']));
- const now=['cajas','paquetes','unidades'].map(k=>stockV60Numero(m[k+'_nueva']));
- const unidades=['caja','paquete','unidad'];
+ const old=['cajas','paquetes','unidades','blis'].map(k=>stockV60Numero(m[k+'_anterior']));
+ const now=['cajas','paquetes','unidades','blis'].map(k=>stockV60Numero(m[k+'_nueva']));
+ const unidades=['caja','paquete','unidad','blis'];
  const cambios=unidades.map((u,i)=>({u,antes:old[i],despues:now[i],dif:now[i]-old[i]})).filter(x=>x.dif!==0);
  const t=stockV59Key(m.tipo),from=String(m.origen||'').trim(),to=String(m.destino||'').trim();
  let titulo='Se registró un movimiento';let estilo='neutro';let icon='fa-clock';
@@ -4484,7 +4525,7 @@ function stockV60ResumenMovimiento(m){
  else if(t.includes('AJUSTE')){titulo='Se corrigieron las existencias';estilo='ajuste';icon='fa-edit';}
  else if(t.includes('ENTRADA')){titulo='Se agregó mercadería al stock';estilo='alta';icon='fa-plus-circle';}
  const f=stockV59Esc;
- let diferencias=cambios.map(c=>'<span class="stock-v60-diff '+(c.dif>0?'sube':'baja')+'"><b>'+f(c.u.toUpperCase()+'S')+'</b> '+f(c.antes)+' → '+f(c.despues)+' <strong>('+(c.dif>0?'+':'')+f(c.dif)+')</strong></span>').join('');
+ let diferencias=cambios.map(c=>'<span class="stock-v60-diff '+(c.dif>0?'sube':'baja')+'"><b>'+f(c.u==='blis'?'BLIS':c.u.toUpperCase()+'S')+'</b> '+f(c.antes)+' → '+f(c.despues)+' <strong>('+(c.dif>0?'+':'')+f(c.dif)+')</strong></span>').join('');
  if(!diferencias)diferencias='<span class="stock-v60-diff sin">No hay variación numérica registrada en esta fila.</span>';
  let lugar='';
  if(from||to){if(from&&to&&stockV59Key(from)!==stockV59Key(to))lugar=f(from)+' <i class="fas fa-long-arrow-alt-right" aria-hidden="true"></i> '+f(to);else lugar=f(to||from);}
@@ -4503,8 +4544,8 @@ function stockV59RenderBitacora(){
  container.innerHTML=cur.length?cur.map(m=>{
  const info=stockV60ResumenMovimiento(m);let head='';const dia=String(m.fecha||'Sin fecha');
  if(dia!==previous){head='<div class="stock-v60-day"><i class="far fa-calendar-alt"></i> '+f(dia)+'</div>';previous=dia;}
- const old=f(m.cajas_anterior||0)+' cajas · '+f(m.paquetes_anterior||0)+' paquetes · '+f(m.unidades_anterior||0)+' unidades';
- const after=f(m.cajas_nueva||0)+' cajas · '+f(m.paquetes_nueva||0)+' paquetes · '+f(m.unidades_nueva||0)+' unidades';
+ const old=f(m.cajas_anterior||0)+' cajas · '+f(m.paquetes_anterior||0)+' paquetes · '+f(m.unidades_anterior||0)+' unidades'+(m.unidades_por_blis?' · '+f(m.blis_anterior||0)+' BLIS':'');
+ const after=f(m.cajas_nueva||0)+' cajas · '+f(m.paquetes_nueva||0)+' paquetes · '+f(m.unidades_nueva||0)+' unidades'+(m.unidades_por_blis?' · '+f(m.blis_nueva||0)+' BLIS':'');
  const foto=stockV60FotoMovimiento(m);
  const fotoOnClick=(foto && typeof abrirLightbox==='function') ? ' onclick="abrirLightbox(\''+String(foto).replace(/'/g,"\\'")+'\')"' : '';
  const fotoHtml=foto?'<img src="'+f(foto)+'" alt="" loading="lazy"'+fotoOnClick+' onerror="this.parentNode.innerHTML=\'<div class=&quot;stock-v60-noimg&quot;>Sin foto</div>\'">':'<div class="stock-v60-noimg">Sin foto</div>';
