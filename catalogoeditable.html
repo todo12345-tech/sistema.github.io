@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
 
-    <title>Todoenuno Store | Catálogo Editable V28</title>
+    <title>Todoenuno Store | Catálogo Editable V29</title>
     <!-- Versión activa: V58. Recomendaciones semánticas sin relleno al azar; tarjetas uniformes; conserva rutas V56 -->
-    <meta name="teus-version" content="editable-v28-publico-v81">
+    <meta name="teus-version" content="editable-v29-publico-v81">
     <!-- V60 · botón visible de pedido, navegación alineada y eliminación sin volver a Inicio -->
     <!-- V53 · carruseles de 2/3 productos cada 2 segundos y carga skeleton -->
     <!-- V49: búsqueda por relevancia y tolerancia a errores; V48: fotografía ampliable con gesto y controles; V47: condiciones de entrega exclusivas de WhatsApp, conforme a Ventas por Mayor -->
@@ -3292,7 +3292,18 @@ body.admin-mode #results-view #resultsList .admin-photo-link{
 .hero-slides{transition:transform 1.05s cubic-bezier(.22,.61,.36,1)!important;}
 @media(prefers-reduced-motion:reduce){#categoriesGrid .teus-home-carousel-v53 .teus-home-slide-v53,#categoriesGrid .teus-home-carousel-v53 .teus-home-slide-v53.is-active,.hero-slides{transition:none!important;}}
 </style>
-<style id="teus-v28-admin-preview">.teus-v28-derived{font-size:11px;color:#52616a;margin-top:10px;border-top:1px solid #ddd;padding-top:8px}.admin-editor .admin-field label{overflow-wrap:break-word}</style></head>
+<style id="teus-v28-admin-preview">.teus-v28-derived{font-size:11px;color:#52616a;margin-top:10px;border-top:1px solid #ddd;padding-top:8px}.admin-editor .admin-field label{overflow-wrap:break-word}</style><style id="teus-v29-admin-home">
+body:not(.admin-session) #categoriesGrid .admin-home-status{display:none!important}
+body.admin-session #categoriesGrid .admin-home-status{gap:3px;margin-top:5px;font-size:9px;line-height:1.2;min-width:0}
+body.admin-session #categoriesGrid .admin-home-status span{font-size:inherit!important;min-height:0!important;margin:0!important;padding:3px 4px!important;line-height:1.2!important;overflow-wrap:anywhere}
+body.admin-session #categoriesGrid .teus-home-single-v53 .admin-home-status,body.admin-session #categoriesGrid .teus-home-carousel-v53 .admin-home-status{font-size:12px;gap:6px;margin-top:8px}
+body.admin-session #categoriesGrid .teus-home-single-v53 .admin-home-status span,body.admin-session #categoriesGrid .teus-home-carousel-v53 .admin-home-status span{padding:7px 4px!important}
+body.admin-session #categoriesGrid .admin-home-no-photo{aspect-ratio:1/1;min-height:0;height:auto;box-sizing:border-box;border-radius:6px}
+body.admin-session #categoriesGrid .teus-home-carousel-v53 .admin-home-no-photo,body.admin-session #categoriesGrid .teus-home-single-v53 .admin-home-no-photo{height:225px;aspect-ratio:auto}
+body.admin-session #categoriesGrid .grid-item.admin-home-sin-stock{background:#ffb3b3!important;border-color:#d71920!important}
+@media(max-width:700px){body.admin-session #categoriesGrid .admin-home-status{font-size:8px}body.admin-session #categoriesGrid .teus-home-carousel-v53 .admin-home-no-photo,body.admin-session #categoriesGrid .teus-home-single-v53 .admin-home-no-photo{height:205px}}
+</style>
+</head>
 <body>
 
 <header id="mainHeader">
@@ -4329,12 +4340,43 @@ function renderHomeCards() {
         if (!grouped.has(p.seccion)) grouped.set(p.seccion, []);
         grouped.get(p.seccion).push(p);
     });
-    const homeProductHtml = (p, compact=false, single=false) => {
+    const homeAdminStatusHtml = (p) => {
+        const fotoEditada = !!p.imagenEditada;
+        const extra = (label, price, qty, available, mayor, menor) => {
+            if (!price && !qty && !available && !mayor && !menor) return '';
+            const channels = [mayor ? 'MAYOR' : '', menor ? 'MENOR' : ''].filter(Boolean).join(' / ');
+            return `<span class="${Number(String(price).replace(',','.'))>0 && available ? 'ok' : 'warn'}">${label}: ${price ? 'Bs '+escapeHtml(price) : 'SIN PRECIO'} · ${available ? 'DISP.' : 'NO DISP.'}${channels ? ' · '+channels : ' · NO PUBLICADO'}</span>`;
+        };
+        const unitText = p.precioMayor > 0 ? '✓ PRECIO UNITARIO: Bs ' + escapeHtml(p.precioMayor) : '⚠ SIN PRECIO UNITARIO';
+        return `<div class="admin-home-status">
+            <span class="${p.publicado ? 'ok' : 'off'}">${p.publicado ? '✓ PUBLICADO' : '⚠ NO PUBLICADO'}</span>
+            <span class="${p.dispPaquete ? 'ok' : 'bad'}">${p.dispPaquete ? '✓ CON STOCK' : '✕ SIN STOCK'}</span>
+            <span class="${fotoEditada ? 'ok' : 'warn'}">${fotoEditada ? '✓ FOTO EDITADA' : '⚠ FALTA FOTO EDITADA'}</span>
+            <span class="${p.precioMayor > 0 ? 'ok' : 'warn'}">${unitText}</span>
+            ${extra('BLIS',p.precio_blis,p.cantidad_blis,p.dispBlis,p.pubBlisMayor,p.pubBlisMenor)}
+            ${extra('CAJA',p.precio_caja,p.cantidad_caja,p.dispCaja,p.pubCaja,false)}
+        </div>`;
+    };
+    const homeProductHtml = (p, compact=false, single=false, active=false) => {
         const img = p.imagenEditada || p.imagen || '';
-        if (!img) return '';
-        return `<div class="grid-item${compact?' teus-home-slide-v53':''}" title="${escapeHtml(p.nombre)}">
-            ${teusHomePhotoV75(img,p.nombre,(compact||single)?500:320,compact)}
-            <span>${escapeHtml(p.nombre)}</span>
+        if (!img && !adminActual) return '';
+        const classes = ['grid-item'];
+        if (compact) classes.push('teus-home-slide-v53');
+        if (active) classes.push('is-active');
+        if (adminActual && !p.imagenEditada) classes.push('admin-home-falta-editada');
+        if (adminActual && !p.dispPaquete) classes.push('admin-home-sin-stock');
+        if (adminActual && !p.publicado) classes.push('admin-home-no-publicado');
+        if (adminActual && !p.imagenEditada && !!p.imagen) classes.push('admin-home-foto-original');
+        const visualImage = img
+          ? teusHomePhotoV75(img,p.nombre,(compact||single)?500:320,compact)
+          : `<div class="admin-home-no-photo"><i class="fas fa-image"></i><span>Sin fotografía</span></div>`;
+        const nameBlock = adminActual
+          ? `<span class="admin-home-full-name">${escapeHtml(p.nombre)}</span>`
+          : `<span>${escapeHtml(p.nombre)}</span>`;
+        return `<div class="${classes.join(' ')}" title="${escapeHtml(p.nombre)}">
+            ${visualImage}
+            ${nameBlock}
+            ${adminActual ? homeAdminStatusHtml(p) : ''}
         </div>`;
     };
     let html = '';
@@ -4357,7 +4399,7 @@ function renderHomeCards() {
             html+=`<div class="teus-home-single-v53">${homeProductHtml(productsToShow[0],false,true)}</div>`;
         }else if(productsToShow.length===2||productsToShow.length===3){
             html+=`<div class="teus-home-carousel-v53" data-count="${productsToShow.length}" data-current="0" aria-label="Productos de ${escapeHtml(cat)}">`;
-            productsToShow.forEach((p,i)=>{html+=homeProductHtml(p,true).replace('teus-home-slide-v53"','teus-home-slide-v53'+(i===0?' is-active':'')+'"');});
+            productsToShow.forEach((p,i)=>{html+=homeProductHtml(p,true,false,i===0);});
             html+='<div class="teus-arrows-v53"><button class="teus-arrow-v53" type="button" data-step="-1" aria-label="Producto anterior">‹</button><button class="teus-arrow-v53" type="button" data-step="1" aria-label="Producto siguiente">›</button></div><div class="teus-dots-v53">';
             productsToShow.forEach((p,i)=>{html+=`<button class="teus-dot-v53${i===0?' active':''}" type="button" data-index="${i}" aria-label="Ver producto ${i+1}" ${i===0?'aria-current="true"':''}></button>`;});
             html+='</div></div>';
@@ -4429,7 +4471,7 @@ function renderHomeCards() {
                 const next=(current+1)%slides.length;
                 teusStartSlideV76(slides[next],'low');
                 const photo=slides[next]&&slides[next].querySelector('img');
-                if(!photo||!photo.classList.contains('teus-v73-ready')){carousel.dataset.dueV77=String(now+1200);continue;}
+                if((!photo&&!adminActual)||(photo&&!photo.classList.contains('teus-v73-ready'))){carousel.dataset.dueV77=String(now+1200);continue;}
                 advance(carousel,next);lastAdvanceV77=now;break;
             }
         },250);
