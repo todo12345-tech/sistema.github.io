@@ -2843,7 +2843,7 @@ body.teus-minorista-v1 .category-price-before,body.teus-minorista-v1 .category-s
         <form id="inlineOrderForm">
         <div class="teus-checkout-grid">
           <div class="form-group"><label>Nombre completo</label><div class="input-with-icon"><i class="fas fa-user"></i><input type="text" id="inlineFullName" placeholder="Nombre completo" required></div></div>
-          <div class="form-group"><label>Celular</label><div class="input-with-icon"><i class="fas fa-phone"></i><input type="tel" id="inlinePhone" placeholder="Número de celular" required></div></div>
+          <div class="form-group"><label>Celular</label><div class="input-with-icon"><i class="fas fa-phone"></i><input type="tel" id="inlinePhone" placeholder="Número de celular" required aria-describedby="teusPhoneError"></div><p id="teusPhoneError" role="status" style="color:#b12704;font-size:13px;margin-top:5px"></p></div>
           <div class="form-group teus-span-2"><label>Dirección</label><div class="input-with-icon"><i class="fas fa-map-marker-alt"></i><input type="text" id="inlineAddress" placeholder="Dirección de entrega" required></div></div>
           <div class="form-group teus-span-2"><label>Departamento</label><div class="input-with-icon"><i class="fas fa-globe-americas"></i><select id="inlineDepartment" required><option value="">Seleccione un departamento</option><option>Santa Cruz</option><option>La Paz</option><option>Cochabamba</option><option>Oruro</option><option>Potosí</option><option>Chuquisaca</option><option>Tarija</option><option>Beni</option><option>Pando</option></select></div></div>
           <div class="teus-delivery-box" id="inlineDeliveryBox" style="display:none;">
@@ -4687,13 +4687,13 @@ document.getElementById('continueShoppingBtn').onclick = closeFullCartView;
 const TEUS_COUPON_API='https://script.google.com/macros/s/AKfycbwww1lmCT-KxJSz5nGlgid8RVOdq90Q8Kkn0KbDMPjRPFxvFwWRCNe14J2xofNEb8d3/exec';
 let teusCouponQuote=null,teusCouponBusy=false,teusCouponOrder='',teusCouponRequest=0;
 function teusCouponLines(){return cart.map(x=>({id_item:x.idItem,modalidad:x.modalidad,cantidad:Number(x.qty)}));}
-function teusCouponKey(){return JSON.stringify([teusCouponLines(),document.getElementById('inlinePhone').value.trim(),document.getElementById('teusCoupon').value.trim().toUpperCase()]);}
+function teusCouponKey(){return JSON.stringify([teusCouponLines(),document.getElementById('teusCoupon').value.trim().toUpperCase()]);}
 function teusCouponStatus(t,error){const el=document.getElementById('teusCouponStatus');el.textContent=t;el.style.color=error?'#b12704':'#166534';}
 function teusCouponReset(){teusCouponRequest++;teusCouponQuote=null;teusCouponOrder='';updateInlineCheckoutTotal();}
 async function teusCouponCall(action,order){
- const p={accion:action,codigo:document.getElementById('teusCoupon').value.trim().toUpperCase(),telefono:document.getElementById('inlinePhone').value.trim(),nombre:document.getElementById('inlineFullName').value.trim(),lineas:teusCouponLines(),id_pedido:order||''};
+ const p={accion:action,codigo:document.getElementById('teusCoupon').value.trim().toUpperCase(),telefono:document.getElementById('inlinePhone').value.trim(),nombre:document.getElementById('inlineFullName').value.trim(),lineas:teusCouponLines(),subtotal:teusCouponSubtotal(),id_pedido:order||''};
  if(!/^[A-Z0-9_-]{3,40}$/.test(p.codigo))throw Error('Ingresa un código válido.');
- if(!/^\d{8}$/.test(p.telefono.replace(/\D/g,'').replace(/^591(?=\d{8}$)/,'')))throw Error('Ingresa tu celular de 8 dígitos antes de aplicar el código.');
+ if(action==='validarCupon'){delete p.telefono;delete p.nombre;}else if(!teusPhoneValid())throw Error('Ingresa un celular boliviano de 8 dígitos');
  const controller=typeof AbortController!=='undefined'?new AbortController():null;let timer;
  try{ return await Promise.race([ (async()=>{const options={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),redirect:'follow'};if(controller)options.signal=controller.signal;const r=await fetch(TEUS_COUPON_API,options);if(!r.ok)throw Error('El servidor respondió HTTP '+r.status+'.');const d=await r.json();if(!d.ok)throw Error(d.error||'No se pudo validar el código');return d;})(),new Promise((_,reject)=>{timer=setTimeout(()=>{reject(Error(action==='registrarCupon'?'No se confirmó el registro. Reintenta el mismo pedido; no se duplicará.':'La validación tardó demasiado. Presiona Aplicar para reintentar.'));if(controller)controller.abort();},20000);})]);}finally{clearTimeout(timer);}
 }
@@ -4705,9 +4705,9 @@ function updateInlineCheckoutTotal(){
     const sum=document.getElementById('teusCouponSummary');sum.hidden=!q;sum.textContent=q?`Subtotal: Bs ${total.toFixed(2)} · Descuento (${q.porcentaje}%): − Bs ${q.descuento.toFixed(2)}`:'';document.getElementById('teusCouponRemove').hidden=!q;
 }
 document.getElementById('teusCoupon').addEventListener('input',()=>{teusCouponReset();teusCouponStatus('',false);});
-document.getElementById('inlinePhone').addEventListener('input',()=>{if(teusCouponQuote){teusCouponReset();teusCouponStatus('Vuelve a aplicar el código con tu celular.',true);}});
+function teusPhoneValid(){return /^(?:\+?591[ -]?)?\d{8}$/.test(document.getElementById('inlinePhone').value.trim().replace(/[ -]/g,''));} function teusPhoneWarn(focus){const el=document.getElementById('inlinePhone'),ok=teusPhoneValid();document.getElementById('teusPhoneError').textContent=ok?'':'Ingresa un celular boliviano de 8 dígitos';el.setAttribute('aria-invalid',String(!ok));if(!ok&&focus){el.scrollIntoView({block:'center'});el.focus();}return ok;} document.getElementById('inlinePhone').addEventListener('blur',()=>teusPhoneWarn(false));document.getElementById('inlinePhone').addEventListener('input',()=>{teusPhoneWarn(false);teusCouponOrder='';});
 document.getElementById('teusCouponRemove').onclick=()=>{document.getElementById('teusCoupon').value='';teusCouponReset();teusCouponStatus('',false);};
-document.getElementById('teusCouponApply').onclick=async function(){if(teusCouponBusy)return;teusCouponBusy=true;const seq=++teusCouponRequest,key=teusCouponKey();teusCouponQuote=null;teusCouponOrder='';updateInlineCheckoutTotal();this.disabled=true;teusCouponStatus('Validando código…',false);try{const q=await teusCouponCall('validarCupon');if(seq!==teusCouponRequest||key!==teusCouponKey())return;if(q.subtotal!==teusCouponSubtotal())throw Error('Los precios cambiaron. Actualiza el catálogo y revisa tu pedido.');teusCouponQuote={...q,key};teusCouponStatus('Código aplicado correctamente.',false);updateInlineCheckoutTotal();}catch(e){if(seq===teusCouponRequest)teusCouponStatus(e.message,true);}finally{teusCouponBusy=false;this.disabled=false;if(seq!==teusCouponRequest||key!==teusCouponKey())teusCouponStatus('Tu pedido cambió. Vuelve a aplicar el código.',true);}};
+document.getElementById('teusCouponApply').onclick=async function(){if(teusCouponBusy)return;teusCouponBusy=true;const seq=++teusCouponRequest,key=teusCouponKey();teusCouponQuote=null;teusCouponOrder='';updateInlineCheckoutTotal();this.disabled=true;teusCouponStatus('Validando código…',false);try{const q=await teusCouponCall('validarCupon');if(seq!==teusCouponRequest||key!==teusCouponKey())return;if(q.subtotal!==teusCouponSubtotal())throw Error('Los precios cambiaron. Actualiza el catálogo y revisa tu pedido.');teusCouponQuote={...q,key};teusCouponStatus('Código aplicado. Se confirma al finalizar el pedido.',false);updateInlineCheckoutTotal();}catch(e){if(seq===teusCouponRequest)teusCouponStatus(e.message,true);}finally{teusCouponBusy=false;this.disabled=false;if(seq!==teusCouponRequest||key!==teusCouponKey())teusCouponStatus('Tu pedido cambió. Vuelve a aplicar el código.',true);}};
 
 function openInlineCheckout(){
     if(!cart.length){alert('Carrito vacío');return;}
@@ -4859,6 +4859,7 @@ document.getElementById('inlineOrderForm').onsubmit=async function(e){
     const dept=document.getElementById('inlineDepartment').value;
     const tipo=getInlineDeliveryType();
 
+    if(!teusPhoneWarn(true))return;
     if(!nombre||!telefono||!dept){
         alert('Completa nombre, celular y departamento.');
         return;
@@ -4885,7 +4886,7 @@ document.getElementById('inlineOrderForm').onsubmit=async function(e){
     if(document.getElementById('teusCoupon').value.trim()){
         if(!teusCouponQuote||teusCouponQuote.key!==teusCouponKey()){teusCouponStatus('Aplica el código antes de continuar o bórralo.',true);return;}
         const key=teusCouponKey();teusCouponBusy=true;const btn=this.querySelector('button[type="submit"]');btn.disabled=true;
-        try{if(!teusCouponOrder)teusCouponOrder='PED-'+Date.now()+'-'+Math.random().toString(36).slice(2);coupon=await teusCouponCall('registrarCupon',teusCouponOrder);if(key!==teusCouponKey()||coupon.subtotal!==teusCouponSubtotal())throw Error('El pedido cambió. Contacta a la tienda para revisar la reserva.');}catch(err){teusCouponStatus(err.message,true);return;}finally{teusCouponBusy=false;btn.disabled=false;}
+        try{if(!teusCouponOrder)teusCouponOrder='PED-'+Date.now()+'-'+Math.random().toString(36).slice(2);coupon=await teusCouponCall('registrarCupon',teusCouponOrder);if(key!==teusCouponKey()||coupon.subtotal!==teusCouponSubtotal()||coupon.total!==teusCouponQuote.total)throw Error('El pedido cambió. Contacta a la tienda para revisar la reserva.');}catch(err){if(/celular|límite por cliente/i.test(err.message)){document.getElementById('teusPhoneError').textContent=err.message;document.getElementById('inlinePhone').scrollIntoView({block:'center'});}else teusCouponStatus(err.message,true);return;}finally{teusCouponBusy=false;btn.disabled=false;}
     }
     const neto=coupon?coupon.total:subtotal;
     let costoEnvio=Number(entrega.costo||0);
