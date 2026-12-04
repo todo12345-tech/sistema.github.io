@@ -1185,7 +1185,7 @@ body { max-width:100%; overflow-x:clip; }
 @media(min-width:1200px){#mainScreen.teus-external-view #mainContent.main-content{width:auto!important;max-width:none!important}}
 @media(max-width:767px){#mainScreen.teus-external-view #iframeExterno{height:calc(100vh - 220px)!important;min-height:340px}}
 </style>
-<style id="teus97-css">.r97-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}.r97-grid label{display:block;font-size:13px}.r97-grid input,.r97-grid select{width:100%;font-size:16px!important}.r97-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.r97-actions button,#r97add{width:auto;background:#2476b5;color:white;padding:10px 14px;border-radius:8px}.r97-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2e8f0}.r97-row>div{flex:1;min-width:0;overflow-wrap:anywhere}.r97-row input[type=checkbox]{width:20px;flex:none}.r97-row button{width:auto;padding:6px 10px;background:#b91c1c;color:white}.r97-photo{width:46px;height:58px;object-fit:contain;border-radius:5px;background:#f0f2f5;vertical-align:middle;cursor:zoom-in;flex:none}.r97-line{display:flex;align-items:center;gap:7px;min-width:0}.r97-line small,.r97-row small{display:block;color:#52677c;font-size:10px}.r97-line>span{min-width:0;overflow-wrap:anywhere}#seccionReposicionDia h3{margin:20px 0 8px}#r97info{font-size:12px;color:#52677c;margin:10px 0}@media(max-width:768px){.r97-grid{grid-template-columns:1fr}.r97-photo{width:38px;height:48px}}</style></head>
+<style id="teus97-css">.r97-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}.r97-grid label{display:block;font-size:13px}.r97-grid input,.r97-grid select{width:100%;font-size:16px!important}.r97-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.r97-actions button,#r97add{width:auto;background:#2476b5;color:white;padding:10px 14px;border-radius:8px}.r97-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2e8f0}.r97-row>div{flex:1;min-width:0;overflow-wrap:anywhere}.r97-row input[type=checkbox]{width:20px;flex:none}.r97-row button{width:auto;padding:6px 10px;background:#b91c1c;color:white}.r97-photo{width:46px;height:58px;object-fit:contain;border-radius:5px;background:#f0f2f5;vertical-align:middle;cursor:zoom-in;flex:none}.r97-line{display:flex;align-items:center;gap:7px;min-width:0}.r97-line small,.r97-row small{display:block;color:#52677c;font-size:10px}.r97-line>span{min-width:0;overflow-wrap:anywhere}#seccionReposicionDia h3{margin:20px 0 8px}#r97info{font-size:12px;color:#52677c;margin:10px 0}@media(max-width:768px){.r97-grid{grid-template-columns:1fr}.r97-photo{width:38px;height:48px}}</style><style id="teus98-edit">.ev98-search{border:1px solid #dbe4ec;border-radius:10px;padding:12px;margin:12px 0}.ev98-search input,.ev98-search select{width:100%;font-size:16px!important;margin:5px 0;padding:9px}.ev98-search label{font-size:13px;margin:5px 0}.ev98-hit{display:flex;align-items:center;gap:10px;width:100%;background:#f2f7fb;color:#18344d;text-align:left;justify-content:flex-start;font-size:13px;padding:7px;margin:5px 0}.ev98-hit small{display:block}.ev98-hit img{width:45px;height:48px;object-fit:contain}#ev98_hits{max-height:240px;overflow:auto}#ev98_add{background:#16845b;color:white;padding:10px;font-size:14px}#ev98_pick[hidden]{display:none!important}@media(max-width:800px){.swal2-popup input:not([type=checkbox]):not([type=radio]),.swal2-popup textarea,.swal2-popup select{font-size:16px!important}}</style></head>
 <body>
 <div id="imageLightbox" class="lightbox" aria-hidden="true">
   <div class="lightbox-content">
@@ -2067,6 +2067,7 @@ let items = [];
 let total = 0;
 let ventasDelDia = [];
 let currentUser = null;
+let teus98Auth = null;
 let cajaAbierta = false;
 let estadoCajaHoyV2620='SIN_ABRIR';
 let horaAperturaCaja = null;
@@ -2990,7 +2991,7 @@ function cerrarSesionAutomatica() {
     localStorage.removeItem('montoApertura'); localStorage.removeItem('montoCierre');
     localStorage.removeItem('cajaAbierta'); localStorage.removeItem('horaAperturaCaja');
     localStorage.removeItem('ventasCajaActual');
-    currentUser = null; sucursalSeleccionada = Object.keys(sucursales)[0];
+    teus98Auth=null; currentUser = null; sucursalSeleccionada = Object.keys(sucursales)[0];
     mainScreen.style.display = 'none'; loginScreen.style.display = 'block';
     usernameInput.value = ''; passwordInput.value = '';
 }
@@ -4274,6 +4275,7 @@ function configurarEventListeners() {
         if(!usuariosCargados){ Notificaciones.mostrar('Verificando usuarios...', 'info'); await cargarUsuariosLogin(); }
         if (!usuariosCargados) { Notificaciones.mostrar('No se pudo conectar con el Sheet de login', 'error'); return; }
         if (usuarios[username] && usuarios[username].password === password) {
+            teus98Auth = {usuario:username,password};
             currentUser = normalizarUsuarioSesion({ username: username, nombre: usuarios[username].nombre, rol: usuarios[username].rol });
             localStorage.setItem('currentUser', JSON.stringify(currentUser));
             mostrarPantallaSeleccionSucursal();
@@ -4392,7 +4394,7 @@ function configurarEventListeners() {
                 localStorage.removeItem('montoApertura'); localStorage.removeItem('montoCierre');
                 localStorage.removeItem('cajaAbierta'); localStorage.removeItem('horaAperturaCaja');
                 localStorage.removeItem('ventasCajaActual');
-                currentUser = null; sucursalSeleccionada = Object.keys(sucursales)[0];
+                teus98Auth=null; currentUser = null; sucursalSeleccionada = Object.keys(sucursales)[0];
                 mainScreen.style.display = 'none'; loginScreen.style.display = 'block';
                 usernameInput.value = ''; passwordInput.value = '';
             }
@@ -4718,6 +4720,8 @@ async function cambiarSucursalSeguroV2631(){
 async function editarVentaSeguraV2631(index){
   if(!currentUser || !['admin','encargado'].includes(normalizarRolSistema(currentUser.rol))){Notificaciones.mostrar('Solo ADMIN o ENCARGADO pueden editar ventas.','warning');return;}
   const venta=ventasDelDia[index]; if(!venta)return;
+  const editor=currentUser.username, sucursalEdicion=sucursalSeleccionada;
+  const authSesion=normalizarRolSistema(currentUser.rol)==='admin' && teus98Auth && teus98Auth.usuario===editor ? teus98Auth : null;
   const id=String(venta.id_venta||'').trim();
   // Para ventas históricas se usa una huella verificada en servidor, nunca una fila supuesta.
   const huellaLegada=id?null:{fecha:String(venta.fecha||''),hora:String(venta.hora||''),cliente:String(venta.id||''),productos:String(venta.productos||''),total_venta:String(venta.total_venta||'')};
@@ -4743,15 +4747,16 @@ async function editarVentaSeguraV2631(index){
     if(!cont)return;
     cont.innerHTML=lineas.map((l,i)=>{
       if(l.eliminado)return '';
-      const parsed=l.descripcion.match(/^(\d+)\s+(unidad(?:es)?|paquete(?:s)?|caja(?:s)?)\s*-\s*(.+)$/i);
+      const parsed=l.descripcion.match(/^(\d+)\s+(unidad(?:es)?|paquete(?:s)?|caja(?:s)?|blis|box(?:es)?)\s*-\s*(.+)$/i);
       const textoNombre=parsed?parsed[3]:l.descripcion;
       const cantidad=parsed?parsed[1]:'';
       const presentacion=parsed?parsed[2]:'';
       const detalle=parsed?`<div style="display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap"><label style="font-size:12px;margin:0">Cantidad</label><input type="number" min="1" step="1" value="${escape(cantidad)}" data-ev-cant="${i}" style="width:74px;padding:8px;border:1px solid #cbd5e1;border-radius:7px"><span style="font-size:12px;color:#64748b">${escape(presentacion)}</span></div>`:`<small style="display:block;color:#64748b;margin-top:6px">Descripción original conservada</small>`;
-      const nombreEditable=l.nuevo?`<input type="text" data-ev-nombre="${i}" value="${escape(l.descripcion)}" placeholder="Ej.: 2 paquetes - Producto" style="width:100%;padding:9px;border:1px solid #bbb;border-radius:6px">`:`<strong style="display:block;overflow-wrap:anywhere;margin-top:4px;color:#18344d;font-size:14px">${escape(textoNombre)}</strong>`;
+      const foto=teus97Resolver(l.descripcion,venta);
+      const nombreEditable=l.nuevo&&!l.catalogo?`<input type="text" data-ev-nombre="${i}" value="${escape(l.descripcion)}" placeholder="Ej.: 2 paquetes - Producto" style="width:100%;padding:9px;border:1px solid #bbb;border-radius:6px">`:`<strong style="display:block;overflow-wrap:anywhere;margin-top:4px;color:#18344d;font-size:14px">${escape(textoNombre)}</strong>`;
       return `<div style="border:1px solid #dbe4ec;border-radius:12px;padding:12px;margin-bottom:9px;background:#fff;text-align:left" data-ev-fila="${i}">
         <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
-          <div style="min-width:0;flex:1"><div style="font-size:11px;color:#64748b;font-weight:700">PRODUCTO ${i+1}</div>${nombreEditable}${detalle}</div>
+          <div style="min-width:0;flex:1"><div style="font-size:11px;color:#64748b;font-weight:700">PRODUCTO ${i+1}</div>${teus97Img(foto.photo)}${nombreEditable}${detalle}</div>
           <button type="button" data-ev-borrar="${i}" style="border:1px solid #fecaca;background:#fff1f2;color:#b91c1c;padding:8px;border-radius:8px;cursor:pointer;font-size:12px;width:auto;min-width:72px">✕ Quitar</button>
         </div>
         <label style="font-size:12px;margin:9px 0 4px;display:block">Importe registrado (Bs)</label><input type="number" min="0" step="0.01" data-ev-monto="${i}" value="${escape(String(l.monto).replace(',','.'))}" style="max-width:180px;width:100%;padding:9px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700">
@@ -4768,7 +4773,7 @@ async function editarVentaSeguraV2631(index){
     }));
     cont.querySelectorAll('[data-ev-cant],[data-ev-monto]').forEach(input=>input.addEventListener('change',capturarFilas));
     const resumen=document.getElementById('ev31_resumen');
-    if(resumen){const activas=lineas.filter(l=>!l.eliminado); const total=activas.reduce((acc,l)=>acc+(Number(String(l.monto).replace(',','.'))||0),0);resumen.textContent=`${activas.length} producto(s) · Suma del detalle: Bs ${total.toFixed(2)} · Total original: Bs ${Number(venta.total_venta||0).toFixed(2)}`;}
+    if(resumen){const activas=lineas.filter(l=>!l.eliminado); const total=activas.reduce((acc,l)=>acc+(Number(String(l.monto).replace(',','.'))||0),0);resumen.textContent=`${activas.length} producto(s) · Suma del detalle: Bs ${total.toFixed(2)} · Total original: Bs ${Number(venta.total_venta||0).toFixed(2)} · Diferencia: Bs ${(total-Number(venta.total_venta||0)).toFixed(2)}`;}
   };
   const capturarFilas=()=>{
     document.querySelectorAll('#ev31_lista [data-ev-fila]').forEach(div=>{
@@ -4777,12 +4782,12 @@ async function editarVentaSeguraV2631(index){
       const nuevoNombre=div.querySelector('[data-ev-nombre]');if(nuevoNombre)l.descripcion=nuevoNombre.value.trim();
       const cant=div.querySelector('[data-ev-cant]');
       if(cant){
-        const parsed=l.descripcion.match(/^(\d+)\s+(unidad(?:es)?|paquete(?:s)?|caja(?:s)?)\s*-\s*(.+)$/i);
-        if(parsed)l.descripcion=`${cant.value} ${parsed[2]} - ${parsed[3]}`;
+        const parsed=l.descripcion.match(/^(\d+)\s+(unidad(?:es)?|paquete(?:s)?|caja(?:s)?|blis|box(?:es)?)\s*-\s*(.+)$/i);
+        if(parsed){const antes=Number(parsed[1]), ahora=Number(cant.value);if(antes>0&&ahora>0&&antes!==ahora&&Number.isFinite(parseMoney(l.monto))){l.monto=(parseMoney(l.monto)*ahora/antes).toFixed(2);if(monto)monto.value=l.monto;}l.descripcion=`${cant.value} ${parsed[2]} - ${parsed[3]}`;}
       }
     });
     const resumen=document.getElementById('ev31_resumen');
-    if(resumen){const activas=lineas.filter(l=>!l.eliminado);const total=activas.reduce((acc,l)=>acc+(Number(String(l.monto).replace(',','.'))||0),0);resumen.textContent=`${activas.length} producto(s) · Suma del detalle: Bs ${total.toFixed(2)} · Total original: Bs ${Number(venta.total_venta||0).toFixed(2)}`;}
+    if(resumen){const activas=lineas.filter(l=>!l.eliminado);const total=activas.reduce((acc,l)=>acc+(Number(String(l.monto).replace(',','.'))||0),0);resumen.textContent=`${activas.length} producto(s) · Suma del detalle: Bs ${total.toFixed(2)} · Total original: Bs ${Number(venta.total_venta||0).toFixed(2)} · Diferencia: Bs ${(total-Number(venta.total_venta||0)).toFixed(2)}`;}
   };
   const r=await Swal.fire({
     title:'Editar venta',width:'min(740px,97vw)',
@@ -4790,15 +4795,22 @@ async function editarVentaSeguraV2631(index){
       <h3 style="margin:18px 0 8px;font-size:16px;color:#18344d">Productos de esta venta</h3>
       <p style="font-size:12px;color:#475569;margin:0 0 10px">Cada producto está unido a su importe. Puedes corregir cantidades, montos o quitar una línea completa sin usar el símbolo |.</p>
       ${estructuraCorrecta?'':`<p style="padding:10px;border:1px solid #fca5a5;background:#fff1f2;color:#991b1b;border-radius:8px">Esta venta tiene datos de productos o importes incompletos/descuadrados. No se permite modificar el detalle automáticamente. Revisa el registro original.</p>`}
-      <div id="ev31_lista"></div><button type="button" id="ev31_agregar" style="background:#eef7ff;color:#145a9b;border:1px solid #9dccf0;padding:9px;border-radius:9px;width:100%;font-weight:700">+ Agregar otro producto al registro</button><p style="font-size:11px;color:#925b16;margin:6px 0">Importante: agregar o aumentar productos requiere conciliación de Stock en el servidor. Esta edición no inventará ni descontará existencias.</p><p id="ev31_resumen" style="padding:11px;background:#eaf3fb;border-radius:8px;font-size:12px;font-weight:700;color:#173b5a"></p>
+      <div id="ev31_lista"></div><div class="ev98-search"><label for="ev98_q">Agregar desde ITEMS</label><input id="ev98_q" placeholder="Nombre o código ITEM" autocomplete="off"><div id="ev98_hits"></div><div id="ev98_pick" hidden><label>Presentación</label><select id="ev98_tipo"></select><label>Cantidad</label><input id="ev98_qty" type="number" min="1" step="1" value="1"><p id="ev98_price"></p><button type="button" id="ev98_add">Agregar producto seleccionado</button></div></div><button type="button" id="ev31_agregar" style="background:#eef7ff;color:#145a9b;border:1px solid #9dccf0;padding:9px;border-radius:9px;width:100%;font-weight:700">+ Agregar producto manualmente</button><p style="font-size:11px;color:#925b16;margin:6px 0">Importante: agregar o aumentar productos requiere conciliación de Stock en el servidor. Esta edición no inventará ni descontará existencias.</p><p id="ev31_resumen" style="padding:11px;background:#eaf3fb;border-radius:8px;font-size:12px;font-weight:700;color:#173b5a"></p>
       <p style="color:#92400e;font-size:12px;margin:10px 0;background:#fffbeb;padding:10px;border-radius:8px">Si eliminas productos, el total se recalcula. Para reducir una venta QR debes confirmar que el dinero de la diferencia YA fue devuelto al cliente. No repone Stock automáticamente.</p>
       <label style="display:flex;align-items:flex-start;gap:9px;margin:14px 0;padding:11px;border:1px solid #fbbf24;border-radius:9px;background:#fffbeb;font-size:13px;color:#854d0e"><input type="checkbox" id="ev31_reembolso_confirmado" style="width:18px;height:18px;flex-shrink:0"><span><b>Confirmo que ya hice la devolución de dinero por QR al cliente.</b> Obligatorio si el total disminuye. El sistema registrará la diferencia en el historial y actualizará el monto QR de la venta; no enviará ningún reembolso bancario.</span></label>
-      <h3 style="margin:15px 0 7px;font-size:15px">Cobro registrado</h3>${extraInputs()}<label style="display:block;text-align:left;margin:12px 0 4px">Confirma tu contraseña de usuario para autorizar la edición</label><input id="ev31_clave" type="password" autocomplete="off" class="swal2-input" style="width:100%;margin:0" placeholder="Contraseña de tu cuenta"><label style="display:block;text-align:left;margin:12px 0 4px">Motivo obligatorio</label><input id="ev31_motivo" class="swal2-input" style="width:100%;margin:0" placeholder="Ej.: corrección administrativa de producto"></div>`,
+      <label style="display:flex;gap:8px;font-size:13px"><input type="checkbox" id="ev98_cobrado" style="width:18px;height:18px">Confirmo que cobré la diferencia si el total aumenta.</label><h3 style="margin:15px 0 7px;font-size:15px">Cobro registrado</h3>${extraInputs()}${authSesion?'<p style="color:#166534;font-size:12px">Sesión administrativa autorizada.</p>':`<label style="display:block;text-align:left;margin:12px 0 4px">Confirma tu contraseña para autorizar la edición</label><input id="ev31_clave" type="password" autocomplete="off" class="swal2-input" style="width:100%;margin:0" placeholder="Contraseña de tu cuenta">`}<label style="display:block;text-align:left;margin:12px 0 4px">Motivo obligatorio</label><input id="ev31_motivo" class="swal2-input" style="width:100%;margin:0" placeholder="Ej.: corrección administrativa de producto"></div>`,
     showCancelButton:true,confirmButtonText:'Guardar corrección',cancelButtonText:'Cancelar',
     didOpen:()=>{mostrarFilas();if(!estructuraCorrecta){document.getElementById('ev31_lista').style.pointerEvents='none';document.getElementById('ev31_agregar').disabled=true;}
       document.getElementById('ev31_agregar').addEventListener('click',()=>{capturarFilas();lineas.push({descripcion:'',monto:'0.00',nuevo:true});agregadoSeq++;mostrarFilas();});
       const metodo=document.getElementById('ev31_metodo');
       const actualizarPago=()=>{const mixto=metodo.value==='Mixto';document.getElementById('ev31_mix_box').style.display=mixto?'block':'none';const total=lineas.filter(l=>!l.eliminado).reduce((a,l)=>a+(parseMoney(l.monto)||0),0);const cash=metodo.value==='Efectivo'?total:metodo.value==='QR'?0:parseMoney(document.getElementById('ev31_cash').value);document.getElementById('ev31_pago_resumen').textContent='Efectivo: Bs '+(Number.isFinite(cash)?cash:0).toFixed(2)+' | QR: Bs '+(Number.isFinite(cash)?Math.max(0,total-cash):0).toFixed(2);};
+      const q98=document.getElementById('ev98_q'),hits98=document.getElementById('ev98_hits'),pick98=document.getElementById('ev98_pick'),tipo98=document.getElementById('ev98_tipo'),qty98=document.getElementById('ev98_qty');
+      let elegido98=null, opciones98=[];
+      const precio98=()=>{const o=opciones98[Number(tipo98.value)];document.getElementById('ev98_price').textContent=o?'Importe: Bs '+(o.p*(Number(qty98.value)||0)).toFixed(2):'Sin precio disponible';};
+      const buscar98=()=>{elegido98=null;pick98.hidden=true;hits98.textContent='';const q=normalizarTextoCatalogo(q98.value);if(q.length<2)return;const matches=catalogoProductos.filter(p=>p.id_item&&q.split(/\s+/).every(k=>normalizarTextoCatalogo(p.nombre+' '+p.id_item).includes(k))).slice(0,20);if(!matches.length){hits98.textContent='Sin coincidencias en ITEMS';return;}matches.forEach(p=>{const btn=document.createElement('button');btn.type='button';btn.className='ev98-hit';btn.innerHTML=teus97Img(convertirImagenDrive(p.imagen||''))+'<span>'+escape(p.nombre)+'<small>'+escape(p.id_item)+'</small></span>';btn.onclick=()=>{elegido98=p;opciones98=[{n:'unidad',p:Number(p.precioUnidad),ok:p.disponibleUnidad},{n:'blis',p:Number(p.precioBlis),ok:p.disponibleBlis&&p.unidadesBlis>0},{n:'paquete',p:Number(p.precioPaqueteReal),ok:p.disponiblePaquete},{n:'caja',p:Number(p.precioCaja),ok:p.disponibleCaja}].filter(o=>o.ok&&o.p>0);tipo98.innerHTML=opciones98.map((o,i)=>'<option value="'+i+'">'+o.n.toUpperCase()+' · Bs '+o.p.toFixed(2)+'</option>').join('');qty98.value='1';hits98.textContent='';q98.value=p.nombre;pick98.hidden=false;document.getElementById('ev98_add').disabled=!opciones98.length;precio98();};hits98.appendChild(btn);});};
+      q98.addEventListener('input',buscar98);tipo98.addEventListener('change',precio98);qty98.addEventListener('input',precio98);
+      document.getElementById('ev98_add').onclick=()=>{const o=opciones98[Number(tipo98.value)],n=Number(qty98.value);if(!estructuraCorrecta||!elegido98||!o||!Number.isSafeInteger(n)||n<1){Swal.showValidationMessage('Selecciona una presentación y cantidad válida');return;}capturarFilas();lineas.push({descripcion:n+' '+o.n+' - '+elegido98.nombre+' - '+elegido98.id_item,monto:(n*o.p).toFixed(2),nuevo:true,catalogo:true});agregadoSeq++;mostrarFilas();actualizarPago();q98.value='';pick98.hidden=true;elegido98=null;Swal.resetValidationMessage();};
+      if(!estructuraCorrecta)q98.disabled=true;else if(!catalogoProductos.length){cargarCatalogo().then(()=>{if(q98.isConnected&&q98.value)buscar98();}).catch(()=>{if(hits98.isConnected)hits98.textContent='No se pudo cargar ITEMS';});}
       metodo.addEventListener('change',actualizarPago);document.getElementById('ev31_cash').addEventListener('input',actualizarPago);document.getElementById('ev31_lista').addEventListener('input',()=>{capturarFilas();actualizarPago();});actualizarPago();
     },
     preConfirm:()=>{
@@ -4808,14 +4820,15 @@ async function editarVentaSeguraV2631(index){
       if(!estructuraCorrecta){Swal.showValidationMessage('El registro original tiene líneas inconsistentes. No se pueden editar sus productos de forma segura.');return false;}
       capturarFilas();const activas=lineas.filter(l=>!l.eliminado);
       if(!activas.length){Swal.showValidationMessage('Debe quedar al menos un producto. Para anular la venta usa Eliminar.');return false;}
-      if(activas.some(l=>!l.descripcion.trim() || /-\s*$/.test(l.descripcion) || !(Number.isInteger(Number((l.descripcion.match(/^(\d+)\s+(unidad(?:es)?|paquete(?:s)?|caja(?:s)?)\s*-/i)||[])[1]||1))) || Number((l.descripcion.match(/^(\d+)\s+(unidad(?:es)?|paquete(?:s)?|caja(?:s)?)\s*-/i)||[])[1]||1)<1 || l.monto===''||!Number.isFinite(Number(l.monto))||Number(l.monto)<0)){
+      if(activas.some(l=>!l.descripcion.trim() || /-\s*$/.test(l.descripcion) || !(Number.isInteger(Number((l.descripcion.match(/^(\d+)\s+(unidad(?:es)?|paquete(?:s)?|caja(?:s)?|blis|box(?:es)?)\s*-/i)||[])[1]||1))) || Number((l.descripcion.match(/^(\d+)\s+(unidad(?:es)?|paquete(?:s)?|caja(?:s)?|blis|box(?:es)?)\s*-/i)||[])[1]||1)<1 || l.monto===''||!Number.isFinite(Number(l.monto))||Number(l.monto)<0)){
         Swal.showValidationMessage('Revisa las cantidades y montos de cada producto. No deben quedar vacíos ni negativos.');return false;
       }
       data.productos=activas.map(l=>l.descripcion).join(' | ');
       data.montos=activas.map(l=>Number(l.monto).toFixed(2)).join(' | ');
-      const claveEditor=document.getElementById('ev31_clave').value;
+      const claveEditor=authSesion?authSesion.password:document.getElementById('ev31_clave').value;
       if(!claveEditor){Swal.showValidationMessage('Ingresa tu contraseña para autorizar la edición');return false;}
-      data.autorizacion_editor={usuario:currentUser.username,password:claveEditor};
+      if(!currentUser||currentUser.username!==editor||sucursalSeleccionada!==sucursalEdicion){Swal.showValidationMessage('Cambió la sesión o sucursal. Abre nuevamente la venta.');return false;}
+      data.autorizacion_editor={usuario:editor,password:claveEditor};
       data.motivo=motivo;
       const nuevoTotal=activas.reduce((a,l)=>a+Number(l.monto),0);
       const original=Number(venta.total_venta||0);
@@ -4826,11 +4839,12 @@ async function editarVentaSeguraV2631(index){
       data.metodo_pago_anterior=venta.metodo_pago||'';data.monto_efectivo_anterior=venta.monto_efectivo||0;data.monto_qr_anterior=venta.monto_qr||0;
       const originalDetalle=String(venta.productos||'').trim()+'|'+String(venta.montos||'').trim();
       const cambiaProductos=(data.productos+'|'+data.montos)!==originalDetalle;
-      if(cambiaProductos && (agregadoSeq>0 || nuevoTotal>original+0.011)){
+      if(cambiaProductos){
         data.requiere_conciliacion_stock=true;
         data.stock_sin_cambio_no_autorizado=true;
       }
       if(nuevoTotal>original+0.011 && metodo!==mOriginal && !data.requiere_conciliacion_stock){Swal.showValidationMessage('No es seguro aumentar el total sin una conciliación de caja y stock.');return false;}
+      if(nuevoTotal>original+0.011&&!document.getElementById('ev98_cobrado').checked){Swal.showValidationMessage('Confirma que cobraste la diferencia antes de actualizar la venta.');return false;}
       data.total_nuevo=Number(nuevoTotal.toFixed(2));
       data.total_original=Number(original.toFixed(2));
       if (nuevoTotal < original - 0.011) {
@@ -6221,6 +6235,7 @@ async function cambiarUsuario() {
     const montoAperturaGuardado = montoApertura;
     const montoCierreGuardado = montoCierre;
 
+    teus98Auth = {usuario:nuevoUsuario,password:nuevaPassword};
     currentUser = normalizarUsuarioSesion({
         username: nuevoUsuario,
         nombre: u.nombre,
