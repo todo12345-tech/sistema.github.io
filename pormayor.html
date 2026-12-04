@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Todoenuno_store - Pedidos por Mayor V4.42 · Stock sin abreviaturas</title>
+<title>Todoenuno_store - Pedidos por Mayor V4.43 · BLIS y selector móvil</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 * {
@@ -1663,6 +1663,10 @@ input,select,textarea {min-width:0;max-width:100%;}
 @media(max-width:700px){#autocompleteList .autocomplete-item{padding:9px 8px!important;gap:8px!important}#autocompleteList .autocomplete-item-img{height:44px!important;width:44px!important;flex-basis:44px!important}#autocompleteList .autocomplete-item-precio{font-size:12px!important}#productosLista .producto-item{padding:10px!important;align-items:flex-start!important}#productosLista .mayor-item-photo{height:62px!important;width:52px!important;flex-basis:52px!important}#productosLista .producto-info{flex:1 1 calc(100% - 70px)!important}#productosLista .producto-cantidad{margin-left:0!important;justify-content:flex-start!important}#productosLista .producto-actions{margin-left:auto!important}}
 @media(max-width:360px){#productosLista .producto-actions button{width:32px!important;flex-basis:32px!important}#productosLista .mayor-v441-price{width:80px!important}}
 </style>
+<style id="mayor-v443-mobile">
+#mayorPresentacionesGrid.con-blis{grid-template-columns:repeat(2,minmax(0,1fr))!important}#mayorBlisControl[hidden]{display:none!important}.mayor-tarifa-v443{display:block;margin-top:6px;color:#536477;font-size:12px;font-weight:600}#mayorPresentacionesGrid>div{min-width:0}#mayorPresentacionesGrid [data-ptipo]{touch-action:manipulation}
+@media(max-width:800px){html{-webkit-text-size-adjust:100%}body input:not([type=checkbox]):not([type=radio]),body select,body textarea{font-size:16px!important}#mayorPresentacionesGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}#mayorPresentacionesGrid [data-ptipo]{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}#mayorPresentacionesGrid>div{padding:7px!important} .mayor-modal-premium{max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch}.mayor-modal-grid{grid-template-columns:minmax(0,1fr)!important}.mayor-modal-acciones button{min-height:44px}#mayorPrecioModal{font-size:16px!important}.main-panel,.side-panel{min-width:0!important;width:100%}.app-container{min-width:0} }
+</style>
 </head>
 <body>
 <div id="loginMayorOverlay">
@@ -2093,9 +2097,10 @@ input,select,textarea {min-width:0;max-width:100%;}
           </div>
           <div class="mayor-modal-der">
             <p id="modalCantidadDesc" style="margin-bottom:12px;color:#555;font-size:15px;text-align:center;">Indica cómo lo pidió el cliente</p>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px;">
+            <div id="mayorPresentacionesGrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px;">
                 <div style="border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;"><b>CAJAS</b><div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px;"><button type="button" class="btn-secondary" data-ptipo="cajas" data-pdelta="-1" onclick="cambiarPresentacionPedido('cajas',-1)" style="padding:5px 10px;">−</button><span id="pedidoCajas" style="font-size:24px;font-weight:bold;min-width:28px;">0</span><button type="button" class="btn-secondary" data-ptipo="cajas" data-pdelta="1" onclick="cambiarPresentacionPedido('cajas',1)" style="padding:5px 10px;">+</button></div></div>
                 <div style="border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;"><b>PAQUETES</b><div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px;"><button type="button" class="btn-secondary" data-ptipo="paquetes" data-pdelta="-1" onclick="cambiarPresentacionPedido('paquetes',-1)" style="padding:5px 10px;">−</button><span id="pedidoPaquetes" style="font-size:24px;font-weight:bold;min-width:28px;">0</span><button type="button" class="btn-secondary" data-ptipo="paquetes" data-pdelta="1" onclick="cambiarPresentacionPedido('paquetes',1)" style="padding:5px 10px;">+</button></div></div>
+                <div id="mayorBlisControl" hidden style="border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;"><b>BLIS</b><div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px;"><button type="button" class="btn-secondary" data-ptipo="blis" data-pdelta="-1" onclick="cambiarPresentacionPedido('blis',-1)" style="padding:5px 10px;">−</button><span id="pedidoBlis" style="font-size:24px;font-weight:bold;min-width:28px;">0</span><button type="button" class="btn-secondary" data-ptipo="blis" data-pdelta="1" onclick="cambiarPresentacionPedido('blis',1)" style="padding:5px 10px;">+</button></div></div>
                 <div style="border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;"><b>UNIDADES</b><div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px;"><button type="button" class="btn-secondary" data-ptipo="unidades" data-pdelta="-1" onclick="cambiarPresentacionPedido('unidades',-1)" style="padding:5px 10px;">−</button><span id="pedidoUnidades" style="font-size:24px;font-weight:bold;min-width:28px;">0</span><button type="button" class="btn-secondary" data-ptipo="unidades" data-pdelta="1" onclick="cambiarPresentacionPedido('unidades',1)" style="padding:5px 10px;">+</button></div></div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 12px;">
@@ -2106,7 +2111,7 @@ input,select,textarea {min-width:0;max-width:100%;}
             <div id="mayorDetallePrecioV438" class="mayor-desglose-v438" aria-live="polite"></div>
             <div class="mayor-precio-modal">
                 <div><b>Precio total de este producto (Bs)</b><small>Puedes cambiarlo para este pedido.</small></div>
-                <input type="number" id="mayorPrecioModal" min="1" step="1" inputmode="numeric" pattern="[0-9]*" aria-label="Precio total del producto en bolivianos">
+                <input type="number" id="mayorPrecioModal" min="0.01" step="0.01" inputmode="decimal" aria-label="Precio total del producto en bolivianos">
             </div>
             <div id="mayorAvisoExcepcion" class="mayor-aviso-excepcion" hidden>Agotado en ITEMS · Se añadirá como excepción. Este pedido no descuenta Stock.</div>
             <div class="mayor-modal-acciones">
@@ -2370,7 +2375,7 @@ document.addEventListener('DOMContentLoaded', function() {
     window.__teusOfertasDesdeItems = () => productosData.filter(x=>x.ofertaMonitor).map(x=>x.ofertaMonitor);
     window.__teusEstadoItems = () => ({estado:mayorCatalogoEstado,detalle:mayorCatalogoDetalle,total:productosData.length,ofertas:productosData.filter(x=>x.ofertaMonitor).length});
     let precioEditado = false;
-    let cantidadesPedido = { cajas: 0, paquetes: 0, unidades: 0 };
+    let cantidadesPedido = { cajas: 0, paquetes: 0, blis: 0, unidades: 0 };
     let seleccionPedidoPendiente = null;
     let stockDataMayorista = [];
     const MAYOR_BORRADOR_KEY = 'todoenuno_mayor_pedido_en_curso_v1';
@@ -2545,7 +2550,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function mayorEstaAgotado(p) {
         // Agotado por paquete implica que no se puede añadir ese artículo al pedido mayorista.
         // Si solo hay estado por unidad, respetamos también ese agotamiento.
-        return !!p && p.disponiblePaquete === false && p.disponibleUnidad === false;
+        return !!p && p.disponiblePaquete === false && p.disponibleUnidad === false && p.disponibleBlis!==true && p.disponibleCaja!==true;
     }
     // V4.19: Diferenciar paquete y unidad. ITEMS indica disponibilidad comercial;
     // una fila ausente en Stock NO significa que no exista mercancía en la feria.
@@ -2554,10 +2559,11 @@ document.addEventListener('DOMContentLoaded', function() {
         const motivos=[];
         if ((Number(cantidades.paquetes)||0)>0 && producto.disponiblePaquete === false)
             motivos.push('Paquete marcado agotado en ITEMS');
-        if ((Number(cantidades.cajas)||0)>0 && producto.disponiblePaquete === false)
+        if ((Number(cantidades.cajas)||0)>0 && (producto.disponibleCaja===false || (producto.disponibleCaja==null && producto.disponiblePaquete===false)))
             motivos.push('Caja: disponibilidad por paquete marcada agotada en ITEMS');
         if ((Number(cantidades.unidades)||0)>0 && producto.disponibleUnidad === false)
             motivos.push('Unidad marcada agotada en ITEMS');
+        if(Number(cantidades.blis)>0 && producto.disponibleBlis===false) motivos.push('BLIS marcado agotado en ITEMS');
         return motivos;
     }
     function mayorActualizarAvisoPresentacion() {
@@ -2595,7 +2601,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const estados=[];
         if(p.disponiblePaquete!==null) estados.push(`Paquete: ${p.disponiblePaquete?'Disponible':'Agotado'}`);
         if(p.disponibleUnidad!==null) estados.push(`Unidad: ${p.disponibleUnidad?'Disponible':'Agotado'}`);
-        return estados.join(' · ');
+        if(mayorTieneBlis(p)) estados.push('BLIS: '+(p.disponibleBlis===false?'Agotado':p.disponibleBlis===true?'Disponible':'Sin dato')); if(p.precioCaja>0) estados.push('Caja: '+(p.disponibleCaja===false?'Agotada':p.disponibleCaja===true?'Disponible':'Sin dato')); return estados.join(' · ');
     }
     async function cargarProductosDesdeSheets() {
         if (mayorConsultaEnCurso || document.hidden) return;
@@ -2621,6 +2627,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const iNombre=indice('nombre','producto');
             const iSeccion=indice('seccion','sección','categoria','categoría');
             const iPrecioPaquete=indice('precio de paquete','precio paquete','precio por paquete');
+            const iPrecioBlis=indice('precio_blis'), iCantidadBlis=indice('cantidad_blis'), iDispBlis=indice('hay disponibilidad por blis'), iPrecioCaja=indice('precio_caja'), iCantidadCaja=indice('cantidad_caja'), iDispCaja=indice('hay disponibilidad por caja'), iCantidadUnidad=indice('cantidad unidad','cantidad por unidad');
             const iPrecioUnidad=indice('precio unidad','precio de unidad','precio por unidad');
             const iCantidadPaquete=indice('cantidad paquete','cantidad por paquete');
             const iDisponiblePaquete=indice('hay disponibilidad por paquete','disponibilidad por paquete','disponible paquete');
@@ -2691,7 +2698,7 @@ document.addEventListener('DOMContentLoaded', function() {
                      tipo:ofertaDia?'OFERTA DEL DÍA':'OFERTA DE LA SEMANA'}
                   : null;
                 productos.push({
-                    seccion,nombre,precioPaquete:precioPaquete || precioUnidad,
+                    seccion,nombre,precioPaquete:precioPaquete || precioUnidad, precioPaqueteReal:precioPaquete, precioBlis:precioNumeroMayor(leer(c,iPrecioBlis)), cantidadBlis:leer(c,iCantidadBlis), disponibleBlis:mayorEstadoDisponibilidad(leer(c,iDispBlis)), precioCaja:precioNumeroMayor(leer(c,iPrecioCaja)), cantidadCaja:leer(c,iCantidadCaja), disponibleCaja:mayorEstadoDisponibilidad(leer(c,iDispCaja)), cantidadUnidad:leer(c,iCantidadUnidad), cantidadPaquete: cantidadStr,
                     precioMayor:0,precioUnidad,
                     imagen:imagenOficialMayor(leer(c,iImagenEditada)||leer(c,iImagenOriginal)),
                     numUnidades,textoUnidad,
@@ -3118,7 +3125,10 @@ document.addEventListener('DOMContentLoaded', function() {
             const g=lugares[clave];
             const cajas=nStock(fila.cajas), paquetes=nStock(fila.paquetes), unidades=nStock(fila.unidades);
             const up=nStock(fila.unidades_por_paquete), pc=nStock(fila.paquetes_por_caja);
-            if(!cajas && !paquetes && !unidades)return;
+            const blis=nStock(fila.blis), upb=nStock(fila.unidades_por_blis);
+            if(!cajas && !paquetes && !unidades && !blis)return;
+            if(blis && !upb)g.incompleto=true; else g.unidades+=blis*upb;
+            sumar('blis',blis,upb);
             g.conteo++;
             g.unidades+=unidades;
             if(paquetes && up>0) g.unidades+=paquetes*up;
@@ -3140,6 +3150,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const grupos=Object.keys(g.grupos).map(function(x){return g.grupos[x];});
             const partes=grupos.map(function(x){
                 const n=mayorEnteroStock(x.cantidad);
+                if(x.tipo==='blis')return n+' BLIS'+(x.tam?' de '+x.tam+' unidades':' (equivalencia pendiente)');
                 if(x.tipo==='unidad')return n+' unidad'+(x.cantidad===1?'':'es');
                 if(x.tipo==='caja')return n+' caja'+(x.cantidad===1?'':'s')+(x.tam?' de '+mayorEnteroStock(x.tam)+' unidades cada una':'');
                 if(x.tam===12)return n+' paquete'+(x.cantidad===1?'':'s')+' de 12 unidades';
@@ -3178,12 +3189,14 @@ document.addEventListener('DOMContentLoaded', function() {
     function mayorFichaFilaStock(fila) {
         const cajas=nStock(fila.cajas), paquetes=nStock(fila.paquetes), unidades=nStock(fila.unidades);
         const up=nStock(fila.unidades_por_paquete), pc=nStock(fila.paquetes_por_caja);
-        let total=unidades, completo=true;
+        const blis=nStock(fila.blis),upb=nStock(fila.unidades_por_blis);
+        let total=unidades+blis*upb, completo=!blis||upb>0;
         if (paquetes) { if (up>0) total+=paquetes*up; else completo=false; }
         if (cajas) { if (up>0 && pc>0) total+=cajas*pc*up; else completo=false; }
         const partes=[];
         if (cajas) partes.push(mayorEnteroStock(cajas)+' caja'+(cajas===1?'':'s')+(pc && up?' ('+mayorEnteroStock(pc*up)+' unidades c/u)':''));
         if (paquetes) partes.push(mayorEnteroStock(paquetes)+(up===12?' docena'+(paquetes===1?'':'s'):' paquete'+(paquetes===1?'':'s'))+(up && up!==12?' de '+mayorEnteroStock(up):'') );
+        if(blis)partes.push(blis+' BLIS'+(upb?' de '+upb+' unidades':''));
         if (unidades) partes.push(mayorEnteroStock(unidades)+' unidad'+(unidades===1?'':'es'));
         return {partes:partes,total:total,completo:completo,ubicacion:String(fila.ubicacion||'Sin ubicación'),id_item:mayorIdNormalizado(fila.id_item)};
     }
@@ -3234,93 +3247,32 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Las equivalencias para CREAR el pedido pertenecen al ITEM comercial
     // seleccionado, no a un empaque de otra presentación de la misma familia.
+    function mayorCantidadInicial(t){const m=String(t||'').match(/^\s*(\d+)/);return m?Number(m[1]):0;}
+    function mayorTieneBlis(p){return !!p && p.precioBlis>0 && !!p.cantidadBlis;}
     function obtenerEmpaqueProducto(producto) {
         const propio=mayorIdNormalizado(producto.id_item);
-        const filas=stockDelProducto(producto).filter(function(f){return mayorIdNormalizado(f.id_item)===propio;});
-        const up=filas.map(function(x){return nStock(x.unidades_por_paquete);}).find(Boolean)||producto.numUnidades||0;
-        const pc=filas.map(function(x){return nStock(x.paquetes_por_caja);}).find(Boolean)||0;
-        return {unidadesPorPaquete:up,paquetesPorCaja:pc};
+        const filas=stockDelProducto(producto).filter(f=>propio && mayorIdNormalizado(f.id_item)===propio);
+        const unico=k=>{const a=Array.from(new Set(filas.map(f=>nStock(f[k])).filter(Boolean)));return a.length===1?a[0]:0;};
+        const b=mayorCantidadInicial(producto.cantidadBlis), n=mayorCantidadInicial(producto.cantidadPaquete), u=mayorCantidadInicial(producto.cantidadUnidad)||1;
+        const esBlis=/tira|blis|blister/i.test(producto.cantidadPaquete||'');
+        const up=unico('unidades_por_paquete') || (esBlis?(b?n*b:0):n);
+        const pc=unico('paquetes_por_caja') || (/paquete/i.test(producto.cantidadCaja||'')?mayorCantidadInicial(producto.cantidadCaja):0);
+        return {unidadesPorPaquete:up,paquetesPorCaja:pc,unidadesPorBlis:b||unico('unidades_por_blis'),unidadesPorVenta:u,blisPorPaquete:esBlis?n:0};
     }
-
+    function mayorTarifas(p,e){const paq=Number(p.precioPaqueteReal)||0;return {cajas:Number(p.precioCaja)||(e.paquetesPorCaja*paq),paquetes:paq,blis:Number(p.precioBlis)||0,unidades:Number(p.precioUnidad)||0};}
+    function mayorEquiv(d,e){const c=Number(d.cajas)||0,p=Number(d.paquetes)||0,b=Number(d.blis)||0,u=Number(d.unidades)||0;if((c&&!(e.paquetesPorCaja&&e.unidadesPorPaquete))||(p&&!e.unidadesPorPaquete)||(b&&!e.unidadesPorBlis))return null;return c*e.paquetesPorCaja*e.unidadesPorPaquete+p*e.unidadesPorPaquete+b*e.unidadesPorBlis+u*e.unidadesPorVenta;}
+    function mayorPartes(d,e){const a=[];if(d.cajas)a.push(d.cajas+' caja(s)');if(d.paquetes)a.push(d.paquetes+' paquete(s)'+(e.blisPorPaquete?' de '+e.blisPorPaquete+' BLIS':e.unidadesPorPaquete?' de '+e.unidadesPorPaquete+' unidades':''));if(d.blis)a.push(d.blis+' BLIS'+(e.unidadesPorBlis?' de '+e.unidadesPorBlis+' unidades':''));if(d.unidades)a.push(d.unidades+' unidad(es)'+(e.unidadesPorVenta>1?' de '+e.unidadesPorVenta+' unidades':''));return a;}
     let mayorPrecioEditadoEnModal = false;
-    function mayorPrecioSugeridoEnModal() {
-        if (!productoSeleccionado) return 0;
-        const e=obtenerEmpaqueProducto(productoSeleccionado);
-        const paq=Number(productoSeleccionado.precioPaquete)||0;
-        const uni=Number(productoSeleccionado.precioUnidad)|| (e.unidadesPorPaquete>0?paq/e.unidadesPorPaquete:0);
-        return cantidadesPedido.paquetes*paq+cantidadesPedido.unidades*uni+
-            cantidadesPedido.cajas*(e.paquetesPorCaja>0?e.paquetesPorCaja*paq:0);
-    }
+    function mayorPrecioSugeridoEnModal(){if(!productoSeleccionado)return 0;const t=mayorTarifas(productoSeleccionado,obtenerEmpaqueProducto(productoSeleccionado));return Object.keys(t).reduce((sum,k)=>sum+(cantidadesPedido[k]||0)*t[k],0);}
     function actualizarPrecioModalMayor() {
         const campo=document.getElementById('mayorPrecioModal');
-        if(campo && !mayorPrecioEditadoEnModal) campo.value=String(Math.round(mayorPrecioSugeridoEnModal()));
+        if(campo && !mayorPrecioEditadoEnModal) campo.value=String(Math.round(mayorPrecioSugeridoEnModal()*100)/100);
     }
     document.getElementById('mayorPrecioModal').addEventListener('input',()=>{mayorPrecioEditadoEnModal=true;});
-    function actualizarModalPedido() {
-        document.getElementById('pedidoCajas').textContent = cantidadesPedido.cajas;
-        document.getElementById('pedidoPaquetes').textContent = cantidadesPedido.paquetes;
-        document.getElementById('pedidoUnidades').textContent = cantidadesPedido.unidades;
-        if (!productoSeleccionado) return;
-
-        const e = obtenerEmpaqueProducto(productoSeleccionado);
-        const partes = [];
-
-        if (cantidadesPedido.cajas) {
-            const c = cantidadesPedido.cajas;
-            if (e.paquetesPorCaja && e.unidadesPorPaquete) {
-                const unidadesCaja = e.paquetesPorCaja * e.unidadesPorPaquete;
-                partes.push(`${c} caja${c === 1 ? '' : 's'} de ${e.paquetesPorCaja} paquete${e.paquetesPorCaja === 1 ? '' : 's'} c/u (${c * unidadesCaja} unidades)`);
-            } else if (e.paquetesPorCaja) {
-                partes.push(`${c} caja${c === 1 ? '' : 's'} de ${e.paquetesPorCaja} paquete${e.paquetesPorCaja === 1 ? '' : 's'} c/u`);
-            } else {
-                partes.push(`${c} caja${c === 1 ? '' : 's'}`);
-            }
-        }
-
-        if (cantidadesPedido.paquetes) {
-            const p = cantidadesPedido.paquetes;
-            if (e.unidadesPorPaquete) {
-                partes.push(p === 1
-                    ? `1 paquete de ${e.unidadesPorPaquete} unidades`
-                    : `${p} paquetes de ${e.unidadesPorPaquete} unidades c/u (${p * e.unidadesPorPaquete} unidades)`);
-            } else {
-                partes.push(`${p} paquete${p === 1 ? '' : 's'}`);
-            }
-        }
-
-        if (cantidadesPedido.unidades) {
-            const u = cantidadesPedido.unidades;
-            partes.push(`${u} unidad${u === 1 ? '' : 'es'}`);
-        }
-
-        let eq = 0;
-        if (e.unidadesPorPaquete) {
-            eq += cantidadesPedido.paquetes * e.unidadesPorPaquete + cantidadesPedido.unidades;
-            if (e.paquetesPorCaja) {
-                eq += cantidadesPedido.cajas * e.paquetesPorCaja * e.unidadesPorPaquete;
-            }
-        }
-
-        document.getElementById('resumenPresentacionPedido').textContent =
-            partes.length ? `${partes.join(' + ')}${eq ? ` = ${eq} unidades equivalentes` : ''}` : 'Selecciona una cantidad';
-        const detallePrecio=document.getElementById('mayorDetallePrecioV438');
-        if(detallePrecio){
-          const paquete=Number(productoSeleccionado.precioPaquete)||0;
-          const unidad=Number(productoSeleccionado.precioUnidad)||0;
-          const n=cantidadesPedido.unidades;
-          const piezas=[];
-          if(cantidadesPedido.paquetes && paquete>0)piezas.push('Paquetes: Bs '+paquete.toFixed(2)+' × '+cantidadesPedido.paquetes+' = Bs '+(paquete*cantidadesPedido.paquetes).toFixed(2));
-          if(n && unidad>0)piezas.push('Unidades: Bs '+unidad.toFixed(2)+' × '+n+' = Bs '+(unidad*n).toFixed(2));
-          if(n && !(unidad>0) && paquete>0 && e.unidadesPorPaquete>0)piezas.push('Unidades (precio proporcional estimado): Bs '+(paquete/e.unidadesPorPaquete).toFixed(2)+' × '+n+' = Bs '+(paquete/e.unidadesPorPaquete*n).toFixed(2));
-          if(cantidadesPedido.cajas && e.paquetesPorCaja>0 && paquete>0)piezas.push('Cajas: Bs '+(paquete*e.paquetesPorCaja).toFixed(2)+' × '+cantidadesPedido.cajas+' = Bs '+(paquete*e.paquetesPorCaja*cantidadesPedido.cajas).toFixed(2));
-          detallePrecio.textContent=piezas.join(' · ');
-          detallePrecio.style.display=piezas.length?'block':'none';
-        }
-        actualizarPrecioModalMayor();
-        mayorActualizarAvisoPresentacion();
-    }
-
+    function actualizarModalPedido(){if(!productoSeleccionado)return;const e=obtenerEmpaqueProducto(productoSeleccionado),t=mayorTarifas(productoSeleccionado,e);const show=mayorTieneBlis(productoSeleccionado);document.getElementById('mayorBlisControl').hidden=!show;const grid=document.getElementById('mayorPresentacionesGrid');grid.classList.toggle('con-blis',show);const ids={cajas:'Cajas',paquetes:'Paquetes',blis:'Blis',unidades:'Unidades'};Object.keys(ids).forEach(k=>{document.getElementById('pedido'+ids[k]).textContent=cantidadesPedido[k]||0;const btn=grid.querySelector('[data-ptipo="'+k+'"]');const card=btn.parentNode.parentNode;let tag=card.querySelector('.mayor-tarifa-v443');if(!tag){tag=document.createElement('small');tag.className='mayor-tarifa-v443';card.appendChild(tag);}tag.textContent=t[k]>0?'Bs '+t[k].toFixed(2):'Sin precio';});const partes=mayorPartes(cantidadesPedido,e),eq=mayorEquiv(cantidadesPedido,e);document.getElementById('resumenPresentacionPedido').textContent=partes.length?partes.join(' + ')+(eq===null?' · equivalencia pendiente':' = '+eq+' unidades físicas'):'Selecciona una cantidad';const detalle=document.getElementById('mayorDetallePrecioV438');const lineas=Object.keys(t).filter(k=>cantidadesPedido[k]>0).map(k=>ids[k]+': '+cantidadesPedido[k]+' × '+(t[k]>0?'Bs '+t[k].toFixed(2):'sin precio'));detalle.textContent=lineas.join(' · ');detalle.style.display=lineas.length?'block':'none';actualizarPrecioModalMayor();mayorActualizarAvisoPresentacion();}
     window.cambiarPresentacionPedido = function(tipo, delta) {
+        if(tipo==='blis' && !mayorTieneBlis(productoSeleccionado))return;
+        mayorPrecioEditadoEnModal=false;
         cantidadesPedido[tipo] = Math.max(0, (cantidadesPedido[tipo] || 0) + delta);
         actualizarModalPedido();
     };
@@ -3329,7 +3281,7 @@ document.addEventListener('DOMContentLoaded', function() {
         productoSeleccionado = producto;
         unidadesPorPaquete = producto.numUnidades || 0;
         textoUnidad = producto.textoUnidad || 'UNIDADES';
-        cantidadesPedido = { cajas:0, paquetes:0, unidades:0 };
+        cantidadesPedido = { cajas:0, paquetes:0, blis:0, unidades:0 };
         seleccionPedidoPendiente = null;
         mayorPrecioEditadoEnModal=false;
         document.getElementById('mayorAvisoExcepcion').hidden=true;
@@ -3343,6 +3295,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (repetidos) { modalProductoDuplicado.style.display='block'; mensajeDuplicado.textContent=`Ya tienes este producto agregado ${repetidos} vez/veces en el pedido.`; } else modalProductoDuplicado.style.display='none';
         const e = obtenerEmpaqueProducto(producto);
         const equivalencias=[];
+        if(e.unidadesPorBlis && mayorTieneBlis(producto)) equivalencias.push('1 BLIS = '+e.unidadesPorBlis+' unidades');
+        if(e.blisPorPaquete) equivalencias.push('1 paquete = '+e.blisPorPaquete+' BLIS');
         if(e.unidadesPorPaquete) equivalencias.push(`1 paquete = ${e.unidadesPorPaquete} unidades`);
         if(e.paquetesPorCaja) equivalencias.push(`1 caja = ${e.paquetesPorCaja} paquetes${e.unidadesPorPaquete ? ` = ${e.paquetesPorCaja*e.unidadesPorPaquete} unidades` : ''}`);
         document.getElementById('modalEquivalencias').innerHTML = equivalencias.length ? `<b>Presentación registrada:</b> ${equivalencias.join(' · ')}` : '<b>Presentación:</b> todavía sin equivalencias registradas en Stock.';
@@ -3364,7 +3318,7 @@ document.addEventListener('DOMContentLoaded', function() {
         productoSeleccionado = null;
 
         if (limpiar) {
-            cantidadesPedido = { cajas:0, paquetes:0, unidades:0 };
+            cantidadesPedido = { cajas:0, paquetes:0, blis:0, unidades:0 };
             seleccionPedidoPendiente = null;
             descripcionProducto.value = '';
             montoProducto.value = '';
@@ -3385,12 +3339,13 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('medioPaqueteBtn').addEventListener('click', function(){
         if(!productoSeleccionado) return;
         const e=obtenerEmpaqueProducto(productoSeleccionado);
-        if(e.unidadesPorPaquete >= 2) { cantidadesPedido.unidades += Math.floor(e.unidadesPorPaquete/2); actualizarModalPedido(); }
+        mayorPrecioEditadoEnModal=false; if(e.blisPorPaquete && mayorTieneBlis(productoSeleccionado) && e.blisPorPaquete%2===0) cantidadesPedido.blis+=e.blisPorPaquete/2; else if(e.unidadesPorPaquete>=2 && e.unidadesPorPaquete%(2*e.unidadesPorVenta)===0) cantidadesPedido.unidades+=e.unidadesPorPaquete/(2*e.unidadesPorVenta); else {Notificaciones.mostrar('No hay equivalencia exacta para medio paquete','warning');return;} actualizarModalPedido();
     });
 
     document.getElementById('resetCantidadPedidoBtn').addEventListener('click', function(){
-        cantidadesPedido = { cajas:0, paquetes:0, unidades:0 };
+        cantidadesPedido = { cajas:0, paquetes:0, blis:0, unidades:0 };
         seleccionPedidoPendiente = null;
+        mayorPrecioEditadoEnModal=false;
         actualizarModalPedido();
     });
 
@@ -3411,7 +3366,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) return;
 
-        const tipos = ['cajas','paquetes','unidades'];
+        const tipos = mayorTieneBlis(productoSeleccionado)?['cajas','paquetes','blis','unidades']:['cajas','paquetes','unidades'];
 
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
             e.preventDefault();
@@ -3447,33 +3402,15 @@ document.addEventListener('DOMContentLoaded', function() {
         if(!productoSeleccionado) return cerrarModalCantidad();
         // La hoja puede cambiar mientras el usuario tiene abierto el modal.
         const vigente=productosData.find(p=>p.nombre===productoSeleccionado.nombre && p.seccion===productoSeleccionado.seccion);
-        const c=cantidadesPedido.cajas, p=cantidadesPedido.paquetes, u=cantidadesPedido.unidades;
-        const motivosExcepcion=mayorMotivosExcepcionPresentacion(vigente||productoSeleccionado,cantidadesPedido);
-        const esExcepcionMayor=motivosExcepcion.length>0;
-        if(c+p+u <= 0) { Notificaciones.mostrar('Selecciona al menos una caja, paquete o unidad', 'error'); return; }
-        const e=obtenerEmpaqueProducto(productoSeleccionado);
-        const partes=[];
-        if(c) {
-            if(e.paquetesPorCaja && e.unidadesPorPaquete) {
-                const unidadesCaja=e.paquetesPorCaja*e.unidadesPorPaquete;
-                partes.push(`${c} caja${c===1?'':'s'} de ${e.paquetesPorCaja} paquete${e.paquetesPorCaja===1?'':'s'} c/u (${c*unidadesCaja} unidades)`);
-            } else if(e.paquetesPorCaja) {
-                partes.push(`${c} caja${c===1?'':'s'} de ${e.paquetesPorCaja} paquete${e.paquetesPorCaja===1?'':'s'} c/u`);
-            } else partes.push(`${c} caja${c===1?'':'s'}`);
-        }
-        if(p) {
-            if(e.unidadesPorPaquete) {
-                partes.push(p===1 ? `1 paquete de ${e.unidadesPorPaquete} unidades` : `${p} paquetes de ${e.unidadesPorPaquete} unidades c/u (${p*e.unidadesPorPaquete} unidades)`);
-            } else partes.push(`${p} paquete${p===1?'':'s'}`);
-        }
-        if(u) partes.push(`${u} unidad${u===1?'':'es'}`);
-        const campoPrecio=document.getElementById('mayorPrecioModal');
-        const textoPrecio=campoPrecio.value.trim();
-        const precioTotal=Number(textoPrecio);
-        if(!/^\d+$/.test(textoPrecio)||!Number.isSafeInteger(precioTotal)||precioTotal<=0){Notificaciones.mostrar('El precio debe ser un número entero mayor que cero (Bs)','error');campoPrecio.focus();return;}
-        montoProducto.value = String(precioTotal);
-        descripcionProducto.value = `${partes.join(' + ')} - ${productoSeleccionado.nombre}`;
-        seleccionPedidoPendiente = { cajas:c, paquetes:p, unidades:u, unidades_por_paquete:e.unidadesPorPaquete||0, paquetes_por_caja:e.paquetesPorCaja||0, unidades_equivalentes:e.unidadesPorPaquete ? (u + p*e.unidadesPorPaquete + (e.paquetesPorCaja ? c*e.paquetesPorCaja*e.unidadesPorPaquete : 0)) : 0, excepcionMayor:esExcepcionMayor, excepcionDetalle:motivosExcepcion.join(' · ') };
+        const d=cantidadesPedido, e=obtenerEmpaqueProducto(productoSeleccionado), t=mayorTarifas(productoSeleccionado,e);
+        if(!Object.keys(d).some(k=>d[k]>0)){Notificaciones.mostrar('Selecciona una cantidad','error');return;}
+        if(Object.keys(t).some(k=>d[k]>0 && !(t[k]>0)) && !mayorPrecioEditadoEnModal){Notificaciones.mostrar('Falta precio de una presentación. Introduce el total manualmente.','warning');return;}
+        const motivosExcepcion=mayorMotivosExcepcionPresentacion(vigente||productoSeleccionado,d);
+        const campoPrecio=document.getElementById('mayorPrecioModal'), precioTotal=Number(campoPrecio.value);
+        if(!Number.isFinite(precioTotal)||precioTotal<=0||Math.abs(precioTotal*100-Math.round(precioTotal*100))>0.00001){Notificaciones.mostrar('Ingresa un precio válido mayor a cero','error');campoPrecio.focus();return;}
+        montoProducto.value=String(precioTotal);
+        descripcionProducto.value=mayorPartes(d,e).join(' + ')+' - '+productoSeleccionado.nombre;
+        seleccionPedidoPendiente={...d,id_item:productoSeleccionado.id_item,unidades_por_paquete:e.unidadesPorPaquete,paquetes_por_caja:e.paquetesPorCaja,unidades_por_blis:e.unidadesPorBlis,unidades_por_venta:e.unidadesPorVenta,unidades_equivalentes:mayorEquiv(d,e),excepcionMayor:motivosExcepcion.length>0,excepcionDetalle:motivosExcepcion.join(' · ')};
         precioEditado=true;
         cerrarModalCantidad(false);
         agregarProducto(); // Confirmar desde el modal, sin segundo paso ni scroll.
@@ -3708,7 +3645,7 @@ document.addEventListener('DOMContentLoaded', function() {
         it.descripcion=nombrePresentacion+detalle+' - '+p.nombre;
         // Mantener sincronizadas las cantidades estructuradas utilizadas por
         // alistamiento y futuras consultas, sin alterar otras presentaciones.
-        if(it.salidaPedido && Number(it.salidaPedido.cajas||0)===0 && Number(it.salidaPedido.unidades||0)===0){
+        if(it.salidaPedido && Number(it.salidaPedido.cajas||0)===0 && Number(it.salidaPedido.unidades||0)===0 && Number(it.salidaPedido.blis||0)===0){
             it.salidaPedido.paquetes=siguiente;
             const factor=Number(it.salidaPedido.unidades_por_paquete)||p.unidades;
             it.salidaPedido.unidades_equivalentes=factor>0?siguiente*factor:0;
@@ -3784,7 +3721,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const pc=nStock(d.paquetes_por_caja)||obtenerEmpaqueProducto(producto).paquetesPorCaja;
             const c=nStock(d.cajas),p=nStock(d.paquetes),u=nStock(d.unidades);
             if((p>0||c>0)&&!(up>0 && (!c||pc>0)))return null;
-            return u+p*up+c*pc*up;
+            return mayorEquiv(d,{unidadesPorPaquete:up,paquetesPorCaja:pc,unidadesPorBlis:nStock(d.unidades_por_blis)||obtenerEmpaqueProducto(producto).unidadesPorBlis,unidadesPorVenta:nStock(d.unidades_por_venta)||1});
         }
         const parsed=presentacionSimpleMayor(item.descripcion);
         if(parsed && parsed.unidades>0)return parsed.cantidad*parsed.unidades;
@@ -3955,10 +3892,11 @@ document.addEventListener('DOMContentLoaded', function() {
     window.__teusGetPaymentSummary = () => {
         const detalle = items.map(item=>{
             const parsed = interpretarLineaProductoPedido(item.descripcion || '') || {};
-            const d = parsed.detalleFisico || item.salidaPedido || { cajas:0, paquetes:0, unidades:0 };
+            const d = item.salidaPedido || parsed.detalleFisico || { cajas:0, paquetes:0, blis:0, unidades:0 };
             const partes = [];
             if (Number(d.cajas) > 0) partes.push(`${d.cajas} caja${Number(d.cajas)===1?'':'s'}`);
             if (Number(d.paquetes) > 0) partes.push(`${d.paquetes} paquete${Number(d.paquetes)===1?'':'s'}`);
+            if(Number(d.blis)>0) partes.push(`${d.blis} BLIS`);
             if (Number(d.unidades) > 0) partes.push(`${d.unidades} unidad${Number(d.unidades)===1?'':'es'}`);
             let qtyText = partes.join(' + ');
             if (!qtyText) {
@@ -4054,8 +3992,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!descripcion) { Notificaciones.mostrar('La descripción no puede estar vacía', 'error'); return; }
         if (isNaN(monto) || monto <= 0) { Notificaciones.mostrar('El monto debe ser un número mayor a cero', 'error'); return; }
         const nuevoItem = { descripcion, monto, alistado: false };
-        const encontrado = encontrarProductoEnDescripcion(descripcion);
-        if (encontrado) nuevoItem.productoRef = encontrado;
+        const encontrado = (seleccionPedidoPendiente && productosData.find(p=>p.id_item && p.id_item===seleccionPedidoPendiente.id_item)) || encontrarProductoEnDescripcion(descripcion);
+        if (encontrado) {nuevoItem.productoRef = encontrado; nuevoItem.id_item=encontrado.id_item;}
         nuevoItem.excepcionMayor=seleccionPedidoPendiente ? !!seleccionPedidoPendiente.excepcionMayor : !!(encontrado && mayorEstaAgotado(encontrado));
         nuevoItem.excepcionDetalle=seleccionPedidoPendiente?.excepcionDetalle || '';
         if (seleccionPedidoPendiente) nuevoItem.salidaPedido = { ...seleccionPedidoPendiente };
@@ -4127,31 +4065,17 @@ document.addEventListener('DOMContentLoaded', function() {
         const idItem=codigoEnLinea ? codigoEnLinea[1].toUpperCase() : '';
         if(idItem)s=s.replace(/\s-\sITM-\d{6}(?=\s-\s|$)/i,'');
         const limpio = s.replace(/\s+/g, ' ').trim();
-        let cajas = 0, paquetes = 0, unidades = 0;
-
-        // Formato actual: "2 caja(s) + 3 paquete(s) + 4 unidad(es) - Producto".
-        const mc = limpio.match(/(\d+(?:[.,]\d+)?)\s*caja(?:s|\(s\))?/i);
-        const mp = limpio.match(/(\d+(?:[.,]\d+)?)\s*paquete(?:s|\(s\))?/i);
-        const mu = limpio.match(/(\d+(?:[.,]\d+)?)\s*unidad(?:es|\(es\))?/i);
-        if (mc) cajas = Number(mc[1].replace(',', '.')) || 0;
-        if (mp) paquetes = Number(mp[1].replace(',', '.')) || 0;
-        if (mu) unidades = Number(mu[1].replace(',', '.')) || 0;
-
-        // Todo lo anterior al último " - " es presentación; lo posterior es nombre.
-        let nombre = limpio;
-        const sep = limpio.lastIndexOf(' - ');
-        if (sep !== -1) {
-            const izquierda = limpio.slice(0, sep).trim();
-            const derecha = limpio.slice(sep + 3).trim();
-            if (/(?:caja|paquete|unidad)/i.test(izquierda) && derecha) nombre = derecha;
-        }
-
+        let cajas=0,paquetes=0,blis=0,unidades=0;
+        let nombre=limpio; const sep=limpio.lastIndexOf(' - ');
+        const pref=sep>=0?limpio.slice(0,sep):limpio;
+        pref.split(/\s*\+\s*/).forEach(part=>{const m=part.match(/^\s*(\d+(?:[.,]\d+)?)\s*(caja|paquete|unidad|blis|blister|tira)/i);if(!m)return;const n=Number(m[1].replace(',','.')),k=m[2].toLowerCase();if(k==='caja')cajas+=n;else if(k==='paquete')paquetes+=n;else if(k==='unidad')unidades+=n;else blis+=n;});
+        if(sep>=0 && (cajas||paquetes||unidades||blis))nombre=limpio.slice(sep+3).trim();
         return {
             descripcion: limpio,
             nombreProducto: nombre,
             id_item: idItem,
             monto,
-            detalleFisico: { cajas, paquetes, unidades }
+            detalleFisico: { cajas, paquetes, blis, unidades }
         };
     }
 
@@ -4203,17 +4127,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         if (encontrado) {
                             nuevo.productoRef = encontrado;
                             const e = obtenerEmpaqueProducto(encontrado);
-                            const d = prod.detalleFisico || {cajas:0, paquetes:0, unidades:0};
-                            nuevo.salidaPedido = {
-                                cajas: d.cajas || 0,
-                                paquetes: d.paquetes || 0,
-                                unidades: d.unidades || 0,
-                                unidades_por_paquete: e.unidadesPorPaquete || 0,
-                                paquetes_por_caja: e.paquetesPorCaja || 0,
-                                unidades_equivalentes: e.unidadesPorPaquete
-                                    ? ((d.unidades||0) + (d.paquetes||0)*e.unidadesPorPaquete + (e.paquetesPorCaja ? (d.cajas||0)*e.paquetesPorCaja*e.unidadesPorPaquete : 0))
-                                    : 0
-                            };
+                            const d = prod.detalleFisico || {cajas:0, paquetes:0, blis:0, unidades:0};
+                            nuevo.salidaPedido={...d,unidades_por_paquete:e.unidadesPorPaquete,paquetes_por_caja:e.paquetesPorCaja,unidades_por_blis:e.unidadesPorBlis,unidades_por_venta:e.unidadesPorVenta,unidades_equivalentes:mayorEquiv(d,e)};
                         }
                         datos.productos.push(nuevo);
                     }
@@ -4441,7 +4356,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 .nota-footer { text-align: center; margin-top: 8px; padding-top: 5px; border-top: 1px solid #000; font-size: 10px; }
                 .nota-agradecimiento { font-weight: bold; margin-bottom: 2px; }
                 @media print { body { margin: 0; padding: 5mm; } @page { margin: 0; size: 80mm auto; } }
-            </style></head><body onload="window.print();">${notaVentaHTML}</body></html>`);
+            </style><style id="mayor-v443-mobile">
+#mayorPresentacionesGrid.con-blis{grid-template-columns:repeat(2,minmax(0,1fr))!important}#mayorBlisControl[hidden]{display:none!important}.mayor-tarifa-v443{display:block;margin-top:6px;color:#536477;font-size:12px;font-weight:600}#mayorPresentacionesGrid>div{min-width:0}#mayorPresentacionesGrid [data-ptipo]{touch-action:manipulation}
+@media(max-width:800px){html{-webkit-text-size-adjust:100%}body input:not([type=checkbox]):not([type=radio]),body select,body textarea{font-size:16px!important}#mayorPresentacionesGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}#mayorPresentacionesGrid [data-ptipo]{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}#mayorPresentacionesGrid>div{padding:7px!important} .mayor-modal-premium{max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch}.mayor-modal-grid{grid-template-columns:minmax(0,1fr)!important}.mayor-modal-acciones button{min-height:44px}#mayorPrecioModal{font-size:16px!important}.main-panel,.side-panel{min-width:0!important;width:100%}.app-container{min-width:0} }
+</style>
+</head><body onload="window.print();">${notaVentaHTML}</body></html>`);
             iframeDoc.close();
             setTimeout(() => {
                 if (iframe.contentWindow) iframe.contentWindow.print();
@@ -4549,7 +4468,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 .datos-footer { text-align: center; margin-top: 15px; padding-top: 8px; border-top: 1px solid #000; font-size: 10px; }
                 .datos-agradecimiento { font-weight: bold; margin-bottom: 2px; }
                 @media print { body { margin: 0; padding: 5mm; } @page { margin: 0; size: 80mm auto; } }
-            </style></head><body onload="window.print();">${datosHTML}</body></html>`);
+            </style><style id="mayor-v443-mobile">
+#mayorPresentacionesGrid.con-blis{grid-template-columns:repeat(2,minmax(0,1fr))!important}#mayorBlisControl[hidden]{display:none!important}.mayor-tarifa-v443{display:block;margin-top:6px;color:#536477;font-size:12px;font-weight:600}#mayorPresentacionesGrid>div{min-width:0}#mayorPresentacionesGrid [data-ptipo]{touch-action:manipulation}
+@media(max-width:800px){html{-webkit-text-size-adjust:100%}body input:not([type=checkbox]):not([type=radio]),body select,body textarea{font-size:16px!important}#mayorPresentacionesGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}#mayorPresentacionesGrid [data-ptipo]{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}#mayorPresentacionesGrid>div{padding:7px!important} .mayor-modal-premium{max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch}.mayor-modal-grid{grid-template-columns:minmax(0,1fr)!important}.mayor-modal-acciones button{min-height:44px}#mayorPrecioModal{font-size:16px!important}.main-panel,.side-panel{min-width:0!important;width:100%}.app-container{min-width:0} }
+</style>
+</head><body onload="window.print();">${datosHTML}</body></html>`);
             iframeDoc.close();
             setTimeout(() => {
                 if (iframe.contentWindow) iframe.contentWindow.print();
@@ -5338,7 +5261,11 @@ footer{position:static;grid-row:3;z-index:12}
 #teusStandbySave{display:inline-block;align-self:flex-start;background:#f6b900;color:#1d2c3b;padding:9px 17px;border-radius:40px;font-size:clamp(16px,1.8vw,26px);font-weight:900}
 #teusStandbyFoot{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#c4cede;font-size:14px;letter-spacing:.5px}
 @media(max-width:720px){#teusStandbySlide{height:91vh;grid-template-columns:1fr;grid-template-rows:48% auto;gap:10px;padding:20px}#teusStandbyPhoto{height:100%}#teusStandbyInfo{gap:8px;padding:0}#teusStandbyNow{font-size:36px}}
-</style></head><body><header><h1>✓ Alistar pedido <small style="font-size:12px;font-weight:400;color:#63758a">· Segundo monitor V4.31</small></h1><div class="sub">Haz clic en la fotografía para ampliarla. Marca cada casilla cuando el producto esté preparado.</div><div class="toolbar"><input type="search" id="search" placeholder="Buscar producto en el pedido…"><span class="status" id="status">0 / 0 listos</span><span class="status" id="monitorTotal" style="color:#087247">Total: 0,00 Bs</span><button id="expand">⛶ Pantalla completa</button></div><div class="track"><div id="fill"></div></div></header><div id="monitorWorkspace"><main id="list"></main><section id="monitorSummary" style="background:#f8fbff;border:1px solid #dce9f7;border-radius:16px;padding:12px 14px;margin-top:10px"></section></div><div id="empty"></div><footer><button class="green" id="all">✓ Marcar todos</button><button class="grey" id="none">↶ Desmarcar todos</button><button id="pay" style="background:#1477c5">▦ Pagar</button><button id="wifiButton" style="background:#7154b8">⌁ Wi-Fi</button><button id="showList" style="background:#2563a5">☷ Mostrar lista</button></footer><div id="payLayer" role="dialog" aria-modal="true"><div id="payCard"><button id="closePay">✕</button><h2>Escanea para pagar</h2><img id="payImage" alt="QR de pago"><div id="payDetails" style="text-align:left;max-width:750px;margin:10px auto;color:#20354c"></div><p>Verifica el pago antes de entregar el pedido.</p></div></div><div id="light"><button id="closeLight">✕</button><img id="big" alt="Imagen del producto ampliada"></div><div id="wifiLayer" role="dialog" aria-label="QR de Wi-Fi para clientes" style="display:none;position:fixed;inset:0;background:#101827;z-index:145;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#fff;padding:16px"><button id="closeWifi" style="position:absolute;right:15px;top:12px;background:#334155;font-size:19px">✕ Cerrar</button><h2 style="font-size:clamp(22px,3vw,40px);margin:4px 0;color:white">Conéctate a nuestro Wi-Fi</h2><img id="wifiBig" alt="Código QR de Wi-Fi" style="background:white;border-radius:15px;padding:12px;object-fit:contain;max-height:73vh;max-width:90vw"><p style="font-size:17px">Escanea el código con la cámara de tu celular.</p></div><div id="teusStandby" aria-label="Ofertas del catálogo"><div id="teusStandbySlide"><img id="teusStandbyPhoto" alt="Producto en oferta"><div id="teusStandbyInfo"><div class="teus-label">TODOENUNO_STORE · OFERTAS</div><div id="teusStandbyName"></div><div id="teusStandbyBefore"></div><div id="teusStandbyNow"></div><div id="teusStandbySave"></div></div></div><div id="teusStandbyFoot">Calidad y soluciones prácticas para todos · Toca la pantalla para volver al pedido</div></div>
+</style><style id="mayor-v443-mobile">
+#mayorPresentacionesGrid.con-blis{grid-template-columns:repeat(2,minmax(0,1fr))!important}#mayorBlisControl[hidden]{display:none!important}.mayor-tarifa-v443{display:block;margin-top:6px;color:#536477;font-size:12px;font-weight:600}#mayorPresentacionesGrid>div{min-width:0}#mayorPresentacionesGrid [data-ptipo]{touch-action:manipulation}
+@media(max-width:800px){html{-webkit-text-size-adjust:100%}body input:not([type=checkbox]):not([type=radio]),body select,body textarea{font-size:16px!important}#mayorPresentacionesGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}#mayorPresentacionesGrid [data-ptipo]{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}#mayorPresentacionesGrid>div{padding:7px!important} .mayor-modal-premium{max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch}.mayor-modal-grid{grid-template-columns:minmax(0,1fr)!important}.mayor-modal-acciones button{min-height:44px}#mayorPrecioModal{font-size:16px!important}.main-panel,.side-panel{min-width:0!important;width:100%}.app-container{min-width:0} }
+</style>
+</head><body><header><h1>✓ Alistar pedido <small style="font-size:12px;font-weight:400;color:#63758a">· Segundo monitor V4.31</small></h1><div class="sub">Haz clic en la fotografía para ampliarla. Marca cada casilla cuando el producto esté preparado.</div><div class="toolbar"><input type="search" id="search" placeholder="Buscar producto en el pedido…"><span class="status" id="status">0 / 0 listos</span><span class="status" id="monitorTotal" style="color:#087247">Total: 0,00 Bs</span><button id="expand">⛶ Pantalla completa</button></div><div class="track"><div id="fill"></div></div></header><div id="monitorWorkspace"><main id="list"></main><section id="monitorSummary" style="background:#f8fbff;border:1px solid #dce9f7;border-radius:16px;padding:12px 14px;margin-top:10px"></section></div><div id="empty"></div><footer><button class="green" id="all">✓ Marcar todos</button><button class="grey" id="none">↶ Desmarcar todos</button><button id="pay" style="background:#1477c5">▦ Pagar</button><button id="wifiButton" style="background:#7154b8">⌁ Wi-Fi</button><button id="showList" style="background:#2563a5">☷ Mostrar lista</button></footer><div id="payLayer" role="dialog" aria-modal="true"><div id="payCard"><button id="closePay">✕</button><h2>Escanea para pagar</h2><img id="payImage" alt="QR de pago"><div id="payDetails" style="text-align:left;max-width:750px;margin:10px auto;color:#20354c"></div><p>Verifica el pago antes de entregar el pedido.</p></div></div><div id="light"><button id="closeLight">✕</button><img id="big" alt="Imagen del producto ampliada"></div><div id="wifiLayer" role="dialog" aria-label="QR de Wi-Fi para clientes" style="display:none;position:fixed;inset:0;background:#101827;z-index:145;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#fff;padding:16px"><button id="closeWifi" style="position:absolute;right:15px;top:12px;background:#334155;font-size:19px">✕ Cerrar</button><h2 style="font-size:clamp(22px,3vw,40px);margin:4px 0;color:white">Conéctate a nuestro Wi-Fi</h2><img id="wifiBig" alt="Código QR de Wi-Fi" style="background:white;border-radius:15px;padding:12px;object-fit:contain;max-height:73vh;max-width:90vw"><p style="font-size:17px">Escanea el código con la cámara de tu celular.</p></div><div id="teusStandby" aria-label="Ofertas del catálogo"><div id="teusStandbySlide"><img id="teusStandbyPhoto" alt="Producto en oferta"><div id="teusStandbyInfo"><div class="teus-label">TODOENUNO_STORE · OFERTAS</div><div id="teusStandbyName"></div><div id="teusStandbyBefore"></div><div id="teusStandbyNow"></div><div id="teusStandbySave"></div></div></div><div id="teusStandbyFoot">Calidad y soluciones prácticas para todos · Toca la pantalla para volver al pedido</div></div>
 <script>
 (function(){
 'use strict';
