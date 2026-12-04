@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistema de Gestión de Ventas V26.96</title>
+<title>Sistema de Gestión de Ventas V26.100</title>
 <!-- Icono exclusivo de Gestión de Ventas; colocar PNG junto a index.html en GitHub Pages. -->
 <link rel="icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
 <link rel="shortcut icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
@@ -1334,7 +1334,7 @@ body { max-width:100%; overflow-x:clip; }
                                 <div class="productos-lista" id="productosLista">
                                     <div class="empty-cart"><i class="fas fa-shopping-cart"></i><p>No hay productos en la venta</p></div>
                                 </div>
-                                <div class="total-container">Total Venta: <span id="totalCompra">0.00</span> Bs</div>
+                                <div class="total-container">Total Venta: <span id="totalCompra">0</span> Bs</div>
                             </div>
                         </div>
                     </div>
@@ -1386,9 +1386,9 @@ body { max-width:100%; overflow-x:clip; }
                                 </div>
                             </div>
                             <div class="operativo-slider" id="sliderSalidasPendientes"><div class="operativo-vacio"><i class="fas fa-spinner fa-spin"></i> Revisando movimientos...</div></div>
-                        </div>
+                        </div><div class="operativo-bloque" id="r99log"><div class="operativo-head"><div><h3>Bitácora de inventario</h3><div class="operativo-sub">Movimientos registrados en STOCK · sucursal activa · sin modificar existencias.</div></div><button type="button" class="operativo-refresh" id="r99refresh">Actualizar</button></div><div class="r99filters"><input id="r99date" type="date" aria-label="Fecha"><input id="r99filter" placeholder="Buscar producto, ITEM o referencia" aria-label="Buscar movimiento"></div><div id="r99logrows" aria-live="polite"></div></div>
                     </div></div></div>
-<div id="seccionReposicionDia" class="seccion-contenido"><div class="container"><h2><i class="fas fa-dolly"></i> Reposición</h2><p>Solicitud de mercadería · ventas de hoy de la sucursal activa. No mueve ni descuenta stock.</p><div class="r97-grid"><label>Destino de reposición<input id="r97dest" placeholder="Sucursal o depósito de destino"></label><label>Origen (opcional)<input id="r97orig" placeholder="Depósito que entrega"></label></div><div class="r97-actions"><button type="button" id="r97refresh">Actualizar ventas de hoy</button><button type="button" id="r97pdf">Imprimir / guardar PDF</button></div><p id="r97info" role="status"></p><h3>BOX / paquetes y cajas vendidos hoy</h3><div id="r97auto"></div><h3>Agregar productos adicionales</h3><div class="r97-grid"><label>Buscar producto por nombre o ITEM<input id="r97search" list="r97options" autocomplete="off"><datalist id="r97options"></datalist></label><label>Presentación<select id="r97type"><option>Paquete / BOX</option><option>BLIS</option><option>Unidad</option><option>Caja</option></select></label><label>Cantidad<input id="r97qty" type="number" min="1" step="1" value="1"></label></div><button type="button" id="r97add">Agregar a reposición</button><h3>Productos adicionales</h3><div id="r97manual"></div></div></div><div id="seccionNotificaciones" class="seccion-contenido"><div class="container"><h2><i class="fas fa-bell"></i> Notificaciones de hoy</h2><div class="teus-notif-toolbar"><button type="button" id="teusNotRead">Marcar todas como leídas</button><label><input type="checkbox" id="teusNotOnly"> Solo sin leer</label></div><div id="teusNotList"></div></div></div>
+<div id="seccionReposicionDia" class="seccion-contenido"><div class="container"><h2><i class="fas fa-dolly"></i> Reposición</h2><p>Solicitud de mercadería · ventas de hoy de la sucursal activa. No mueve ni descuenta stock.</p><div class="r97-grid"><label>Destino de reposición<input id="r97dest" placeholder="Sucursal o depósito de destino"></label><label>Origen (opcional)<input id="r97orig" placeholder="Depósito que entrega"></label></div><div class="r97-actions"><button type="button" id="r97refresh">Actualizar ventas de hoy</button><button type="button" id="r97pdf">Imprimir / guardar PDF</button></div><p id="r97info" role="status"></p><h3>BOX / paquetes y cajas vendidos hoy</h3><div id="r97auto"></div><h3>Agregar productos adicionales</h3><div class="r97-grid"><label>Buscar producto por nombre o ITEM<input id="r97search" autocomplete="off" placeholder="Ej. pinzas, decants o ITM-000160" aria-controls="r99hits"><div id="r99hits" role="region" aria-label="Resultados de búsqueda"></div><div id="r99picked" aria-live="polite"></div></label><label>Presentación<select id="r97type"><option>Paquete / BOX</option><option>BLIS</option><option>Unidad</option><option>Caja</option></select></label><label>Cantidad<input id="r97qty" type="number" min="1" step="1" value="1"></label></div><button type="button" id="r97add">Agregar a reposición</button><h3>Productos adicionales</h3><div id="r97manual"></div></div></div><div id="seccionNotificaciones" class="seccion-contenido"><div class="container"><h2><i class="fas fa-bell"></i> Notificaciones de hoy</h2><div class="teus-notif-toolbar"><button type="button" id="teusNotRead">Marcar todas como leídas</button><label><input type="checkbox" id="teusNotOnly"> Solo sin leer</label></div><div id="teusNotList"></div></div></div>
 <div id="seccionVentasDia" class="seccion-contenido">
                 <div class="container">
                     <h2><i class="fas fa-chart-line"></i> Ventas del Día</h2>
@@ -1426,14 +1426,14 @@ body { max-width:100%; overflow-x:clip; }
 <div id="teusResumenDetalleV2695">                    <div class="resumen-ventas-dia">
                         <h3>Resumen del Día · Caja de hoy</h3>
                         <div id="teusReporteDiaV2693" class="teus-v2693-diario" aria-live="polite"></div>
-                        <div class="teus-resumen-legacy" hidden><div class="resumen-fila"><strong><i class="fas fa-cash-register"></i> Apertura de Caja:</strong><span class="resumen-valor-dia"><span id="aperturaCajaDia">0.00</span> Bs</span></div>
-                        <div class="resumen-fila"><strong><i class="fas fa-chart-line"></i> Total Recaudado:</strong><span class="resumen-valor-dia"><span id="totalRecaudadoDia">0.00</span> Bs</span></div>
-                        <div class="resumen-fila"><strong><i class="fas fa-money-bill-wave"></i> Ventas en Efectivo:</strong><span class="resumen-valor-dia"><span id="ventasEfectivoDia">0.00</span> Bs</span></div>
-                        <div class="resumen-fila"><strong><i class="fas fa-coins"></i> Monedas / Efectivo agregado:</strong><span class="resumen-valor-dia" style="color:#16934b">+<span id="monedasAgregadasDia">0.00</span> Bs</span></div>
-                        <div class="resumen-fila"><strong><i class="fas fa-wallet"></i> Total en Caja (Dinero):</strong><span class="resumen-valor-dia"><span id="totalEnCajaDia">0.00</span> Bs</span></div>
-                        <div class="resumen-fila"><strong><i class="fas fa-lock"></i> Cierre Efectivo:</strong><span class="resumen-valor-dia"><span id="cierreEfectivoDia">0.00</span> Bs</span></div>
+                        <div class="teus-resumen-legacy" hidden><div class="resumen-fila"><strong><i class="fas fa-cash-register"></i> Apertura de Caja:</strong><span class="resumen-valor-dia"><span id="aperturaCajaDia">0</span> Bs</span></div>
+                        <div class="resumen-fila"><strong><i class="fas fa-chart-line"></i> Total Recaudado:</strong><span class="resumen-valor-dia"><span id="totalRecaudadoDia">0</span> Bs</span></div>
+                        <div class="resumen-fila"><strong><i class="fas fa-money-bill-wave"></i> Ventas en Efectivo:</strong><span class="resumen-valor-dia"><span id="ventasEfectivoDia">0</span> Bs</span></div>
+                        <div class="resumen-fila"><strong><i class="fas fa-coins"></i> Monedas / Efectivo agregado:</strong><span class="resumen-valor-dia" style="color:#16934b">+<span id="monedasAgregadasDia">0</span> Bs</span></div>
+                        <div class="resumen-fila"><strong><i class="fas fa-wallet"></i> Total en Caja (Dinero):</strong><span class="resumen-valor-dia"><span id="totalEnCajaDia">0</span> Bs</span></div>
+                        <div class="resumen-fila"><strong><i class="fas fa-lock"></i> Cierre Efectivo:</strong><span class="resumen-valor-dia"><span id="cierreEfectivoDia">0</span> Bs</span></div>
                         <div class="resumen-fila" style="margin-top: 8px; padding-top: 8px; border-top: 2px solid #dee2e6;"><strong><i class="fas fa-shopping-cart"></i> Total de Ventas:</strong><span class="resumen-valor-dia"><span id="totalVentasDia">0</span></span></div>
-                        <div class="resumen-fila"><strong><i class="fas fa-calculator"></i> Promedio por Venta:</strong><span class="resumen-valor-dia"><span id="promedioVentaDia">0.00</span> Bs</span></div>
+                        <div class="resumen-fila"><strong><i class="fas fa-calculator"></i> Promedio por Venta:</strong><span class="resumen-valor-dia"><span id="promedioVentaDia">0</span> Bs</span></div>
                         </div>
                     </div>
 </div>
@@ -1512,11 +1512,11 @@ body { max-width:100%; overflow-x:clip; }
             <div id="camposMixto" class="pago-mixto-campos">
                 <div class="pago-mixto-container">
                     <h3>Pago Mixto</h3>
-                    <p>Total a pagar: Bs <span id="totalMixto">0.00</span></p>
+                    <p>Total a pagar: Bs <span id="totalMixto">0</span></p>
                     <div class="pago-mixto-opciones"><div class="pago-mixto-opcion active" data-tipo="efectivo-primero">Efectivo primero</div><div class="pago-mixto-opcion" data-tipo="qr-primero">QR primero</div></div>
                     <div class="form-group"><label for="montoEfectivoMixto">Monto en Efectivo:</label><input type="number" id="montoEfectivoMixto" step="0.01" min="0" value="0"></div>
                     <div class="form-group"><label for="montoQRMixto">Monto con QR:</label><input type="number" id="montoQRMixto" step="0.01" min="0" value="0"></div>
-                    <div id="resumenMixto" class="resumen-pago" style="display: none;"><p><strong>Resumen:</strong></p><p>Efectivo: Bs <span id="resumenEfectivo">0.00</span></p><p>QR: Bs <span id="resumenQR">0.00</span></p><p>Total pagado: Bs <span id="totalPagado">0.00</span></p><p id="mensajeFaltante" style="color: #dc3545; display: none;">Falta: Bs <span id="montoFaltante">0.00</span></p><p id="mensajeCambio" style="color: #28a745; display: none;">Cambio: Bs <span id="montoCambioMixto">0.00</span></p></div>
+                    <div id="resumenMixto" class="resumen-pago" style="display: none;"><p><strong>Resumen:</strong></p><p>Efectivo: Bs <span id="resumenEfectivo">0</span></p><p>QR: Bs <span id="resumenQR">0</span></p><p>Total pagado: Bs <span id="totalPagado">0</span></p><p id="mensajeFaltante" style="color: #dc3545; display: none;">Falta: Bs <span id="montoFaltante">0</span></p><p id="mensajeCambio" style="color: #28a745; display: none;">Cambio: Bs <span id="montoCambioMixto">0</span></p></div>
                 </div>
             </div>
             <div id="camposCambio" class="cambio-section" style="display: none;">
@@ -2459,9 +2459,9 @@ function ventaActualizarOpcionesPrecioV2685(){
   const rebaja=Math.round(bruto*tasa)/100;
   const final=ventaSmartPrecioSugerido();
   const etiqueta=mayor?'Precio proporcional mayorista':'Precio por unidad';
-  texto.innerHTML='<strong>'+etiqueta+': Bs '+unit.toFixed(2)+' × '+n+' unidad'+(n===1?'':'es')+' = Bs '+bruto.toFixed(2)+'</strong>'+
-   (tasa?'<span class="teus-descuento-linea-v2687">Descuento '+tasa+' %: − Bs '+rebaja.toFixed(2)+'</span>':'')+
-   '<span class="teus-total-linea-v2687">Total calculado: Bs '+final.toFixed(2)+'</span>';
+  texto.innerHTML='<strong>'+etiqueta+': Bs '+unit.toFixed(2).replace(/\.00$/,'')+' × '+n+' unidad'+(n===1?'':'es')+' = Bs '+bruto.toFixed(2).replace(/\.00$/,'')+'</strong>'+
+   (tasa?'<span class="teus-descuento-linea-v2687">Descuento '+tasa+' %: − Bs '+rebaja.toFixed(2).replace(/\.00$/,'')+'</span>':'')+
+   '<span class="teus-total-linea-v2687">Total calculado: Bs '+final.toFixed(2).replace(/\.00$/,'')+'</span>';
  }
 }
 
@@ -2669,7 +2669,7 @@ function actualizarVentaSmart(){
   }else if(filaActiva){ayuda.textContent=`✓ ${pedido} unidades equivalentes desde ${filaActiva.ubicacion}. Quedan ${disponible-pedido} para agregar de esta ubicación.`;ayuda.classList.remove('alerta');}
   else {ayuda.textContent='Esta cantidad no tiene ubicación física seleccionada. Elige un depósito, reparto o un origen sin registro.';ayuda.classList.remove('alerta');}
  }
- document.getElementById('ventaCntBlis').textContent=ventaSmartCant.blis||0;document.getElementById('ventaCntCajas').textContent=ventaSmartCant.cajas;document.getElementById('ventaCntPaquetes').textContent=ventaSmartCant.paquetes;document.getElementById('ventaCntUnidades').textContent=ventaSmartCant.unidades;const e=empaqueVentaSmart(),part=[];if(ventaSmartCant.cajas)part.push(`${ventaSmartCant.cajas} caja(s)`);if(ventaSmartCant.paquetes)part.push(`${ventaSmartCant.paquetes} paquete(s)`);if(ventaSmartCant.unidades)part.push(`${ventaSmartCant.unidades} unidad(es)`);document.getElementById('ventaSmartResumen').textContent=ventaSmartUE()?descripcionCantidadV26(ventaSmartCant,e):'Selecciona al menos 1 caja, paquete o unidad para habilitar Agregar';ventaActualizarOpcionesPrecioV2685();const hb=document.getElementById('ventaHalfBtn');if(hb)hb.style.display='none';const fila=ventaSmartFilaOrigen(),warn=document.getElementById('ventaSmartWarning');if(ventaSmartOrigen==='__EXTERNO__'){warn.style.display='block';warn.innerHTML=(ventaSmartProducto?.disponiblePaquete===false&&ventaSmartProducto?.disponibleUnidad===false)?'<i class="fas fa-exclamation-circle"></i> <b>Venta excepcional · agotado en ITEMS.</b> Puedes registrarla si tienes físicamente el producto. No se descontará Stock registrado mientras mantengas esta opción.':'<i class="fas fa-globe"></i> <b>Venta externa.</b> Esta venta se registrará normalmente y NO descontará tu Stock.'}else if(ventaSmartFilas.length&&!ventaSmartOrigen){warn.style.display='block';warn.innerHTML='<i class="fas fa-map-marker-alt"></i> <b>Stock pendiente de definir.</b> Si sabes de dónde salió físicamente, selecciona la ubicación. Si no lo sabes, puedes continuar: la venta se guardará pero NO se descontará de ninguna ubicación.'}else if(fila&&ventaSmartUE()>unidadesTotalesFilaVenta(fila)-teusReservadas(fila.id_stock)){warn.style.display='block';warn.innerHTML=`<i class="fas fa-exclamation-triangle"></i> La cantidad elegida supera el stock registrado en <b>${ventaSmartOrigen}</b>. No se puede vender esa cantidad desde esta ubicación. Reduce la cantidad o elige otro origen.`}else{warn.style.display='none';warn.innerHTML=''}const price=document.getElementById('ventaSmartPrecio');if(price&&!price.dataset.manual){const ps=ventaSmartUE()>0?ventaSmartPrecioSugerido():0;price.value=ps?String(ps.toFixed(2)):''};document.getElementById('ventaSmartConfirm').disabled=ventaSmartUE()<=0 ||(ventaSmartOrigen==='__DISTRIBUIDO__'&&!teusSmartAsignaciones?.length)|| (!!fila && ventaSmartUE()>unidadesTotalesFilaVenta(fila)-teusReservadas(fila.id_stock))}
+ document.getElementById('ventaCntBlis').textContent=ventaSmartCant.blis||0;document.getElementById('ventaCntCajas').textContent=ventaSmartCant.cajas;document.getElementById('ventaCntPaquetes').textContent=ventaSmartCant.paquetes;document.getElementById('ventaCntUnidades').textContent=ventaSmartCant.unidades;const e=empaqueVentaSmart(),part=[];if(ventaSmartCant.cajas)part.push(`${ventaSmartCant.cajas} caja(s)`);if(ventaSmartCant.paquetes)part.push(`${ventaSmartCant.paquetes} paquete(s)`);if(ventaSmartCant.unidades)part.push(`${ventaSmartCant.unidades} unidad(es)`);document.getElementById('ventaSmartResumen').textContent=ventaSmartUE()?descripcionCantidadV26(ventaSmartCant,e):'Selecciona al menos 1 caja, paquete o unidad para habilitar Agregar';ventaActualizarOpcionesPrecioV2685();const hb=document.getElementById('ventaHalfBtn');if(hb)hb.style.display='none';const fila=ventaSmartFilaOrigen(),warn=document.getElementById('ventaSmartWarning');if(ventaSmartOrigen==='__EXTERNO__'){warn.style.display='block';warn.innerHTML=(ventaSmartProducto?.disponiblePaquete===false&&ventaSmartProducto?.disponibleUnidad===false)?'<i class="fas fa-exclamation-circle"></i> <b>Venta excepcional · agotado en ITEMS.</b> Puedes registrarla si tienes físicamente el producto. No se descontará Stock registrado mientras mantengas esta opción.':'<i class="fas fa-globe"></i> <b>Venta externa.</b> Esta venta se registrará normalmente y NO descontará tu Stock.'}else if(ventaSmartFilas.length&&!ventaSmartOrigen){warn.style.display='block';warn.innerHTML='<i class="fas fa-map-marker-alt"></i> <b>Stock pendiente de definir.</b> Si sabes de dónde salió físicamente, selecciona la ubicación. Si no lo sabes, puedes continuar: la venta se guardará pero NO se descontará de ninguna ubicación.'}else if(fila&&ventaSmartUE()>unidadesTotalesFilaVenta(fila)-teusReservadas(fila.id_stock)){warn.style.display='block';warn.innerHTML=`<i class="fas fa-exclamation-triangle"></i> La cantidad elegida supera el stock registrado en <b>${ventaSmartOrigen}</b>. No se puede vender esa cantidad desde esta ubicación. Reduce la cantidad o elige otro origen.`}else{warn.style.display='none';warn.innerHTML=''}const price=document.getElementById('ventaSmartPrecio');if(price&&!price.dataset.manual){const ps=ventaSmartUE()>0?ventaSmartPrecioSugerido():0;price.value=ps?String(ps.toFixed(2).replace(/\.00$/,'')):''};document.getElementById('ventaSmartConfirm').disabled=ventaSmartUE()<=0 ||(ventaSmartOrigen==='__DISTRIBUIDO__'&&!teusSmartAsignaciones?.length)|| (!!fila && ventaSmartUE()>unidadesTotalesFilaVenta(fila)-teusReservadas(fila.id_stock))}
 async function abrirVentaSmart(producto){ventaPrecioModoV2685='unidad';ventaSmartProducto=producto;document.getElementById('teusBlisCounter').hidden=!(producto.precioBlis>0&&producto.unidadesBlis>0);document.getElementById('teusBlisPrice').textContent=producto.unidadesBlis+' unidades · Bs '+(producto.precioBlis||0);ventaSmartCant={cajas:0,paquetes:0,unidades:0,blis:0};teusSmartAsignaciones=null;ventaSmartOrigen=(producto.disponiblePaquete===false&&producto.disponibleUnidad===false)?'__EXTERNO__':'';document.getElementById('ventaSmartPrecio').dataset.manual='';document.getElementById('ventaSmartNombre').textContent=producto.nombre||'Producto';const infoCarrito=document.getElementById('teusYaCarrito');const detalles=teusDetalleEnCarrito(producto.nombre);infoCarrito.innerHTML=detalles;infoCarrito.style.display=detalles?'block':'none';const img=document.getElementById('ventaSmartImg');if(producto.imagen){img.src=producto.imagen;img.style.display='inline-block'}else img.style.display='none';document.getElementById('ventaSmartModal').style.display='flex';ventaSmartTipoActivo='unidades';setTimeout(()=>{const b=document.querySelector('[data-vtipo="unidades"][data-delta="1"]');if(b)b.focus()},50);document.getElementById('ventaSmartStock').innerHTML='<span><i class="fas fa-spinner fa-spin"></i> Consultando stock...</span>';await cargarStockInventario();ventaSmartFilas=filasStockProductoVenta(producto);
  // Seleccionar Comercial/Feria por defecto solo si hay existencia física y no es una excepción agotada.
  if(ventaSmartOrigen!=='__EXTERNO__'){
@@ -3239,7 +3239,7 @@ function teusRevisionPintar(){
   const id=String(i.id_item||'').trim().toUpperCase();
   const titulo=teusEsc(i.nombreProducto||i.descripcion);
   const fotoHtml=foto?`<img src="${teusEsc(foto)}" loading="lazy" alt="Foto de ${titulo}" onerror="this.parentElement.innerHTML='<span class=&quot;teus-v2690-vacio&quot;>Sin foto</span>'">`:'<span class="teus-v2690-vacio">Sin foto</span>';
-  return `<article class="teus-revision-item" data-ri="${idx}"><div class="teus-v2690-row"><div class="teus-v2690-foto">${fotoHtml}</div><div class="teus-v2690-datos"><h4>${titulo}</h4><div class="teus-v2690-chips">${id?`<span class="teus-v2690-chip">${teusEsc(id)}</span>`:'<span class="teus-v2690-chip" style="background:#fff0e5;color:#ae5816">ITEM sin identificar</span>'}<span class="teus-v2690-chip">${teusEsc(i.seccion||'CATÁLOGO')}</span></div><div class="teus-v2690-sub">${teusEsc(i.descripcion)} · ${Number(i.monto||0).toFixed(2)} Bs</div></div></div>${!i.id_item?`<button type="button" data-vincular-item="${idx}" style="background:#2563eb;font-size:12px;width:auto;padding:8px;margin:6px 0">🔗 Identificar producto y recuperar foto</button>`:''}<div class="teus-v2690-estado" id="teusV2690Status-${idx}"></div><select class="teus-revision-sel" data-revision-index="${idx}"><option value="">Selecciona el origen real...</option><option value="repartir">📦 Distribuir entre ubicaciones (cajas / paquetes / unidades)</option>${opciones}<option value="externo">Venta externa · No descontar Stock</option><option value="pendiente">Inventario propio · Ubicación pendiente (sin descuento)</option></select><div class="teus-revision-help" id="teusAyuda-${idx}"></div></article>`;
+  return `<article class="teus-revision-item" data-ri="${idx}"><div class="teus-v2690-row"><div class="teus-v2690-foto">${fotoHtml}</div><div class="teus-v2690-datos"><h4>${titulo}</h4><div class="teus-v2690-chips">${id?`<span class="teus-v2690-chip">${teusEsc(id)}</span>`:'<span class="teus-v2690-chip" style="background:#fff0e5;color:#ae5816">ITEM sin identificar</span>'}<span class="teus-v2690-chip">${teusEsc(i.seccion||'CATÁLOGO')}</span></div><div class="teus-v2690-sub">${teusEsc(i.descripcion)} · ${Number(i.monto||0).toFixed(2).replace(/\.00$/,'')} Bs</div></div></div>${!i.id_item?`<button type="button" data-vincular-item="${idx}" style="background:#2563eb;font-size:12px;width:auto;padding:8px;margin:6px 0">🔗 Identificar producto y recuperar foto</button>`:''}<div class="teus-v2690-estado" id="teusV2690Status-${idx}"></div><select class="teus-revision-sel" data-revision-index="${idx}"><option value="">Selecciona el origen real...</option><option value="repartir">📦 Distribuir entre ubicaciones (cajas / paquetes / unidades)</option>${opciones}<option value="externo">Venta externa · No descontar Stock</option><option value="pendiente">Inventario propio · Ubicación pendiente (sin descuento)</option></select><div class="teus-revision-help" id="teusAyuda-${idx}"></div></article>`;
  }).join('');
  lista.querySelectorAll('[data-vincular-item]').forEach(function(btn){btn.addEventListener('click',function(){
    const idx=Number(btn.dataset.vincularItem), it=items[idx];
@@ -3587,6 +3587,7 @@ async function sincronizarVentaIndividualANube(venta) {
         delete venta.errorSincronizacion;
         venta.id_venta=res.id_venta||venta.id_venta;
         guardarVentasLocalSeguro();
+        r99VerificarItems(venta);
         mostrarEstadoSincronizacionV2619('');
         if(typeof actualizarVentasDelDia==='function')actualizarVentasDelDia();
         return true;
@@ -3701,7 +3702,7 @@ function perteneceVentaASucursal(venta) {
 
 
 // ===== V20 · PANEL OPERATIVO =====
-let movimientosPendientesCache=[];
+let movimientosPendientesCache=[], r99Movimientos=[],r99MovOk=false;
 let cargandoPanelOperativoV20=false;
 
 function ubicacionFisicaSesionV20(){
@@ -3757,12 +3758,12 @@ async function cargarMovimientosPendientesV20(){
             try{
                 const r=await fetch(url,{cache:'no-store',credentials:'omit'});if(!r.ok)throw new Error(`Google Movimientos HTTP ${r.status}`);
                 const filas=objCsvInicio(await r.text());
-                movimientosPendientesCache=filas.filter(m=>['pendiente_origen','pendiente_stock'].includes(normalizarTextoCatalogo(m.estado||'').replace(/ /g,'_')));
+                r99Movimientos=filas;r99MovOk=true;movimientosPendientesCache=filas.filter(m=>['pendiente_origen','pendiente_stock'].includes(normalizarTextoCatalogo(m.estado||'').replace(/ /g,'_')));
                 return movimientosPendientesCache;
             }catch(e){ultimo=e}
         }
         throw ultimo||new Error('No se pudo leer movimientos');
-    }catch(e){console.warn('Movimientos pendientes:',e);movimientosPendientesCache=[];throw e}
+    }catch(e){console.warn('Movimientos pendientes:',e);movimientosPendientesCache=[];r99Movimientos=[];r99MovOk=false;throw e}
 }
 function movimientoPerteneceSesionV20(m){
     const suc=normalizarTextoCatalogo(m.sucursal||'');
@@ -3786,7 +3787,7 @@ async function cargarPanelOperativoV20({forzar=false}={}){
     try{
         if(forzar){productosAgregadosCache=[];stockCache=[]}
         await Promise.allSettled([cargarProductosAgregadosVenta(),cargarStockInventario(),cargarMovimientosPendientesV20()]);
-        renderPendientesCatalogoV20();renderStockSucursalV20();renderSalidasPendientesV20();
+        renderPendientesCatalogoV20();renderStockSucursalV20();renderSalidasPendientesV20();r99Bitacora();
     }finally{cargandoPanelOperativoV20=false}
 }
 
@@ -3802,7 +3803,7 @@ function actualizarResumenHoyInicio(){
  const hoy=fechaComparableVentas(new Date().toLocaleDateString('es-ES'));
  const ventas=ventasDelDia.filter(v=>fechaComparableVentas(v.fecha)===hoy).filter(perteneceVentaASucursal).filter(v=>!esAperturaV2617(v)&&!esCierreV2617(v)&&!esMonedasV2620(v)&&!esAnuladaV2620(v));
  let total=0,ef=0,qr=0;ventas.forEach(v=>{const z=nInicio(v.total_venta);total+=z;const m=normalizarTextoCatalogo(v.metodo_pago||'');if(m.includes('mixto')){ef+=nInicio(v.monto_efectivo);qr+=nInicio(v.monto_qr)}else if(m.includes('qr'))qr+=z;else ef+=z});
- const set=(id,x)=>{const e=document.getElementById(id);if(e)e.textContent=x};set('miniVentasHoy',ventas.length);set('miniTotalHoy',`Bs ${total.toFixed(2)}`);set('miniEfectivoHoy',`Bs ${ef.toFixed(2)}`);set('miniQrHoy',`Bs ${qr.toFixed(2)}`);
+ const set=(id,x)=>{const e=document.getElementById(id);if(e)e.textContent=x};set('miniVentasHoy',ventas.length);set('miniTotalHoy',`Bs ${total.toFixed(2).replace(/\.00$/,'')}`);set('miniEfectivoHoy',`Bs ${ef.toFixed(2).replace(/\.00$/,'')}`);set('miniQrHoy',`Bs ${qr.toFixed(2).replace(/\.00$/,'')}`);
 }
 async function cargarAlertasNegocioInicio({forzar=false}={}){
  if(!forzar&&Date.now()-ultimaCargaAlertasInicio<30000)return;ultimaCargaAlertasInicio=Date.now();
@@ -4069,7 +4070,7 @@ async function guardarVentaCompleta() {
     camposMixto.classList.remove('active');
     camposCambio.style.display = 'block';
     if(montoRecibido.closest('.form-group'))montoRecibido.closest('.form-group').style.display='';
-    totalMixto.textContent = total.toFixed(2);
+    totalMixto.textContent = total.toFixed(2).replace(/\.00$/,'');
     montoRecibido.value = String(Number(total)||0);
     medioCambio.value='EFECTIVO';cambioEfectivoParcialV2633.value='0';
     resultadoCambio.style.display = 'none'; if(medioCambioWrap) medioCambioWrap.style.display='none';
@@ -4083,7 +4084,7 @@ function desgloseCambioV2633(){
   const qr=metodoPagoSeleccionado==='Mixto'?Number(montoQRMixto.value):metodoPagoSeleccionado==='QR'?Number(total):0;
   if(!Number.isFinite(efectivo)||!Number.isFinite(qr)||efectivo<0||qr<0)throw new Error('Importes recibidos inválidos.');
   const efectivoCent=Math.round(efectivo*100),qrCent=Math.round(qr*100);
-  if(efectivoCent+qrCent<totalCent)throw new Error('El cliente aún debe '+((totalCent-efectivoCent-qrCent)/100).toFixed(2)+' Bs.');
+  if(efectivoCent+qrCent<totalCent)throw new Error('El cliente aún debe '+((totalCent-efectivoCent-qrCent)/100).toFixed(2).replace(/\.00$/,'')+' Bs.');
   const vueltoCent=efectivoCent+qrCent-totalCent;
   const medio=vueltoCent>0?medioCambio.value:'EFECTIVO';
   let vueltoEfectivoCent=0;
@@ -4115,7 +4116,7 @@ function refrescarCambioV2633(){
   if(cambioMixtoMontoWrapV2633)cambioMixtoMontoWrapV2633.style.display=excedente>0&&medioCambio.value==='MIXTO'?'block':'none';
   if(cambioMixtoDesgloseV2633&&medioCambio.value==='MIXTO'){
     const cash=Math.max(0,Number(cambioEfectivoParcialV2633.value)||0);
-    cambioMixtoDesgloseV2633.textContent='Cambio por QR: '+Math.max(0,excedente-cash).toFixed(2)+' Bs · Cambio total: '+Math.max(0,excedente).toFixed(2)+' Bs';
+    cambioMixtoDesgloseV2633.textContent='Cambio por QR: '+Math.max(0,excedente-cash).toFixed(2).replace(/\.00$/,'')+' Bs · Cambio total: '+Math.max(0,excedente).toFixed(2).replace(/\.00$/,'')+' Bs';
   }
 }
 medioCambio.addEventListener('change',refrescarCambioV2633);
@@ -4221,7 +4222,7 @@ function enviarResumenVentasDiaWhatsApp() {
     const ventasHoy = ventasDelDia.filter(v => fechaComparableVentas(v.fecha) === hoyCmp);
     if (ventasHoy.length === 0) { Notificaciones.mostrar('No hay ventas hoy', 'warning'); return; }
     const totalRecaudado = ventasHoy.reduce((s, v) => s + parseFloat(v.total_venta), 0);
-    let mensaje = `*RESUMEN - TODOENUNO_STORE*%0A%0AFecha: ${hoy}%0ASucursal: ${sucursalSeleccionada}%0ATotal Ventas: ${ventasHoy.length}%0ATotal Recaudado: ${totalRecaudado.toFixed(2)} Bs%0A%0ADETALLE:%0A`;
+    let mensaje = `*RESUMEN - TODOENUNO_STORE*%0A%0AFecha: ${hoy}%0ASucursal: ${sucursalSeleccionada}%0ATotal Ventas: ${ventasHoy.length}%0ATotal Recaudado: ${totalRecaudado.toFixed(2).replace(/\.00$/,'')} Bs%0A%0ADETALLE:%0A`;
     ventasHoy.forEach((v, i) => { const preview = v.productos.split(' | ').slice(0, 2).join(', '); mensaje += `${i + 1}. ${preview} - ${v.total_venta} Bs%0A`; });
     window.open(`https://wa.me/75000435?text=${mensaje}`, '_blank');
 }
@@ -4470,7 +4471,7 @@ function configurarEventListeners() {
             metodoPagoOptions.forEach(o => o.classList.remove('selected'));
             this.classList.add('selected');
             metodoPagoSeleccionado = this.getAttribute('data-metodo');
-            if (metodoPagoSeleccionado === 'Mixto') { camposMixto.classList.add('active'); totalMixto.textContent = total.toFixed(2); actualizarPagoMixto(); }
+            if (metodoPagoSeleccionado === 'Mixto') { camposMixto.classList.add('active'); totalMixto.textContent = total.toFixed(2).replace(/\.00$/,''); actualizarPagoMixto(); }
             else camposMixto.classList.remove('active');
             camposCambio.style.display = metodoPagoSeleccionado === 'QR' ? 'none' : 'block'; if(metodoPagoSeleccionado !== 'QR'){montoRecibido.value=String(Number(total)||0);resultadoCambio.style.display='none';}
             if(montoRecibido.closest('.form-group')) montoRecibido.closest('.form-group').style.display=metodoPagoSeleccionado==='Mixto'?'none':'';
@@ -4627,7 +4628,7 @@ async function cerrarCaja() {
       pendientesMonedas=teusMonedasLeerV2684();
       if(pendientesMonedas.length){
         var sumaPend=pendientesMonedas.reduce(function(a,b){return a+Number(b.monto||0);},0);
-        var decidir=await Swal.fire({icon:'warning',title:'Monedas sin guardar en la nube',html:'<b>'+pendientesMonedas.length+' ingreso(s) · '+sumaPend.toFixed(2)+' Bs</b><p style="margin-top:8px">Están guardados solo en este dispositivo. No se incluyen como confirmados en Sheets. Se volverán a enviar con sus mismos IDs.</p>',showCancelButton:true,confirmButtonText:'Cerrar caja y conservar pendientes',cancelButtonText:'Volver y revisar',confirmButtonColor:'#b45309'});
+        var decidir=await Swal.fire({icon:'warning',title:'Monedas sin guardar en la nube',html:'<b>'+pendientesMonedas.length+' ingreso(s) · '+sumaPend.toFixed(2).replace(/\.00$/,'')+' Bs</b><p style="margin-top:8px">Están guardados solo en este dispositivo. No se incluyen como confirmados en Sheets. Se volverán a enviar con sus mismos IDs.</p>',showCancelButton:true,confirmButtonText:'Cerrar caja y conservar pendientes',cancelButtonText:'Volver y revisar',confirmButtonColor:'#b45309'});
         if(!decidir.isConfirmed)return;
       }
     }
@@ -4669,15 +4670,15 @@ function actualizarPagoMixto() {
     const montoEfectivo = parseFloat(montoEfectivoMixto.value) || 0;
     const montoQR = parseFloat(montoQRMixto.value) || 0;
     const totalPagado = montoEfectivo + montoQR;
-    document.getElementById('resumenEfectivo').textContent = montoEfectivo.toFixed(2);
-    document.getElementById('resumenQR').textContent = montoQR.toFixed(2);
-    document.getElementById('totalPagado').textContent = totalPagado.toFixed(2);
+    document.getElementById('resumenEfectivo').textContent = montoEfectivo.toFixed(2).replace(/\.00$/,'');
+    document.getElementById('resumenQR').textContent = montoQR.toFixed(2).replace(/\.00$/,'');
+    document.getElementById('totalPagado').textContent = totalPagado.toFixed(2).replace(/\.00$/,'');
     resumenMixto.style.display = 'block';
     refrescarCambioV2633();
     const faltante = totalVenta - totalPagado;
     const cambio = totalPagado - totalVenta;
-    if (faltante > 0) { document.getElementById('mensajeFaltante').style.display = 'block'; document.getElementById('montoFaltante').textContent = faltante.toFixed(2); document.getElementById('mensajeCambio').style.display = 'none'; }
-    else if (cambio > 0) { document.getElementById('mensajeFaltante').style.display = 'none'; document.getElementById('mensajeCambio').style.display = 'block'; document.getElementById('montoCambioMixto').textContent = cambio.toFixed(2); }
+    if (faltante > 0) { document.getElementById('mensajeFaltante').style.display = 'block'; document.getElementById('montoFaltante').textContent = faltante.toFixed(2).replace(/\.00$/,''); document.getElementById('mensajeCambio').style.display = 'none'; }
+    else if (cambio > 0) { document.getElementById('mensajeFaltante').style.display = 'none'; document.getElementById('mensajeCambio').style.display = 'block'; document.getElementById('montoCambioMixto').textContent = cambio.toFixed(2).replace(/\.00$/,''); }
     else { document.getElementById('mensajeFaltante').style.display = 'none'; document.getElementById('mensajeCambio').style.display = 'none'; }
 }
 
@@ -4686,11 +4687,11 @@ function calcularCambio() {
     if (montoRecibidoValor >= total) {
         const cambio = montoRecibidoValor - total;
         resultadoCambio.style.display = 'block'; refrescarCambioV2633();
-        resultadoCambio.innerHTML = `<p><strong>Cambio:</strong> <span style="font-size: 20px; font-weight: bold; color: #28a745;">${cambio.toFixed(2)}</span> Bs</p><p style="color: #28a745;"><i class="fas fa-check-circle"></i> Pago completo</p>`;
+        resultadoCambio.innerHTML = `<p><strong>Cambio:</strong> <span style="font-size: 20px; font-weight: bold; color: #28a745;">${cambio.toFixed(2).replace(/\.00$/,'')}</span> Bs</p><p style="color: #28a745;"><i class="fas fa-check-circle"></i> Pago completo</p>`;
     } else if (montoRecibidoValor > 0 && montoRecibidoValor < total) {
         const faltante = total - montoRecibidoValor;
         resultadoCambio.style.display = 'block';
-        resultadoCambio.innerHTML = `<p style="color: #dc3545;"><strong>Faltante:</strong> ${faltante.toFixed(2)} Bs</p>`;
+        resultadoCambio.innerHTML = `<p style="color: #dc3545;"><strong>Faltante:</strong> ${faltante.toFixed(2).replace(/\.00$/,'')} Bs</p>`;
     } else resultadoCambio.style.display = 'none';
     refrescarCambioV2633();
 }
@@ -4759,7 +4760,7 @@ async function editarVentaSeguraV2631(index){
           <div style="min-width:0;flex:1"><div style="font-size:11px;color:#64748b;font-weight:700">PRODUCTO ${i+1}</div>${teus97Img(foto.photo)}${nombreEditable}${detalle}</div>
           <button type="button" data-ev-borrar="${i}" style="border:1px solid #fecaca;background:#fff1f2;color:#b91c1c;padding:8px;border-radius:8px;cursor:pointer;font-size:12px;width:auto;min-width:72px">✕ Quitar</button>
         </div>
-        <label style="font-size:12px;margin:9px 0 4px;display:block">Importe registrado (Bs)</label><input type="number" min="0" step="0.01" data-ev-monto="${i}" value="${escape(String(l.monto).replace(',','.'))}" style="max-width:180px;width:100%;padding:9px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700">
+        <label style="font-size:12px;margin:9px 0 4px;display:block">Importe registrado (Bs)</label><input type="number" min="0" step="0.01" data-ev-monto="${i}" value="${escape(String(l.monto).replace(',','.').replace(/\.00$/,''))}" style="max-width:180px;width:100%;padding:9px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700">
       </div>`;
     }).join('')||'<p style="color:#be123c;font-weight:700">No quedan productos. Cancela o recupera uno; no se permite guardar una venta sin productos.</p>';
     cont.querySelectorAll('[data-ev-borrar]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -4773,7 +4774,7 @@ async function editarVentaSeguraV2631(index){
     }));
     cont.querySelectorAll('[data-ev-cant],[data-ev-monto]').forEach(input=>input.addEventListener('change',capturarFilas));
     const resumen=document.getElementById('ev31_resumen');
-    if(resumen){const activas=lineas.filter(l=>!l.eliminado); const total=activas.reduce((acc,l)=>acc+(Number(String(l.monto).replace(',','.'))||0),0);resumen.textContent=`${activas.length} producto(s) · Suma del detalle: Bs ${total.toFixed(2)} · Total original: Bs ${Number(venta.total_venta||0).toFixed(2)} · Diferencia: Bs ${(total-Number(venta.total_venta||0)).toFixed(2)}`;}
+    if(resumen){const activas=lineas.filter(l=>!l.eliminado); const total=activas.reduce((acc,l)=>acc+(Number(String(l.monto).replace(',','.'))||0),0);resumen.textContent=`${activas.length} producto(s) · Suma del detalle: Bs ${total.toFixed(2).replace(/\.00$/,'')} · Total original: Bs ${Number(venta.total_venta||0).toFixed(2).replace(/\.00$/,'')} · Diferencia: Bs ${(total-Number(venta.total_venta||0)).toFixed(2).replace(/\.00$/,'')}`;}
   };
   const capturarFilas=()=>{
     document.querySelectorAll('#ev31_lista [data-ev-fila]').forEach(div=>{
@@ -4783,11 +4784,11 @@ async function editarVentaSeguraV2631(index){
       const cant=div.querySelector('[data-ev-cant]');
       if(cant){
         const parsed=l.descripcion.match(/^(\d+)\s+(unidad(?:es)?|paquete(?:s)?|caja(?:s)?|blis|box(?:es)?)\s*-\s*(.+)$/i);
-        if(parsed){const antes=Number(parsed[1]), ahora=Number(cant.value);if(antes>0&&ahora>0&&antes!==ahora&&Number.isFinite(parseMoney(l.monto))){l.monto=(parseMoney(l.monto)*ahora/antes).toFixed(2);if(monto)monto.value=l.monto;}l.descripcion=`${cant.value} ${parsed[2]} - ${parsed[3]}`;}
+        if(parsed){const antes=Number(parsed[1]), ahora=Number(cant.value);if(antes>0&&ahora>0&&antes!==ahora&&Number.isFinite(parseMoney(l.monto))){l.monto=(parseMoney(l.monto)*ahora/antes).toFixed(2).replace(/\.00$/,'');if(monto)monto.value=l.monto;}l.descripcion=`${cant.value} ${parsed[2]} - ${parsed[3]}`;}
       }
     });
     const resumen=document.getElementById('ev31_resumen');
-    if(resumen){const activas=lineas.filter(l=>!l.eliminado);const total=activas.reduce((acc,l)=>acc+(Number(String(l.monto).replace(',','.'))||0),0);resumen.textContent=`${activas.length} producto(s) · Suma del detalle: Bs ${total.toFixed(2)} · Total original: Bs ${Number(venta.total_venta||0).toFixed(2)} · Diferencia: Bs ${(total-Number(venta.total_venta||0)).toFixed(2)}`;}
+    if(resumen){const activas=lineas.filter(l=>!l.eliminado);const total=activas.reduce((acc,l)=>acc+(Number(String(l.monto).replace(',','.'))||0),0);resumen.textContent=`${activas.length} producto(s) · Suma del detalle: Bs ${total.toFixed(2).replace(/\.00$/,'')} · Total original: Bs ${Number(venta.total_venta||0).toFixed(2).replace(/\.00$/,'')} · Diferencia: Bs ${(total-Number(venta.total_venta||0)).toFixed(2).replace(/\.00$/,'')}`;}
   };
   const r=await Swal.fire({
     title:'Editar venta',width:'min(740px,97vw)',
@@ -4801,15 +4802,15 @@ async function editarVentaSeguraV2631(index){
       <label style="display:flex;gap:8px;font-size:13px"><input type="checkbox" id="ev98_cobrado" style="width:18px;height:18px">Confirmo que cobré la diferencia si el total aumenta.</label><h3 style="margin:15px 0 7px;font-size:15px">Cobro registrado</h3>${extraInputs()}${authSesion?'<p style="color:#166534;font-size:12px">Sesión administrativa autorizada.</p>':`<label style="display:block;text-align:left;margin:12px 0 4px">Confirma tu contraseña para autorizar la edición</label><input id="ev31_clave" type="password" autocomplete="off" class="swal2-input" style="width:100%;margin:0" placeholder="Contraseña de tu cuenta">`}<label style="display:block;text-align:left;margin:12px 0 4px">Motivo obligatorio</label><input id="ev31_motivo" class="swal2-input" style="width:100%;margin:0" placeholder="Ej.: corrección administrativa de producto"></div>`,
     showCancelButton:true,confirmButtonText:'Guardar corrección',cancelButtonText:'Cancelar',
     didOpen:()=>{mostrarFilas();if(!estructuraCorrecta){document.getElementById('ev31_lista').style.pointerEvents='none';document.getElementById('ev31_agregar').disabled=true;}
-      document.getElementById('ev31_agregar').addEventListener('click',()=>{capturarFilas();lineas.push({descripcion:'',monto:'0.00',nuevo:true});agregadoSeq++;mostrarFilas();});
+      document.getElementById('ev31_agregar').addEventListener('click',()=>{capturarFilas();lineas.push({descripcion:'',monto:'0',nuevo:true});agregadoSeq++;mostrarFilas();});
       const metodo=document.getElementById('ev31_metodo');
-      const actualizarPago=()=>{const mixto=metodo.value==='Mixto';document.getElementById('ev31_mix_box').style.display=mixto?'block':'none';const total=lineas.filter(l=>!l.eliminado).reduce((a,l)=>a+(parseMoney(l.monto)||0),0);const cash=metodo.value==='Efectivo'?total:metodo.value==='QR'?0:parseMoney(document.getElementById('ev31_cash').value);document.getElementById('ev31_pago_resumen').textContent='Efectivo: Bs '+(Number.isFinite(cash)?cash:0).toFixed(2)+' | QR: Bs '+(Number.isFinite(cash)?Math.max(0,total-cash):0).toFixed(2);};
+      const actualizarPago=()=>{const mixto=metodo.value==='Mixto';document.getElementById('ev31_mix_box').style.display=mixto?'block':'none';const total=lineas.filter(l=>!l.eliminado).reduce((a,l)=>a+(parseMoney(l.monto)||0),0);const cash=metodo.value==='Efectivo'?total:metodo.value==='QR'?0:parseMoney(document.getElementById('ev31_cash').value);document.getElementById('ev31_pago_resumen').textContent='Efectivo: Bs '+(Number.isFinite(cash)?cash:0).toFixed(2).replace(/\.00$/,'')+' | QR: Bs '+(Number.isFinite(cash)?Math.max(0,total-cash):0).toFixed(2).replace(/\.00$/,'');};
       const q98=document.getElementById('ev98_q'),hits98=document.getElementById('ev98_hits'),pick98=document.getElementById('ev98_pick'),tipo98=document.getElementById('ev98_tipo'),qty98=document.getElementById('ev98_qty');
       let elegido98=null, opciones98=[];
-      const precio98=()=>{const o=opciones98[Number(tipo98.value)];document.getElementById('ev98_price').textContent=o?'Importe: Bs '+(o.p*(Number(qty98.value)||0)).toFixed(2):'Sin precio disponible';};
-      const buscar98=()=>{elegido98=null;pick98.hidden=true;hits98.textContent='';const q=normalizarTextoCatalogo(q98.value);if(q.length<2)return;const matches=catalogoProductos.filter(p=>p.id_item&&q.split(/\s+/).every(k=>normalizarTextoCatalogo(p.nombre+' '+p.id_item).includes(k))).slice(0,20);if(!matches.length){hits98.textContent='Sin coincidencias en ITEMS';return;}matches.forEach(p=>{const btn=document.createElement('button');btn.type='button';btn.className='ev98-hit';btn.innerHTML=teus97Img(convertirImagenDrive(p.imagen||''))+'<span>'+escape(p.nombre)+'<small>'+escape(p.id_item)+'</small></span>';btn.onclick=()=>{elegido98=p;opciones98=[{n:'unidad',p:Number(p.precioUnidad),ok:p.disponibleUnidad},{n:'blis',p:Number(p.precioBlis),ok:p.disponibleBlis&&p.unidadesBlis>0},{n:'paquete',p:Number(p.precioPaqueteReal),ok:p.disponiblePaquete},{n:'caja',p:Number(p.precioCaja),ok:p.disponibleCaja}].filter(o=>o.ok&&o.p>0);tipo98.innerHTML=opciones98.map((o,i)=>'<option value="'+i+'">'+o.n.toUpperCase()+' · Bs '+o.p.toFixed(2)+'</option>').join('');qty98.value='1';hits98.textContent='';q98.value=p.nombre;pick98.hidden=false;document.getElementById('ev98_add').disabled=!opciones98.length;precio98();};hits98.appendChild(btn);});};
+      const precio98=()=>{const o=opciones98[Number(tipo98.value)];document.getElementById('ev98_price').textContent=o?'Importe: Bs '+(o.p*(Number(qty98.value)||0)).toFixed(2).replace(/\.00$/,''):'Sin precio disponible';};
+      const buscar98=()=>{elegido98=null;pick98.hidden=true;hits98.textContent='';const q=normalizarTextoCatalogo(q98.value);if(q.length<2)return;const matches=catalogoProductos.filter(p=>p.id_item&&q.split(/\s+/).every(k=>normalizarTextoCatalogo(p.nombre+' '+p.id_item).includes(k))).slice(0,20);if(!matches.length){hits98.textContent='Sin coincidencias en ITEMS';return;}matches.forEach(p=>{const btn=document.createElement('button');btn.type='button';btn.className='ev98-hit';btn.innerHTML=teus97Img(convertirImagenDrive(p.imagen||''))+'<span>'+escape(p.nombre)+'<small>'+escape(p.id_item)+'</small></span>';btn.onclick=()=>{elegido98=p;opciones98=[{n:'unidad',p:Number(p.precioUnidad),ok:p.disponibleUnidad},{n:'blis',p:Number(p.precioBlis),ok:p.disponibleBlis&&p.unidadesBlis>0},{n:'paquete',p:Number(p.precioPaqueteReal),ok:p.disponiblePaquete},{n:'caja',p:Number(p.precioCaja),ok:p.disponibleCaja}].filter(o=>o.ok&&o.p>0);tipo98.innerHTML=opciones98.map((o,i)=>'<option value="'+i+'">'+o.n.toUpperCase()+' · Bs '+o.p.toFixed(2).replace(/\.00$/,'')+'</option>').join('');qty98.value='1';hits98.textContent='';q98.value=p.nombre;pick98.hidden=false;document.getElementById('ev98_add').disabled=!opciones98.length;precio98();};hits98.appendChild(btn);});};
       q98.addEventListener('input',buscar98);tipo98.addEventListener('change',precio98);qty98.addEventListener('input',precio98);
-      document.getElementById('ev98_add').onclick=()=>{const o=opciones98[Number(tipo98.value)],n=Number(qty98.value);if(!estructuraCorrecta||!elegido98||!o||!Number.isSafeInteger(n)||n<1){Swal.showValidationMessage('Selecciona una presentación y cantidad válida');return;}capturarFilas();lineas.push({descripcion:n+' '+o.n+' - '+elegido98.nombre+' - '+elegido98.id_item,monto:(n*o.p).toFixed(2),nuevo:true,catalogo:true});agregadoSeq++;mostrarFilas();actualizarPago();q98.value='';pick98.hidden=true;elegido98=null;Swal.resetValidationMessage();};
+      document.getElementById('ev98_add').onclick=()=>{const o=opciones98[Number(tipo98.value)],n=Number(qty98.value);if(!estructuraCorrecta||!elegido98||!o||!Number.isSafeInteger(n)||n<1){Swal.showValidationMessage('Selecciona una presentación y cantidad válida');return;}capturarFilas();lineas.push({descripcion:n+' '+o.n+' - '+elegido98.nombre+' - '+elegido98.id_item,monto:(n*o.p).toFixed(2).replace(/\.00$/,''),nuevo:true,catalogo:true});agregadoSeq++;mostrarFilas();actualizarPago();q98.value='';pick98.hidden=true;elegido98=null;Swal.resetValidationMessage();};
       if(!estructuraCorrecta)q98.disabled=true;else if(!catalogoProductos.length){cargarCatalogo().then(()=>{if(q98.isConnected&&q98.value)buscar98();}).catch(()=>{if(hits98.isConnected)hits98.textContent='No se pudo cargar ITEMS';});}
       metodo.addEventListener('change',actualizarPago);document.getElementById('ev31_cash').addEventListener('input',actualizarPago);document.getElementById('ev31_lista').addEventListener('input',()=>{capturarFilas();actualizarPago();});actualizarPago();
     },
@@ -4823,7 +4824,7 @@ async function editarVentaSeguraV2631(index){
       if(activas.some(l=>!l.descripcion.trim() || /-\s*$/.test(l.descripcion) || !(Number.isInteger(Number((l.descripcion.match(/^(\d+)\s+(unidad(?:es)?|paquete(?:s)?|caja(?:s)?|blis|box(?:es)?)\s*-/i)||[])[1]||1))) || Number((l.descripcion.match(/^(\d+)\s+(unidad(?:es)?|paquete(?:s)?|caja(?:s)?|blis|box(?:es)?)\s*-/i)||[])[1]||1)<1 || l.monto===''||!Number.isFinite(Number(l.monto))||Number(l.monto)<0)){
         Swal.showValidationMessage('Revisa las cantidades y montos de cada producto. No deben quedar vacíos ni negativos.');return false;
       }
-      data.productos=activas.map(l=>l.descripcion).join(' | ');
+      data.productos=activas.map(l=>teus97LineaGuardada(l)).join(' | ');
       data.montos=activas.map(l=>Number(l.monto).toFixed(2)).join(' | ');
       const claveEditor=authSesion?authSesion.password:document.getElementById('ev31_clave').value;
       if(!claveEditor){Swal.showValidationMessage('Ingresa tu contraseña para autorizar la edición');return false;}
@@ -4850,7 +4851,7 @@ async function editarVentaSeguraV2631(index){
       if (nuevoTotal < original - 0.011) {
         if (String(venta.metodo_pago||'').trim().toUpperCase() !== 'QR') {Swal.showValidationMessage('Esta operación automática de devolución está habilitada solo para ventas QR. Para efectivo o mixto hace falta conciliar caja.');return false;}
         const casilla=document.getElementById('ev31_reembolso_confirmado');
-        if(!casilla||!casilla.checked){Swal.showValidationMessage('Confirma que ya devolviste Bs '+(original-nuevoTotal).toFixed(2)+' al cliente por QR.');return false;}
+        if(!casilla||!casilla.checked){Swal.showValidationMessage('Confirma que ya devolviste Bs '+(original-nuevoTotal).toFixed(2).replace(/\.00$/,'')+' al cliente por QR.');return false;}
         data.devolucion_confirmada=true;
       }
       return data;
@@ -4891,7 +4892,7 @@ async function ajustarCambioVentaV2635(index){
   const recibido=Number(v.efectivo_recibido||0);
   const totalCambio=Math.round((actualE+actualQ)*100)/100;
   if(totalCambio<=0){Notificaciones.mostrar('Esta venta no tiene un cambio registrado. No se modificarán pagos sin verificar el cobro original.','warning',6000);return;}
-  const r=await Swal.fire({title:'Ajustar cambio entregado',width:'min(520px,96vw)',html:`<div style="text-align:left"><p><b>Cambio original:</b> ${totalCambio.toFixed(2)} Bs</p><p style="font-size:12px;margin:5px 0 12px">Esto corrige el registro de cómo devolviste el cambio. No envía QR ni entrega efectivo automáticamente.</p><label>¿Cómo devolviste el cambio?</label><select id="aj35_tipo" class="swal2-select" style="display:block;width:100%;margin:8px 0"><option value="EFECTIVO">Todo en efectivo</option><option value="QR">Todo por QR</option><option value="MIXTO">Mixto</option></select><div id="aj35_parcial" style="display:none"><label>Parte devuelta en efectivo (Bs)</label><input id="aj35_cash" class="swal2-input" type="number" min="0" max="${totalCambio}" step="0.01" style="width:100%;margin:6px 0" value="${actualE}"></div><p id="aj35_res" style="font-size:13px;padding:8px;background:#f3f4f6;border-radius:6px"></p><label>Motivo de corrección</label><input id="aj35_motivo" class="swal2-input" style="width:100%;margin:6px 0" placeholder="Ej.: devolví por QR, no en efectivo"></div>`,showCancelButton:true,confirmButtonText:'Guardar ajuste',cancelButtonText:'Cancelar',didOpen:()=>{const tipo=document.getElementById('aj35_tipo'),cash=document.getElementById('aj35_cash'),par=document.getElementById('aj35_parcial'),res=document.getElementById('aj35_res');tipo.value=actualQ>0?(actualE>0?'MIXTO':'QR'):'EFECTIVO';function upd(){par.style.display=tipo.value==='MIXTO'?'block':'none';const ef=tipo.value==='EFECTIVO'?totalCambio:tipo.value==='QR'?0:Number(cash.value||0);res.textContent='Efectivo: '+ef.toFixed(2)+' Bs | QR: '+(totalCambio-ef).toFixed(2)+' Bs';}tipo.addEventListener('change',upd);cash.addEventListener('input',upd);upd();},preConfirm:()=>{const tipo=document.getElementById('aj35_tipo').value;const cash=tipo==='EFECTIVO'?totalCambio:tipo==='QR'?0:Number(document.getElementById('aj35_cash').value);const motivo=document.getElementById('aj35_motivo').value.trim();if(!Number.isFinite(cash)||cash<0||cash>totalCambio||cash>recibido||tipo==='MIXTO'&&(cash<=0||cash>=totalCambio)){Swal.showValidationMessage('Importe de cambio en efectivo inválido');return false;}if(motivo.length<3){Swal.showValidationMessage('Indica un motivo');return false;}return{cambio_efectivo:cash,devuelto_qr:Math.round((totalCambio-cash)*100)/100,motivo};}});
+  const r=await Swal.fire({title:'Ajustar cambio entregado',width:'min(520px,96vw)',html:`<div style="text-align:left"><p><b>Cambio original:</b> ${totalCambio.toFixed(2).replace(/\.00$/,'')} Bs</p><p style="font-size:12px;margin:5px 0 12px">Esto corrige el registro de cómo devolviste el cambio. No envía QR ni entrega efectivo automáticamente.</p><label>¿Cómo devolviste el cambio?</label><select id="aj35_tipo" class="swal2-select" style="display:block;width:100%;margin:8px 0"><option value="EFECTIVO">Todo en efectivo</option><option value="QR">Todo por QR</option><option value="MIXTO">Mixto</option></select><div id="aj35_parcial" style="display:none"><label>Parte devuelta en efectivo (Bs)</label><input id="aj35_cash" class="swal2-input" type="number" min="0" max="${totalCambio}" step="0.01" style="width:100%;margin:6px 0" value="${actualE}"></div><p id="aj35_res" style="font-size:13px;padding:8px;background:#f3f4f6;border-radius:6px"></p><label>Motivo de corrección</label><input id="aj35_motivo" class="swal2-input" style="width:100%;margin:6px 0" placeholder="Ej.: devolví por QR, no en efectivo"></div>`,showCancelButton:true,confirmButtonText:'Guardar ajuste',cancelButtonText:'Cancelar',didOpen:()=>{const tipo=document.getElementById('aj35_tipo'),cash=document.getElementById('aj35_cash'),par=document.getElementById('aj35_parcial'),res=document.getElementById('aj35_res');tipo.value=actualQ>0?(actualE>0?'MIXTO':'QR'):'EFECTIVO';function upd(){par.style.display=tipo.value==='MIXTO'?'block':'none';const ef=tipo.value==='EFECTIVO'?totalCambio:tipo.value==='QR'?0:Number(cash.value||0);res.textContent='Efectivo: '+ef.toFixed(2).replace(/\.00$/,'')+' Bs | QR: '+(totalCambio-ef).toFixed(2).replace(/\.00$/,'')+' Bs';}tipo.addEventListener('change',upd);cash.addEventListener('input',upd);upd();},preConfirm:()=>{const tipo=document.getElementById('aj35_tipo').value;const cash=tipo==='EFECTIVO'?totalCambio:tipo==='QR'?0:Number(document.getElementById('aj35_cash').value);const motivo=document.getElementById('aj35_motivo').value.trim();if(!Number.isFinite(cash)||cash<0||cash>totalCambio||cash>recibido||tipo==='MIXTO'&&(cash<=0||cash>=totalCambio)){Swal.showValidationMessage('Importe de cambio en efectivo inválido');return false;}if(motivo.length<3){Swal.showValidationMessage('Indica un motivo');return false;}return{cambio_efectivo:cash,devuelto_qr:Math.round((totalCambio-cash)*100)/100,motivo};}});
   if(!r.isConfirmed)return;
   try{const res=await backendV26('ajustar_cambio',{...r.value,id_venta:id,sucursal:sucursalSeleccionada,usuario:currentUser.username,rol:currentUser.rol,cambio_efectivo_anterior:actualE,devuelto_qr_anterior:actualQ});if(!res.ok)throw Error(res.error||'No se confirmó el ajuste');await cargarVentasDiaDesdeSheet({notificar:false,forzar:true});Notificaciones.mostrar('Cambio corregido en Sheets e historial','success');}catch(e){Notificaciones.mostrar('No se pudo ajustar: '+e.message,'error',8500);}
 }
@@ -5063,15 +5064,15 @@ function actualizarVentasDelDia() {
     const monedasAgregadas = todasVentasHoy.filter(esMonedasV2620).reduce((s,v)=>s+numeroCajaV2617(v.INGRESO_EFECTIVO),0);
     const totalEnCaja = aperturaMonto + ventasEfectivo + monedasAgregadas;
     const monedasAgregadasDia = document.getElementById('monedasAgregadasDia');
-    if (monedasAgregadasDia) monedasAgregadasDia.textContent = monedasAgregadas.toFixed(2);
+    if (monedasAgregadasDia) monedasAgregadasDia.textContent = monedasAgregadas.toFixed(2).replace(/\.00$/,'');
     teusActualizarReporteDiarioV2693(ventasNormales, todasVentasHoy, aperturaMonto, cierreMonto);
     totalVentasDia.textContent = ventasNormales.length;
-    totalRecaudadoDia.textContent = totalRecaudado.toFixed(2);
-    promedioVentaDia.textContent = promedio.toFixed(2);
-    aperturaCajaDia.textContent = aperturaMonto.toFixed(2);
-    ventasEfectivoDia.textContent = ventasEfectivo.toFixed(2);
-    totalEnCajaDia.textContent = totalEnCaja.toFixed(2);
-    cierreEfectivoDia.textContent = cierreMonto.toFixed(2);
+    totalRecaudadoDia.textContent = totalRecaudado.toFixed(2).replace(/\.00$/,'');
+    promedioVentaDia.textContent = promedio.toFixed(2).replace(/\.00$/,'');
+    aperturaCajaDia.textContent = aperturaMonto.toFixed(2).replace(/\.00$/,'');
+    ventasEfectivoDia.textContent = ventasEfectivo.toFixed(2).replace(/\.00$/,'');
+    totalEnCajaDia.textContent = totalEnCaja.toFixed(2).replace(/\.00$/,'');
+    cierreEfectivoDia.textContent = cierreMonto.toFixed(2).replace(/\.00$/,'');
     // Los totales anteriores SIEMPRE son solo de hoy. Si hoy no hubo ventas,
     // no escondemos el historial que ya leyó Google: mostramos las últimas 50
     // operaciones de fechas anteriores, con un aviso inequívoco.
@@ -5142,14 +5143,14 @@ function actualizarVentasDelDia() {
                 totalVenta += monto;
                 return `<div class="v268-product-line v2644-item ${largoListado && i >= 3 ? 'v2644-item-extra' : ''}">
                     <span class="v268-product-name">${teus97FotoLinea(venta,producto,i)}</span>
-                    <span class="v268-product-price">${hayMontos ? monto.toFixed(2) : '—'}</span>
+                    <span class="v268-product-price">${hayMontos ? monto.toFixed(2).replace(/\.00$/,'') : '—'}</span>
                 </div>`;
             }).join('');
             productosHTML = `<div class="v268-product-list">${filas}</div>`;
             if (largoListado) {
                 productosHTML += `<button type="button" class="v2644-ver-mas" aria-expanded="false">Ver más (${productosArr.length - 3}) ▾</button>`;
             }
-            productosHTML += `<div class="v268-total"><span>Total venta</span><strong>Bs ${Number(venta.total_venta || totalVenta).toFixed(2)}</strong></div>`;
+            productosHTML += `<div class="v268-total"><span>Total venta</span><strong>Bs ${Number(venta.total_venta || totalVenta).toFixed(2).replace(/\.00$/,'')}</strong></div>`;
             montosHTML = '';
         }
         const tieneObservaciones = venta.observaciones && venta.observaciones.trim() !== '';
@@ -5370,7 +5371,7 @@ function generarNotaVenta() {
     const datosSucursal = obtenerDatosSucursal();
     let totalVenta = items.reduce((sum, item) => sum + item.monto, 0);
     let notaHTML = `<div class="nota-venta"><div class="nota-header"><div class="nota-titulo">TODOENUNO_STORE</div><div class="nota-subtitulo">${datosSucursal.nombre}</div><div class="nota-detalle">${datosSucursal.ubicacion}</div><div class="nota-detalle">TEL: ${datosSucursal.telefono}</div><div class="nota-detalle">SANTA CRUZ - BOLIVIA</div></div><div class="nota-seccion"><div class="nota-seccion-titulo">NOTA DE VENTA</div><div class="nota-info-cliente"><div class="nota-info-item"><span class="nota-info-label">FECHA:</span> ${new Date().toLocaleDateString('es-ES')} ${new Date().toLocaleTimeString('es-ES')}</div><div class="nota-info-item"><span class="nota-info-label">LUGAR:</span> ${datosSucursal.nombre}</div>${nombreClienteActual ? `<div class="nota-info-item"><span class="nota-info-label">CLIENTE:</span> ${nombreClienteActual}</div>` : ''}${telefonoClienteActual ? `<div class="nota-info-item"><span class="nota-info-label">TELÉFONO:</span> ${telefonoClienteActual}</div>` : ''}${direccionClienteActual ? `<div class="nota-info-item"><span class="nota-info-label">DIRECCIÓN:</span> ${direccionClienteActual}</div>` : ''}${departamentoClienteActual ? `<div class="nota-info-item"><span class="nota-info-label">DEPARTAMENTO:</span> ${departamentoClienteActual}</div>` : ''}${cumpleanosClienteActual ? `<div class="nota-info-item"><span class="nota-info-label">CUMPLEAÑOS:</span> ${cumpleanosClienteActual}</div>` : ''}</div></div><table class="nota-tabla"><thead><tr><th class="descripcion">DESCRIPCIÓN</th><th class="cantidad">CANT.</th><th class="precio">PRECIO</th></tr></thead><tbody>`;
-    items.forEach(item => { notaHTML += `<tr><td class="descripcion">${item.descripcion}</td><td class="cantidad">1</td><td class="precio">${item.monto.toFixed(2)} Bs</td></tr>`; });
+    items.forEach(item => { notaHTML += `<tr><td class="descripcion">${item.descripcion}</td><td class="cantidad">1</td><td class="precio">${item.monto.toFixed(2).replace(/\.00$/,'')} Bs</td></tr>`; });
     notaHTML += `</tbody></table><div class="nota-total">TOTAL: ${Math.round(totalVenta)} Bs</div>`;
     const montoRecibidoValor = parseFloat(montoRecibido.value) || 0;
     const cambio = montoRecibidoValor > totalVenta ? String(Math.round(montoRecibidoValor - totalVenta)) : 0;
@@ -5378,8 +5379,8 @@ function generarNotaVenta() {
         const montoEfectivo = parseFloat(montoEfectivoMixto.value) || 0;
         const montoQR = parseFloat(montoQRMixto.value) || 0;
         const cambioMixto = Math.max(0, (montoEfectivo + montoQR) - totalVenta);
-        notaHTML += `<div style="margin-top: 10px;"><p><strong>Método:</strong> Mixto</p><p><strong>Efectivo recibido:</strong> ${montoEfectivo.toFixed(2)} Bs</p><p><strong>QR:</strong> ${montoQR.toFixed(2)} Bs</p>`;
-        if (cambioMixto > 0.009) notaHTML += `<p><strong>Cambio:</strong> ${cambioMixto.toFixed(2)} Bs</p>`;
+        notaHTML += `<div style="margin-top: 10px;"><p><strong>Método:</strong> Mixto</p><p><strong>Efectivo recibido:</strong> ${montoEfectivo.toFixed(2).replace(/\.00$/,'')} Bs</p><p><strong>QR:</strong> ${montoQR.toFixed(2).replace(/\.00$/,'')} Bs</p>`;
+        if (cambioMixto > 0.009) notaHTML += `<p><strong>Cambio:</strong> ${cambioMixto.toFixed(2).replace(/\.00$/,'')} Bs</p>`;
         notaHTML += `</div>`;
     } else { notaHTML += `<div style="margin-top: 10px;"><p><strong>Método:</strong> ${metodoPagoSeleccionado}</p>`; if (metodoPagoSeleccionado === 'Efectivo' && montoRecibidoValor > 0) notaHTML += `<p><strong>Cambio:</strong> ${cambio} Bs</p>`; notaHTML += `</div>`; }
     notaHTML += `<div class="nota-footer"><div class="nota-agradecimiento">¡GRACIAS POR SU PREFERENCIA!</div><div>VUELVA PRONTO</div></div></div>`;
@@ -5736,7 +5737,7 @@ function imprimirTodasVentasDia() {
             totalMixtoImp += totalVenta;
             totalEfectivoImp += ef;
             totalQRImp += qr;
-            pagoTexto = `MIXTO — EFECTIVO: ${ef.toFixed(2)} Bs | QR: ${qr.toFixed(2)} Bs`;
+            pagoTexto = `MIXTO — EFECTIVO: ${ef.toFixed(2).replace(/\.00$/,'')} Bs | QR: ${qr.toFixed(2).replace(/\.00$/,'')} Bs`;
         }
 
         const productos = String(venta.productos || '').split(' | ');
@@ -5759,7 +5760,7 @@ function imprimirTodasVentasDia() {
 
         productos.forEach((p, idx) => {
             const monto = Number(montos[idx]) || 0;
-            html += `<tr><td>${p}</td><td>${monto.toFixed(2)} Bs</td></tr>`;
+            html += `<tr><td>${p}</td><td>${monto.toFixed(2).replace(/\.00$/,'')} Bs</td></tr>`;
         });
 
         html += `</tbody></table><div class="total">TOTAL: ${Math.round(totalVenta)} Bs</div></div>`;
@@ -5768,11 +5769,11 @@ function imprimirTodasVentasDia() {
     html += `<div class="resumen">
         <h3>RESUMEN POR FORMA DE PAGO</h3>
         <p><strong>Total de ventas:</strong> ${ventasHoy.length}</p>
-        <p><strong>EFECTIVO:</strong> ${totalEfectivoImp.toFixed(2)} Bs</p>
-        <p><strong>QR:</strong> ${totalQRImp.toFixed(2)} Bs</p>
-        <p><strong>TARJETA:</strong> ${totalTarjetaImp.toFixed(2)} Bs</p>
-        <p><strong>Ventas MIXTAS (total):</strong> ${totalMixtoImp.toFixed(2)} Bs</p>
-        <p><strong>TOTAL RECAUDADO:</strong> ${totalGeneral.toFixed(2)} Bs</p>
+        <p><strong>EFECTIVO:</strong> ${totalEfectivoImp.toFixed(2).replace(/\.00$/,'')} Bs</p>
+        <p><strong>QR:</strong> ${totalQRImp.toFixed(2).replace(/\.00$/,'')} Bs</p>
+        <p><strong>TARJETA:</strong> ${totalTarjetaImp.toFixed(2).replace(/\.00$/,'')} Bs</p>
+        <p><strong>Ventas MIXTAS (total):</strong> ${totalMixtoImp.toFixed(2).replace(/\.00$/,'')} Bs</p>
+        <p><strong>TOTAL RECAUDADO:</strong> ${totalGeneral.toFixed(2).replace(/\.00$/,'')} Bs</p>
         <p><strong>Generado por:</strong> ${currentUser.nombre}</p>
     </div>
 <style id="teus-v2682-ventas-ipad-sin-deslizar">
@@ -6015,7 +6016,7 @@ function actualizarListaItems() {
     productosLista.innerHTML = '';
     const toolbar=document.createElement('div');toolbar.className='teus-cart-toolbar';toolbar.innerHTML='<button type="button" class="teus-vaciar"><i class="fas fa-trash-alt"></i> Vaciar todo</button>';toolbar.querySelector('button').onclick=teusVaciarPedido;productosLista.appendChild(toolbar);
     let subtotal = 0;
-    if (items.length === 0) { productosLista.innerHTML = `<div class="empty-cart"><i class="fas fa-shopping-cart"></i><p>No hay productos</p></div>`; totalCompra.textContent = '0.00'; return; }
+    if (items.length === 0) { productosLista.innerHTML = `<div class="empty-cart"><i class="fas fa-shopping-cart"></i><p>No hay productos</p></div>`; totalCompra.textContent = '0'; return; }
     items.forEach((item, index) => {
         const productoItem = document.createElement('div');
         productoItem.className = 'producto-item'+(item.ventaExcepcional?' teus-venta-excepcional':'');productoItem.dataset.index=index;
@@ -6058,7 +6059,7 @@ function actualizarListaItems() {
         subtotal += item.monto;
     });
     total = subtotal;
-    totalCompra.textContent = total.toFixed(2);
+    totalCompra.textContent = total.toFixed(2).replace(/\.00$/,'');
     document.querySelectorAll('.precio-item-editable').forEach(inp => { inp.addEventListener('change', function(){ const i=Number(this.dataset.index); const v=Math.max(0,Math.round(Number(String(this.value).replace(/[^0-9]/g,''))||0)); if(items[i]){items[i].monto=v; actualizarListaItems(); actualizarPrevisualizacion(); guardarBorradorVentaV26();} }); inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){e.preventDefault();this.blur();} }); });
     productosLista.querySelectorAll('.teus-paquetes').forEach(btn=>btn.addEventListener('click',()=>cambiarPaquetesV2641(Number(btn.dataset.index),Number(btn.dataset.delta))));
     productosLista.querySelectorAll('.teus-ver').forEach(btn=>btn.addEventListener('click',()=>teusMostrarDetalleItem(Number(btn.dataset.index))));
@@ -6093,11 +6094,11 @@ function actualizarEstadisticas() {
     const mixto = ventasDelDia.filter(v => v.metodo_pago === 'Mixto' && v.productos !== 'APERTURA DE CAJA' && v.productos !== 'CIERRE DE CAJA' && v.productos !== 'INGRESO DE MONEDAS').reduce((sum, v) => sum + parseFloat(v.total_venta), 0);
     if (statsContainer) {
         statsContainer.innerHTML = `
-            <div class="stat-card"><div class="stat-label">Ventas Hoy</div><div class="stat-value">${ventasHoy.length}</div><div class="stat-detail">${totalHoy.toFixed(2)} Bs</div></div>
-            <div class="stat-card"><div class="stat-label">Total General</div><div class="stat-value">${ventasDelDia.filter(v => v.productos !== 'APERTURA DE CAJA' && v.productos !== 'CIERRE DE CAJA' && v.productos !== 'INGRESO DE MONEDAS').length}</div><div class="stat-detail">${totalGeneral.toFixed(2)} Bs</div></div>
-            <div class="stat-card"><div class="stat-label">Efectivo</div><div class="stat-value">${efectivo.toFixed(2)}</div><div class="stat-detail">Bs</div></div>
-            <div class="stat-card"><div class="stat-label">QR</div><div class="stat-value">${qr.toFixed(2)}</div><div class="stat-detail">Bs</div></div>
-            <div class="stat-card"><div class="stat-label">Mixto</div><div class="stat-value">${mixto.toFixed(2)}</div><div class="stat-detail">Bs</div></div>
+            <div class="stat-card"><div class="stat-label">Ventas Hoy</div><div class="stat-value">${ventasHoy.length}</div><div class="stat-detail">${totalHoy.toFixed(2).replace(/\.00$/,'')} Bs</div></div>
+            <div class="stat-card"><div class="stat-label">Total General</div><div class="stat-value">${ventasDelDia.filter(v => v.productos !== 'APERTURA DE CAJA' && v.productos !== 'CIERRE DE CAJA' && v.productos !== 'INGRESO DE MONEDAS').length}</div><div class="stat-detail">${totalGeneral.toFixed(2).replace(/\.00$/,'')} Bs</div></div>
+            <div class="stat-card"><div class="stat-label">Efectivo</div><div class="stat-value">${efectivo.toFixed(2).replace(/\.00$/,'')}</div><div class="stat-detail">Bs</div></div>
+            <div class="stat-card"><div class="stat-label">QR</div><div class="stat-value">${qr.toFixed(2).replace(/\.00$/,'')}</div><div class="stat-detail">Bs</div></div>
+            <div class="stat-card"><div class="stat-label">Mixto</div><div class="stat-value">${mixto.toFixed(2).replace(/\.00$/,'')}</div><div class="stat-detail">Bs</div></div>
         `;
     }
 }
@@ -6135,7 +6136,7 @@ function actualizarEstadisticas() {
     const efectivo = ventasDelDia.filter(v => v.metodo_pago === 'Efectivo' && v.productos !== 'APERTURA DE CAJA' && v.productos !== 'CIERRE DE CAJA' && v.productos !== 'INGRESO DE MONEDAS').reduce((sum, v) => sum + parseFloat(v.total_venta), 0);
     const qr = ventasDelDia.filter(v => v.metodo_pago === 'QR' && v.productos !== 'APERTURA DE CAJA' && v.productos !== 'CIERRE DE CAJA' && v.productos !== 'INGRESO DE MONEDAS').reduce((sum, v) => sum + parseFloat(v.total_venta), 0);
     const mixto = ventasDelDia.filter(v => v.metodo_pago === 'Mixto' && v.productos !== 'APERTURA DE CAJA' && v.productos !== 'CIERRE DE CAJA' && v.productos !== 'INGRESO DE MONEDAS').reduce((sum, v) => sum + parseFloat(v.total_venta), 0);
-    statsContainer.innerHTML = `<div class="stat-card"><div class="stat-label">Ventas Hoy</div><div class="stat-value">${ventasHoy.length}</div><div class="stat-detail">${totalHoy.toFixed(2)} Bs</div></div><div class="stat-card"><div class="stat-label">Total General</div><div class="stat-value">${ventasDelDia.filter(v => v.productos !== 'APERTURA DE CAJA' && v.productos !== 'CIERRE DE CAJA' && v.productos !== 'INGRESO DE MONEDAS').length}</div><div class="stat-detail">${totalGeneral.toFixed(2)} Bs</div></div><div class="stat-card"><div class="stat-label">Efectivo</div><div class="stat-value">${efectivo.toFixed(2)}</div><div class="stat-detail">Bs</div></div><div class="stat-card"><div class="stat-label">QR</div><div class="stat-value">${qr.toFixed(2)}</div><div class="stat-detail">Bs</div></div><div class="stat-card"><div class="stat-label">Mixto</div><div class="stat-value">${mixto.toFixed(2)}</div><div class="stat-detail">Bs</div></div>`;
+    statsContainer.innerHTML = `<div class="stat-card"><div class="stat-label">Ventas Hoy</div><div class="stat-value">${ventasHoy.length}</div><div class="stat-detail">${totalHoy.toFixed(2).replace(/\.00$/,'')} Bs</div></div><div class="stat-card"><div class="stat-label">Total General</div><div class="stat-value">${ventasDelDia.filter(v => v.productos !== 'APERTURA DE CAJA' && v.productos !== 'CIERRE DE CAJA' && v.productos !== 'INGRESO DE MONEDAS').length}</div><div class="stat-detail">${totalGeneral.toFixed(2).replace(/\.00$/,'')} Bs</div></div><div class="stat-card"><div class="stat-label">Efectivo</div><div class="stat-value">${efectivo.toFixed(2).replace(/\.00$/,'')}</div><div class="stat-detail">Bs</div></div><div class="stat-card"><div class="stat-label">QR</div><div class="stat-value">${qr.toFixed(2).replace(/\.00$/,'')}</div><div class="stat-detail">Bs</div></div><div class="stat-card"><div class="stat-label">Mixto</div><div class="stat-value">${mixto.toFixed(2).replace(/\.00$/,'')}</div><div class="stat-detail">Bs</div></div>`;
 }
 
 function abrirModalObservacion(index) { ventaConObservacionIndex = index; observacionText.value = ventasDelDia[index].observaciones || ''; observacionModal.style.display = 'flex'; }
@@ -6275,7 +6276,7 @@ async function cambiarUsuario() {
     Notificaciones.mostrar(`Usuario cambiado a: ${currentUser.nombre || currentUser.username}`, 'success', 3000);
 }
 
-function teusV2693Moneda(v){return numeroCajaV2617(v).toLocaleString('es-BO',{minimumFractionDigits:2,maximumFractionDigits:2})+' Bs';}
+function teusV2693Moneda(v){return numeroCajaV2617(v).toLocaleString('es-BO',{minimumFractionDigits:0,maximumFractionDigits:2})+' Bs';}
 function teusV2693Fecha(fecha){const d=new Date(fecha);return Number.isNaN(d.valueOf())?'—':d.toLocaleString('es-BO',{timeZone:'America/La_Paz'});}
 function teusV2693Pago(v){
  const total=numeroCajaV2617(v.total_venta),m=normalizarTextoCatalogo(v.metodo_pago||'');
@@ -6431,7 +6432,7 @@ function imprimirResumenVentasDia() {
     document.body.appendChild(iframe);
     const html = `<!DOCTYPE html><html><head><title>Resumen</title><style>body{font-family:Arial,sans-serif;padding:20px;font-size:14px;}.header{text-align:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:20px;}.totales{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;}.total{padding:15px;border:1px solid #000;border-radius:8px;text-align:center;}.valor{font-size:20px;font-weight:bold;}
 
-</style></head><body><div class="header"><h1>TODOENUNO_STORE</h1><h2>Resumen del Día: ${hoy}</h2><p>Sucursal: ${sucursalSeleccionada}</p></div><div class="totales"><div class="total"><div>Efectivo</div><div class="valor">${resumen.efectivo.toFixed(2)} Bs</div></div><div class="total"><div>QR</div><div class="valor">${resumen.qr.toFixed(2)} Bs</div></div><div class="total"><div>Mixto</div><div class="valor">${resumen.mixto.toFixed(2)} Bs</div></div><div class="total"><div>Total</div><div class="valor">${resumen.total.toFixed(2)} Bs</div></div></div><p style="margin-top:20px"><strong>Número de Ventas:</strong> ${resumen.numeroVentas}</p><p><strong>Generado por:</strong> ${currentUser.nombre}</p>
+</style></head><body><div class="header"><h1>TODOENUNO_STORE</h1><h2>Resumen del Día: ${hoy}</h2><p>Sucursal: ${sucursalSeleccionada}</p></div><div class="totales"><div class="total"><div>Efectivo</div><div class="valor">${resumen.efectivo.toFixed(2).replace(/\.00$/,'')} Bs</div></div><div class="total"><div>QR</div><div class="valor">${resumen.qr.toFixed(2).replace(/\.00$/,'')} Bs</div></div><div class="total"><div>Mixto</div><div class="valor">${resumen.mixto.toFixed(2).replace(/\.00$/,'')} Bs</div></div><div class="total"><div>Total</div><div class="valor">${resumen.total.toFixed(2).replace(/\.00$/,'')} Bs</div></div></div><p style="margin-top:20px"><strong>Número de Ventas:</strong> ${resumen.numeroVentas}</p><p><strong>Generado por:</strong> ${currentUser.nombre}</p>
 <style id="teus-v2682-ventas-ipad-sin-deslizar">
 /* V26.82: tabla completa en iPads y portátiles compactos.
    No oculta datos ni botones; reordena SOLO la visualización de cada fila. */
@@ -6631,7 +6632,7 @@ function thTotalYRender(){
   const n=thLineas.filter(x=>String(x.descripcion).trim()).length;
   const suma=thLineas.reduce((t,x)=>t+(Number(String(x.monto).replace(',','.'))||0),0);
   thEl('thCuenta').textContent=n+' producto'+(n===1?'':'s');
-  thEl('thTotal').textContent='Bs. '+suma.toLocaleString('es-BO',{minimumFractionDigits:2,maximumFractionDigits:2});
+  thEl('thTotal').textContent='Bs. '+suma.toLocaleString('es-BO',{minimumFractionDigits:0,maximumFractionDigits:2});
 }
 function thPintarLineas(){
   const cont=thEl('thProductos');cont.textContent='';
@@ -6694,14 +6695,14 @@ async function thGuardarVenta(event){
  if(lineas.some(l=>!String(l.descripcion).trim()||!String(l.monto).trim()||!/^\d+(?:[.,]\d{1,2})?$/.test(String(l.monto).trim())||Number(String(l.monto).replace(',','.'))<=0)){
    thMensaje('Cada producto necesita una descripción y un monto positivo válido (ejemplo: 120.50).');return;
  }
- const fecha=thIsoAFecha(iso),productos=lineas.map(l=>l.descripcion.trim()).join(' | ');
+ const fecha=thIsoAFecha(iso),productos=lineas.map(l=>teus97LineaGuardada(l)).join(' | ');
  const montos=lineas.map(l=>Number(String(l.monto).replace(',','.')).toFixed(2)).join(' | ');
  const totalVenta=Number(lineas.reduce((t,l)=>t+Number(String(l.monto).replace(',','.')),0).toFixed(2));
  const huella=JSON.stringify({fecha,hora,sucursal:suc.nombre,productos,montos,totalVenta,metodo_pago,nombre,telefono:thEl('thTelefono').value,direccion:thEl('thDireccion').value,departamento:thEl('thDepartamento').value});
  let pendiente=null;try{pendiente=JSON.parse(localStorage.getItem(TH_PENDING)||'null');}catch(e){}
  if(pendiente&&pendiente.huella!==huella){thMensaje('Hay una venta antigua pendiente de confirmar. Recupera sus datos o verifica si ya se guardó antes de registrar otra; así evitamos duplicados.');return;}
  const id_venta=pendiente?.id_venta||`VTA-HIST-${Date.now()}-${Math.random().toString(36).slice(2,7).toUpperCase()}`;
- if(!confirm(`Registrar venta histórica en ${suc.nombre}\n${fecha} ${hora} · ${nombre}\n${lineas.length} productos · Bs. ${totalVenta.toFixed(2)} · ${metodo_pago}\n\nNo modificará Stock ni la caja actual. ¿Confirmar?`))return;
+ if(!confirm(`Registrar venta histórica en ${suc.nombre}\n${fecha} ${hora} · ${nombre}\n${lineas.length} productos · Bs. ${totalVenta.toFixed(2).replace(/\.00$/,'')} · ${metodo_pago}\n\nNo modificará Stock ni la caja actual. ¿Confirmar?`))return;
  thGuardarPrefs();localStorage.setItem(TH_PENDING,JSON.stringify({id_venta,huella}));
  thGuardando=true;const boton=thEl('thGuardar');boton.disabled=true;boton.textContent='Guardando en Google Sheets...';
  try{
@@ -7186,7 +7187,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 </style>
 
 <script>function teusNotKey(){return currentUser&&sucursalSeleccionada?'teus-notif-v2694:'+String(currentUser.username||currentUser.nombre)+':'+String(sucursalSeleccionada)+':'+diaLocalV2617():''}function teusNotGet(){try{return JSON.parse(localStorage.getItem(teusNotKey())||'[]')}catch(e){return []}}function teusNotSet(a){const k=teusNotKey();if(k)try{localStorage.setItem(k,JSON.stringify(a.slice(0,250)))}catch(e){}teusNotRender()}function teusNotSave(m,t){if(!teusNotKey())return;const a=teusNotGet(),e=document.createElement('div');e.innerHTML=String(m);const msg=e.textContent||'';if(a[0]&&a[0].msg===msg&&Date.now()-a[0].time<30000)return;a.unshift({msg,t,time:Date.now(),read:false});teusNotSet(a)}function teusNotRender(){const a=teusNotGet(),n=a.filter(x=>!x.read).length,b=document.getElementById('teusNotCount'),l=document.getElementById('teusNotList');if(b){b.hidden=!n;b.textContent=n}if(!l)return;l.textContent='';const only=document.getElementById('teusNotOnly').checked;a.forEach((x,i)=>{if(only&&x.read)return;const d=document.createElement('div');d.className='teus-notif-row'+(x.read?'':' unread');d.tabIndex=0;const t=document.createElement('strong');t.textContent=x.msg;const k=document.createElement('small');k.textContent=new Date(x.time).toLocaleTimeString()+' · '+(x.read?'Leída':'Sin leer');d.append(t,k);d.onclick=()=>{a[i].read=true;teusNotSet(a)};d.onkeydown=e=>{if(e.key==='Enter')d.click()};l.appendChild(d)});if(!l.childNodes.length)l.textContent='No hay notificaciones para mostrar.'}document.getElementById('menuOperativa').onclick=e=>{e.preventDefault();cambiarSeccion('operativa')};document.getElementById('menuNotificaciones').onclick=e=>{e.preventDefault();cambiarSeccion('notificaciones')};document.getElementById('teusNotOnly').onchange=teusNotRender;document.getElementById('teusNotRead').onclick=()=>teusNotSet(teusNotGet().map(x=>({...x,read:true})));setInterval(()=>{try{teusNotRender()}catch(e){}},3000);</script><script>
-function teus97LineaGuardada(i){const d=String(i.descripcion||'');const id=String(i.id_item||'').trim().toUpperCase();return /^ITM-[A-Z0-9-]+$/.test(id)&&!d.toUpperCase().includes(id)?d+' - '+id:d;}
+function teus97LineaGuardada(i){const d=String(i.descripcion||'');const id=String(i.id_item||teus97Resolver(d).id||'').trim().toUpperCase();return /^ITM-[A-Z0-9-]+$/.test(id)&&!d.toUpperCase().includes(id)?d+' - '+id:d;}
 function teus97Parse(line){const raw=String(line||'');const m=raw.match(/\bITM-[A-Z0-9]+(?:-[A-Z0-9]+)*\b/i);const id=m?m[0].toUpperCase():'';const clean=raw.replace(/\s*-\s*\bITM-[A-Z0-9]+(?:-[A-Z0-9]+)*\b/ig,'').replace(/^ITM-[A-Z0-9-]+\s*-\s*/i,'').trim();const parts=clean.split(' - ');let name=parts.length>1&&/^\s*\d/.test(parts[0])?parts.slice(1).join(' - '):clean;const prefix=parts.length>1?parts[0]:clean;const qty={paquetes:0,cajas:0};prefix.split(/\s*\+\s*/).forEach(t=>{const a=t.match(/^\s*(\d+(?:[.,]\d+)?)\s*(paquete(?:s|\(s\))?|box(?:es)?|caja(?:s|\(s\))?)\b/i);if(a){const n=Number(a[1].replace(',','.'));if(n>0)qty[/^caja/i.test(a[2])?'cajas':'paquetes']+=n;}});return {id,clean,name,qty};}
 function teus97Resolver(line,venta){const x=teus97Parse(line);let ds=venta&&venta.detalles_stock;try{if(typeof ds==='string')ds=JSON.parse(ds);}catch(e){ds=[]}if(!x.id&&Array.isArray(ds)){const matches=ds.filter(d=>claveProductoPedidoV2640(d.nombre)===claveProductoPedidoV2640(x.name));const ids=[...new Set(matches.map(d=>String(d.id_item||'').toUpperCase()).filter(Boolean))];if(ids.length===1)x.id=ids[0];}const f=fuentesProductosVenta();let p=null;if(x.id)p=f.find(a=>String(a.id_item||'').toUpperCase()===x.id);else{const exact=f.filter(a=>claveProductoPedidoV2640(a.nombre)===claveProductoPedidoV2640(x.name));const ids=[...new Set(exact.map(a=>String(a.id_item||'')).filter(Boolean))];if(ids.length===1)p=exact.find(a=>a.id_item===ids[0]&&a.imagen)||exact.find(a=>a.id_item===ids[0]);}return {...x,id:x.id||(p&&p.id_item)||'',name:p?p.nombre:x.name,photo:p?convertirImagenDrive(p.imagen||''):'',p};}
 function teus97Img(url){return /^https?:\/\//i.test(url||'')?'<img class="r97-photo" loading="lazy" src="'+teusEsc(url)+'" alt="Foto del producto" onerror="this.style.visibility=\'hidden\'">':'';}
@@ -7197,9 +7198,9 @@ function teus97Save(){try{localStorage.setItem(r97key,JSON.stringify({manual:r97
 function teus97Restore(){const k=teus97Key();if(k===r97key)return;r97key=k;let a={};try{a=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}r97manual=Array.isArray(a.manual)?a.manual:[];r97excluded=new Set(a.excluded||[]);document.getElementById('r97dest').value=a.dest||(obtenerDatosSucursal()||{}).nombre||'';document.getElementById('r97orig').value=a.orig||'';}
 function teus97Build(){const map=new Map();const hoy=fechaComparableVentas(diaLocalV2617());let unresolved=0;for(const v of ventasDelDia.filter(perteneceVentaASucursal).filter(v=>fechaComparableVentas(v.fecha)===hoy&&!esAperturaV2617(v)&&!esCierreV2617(v)&&!esMonedasV2620(v)&&!esAnuladaV2620(v))){for(const l of String(v.productos||'').split(/\s*\|\s*/)){const x=teus97Resolver(l,v);for(const [k,t] of [['paquetes','Paquete / BOX'],['cajas','Caja']]){const q=x.qty[k];if(!q)continue;const key=(x.id||'SIN-ID:'+x.name)+'|'+t;const a=map.get(key)||{key,id:x.id,name:x.name,photo:x.photo,type:t,qty:0};a.qty+=q;map.set(key,a);if(!x.id)unresolved++;}}}r97auto=[...map.values()];document.getElementById('r97info').textContent='Fecha: '+diaLocalV2617()+' · '+r97auto.length+' presentación(es) detectadas. '+(unresolved?'Hay líneas sin ITEM: revisar antes de enviar. ':'')+'Incluye registros locales pendientes; verifica sincronización. Las unidades sueltas y BLIS no se suman automáticamente.';teus97Render();}
 function teus97Render(){const row=(a,i,auto)=>'<div class="r97-row">'+(auto?'<input type="checkbox" aria-label="Incluir producto" data-r97auto="'+i+'" '+(!r97excluded.has(a.key)?'checked':'')+'>':'')+teus97Img(a.photo)+'<div><strong>'+teusEsc(a.name)+'</strong><small>'+teusEsc(a.id||'Sin ITEM · revisar')+' · '+teusEsc(a.type)+'</small></div><b>'+teusEsc(a.qty)+'</b>'+(!auto?'<button type="button" data-r97del="'+i+'">Quitar</button>':'')+'</div>';document.getElementById('r97auto').innerHTML=r97auto.map((a,i)=>row(a,i,true)).join('')||'<p>No se detectaron paquetes o cajas vendidos hoy.</p>';document.getElementById('r97manual').innerHTML=r97manual.map((a,i)=>row(a,i,false)).join('')||'<p>Sin productos adicionales.</p>';}
-async function teus97Entrar(){if(!currentUser)return;teus97Restore();teus97Build();document.getElementById('r97info').textContent+=' Actualizando datos…';try{await cargarCatalogo();}catch(e){}try{await cargarVentasDiaDesdeSheet({notificar:false,forzar:true});}catch(e){}if(!document.getElementById('seccionReposicionDia').classList.contains('activa')||r97key!==teus97Key())return;document.getElementById('r97options').innerHTML=fuentesProductosVenta().filter(p=>p.id_item).map(p=>'<option value="'+teusEsc(p.id_item+' - '+p.nombre)+'"></option>').join('');teus97Build();}
+async function teus97Entrar(){if(!currentUser)return;teus97Restore();teus97Build();document.getElementById('r97info').textContent+=' Actualizando datos…';try{await cargarCatalogo();}catch(e){}try{await cargarVentasDiaDesdeSheet({notificar:false,forzar:true});}catch(e){}if(!document.getElementById('seccionReposicionDia').classList.contains('activa')||r97key!==teus97Key())return;r99Search();teus97Build();}
 function teus97PDF(){const dest=document.getElementById('r97dest').value.trim();if(!dest){Notificaciones.mostrar('Indica el destino de reposición','warning');return;}const list=r97auto.filter(a=>!r97excluded.has(a.key)).concat(r97manual);if(!list.length){Notificaciones.mostrar('No hay productos seleccionados','warning');return;}const w=window.open('','_blank');if(!w){Notificaciones.mostrar('Permite abrir ventanas para imprimir','warning');return;}const rows=list.map(a=>'<tr><td>'+teus97Img(a.photo)+'</td><td>'+teusEsc(a.name)+'<small>'+teusEsc(a.id||'Sin ITEM')+'</small></td><td>'+teusEsc(a.type)+'</td><td>'+teusEsc(a.qty)+'</td><td>☐</td></tr>').join('');w.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reposición '+teusEsc(diaLocalV2617())+'</title><style>@page{size:A4;margin:12mm}body{font:13px Arial;color:#22364a}h1{font-size:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:8px;text-align:left}th{background:#eaf0f5}tr{break-inside:avoid}small{display:block;color:#52677c}img{width:45px;height:58px;object-fit:contain}@media print{button{display:none}}</style></head><body><h1>TODOENUNO STORE · Reposición</h1><p>Fecha: '+teusEsc(diaLocalV2617())+'<br>Sucursal de ventas: '+teusEsc((obtenerDatosSucursal()||{}).nombre||'')+'<br>Destino: '+teusEsc(dest)+'<br>Origen: '+teusEsc(document.getElementById('r97orig').value||'Por definir')+'</p><table><thead><tr><th>Foto</th><th>Producto / ITEM</th><th>Presentación</th><th>Cantidad</th><th>Listo</th></tr></thead><tbody>'+rows+'</tbody></table><p>Solicitud de reposición. No constituye movimiento de inventario.</p><button onclick="window.print()">Imprimir / Guardar como PDF</button></body></html>');w.document.close();}
-document.getElementById('menuReposicionDia').onclick=e=>{e.preventDefault();cambiarSeccion('reposicionDia');};document.getElementById('r97refresh').onclick=teus97Entrar;document.getElementById('r97pdf').onclick=teus97PDF;['r97dest','r97orig'].forEach(id=>document.getElementById(id).oninput=teus97Save);document.getElementById('r97add').onclick=()=>{const text=document.getElementById('r97search').value.trim(),q=Number(document.getElementById('r97qty').value);if(!text||!Number.isInteger(q)||q<=0){Notificaciones.mostrar('Ingresa producto y cantidad válida','warning');return;}const x=teus97Resolver(text);if(!x.p){Notificaciones.mostrar('Selecciona un producto exacto del listado','warning');return;}const type=document.getElementById('r97type').value;if(type==='BLIS'&&!(x.p.unidadesBlis>0)){Notificaciones.mostrar('Este producto no tiene BLIS configurado','warning');return;}const old=r97manual.find(a=>a.id===x.id&&a.type===type);if(old)old.qty+=q;else r97manual.push({id:x.id,name:x.name,photo:x.photo,type,qty:q});document.getElementById('r97search').value='';teus97Save();teus97Render();};document.getElementById('seccionReposicionDia').addEventListener('change',e=>{if(e.target.hasAttribute('data-r97auto')){const a=r97auto[Number(e.target.dataset.r97auto)];if(a){if(e.target.checked)r97excluded.delete(a.key);else r97excluded.add(a.key);teus97Save();}}});document.addEventListener('click',e=>{if(e.target.matches('.r97-photo'))abrirLightbox(e.target.src);if(e.target.hasAttribute('data-r97del')){r97manual.splice(Number(e.target.dataset.r97del),1);teus97Save();teus97Render();}});
+document.getElementById('menuReposicionDia').onclick=e=>{e.preventDefault();cambiarSeccion('reposicionDia');};document.getElementById('r97refresh').onclick=teus97Entrar;document.getElementById('r97pdf').onclick=teus97PDF;['r97dest','r97orig'].forEach(id=>document.getElementById(id).oninput=teus97Save);document.getElementById('r97add').onclick=()=>{const text=document.getElementById('r97search').value.trim(),q=Number(document.getElementById('r97qty').value);if(!text||!Number.isInteger(q)||q<=0){Notificaciones.mostrar('Ingresa producto y cantidad válida','warning');return;}const x=r99selected&&text===r99selected.id_item+' - '+r99selected.nombre?{p:r99selected,id:r99selected.id_item,name:r99selected.nombre,photo:convertirImagenDrive(r99selected.imagen||'')}:teus97Resolver(text);if(!x.p){Notificaciones.mostrar('Selecciona un producto exacto del listado','warning');return;}const type=document.getElementById('r97type').value;if(type==='BLIS'&&!(x.p.unidadesBlis>0)){Notificaciones.mostrar('Este producto no tiene BLIS configurado','warning');return;}const old=r97manual.find(a=>a.id===x.id&&a.type===type);if(old)old.qty+=q;else r97manual.push({id:x.id,name:x.name,photo:x.photo,type,qty:q});document.getElementById('r97search').value='';r99selected=null;r99Search();teus97Save();teus97Render();};document.getElementById('seccionReposicionDia').addEventListener('change',e=>{if(e.target.hasAttribute('data-r97auto')){const a=r97auto[Number(e.target.dataset.r97auto)];if(a){if(e.target.checked)r97excluded.delete(a.key);else r97excluded.add(a.key);teus97Save();}}});document.addEventListener('click',e=>{if(e.target.matches('.r97-photo'))abrirLightbox(e.target.src);if(e.target.hasAttribute('data-r97del')){r97manual.splice(Number(e.target.dataset.r97del),1);teus97Save();teus97Render();}});
 </script></body>
 <style id="teus-v2695-ventas-dia">
 #seccionVentasDia .teus-dia-bar-v2695{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0;color:#263e54;font-size:14px}
@@ -7213,4 +7214,11 @@ document.getElementById('menuReposicionDia').onclick=e=>{e.preventDefault();camb
 #seccionVentasDia #teusResumenDetalleV2695{scroll-margin-top:15px}#seccionVentasDia .resumen-ventas-dia{margin-top:12px}
 @media(max-width:650px){#seccionVentasDia .teus-mini-dia-v2695{grid-template-columns:repeat(2,minmax(0,1fr))}#seccionVentasDia .teus-dia-actions-v2695{width:100%}#seccionVentasDia .teus-dia-actions-v2695 button{flex:1 1 auto;white-space:normal}#seccionVentasDia .compacto.ventas-table-container{overflow-y:visible!important}}
 </style>
-</html>
+<style>#r99hits{max-height:280px;overflow:auto;border-radius:8px;margin-top:5px}#r99hits:empty{display:none}.r99hit{display:flex!important;align-items:center;gap:10px;text-align:left;width:100%;padding:9px!important;background:#f4f8fc!important;color:#233b54!important;border:1px solid #dbe5ef!important;border-radius:8px;margin:3px 0;font-size:13px!important;box-shadow:none!important}.r99hit span{flex:1;min-width:0;overflow-wrap:anywhere}.r99hit small{display:block;color:#60768b;font-size:11px;margin-top:3px}.r99hit img{width:44px;height:54px;object-fit:contain;background:#fff;border-radius:5px}.r99hit:hover{background:#e6f1fc!important}#r99picked{font-size:12px;color:#16704f;margin-top:6px}.r99filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px}.r99filters input{flex:1;min-width:140px;font-size:16px!important}.r99logrow{padding:12px;border-top:1px solid #e0e6ed;overflow-wrap:anywhere}.r99logrow small{display:block;color:#52677c;margin-top:4px}.r99before{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.r99before div{background:#f3f6fa;border-radius:8px;padding:8px;font-size:12px}#r99logrows{max-height:650px;overflow:auto}@media(max-width:600px){.r99before{grid-template-columns:1fr}#r99hits{max-height:220px}}</style><script>
+let r99selected=null;
+function r99Search(){const input=document.getElementById('r97search'),box=document.getElementById('r99hits'),picked=document.getElementById('r99picked');if(!input||!box)return;box.textContent='';if(r99selected&&input.value===r99selected.id_item+' - '+r99selected.nombre){picked.textContent='✓ '+r99selected.nombre+' · '+r99selected.id_item;return;}r99selected=null;picked.textContent='';const q=normalizarTextoCatalogo(input.value.trim());if(!q)return;const terms=q.split(/\s+/).filter(Boolean);const f=fuentesProductosVenta().filter(p=>p.id_item&&terms.every(t=>normalizarTextoCatalogo(p.nombre+' '+p.id_item+' '+(p.seccion||'')).includes(t))).sort((a,b)=>Number(normalizarTextoCatalogo(b.nombre).startsWith(q))-Number(normalizarTextoCatalogo(a.nombre).startsWith(q))).slice(0,25);if(!f.length){box.textContent='No se encontraron productos.';return;}f.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='r99hit';const url=convertirImagenDrive(p.imagen||'');if(/^https?:\/\//i.test(url)){const img=document.createElement('img');img.src=url;img.alt='';img.loading='lazy';img.onerror=()=>img.style.visibility='hidden';b.appendChild(img);}const span=document.createElement('span');const name=document.createElement('strong');name.textContent=p.nombre;const meta=document.createElement('small');meta.textContent=p.id_item+' · '+(p.seccion||'');span.append(name,meta);b.appendChild(span);b.onclick=()=>{r99selected=p;input.value=p.id_item+' - '+p.nombre;const type=document.getElementById('r97type');const blis=Array.from(type.options).find(o=>o.value==='BLIS');if(blis)blis.disabled=!(p.unidadesBlis>0);if(type.value==='BLIS'&&blis.disabled)type.value='Paquete / BOX';r99Search();};box.appendChild(b);});}
+document.getElementById('r97search').addEventListener('input',r99Search);
+function r99Bitacora(){const el=document.getElementById('r99logrows');if(!el)return;if(!currentUser){el.textContent='Inicia sesión.';return;}if(!r99MovOk){el.textContent='No se pudo verificar la bitácora en Google Sheets. Actualiza para reintentar.';return;}const date=document.getElementById('r99date');if(!date.value)date.value=diaLocalV2617();const q=normalizarTextoCatalogo(document.getElementById('r99filter').value||'');const rows=r99Movimientos.filter(m=>m.sucursal&&movimientoPerteneceSesionV20(m)&&fechaComparableVentas(m.fecha)===fechaComparableVentas(date.value)&&(!q||normalizarTextoCatalogo([m.producto,m.id_item,m.referencia,m.tipo].join(' ')).includes(q))).sort((a,b)=>(String(b.hora||'').padStart(8,'0')).localeCompare(String(a.hora||'').padStart(8,'0')));const e=teusEsc;const snapshot=(m,suffix)=>[['Cajas','cajas'],['Paquetes','paquetes'],['BLIS','blis'],['Unidades','unidades']].filter(x=>m[x[1]+'_'+suffix]!==undefined&&m[x[1]+'_'+suffix]!=='').map(x=>e(x[0])+': '+e(m[x[1]+'_'+suffix])).join(' · ')||'Sin detalle registrado';el.innerHTML=rows.map(m=>{const state=String(m.estado||'').toUpperCase();const pending=/PENDIENTE|ERROR|EXTERNO|CANCEL|ANUL/.test(state);return '<div class="r99logrow"><strong>'+e(m.producto||'Movimiento')+'</strong><small>'+e(m.fecha)+' '+e(m.hora)+' · '+e(m.id_item||'Sin ITEM')+' · '+e(m.tipo||'Sin tipo')+' · '+e(state||'Estado no informado')+'</small><small>Presentación: '+e(m.presentacion||'—')+' · Cantidad: '+e(m.cantidad||'—')+' · Unidades equivalentes: '+e(m.unidades_equivalentes||'—')+'</small><small>Origen: '+e(m.origen||'Por definir')+' · Destino: '+e(m.destino||'—')+' · Usuario: '+e(m.usuario||'—')+' · Ref: '+e(m.referencia||'—')+'</small>'+(pending?'<small>No se confirma un descuento de inventario con este estado.</small>':'<div class="r99before"><div><b>Antes (registrado)</b><br>'+snapshot(m,'anterior')+'</div><div><b>Después (registrado)</b><br>'+snapshot(m,'nueva')+'</div></div>')+'</div>';}).join('')||'<p style="padding:12px">No hay movimientos con sucursal identificada para esta fecha y búsqueda.</p>';}
+document.getElementById('r99date').onchange=r99Bitacora;document.getElementById('r99filter').oninput=r99Bitacora;document.getElementById('r99refresh').onclick=()=>cargarPanelOperativoV20({forzar:true});
+async function r99VerificarItems(venta){const expected=String(venta.productos||'').match(/\bITM-[A-Z0-9-]+\b/gi);if(!expected||!expected.length)return;try{await cargarVentasDiaDesdeSheet({notificar:false,forzar:true,silencioso:true});const v=ventasDelDia.find(x=>x!==venta&&String(x.id_venta||x.referencia_venta)===String(venta.id_venta||venta.referencia_venta));if(v&&expected.some(id=>!String(v.productos||'').toUpperCase().includes(id.toUpperCase())))Notificaciones.mostrar('Sheets confirmó la venta pero no devolvió todos los ITEM en Productos. Revisar Apps Script; no duplicar la venta.','warning',9000);}catch(e){console.warn('ITEM: lectura de comprobación no disponible',e);}}
+</script></html>
