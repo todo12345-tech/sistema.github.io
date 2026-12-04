@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistema de Gestión de Ventas V26.94</title>
+<title>Sistema de Gestión de Ventas V26.95</title>
 <!-- Icono exclusivo de Gestión de Ventas; colocar PNG junto a index.html en GitHub Pages. -->
 <link rel="icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
 <link rel="shortcut icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
@@ -1395,20 +1395,8 @@ body { max-width:100%; overflow-x:clip; }
                     </div>
                     <div id="avisoSincronizacionV2619" style="display:none;padding:9px 12px;margin:7px 0;background:#fff8e8;border:1px solid #f2ddb0;border-radius:7px;font-size:12px"></div>
                     <button type="button" id="reintentarPendientesV2619" style="width:auto;background:#226e9e;padding:8px 12px;font-size:12px;margin:5px 0 8px;"><i class="fas fa-cloud-upload-alt"></i> Subir pendientes a Sheets</button>
-                    <div class="resumen-ventas-dia">
-                        <h3>Resumen del Día</h3>
-                        <div id="teusReporteDiaV2693" class="teus-v2693-diario" aria-live="polite"></div>
-                        <div class="teus-resumen-legacy" hidden><div class="resumen-fila"><strong><i class="fas fa-cash-register"></i> Apertura de Caja:</strong><span class="resumen-valor-dia"><span id="aperturaCajaDia">0.00</span> Bs</span></div>
-                        <div class="resumen-fila"><strong><i class="fas fa-chart-line"></i> Total Recaudado:</strong><span class="resumen-valor-dia"><span id="totalRecaudadoDia">0.00</span> Bs</span></div>
-                        <div class="resumen-fila"><strong><i class="fas fa-money-bill-wave"></i> Ventas en Efectivo:</strong><span class="resumen-valor-dia"><span id="ventasEfectivoDia">0.00</span> Bs</span></div>
-                        <div class="resumen-fila"><strong><i class="fas fa-coins"></i> Monedas / Efectivo agregado:</strong><span class="resumen-valor-dia" style="color:#16934b">+<span id="monedasAgregadasDia">0.00</span> Bs</span></div>
-                        <div class="resumen-fila"><strong><i class="fas fa-wallet"></i> Total en Caja (Dinero):</strong><span class="resumen-valor-dia"><span id="totalEnCajaDia">0.00</span> Bs</span></div>
-                        <div class="resumen-fila"><strong><i class="fas fa-lock"></i> Cierre Efectivo:</strong><span class="resumen-valor-dia"><span id="cierreEfectivoDia">0.00</span> Bs</span></div>
-                        <div class="resumen-fila" style="margin-top: 8px; padding-top: 8px; border-top: 2px solid #dee2e6;"><strong><i class="fas fa-shopping-cart"></i> Total de Ventas:</strong><span class="resumen-valor-dia"><span id="totalVentasDia">0</span></span></div>
-                        <div class="resumen-fila"><strong><i class="fas fa-calculator"></i> Promedio por Venta:</strong><span class="resumen-valor-dia"><span id="promedioVentaDia">0.00</span> Bs</span></div>
-                        </div><button id="imprimirResumenDiaBtn" class="imprimir-resumen-dia-btn"><i class="fas fa-print"></i> Imprimir Resumen de la Fecha Seleccionada</button>
-                        <button id="imprimirTodasVentasDiaBtn" class="imprimir-resumen-dia-btn"><i class="fas fa-print"></i> Imprimir Ventas de la Fecha Seleccionada</button>
-                    </div>
+<div class="teus-dia-bar-v2695"><strong><i class="fas fa-receipt"></i> Movimientos · Más recientes primero</strong><div class="teus-dia-actions-v2695"><button type="button" id="teusIrResumenV2695" onclick="document.getElementById('teusResumenDetalleV2695').scrollIntoView({block:'start',behavior:'smooth'})"><i class="fas fa-chart-pie"></i> Ver resumen de caja</button><button id="imprimirResumenDiaBtn" class="imprimir-resumen-dia-btn"><i class="fas fa-print"></i> Imprimir Resumen de la Fecha Seleccionada</button>
+                        <button id="imprimirTodasVentasDiaBtn" class="imprimir-resumen-dia-btn"><i class="fas fa-print"></i> Imprimir Ventas de la Fecha Seleccionada</button></div></div><div id="teusMiniDiaV2695" class="teus-mini-dia-v2695" aria-live="polite"></div>
                     <div id="avisoHistorialV2621" role="status" style="display:none;margin:10px 0;padding:10px 12px;border:1px solid #d5e3f3;background:#f4f8fd;color:#294967;border-radius:7px;font-size:12px;"></div>
                     <div class="compacto ventas-table-container">
                         <table class="tabla-ventas-dia">
@@ -1421,6 +1409,20 @@ body { max-width:100%; overflow-x:clip; }
                         </table>
                     </div>
                     <div class="no-ventas" id="noVentasDiaMessage" style="display: none;"><i class="fas fa-receipt"></i><p>No hay ventas registradas hoy</p></div>
+<div id="teusResumenDetalleV2695">                    <div class="resumen-ventas-dia">
+                        <h3>Resumen del Día · Caja de hoy</h3>
+                        <div id="teusReporteDiaV2693" class="teus-v2693-diario" aria-live="polite"></div>
+                        <div class="teus-resumen-legacy" hidden><div class="resumen-fila"><strong><i class="fas fa-cash-register"></i> Apertura de Caja:</strong><span class="resumen-valor-dia"><span id="aperturaCajaDia">0.00</span> Bs</span></div>
+                        <div class="resumen-fila"><strong><i class="fas fa-chart-line"></i> Total Recaudado:</strong><span class="resumen-valor-dia"><span id="totalRecaudadoDia">0.00</span> Bs</span></div>
+                        <div class="resumen-fila"><strong><i class="fas fa-money-bill-wave"></i> Ventas en Efectivo:</strong><span class="resumen-valor-dia"><span id="ventasEfectivoDia">0.00</span> Bs</span></div>
+                        <div class="resumen-fila"><strong><i class="fas fa-coins"></i> Monedas / Efectivo agregado:</strong><span class="resumen-valor-dia" style="color:#16934b">+<span id="monedasAgregadasDia">0.00</span> Bs</span></div>
+                        <div class="resumen-fila"><strong><i class="fas fa-wallet"></i> Total en Caja (Dinero):</strong><span class="resumen-valor-dia"><span id="totalEnCajaDia">0.00</span> Bs</span></div>
+                        <div class="resumen-fila"><strong><i class="fas fa-lock"></i> Cierre Efectivo:</strong><span class="resumen-valor-dia"><span id="cierreEfectivoDia">0.00</span> Bs</span></div>
+                        <div class="resumen-fila" style="margin-top: 8px; padding-top: 8px; border-top: 2px solid #dee2e6;"><strong><i class="fas fa-shopping-cart"></i> Total de Ventas:</strong><span class="resumen-valor-dia"><span id="totalVentasDia">0</span></span></div>
+                        <div class="resumen-fila"><strong><i class="fas fa-calculator"></i> Promedio por Venta:</strong><span class="resumen-valor-dia"><span id="promedioVentaDia">0.00</span> Bs</span></div>
+                        </div>
+                    </div>
+</div>
                 </div>
             </div>
 
@@ -4884,7 +4886,9 @@ function cambiarSeccion(seccion) {
  case 'notificaciones':
  document.getElementById('seccionNotificaciones').classList.add('activa');document.getElementById('menuNotificaciones').classList.add('active');teusNotRender();break;
  case 'ventasDia':
+            if(window.matchMedia('(min-width:1200px)').matches){rightSidebar.classList.add('collapsed');rightSidebarToggle.classList.add('collapsed');mainContent.classList.add('right-sidebar-collapsed');}
             seccionVentasDia.classList.add('activa');
+            window.scrollTo(0,0);
             menuVentasDia.classList.add('active');
             cargarVentasDiaDesdeSheet({notificar:false, forzar:true});
             iniciarAutoGoogleVentas();
@@ -5072,7 +5076,17 @@ function actualizarVentasDelDia() {
     if (!registrosTablaV2621.length) { tablaVentasDia.innerHTML = ''; noVentasDiaMessage.style.display = 'block'; noVentasDiaMessage.querySelector('p').textContent=consultandoOtroDiaV2664?'No hay ventas en la fecha seleccionada':'No hay ventas registradas hoy';return; }
     noVentasDiaMessage.style.display = 'none';
     let tablaHTML = '';
-    registrosTablaV2621.forEach(venta => {
+    // Orden exclusivo de la vista: no modifica el arreglo original ni los índices de acciones.
+    const claveFechaV2695 = v => {
+        const d = fechaComparableVentas(v.fecha).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        const h = String(v.hora || '').match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+        let hora = h ? Number(h[1]) : 0;
+        const marca = String(v.hora || '').toLowerCase().replace(/[.\s]/g,'');
+        if(marca.includes('pm') && hora < 12) hora += 12;
+        if(marca.includes('am') && hora === 12) hora = 0;
+        return (d ? Date.UTC(+d[3],+d[2]-1,+d[1]) : 0) + (hora*3600+(h?+h[2]:0)*60+(h&&h[3]?+h[3]:0))*1000;
+    };
+    registrosTablaV2621.slice().sort((a,b)=>claveFechaV2695(b)-claveFechaV2695(a)||ventasDelDia.indexOf(b)-ventasDelDia.indexOf(a)).forEach(venta => {
         const productosArr = venta.productos.split(' | ');
         const montosArr = obtenerMontosVenta(venta, productosArr.length);
         const esAperturaCierre = esAperturaV2617(venta)||esCierreV2617(venta)||esMonedasV2620(venta);
@@ -6270,6 +6284,7 @@ function teusActualizarReporteDiarioV2693(){
  const el=document.getElementById('teusReporteDiaV2693');if(!el)return;
  const r=teusResumenContableV2693(false),f=teusV2693Moneda;
  const caja=r.apertura?(r.movimientosVerificados?f(r.efectivoEsperado):f(r.efectivoEsperado)+' · provisional'):'Sin apertura verificada';
+ const mini=document.getElementById('teusMiniDiaV2695');if(mini)mini.innerHTML='<div><span>Ventas de hoy</span><b>'+r.ventas+' · '+f(r.total)+'</b></div><div><span>QR de hoy</span><b>'+f(r.qr)+'</b></div><div><span>Efectivo de ventas hoy</span><b>'+f(r.cash)+'</b></div><div><span>Caja de hoy</span><b>'+ (estadoCajaHoyV2620==='OPERANDO'?'Abierta':estadoCajaHoyV2620==='CERRADA'?'Cerrada':estadoCajaHoyV2620==='SIN_CAJA'?'Sin caja':'Sin apertura')+'</b></div>';
  el.innerHTML=`<div class="teus-v2693-grid">
   <div class="teus-v2693-metric"><span>Ventas realizadas</span><strong>${r.ventas}</strong><small>${f(r.total)} cobrados</small></div>
   <div class="teus-v2693-metric"><span>Ventas por QR</span><strong>${f(r.qr)}</strong><small>${r.soloQR} solo QR · incluye parte QR de mixtos</small></div>
@@ -7134,4 +7149,16 @@ document.addEventListener('DOMContentLoaded',()=>{
 </style>
 
 <script>function teusNotKey(){return currentUser&&sucursalSeleccionada?'teus-notif-v2694:'+String(currentUser.username||currentUser.nombre)+':'+String(sucursalSeleccionada)+':'+diaLocalV2617():''}function teusNotGet(){try{return JSON.parse(localStorage.getItem(teusNotKey())||'[]')}catch(e){return []}}function teusNotSet(a){const k=teusNotKey();if(k)try{localStorage.setItem(k,JSON.stringify(a.slice(0,250)))}catch(e){}teusNotRender()}function teusNotSave(m,t){if(!teusNotKey())return;const a=teusNotGet(),e=document.createElement('div');e.innerHTML=String(m);const msg=e.textContent||'';if(a[0]&&a[0].msg===msg&&Date.now()-a[0].time<30000)return;a.unshift({msg,t,time:Date.now(),read:false});teusNotSet(a)}function teusNotRender(){const a=teusNotGet(),n=a.filter(x=>!x.read).length,b=document.getElementById('teusNotCount'),l=document.getElementById('teusNotList');if(b){b.hidden=!n;b.textContent=n}if(!l)return;l.textContent='';const only=document.getElementById('teusNotOnly').checked;a.forEach((x,i)=>{if(only&&x.read)return;const d=document.createElement('div');d.className='teus-notif-row'+(x.read?'':' unread');d.tabIndex=0;const t=document.createElement('strong');t.textContent=x.msg;const k=document.createElement('small');k.textContent=new Date(x.time).toLocaleTimeString()+' · '+(x.read?'Leída':'Sin leer');d.append(t,k);d.onclick=()=>{a[i].read=true;teusNotSet(a)};d.onkeydown=e=>{if(e.key==='Enter')d.click()};l.appendChild(d)});if(!l.childNodes.length)l.textContent='No hay notificaciones para mostrar.'}document.getElementById('menuOperativa').onclick=e=>{e.preventDefault();cambiarSeccion('operativa')};document.getElementById('menuNotificaciones').onclick=e=>{e.preventDefault();cambiarSeccion('notificaciones')};document.getElementById('teusNotOnly').onchange=teusNotRender;document.getElementById('teusNotRead').onclick=()=>teusNotSet(teusNotGet().map(x=>({...x,read:true})));setInterval(()=>{try{teusNotRender()}catch(e){}},3000);</script></body>
+<style id="teus-v2695-ventas-dia">
+#seccionVentasDia .teus-dia-bar-v2695{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0;color:#263e54;font-size:14px}
+#seccionVentasDia .teus-dia-actions-v2695{display:flex;gap:6px;flex-wrap:wrap}
+#seccionVentasDia .teus-dia-actions-v2695 button{width:auto!important;margin:0!important;padding:7px 10px!important;font-size:11px!important;border-radius:7px;background:#2476b5;color:white}
+#seccionVentasDia .teus-mini-dia-v2695{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 0 12px}
+#seccionVentasDia .teus-mini-dia-v2695>div{border:1px solid #dce5ed;border-radius:8px;background:#f5f9fc;padding:8px 10px;min-width:0}
+#seccionVentasDia .teus-mini-dia-v2695 span{display:block;font-size:11px;color:#51677b}#seccionVentasDia .teus-mini-dia-v2695 b{display:block;font-size:15px;margin-top:3px;overflow-wrap:anywhere}
+#seccionVentasDia .compacto.ventas-table-container{max-height:none!important;height:auto!important;overflow-y:visible!important;overflow-x:auto!important;margin-bottom:18px!important}
+#seccionVentasDia .historial-admin-v2664{padding:7px 10px;margin-bottom:6px}#seccionVentasDia .historial-admin-v2664-controls{margin-top:5px}#seccionVentasDia #ventasDiaFuente{padding:5px 9px!important;margin-bottom:6px!important}#seccionVentasDia #avisoSincronizacionV2619{padding:5px 8px!important;margin:4px 0!important}
+#seccionVentasDia #teusResumenDetalleV2695{scroll-margin-top:15px}#seccionVentasDia .resumen-ventas-dia{margin-top:12px}
+@media(max-width:650px){#seccionVentasDia .teus-mini-dia-v2695{grid-template-columns:repeat(2,minmax(0,1fr))}#seccionVentasDia .teus-dia-actions-v2695{width:100%}#seccionVentasDia .teus-dia-actions-v2695 button{flex:1 1 auto;white-space:normal}#seccionVentasDia .compacto.ventas-table-container{overflow-y:visible!important}}
+</style>
 </html>
