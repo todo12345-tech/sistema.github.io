@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Todoenuno_store - Pedidos por Mayor V4.43 · BLIS y selector móvil</title>
+<title>Todoenuno_store - Pedidos por Mayor V4.44 · Importes sin ceros decimales</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 * {
@@ -2166,8 +2166,8 @@ function cerrarLightbox() {
     if (lightbox) lightbox.classList.remove('active');
 }
 function formatearPrecio(valor) {
-    let entero = Math.round(valor);
-    return entero.toString();
+    const numero = Number(valor);
+    return Number.isFinite(numero) ? String(Math.round(numero * 100) / 100) : "0";
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -3269,7 +3269,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if(campo && !mayorPrecioEditadoEnModal) campo.value=String(Math.round(mayorPrecioSugeridoEnModal()*100)/100);
     }
     document.getElementById('mayorPrecioModal').addEventListener('input',()=>{mayorPrecioEditadoEnModal=true;});
-    function actualizarModalPedido(){if(!productoSeleccionado)return;const e=obtenerEmpaqueProducto(productoSeleccionado),t=mayorTarifas(productoSeleccionado,e);const show=mayorTieneBlis(productoSeleccionado);document.getElementById('mayorBlisControl').hidden=!show;const grid=document.getElementById('mayorPresentacionesGrid');grid.classList.toggle('con-blis',show);const ids={cajas:'Cajas',paquetes:'Paquetes',blis:'Blis',unidades:'Unidades'};Object.keys(ids).forEach(k=>{document.getElementById('pedido'+ids[k]).textContent=cantidadesPedido[k]||0;const btn=grid.querySelector('[data-ptipo="'+k+'"]');const card=btn.parentNode.parentNode;let tag=card.querySelector('.mayor-tarifa-v443');if(!tag){tag=document.createElement('small');tag.className='mayor-tarifa-v443';card.appendChild(tag);}tag.textContent=t[k]>0?'Bs '+t[k].toFixed(2):'Sin precio';});const partes=mayorPartes(cantidadesPedido,e),eq=mayorEquiv(cantidadesPedido,e);document.getElementById('resumenPresentacionPedido').textContent=partes.length?partes.join(' + ')+(eq===null?' · equivalencia pendiente':' = '+eq+' unidades físicas'):'Selecciona una cantidad';const detalle=document.getElementById('mayorDetallePrecioV438');const lineas=Object.keys(t).filter(k=>cantidadesPedido[k]>0).map(k=>ids[k]+': '+cantidadesPedido[k]+' × '+(t[k]>0?'Bs '+t[k].toFixed(2):'sin precio'));detalle.textContent=lineas.join(' · ');detalle.style.display=lineas.length?'block':'none';actualizarPrecioModalMayor();mayorActualizarAvisoPresentacion();}
+    function actualizarModalPedido(){if(!productoSeleccionado)return;const e=obtenerEmpaqueProducto(productoSeleccionado),t=mayorTarifas(productoSeleccionado,e);const show=mayorTieneBlis(productoSeleccionado);document.getElementById('mayorBlisControl').hidden=!show;const grid=document.getElementById('mayorPresentacionesGrid');grid.classList.toggle('con-blis',show);const ids={cajas:'Cajas',paquetes:'Paquetes',blis:'Blis',unidades:'Unidades'};Object.keys(ids).forEach(k=>{document.getElementById('pedido'+ids[k]).textContent=cantidadesPedido[k]||0;const btn=grid.querySelector('[data-ptipo="'+k+'"]');const card=btn.parentNode.parentNode;let tag=card.querySelector('.mayor-tarifa-v443');if(!tag){tag=document.createElement('small');tag.className='mayor-tarifa-v443';card.appendChild(tag);}tag.textContent=t[k]>0?'Bs '+formatearPrecio(t[k]):'Sin precio';});const partes=mayorPartes(cantidadesPedido,e),eq=mayorEquiv(cantidadesPedido,e);document.getElementById('resumenPresentacionPedido').textContent=partes.length?partes.join(' + ')+(eq===null?' · equivalencia pendiente':' = '+eq+' unidades físicas'):'Selecciona una cantidad';const detalle=document.getElementById('mayorDetallePrecioV438');const lineas=Object.keys(t).filter(k=>cantidadesPedido[k]>0).map(k=>ids[k]+': '+cantidadesPedido[k]+' × '+(t[k]>0?'Bs '+formatearPrecio(t[k]):'sin precio'));detalle.textContent=lineas.join(' · ');detalle.style.display=lineas.length?'block':'none';actualizarPrecioModalMayor();mayorActualizarAvisoPresentacion();}
     window.cambiarPresentacionPedido = function(tipo, delta) {
         if(tipo==='blis' && !mayorTieneBlis(productoSeleccionado))return;
         mayorPrecioEditadoEnModal=false;
@@ -3913,7 +3913,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const subtotal = detalle.reduce((a,x)=>a+x.precio,0);
         const visible = String(totalCompra?.textContent||'').trim();
         // El mismo total ya calculado por ventas (incluye envío cuando corresponde).
-        const numero = Number(visible.replace(/\s/g,'').replace(/\./g,'').replace(',','.'));
+        const numero = Number(visible.replace(/\s/g,'').replace(',','.'));
         return {detalle,subtotal,total:visible && Number.isFinite(numero)?numero:subtotal};
     };
     window.__teusChecklistSync = (index,checked)=>{
@@ -4874,13 +4874,13 @@ document.addEventListener('DOMContentLoaded', function() {
       row.className = 'mayor-picker-summary-item';
       const qty = document.createElement('div'); qty.className='mayor-picker-summary-qty'; qty.textContent = it.qty || 'Producto';
       const name = document.createElement('div'); name.className='mayor-picker-summary-name'; name.textContent = it.n || 'Producto';
-      const price = document.createElement('div'); price.className='mayor-picker-summary-price'; price.textContent = (Number(it.precio)||0).toLocaleString('es-BO',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' Bs';
+      const price = document.createElement('div'); price.className='mayor-picker-summary-price'; price.textContent = (Number(it.precio)||0).toLocaleString('es-BO',{minimumFractionDigits:0,maximumFractionDigits:2}) + ' Bs';
       row.append(qty,name,price); list.append(row);
     });
     root.append(list);
     const total = document.createElement('div');
     total.className = 'mayor-picker-summary-total';
-    total.innerHTML = '<span>Total del pedido</span><span>' + (Number(sum.total)||0).toLocaleString('es-BO',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' Bs</span>';
+    total.innerHTML = '<span>Total del pedido</span><span>' + (Number(sum.total)||0).toLocaleString('es-BO',{minimumFractionDigits:0,maximumFractionDigits:2}) + ' Bs</span>';
     root.append(total);
   }
   function paint(){
@@ -4918,7 +4918,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const done=data.filter(x=>x.c).length;const pct=data.length?Math.round(done*100/data.length):0;
     $('mayorPickerCount').textContent=`${done} / ${data.length} listos`;
     const sum=window.__teusGetPaymentSummary?.();
-    if(sum)$('mayorPickerTotal').textContent='TOTAL: '+(Number(sum.total)||0).toLocaleString('es-BO',{minimumFractionDigits:2,maximumFractionDigits:2})+' Bs';
+    if(sum)$('mayorPickerTotal').textContent='TOTAL: '+(Number(sum.total)||0).toLocaleString('es-BO',{minimumFractionDigits:0,maximumFractionDigits:2})+' Bs';
     $('mayorPickerPercent').textContent=pct+'%';$('mayorPickerFill').style.width=pct+'%';
     $('mayorPickerResults').textContent=query?`Mostrando ${visible} de ${data.length} productos · ${done} preparados`:`${data.length} productos · marca la casilla de cada producto al prepararlo`;
   }
@@ -4994,7 +4994,7 @@ document.addEventListener('DOMContentLoaded', function() {
      const monto=document.createElement('div');monto.className='cash';monto.textContent=(el.querySelector('.producto-cantidad')?.textContent||'').trim();fila.append(nombre,monto);list.append(fila)
    });
    if(!items.length)list.textContent='No hay productos agregados.';
-   $('teusQuickTotal').textContent=fmt(Number(($('totalCompra')?.textContent||'0').replace(/\./g,'').replace(',','.')));
+   $('teusQuickTotal').textContent=fmt(Number(($('totalCompra')?.textContent||'0').replace(',','.')));
    $('teusQuickOverlay').classList.add('abierto');
  }
  // Pedido rápido queda disponible internamente, pero su botón fue reemplazado por Salvapantallas.
@@ -5034,7 +5034,7 @@ document.addEventListener('DOMContentLoaded', function() {
  const overlay=document.getElementById('teusQrPantalla');
  const qrImg=document.getElementById('teusQrGrande');
  const pagoDetalle=document.getElementById('teusDetallePago');
- const money=n=>(Number(n)||0).toLocaleString('es-BO',{minimumFractionDigits:2,maximumFractionDigits:2})+' Bs';
+ const money=n=>(Number(n)||0).toLocaleString('es-BO',{minimumFractionDigits:0,maximumFractionDigits:2})+' Bs';
  function pintarResumenPago(){
    if(!pagoDetalle)return;
    const r=window.__teusGetPaymentSummary?.() || {detalle:[],subtotal:0,total:0};
@@ -5448,7 +5448,7 @@ async function activarStandbyManual(){
 window.__teusProbarOfertas=activarStandbyManual;
 window.__teusActivarStandbyDesdeVentas=activarStandbyManual;
 
-const money=n=>(Number(n)||0).toLocaleString('es-BO',{minimumFractionDigits:2,maximumFractionDigits:2})+' Bs';
+const money=n=>(Number(n)||0).toLocaleString('es-BO',{minimumFractionDigits:0,maximumFractionDigits:2})+' Bs';
 function resumen(){try{return parent?.__teusGetPaymentSummary?.()||null}catch(e){return null}}
 function pintarResumenPedido(){const root=$('monitorSummary');if(!root)return;const r=resumen()||{detalle:[],total:0};const detalle=Array.isArray(r.detalle)?r.detalle:[];root.replaceChildren();const head=document.createElement('div');head.style='display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px';const h=document.createElement('h3');h.textContent='Resumen del pedido';h.style='margin:0;font-size:20px;color:#243b53';const badge=document.createElement('span');badge.textContent=detalle.length+' producto'+(detalle.length===1?'':'s');badge.style='background:#e8f1fb;color:#1f4f82;border:1px solid #cfe0f2;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800';head.append(h,badge);root.append(head);if(!detalle.length){const empty=document.createElement('div');empty.style='font-size:14px;color:#6b7c93;background:#fff;border:1px dashed #d9e2ec;border-radius:12px;padding:10px 12px;text-align:center';empty.textContent='Aún no hay productos cargados.';root.append(empty);return;}const list=document.createElement('div');list.style='display:grid;gap:8px';detalle.forEach(it=>{const row=document.createElement('div');row.style='display:grid;grid-template-columns:minmax(90px,130px) 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid #e6edf5;border-radius:12px;padding:9px 11px';const qty=document.createElement('div');qty.textContent=it.qty||'Producto';qty.style='font-weight:800;color:#1f4f82;font-size:14px';const name=document.createElement('div');name.textContent=it.n||'Producto';name.style='font-weight:700;color:#243b53;font-size:14px';const price=document.createElement('div');price.textContent=money(it.precio);price.style='font-weight:900;color:#087247;font-size:14px;white-space:nowrap';row.append(qty,name,price);list.append(row)});root.append(list);const total=document.createElement('div');total.style='display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1;font-weight:900;color:#087247;font-size:24px';const tl=document.createElement('span');tl.textContent='Total del pedido';const tv=document.createElement('span');tv.textContent=money(r.total);total.append(tl,tv);root.append(total)}
 function pintarPago(){const r=resumen();const root=$('payDetails');if(!root)return;root.replaceChildren();if(!r)return;
@@ -5775,7 +5775,7 @@ window.__teusPedidoModificado=function(){
      despertarDesdeMiniatura();
    }
  });
- const money=v=>(Number(v)||0).toLocaleString('es-BO',{minimumFractionDigits:0,maximumFractionDigits:0})+' Bs';
+ const money=v=>(Number(v)||0).toLocaleString('es-BO',{minimumFractionDigits:0,maximumFractionDigits:2})+' Bs';
  let lastSignature='',lastStructure='',lastMode='',lastOffer='',lastQr='';
  function showMode(mode,connected){
   off.hidden=!!connected;head.hidden=!connected||mode!=='alistar';work.hidden=!connected||mode!=='alistar';payment.hidden=!connected||mode!=='pagar';standby.hidden=!connected||mode!=='ofertas';photoMini.hidden=!connected||mode!=='foto';wifiMini.hidden=!connected||mode!=='wifi';
