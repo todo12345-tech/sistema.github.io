@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
 
-    <title>Todoenuno Store | Catálogo Editable V33</title>
+    <title>Todoenuno Store | Catálogo Editable V34</title>
     <!-- Versión activa: V58. Recomendaciones semánticas sin relleno al azar; tarjetas uniformes; conserva rutas V56 -->
-    <meta name="teus-version" content="editable-v33-icono-pestana">
+    <meta name="teus-version" content="editable-v34-ofertas-unitarias">
     <!-- V60 · botón visible de pedido, navegación alineada y eliminación sin volver a Inicio -->
     <!-- V53 · carruseles de 2/3 productos cada 2 segundos y carga skeleton -->
     <!-- V49: búsqueda por relevancia y tolerancia a errores; V48: fotografía ampliable con gesto y controles; V47: condiciones de entrega exclusivas de WhatsApp, conforme a Ventas por Mayor -->
@@ -4372,6 +4372,7 @@ function renderHomeCards() {
             <span class="${p.dispPaquete ? 'ok' : 'bad'}">${p.dispPaquete ? '✓ CON STOCK' : '✕ SIN STOCK'}</span>
             <span class="${fotoEditada ? 'ok' : 'warn'}">${fotoEditada ? '✓ FOTO EDITADA' : '⚠ FALTA FOTO EDITADA'}</span>
             <span class="${p.precioMayor > 0 ? 'ok' : 'warn'}">${unitText}</span>
+            ${p.pubOfertaUnidad&&!p.teusVistaDerivada?'<span class="warn">⚡ OFERTA UNITARIA'+(p.dispMayor&&p.precioMayor>0&&p.imagenEditada?'':' · PENDIENTE')+'</span>':''}
             ${extra('BLIS',p.precio_blis,p.cantidad_blis,p.dispBlis,p.pubBlisMayor,p.pubBlisMenor)}
             ${extra('CAJA',p.precio_caja,p.cantidad_caja,p.dispCaja,p.pubCaja,false)}
         </div>`;
@@ -4406,8 +4407,8 @@ function renderHomeCards() {
         list.forEach(p=>{html+=`<div class="grid-item">${teusHomePhotoV75(p.imagen,p.nombre,320,false)}<span>${escapeHtml(p.nombre)}</span>${publicOfferPriceHtml(p,true)}</div>`;});
         html+='</div></div>';
     };
-    addOfferBlock('<i class="fas fa-fire"></i> OFERTAS DEL DÍA 🔥',allProducts.filter(p=>p.ofertaDia),'dia');
-    addOfferBlock('<i class="fas fa-bolt"></i> OFERTAS DE LA SEMANA ⚡',allProducts.filter(p=>p.ofertaSemana),'semana');
+    addOfferBlock('<i class="fas fa-fire"></i> OFERTAS DEL DÍA',allProducts.filter(p=>p.ofertaDia),'dia');
+    addOfferBlock('<i class="fas fa-bolt"></i> OFERTAS DE LA SEMANA',allProducts.filter(p=>p.ofertaSemana),'semana');
     homeCategoryOrder.forEach(cat=>{
         const prods=grouped.get(cat)||[];
         if(!prods.length)return;
@@ -5820,7 +5821,7 @@ function teusMapPrivateV26(data){
     imagenEditada:getImageUrl(imagenEditadaRaw),imagenOriginal:getImageUrl(imagenOriginalRaw),
     imagenEditadaRaw,imagenOriginalRaw,descripcion:'Sin descripción',
     oferta:ofertaDia||ofertaSemana,ofertaDia,ofertaSemana,hastaFecha:String(r[13]||''),precioOferta:num(r[14]),
-    precio_blis:String(r[17]||''),cantidad_blis:String(r[18]||''),dispBlis:si(r[19]),precio_caja:String(r[20]||''),cantidad_caja:String(r[21]||''),dispCaja:si(r[22]),pubUnidad:si(r[23]),pubCaja:si(r[24]),pubBlisMayor:si(r[25]),pubBlisMenor:si(r[26]),id_item_maestro:String(r[16]||''),
+    precio_blis:String(r[17]||''),cantidad_blis:String(r[18]||''),dispBlis:si(r[19]),precio_caja:String(r[20]||''),cantidad_caja:String(r[21]||''),dispCaja:si(r[22]),pubUnidad:si(r[23]),pubCaja:si(r[24]),pubBlisMayor:si(r[25]),pubBlisMenor:si(r[26]),pubOfertaUnidad:si(r[27]),id_item_maestro:String(r[16]||''),
     id_item:String(r[15]||''),idItem:teusNormalizarItemIdPublicoV64(r[15]),esBolsas:seccion.toLowerCase().includes('bolsas')});
   }
 return productos;}
@@ -5904,6 +5905,7 @@ function adminEditorHtml(prod,i){
       </div>
       <div class="admin-modalidades-v27">
         <label><input type="checkbox" class="adm-pub-unidad" ${prod.pubUnidad?'checked':''}> Publicar unidad en minorista</label>
+        <div class="adm-oferta-unitaria-panel"><label><input type="checkbox" class="adm-pub-oferta-unidad" ${prod.pubOfertaUnidad?'checked':''}> ⚡ Publicar en ofertas por unidad</label><small>Solo minorista · utiliza el precio unitario actual.</small></div>
         <details ${prod.precio_blis||prod.cantidad_blis||prod.dispBlis||prod.pubBlisMayor||prod.pubBlisMenor?'open':''}>
           <summary>BLIS / tira (opcional)</summary>
           <div class="admin-field"><label>Precio de 1 BLIS (Bs)</label><input class="adm-precio-blis" inputmode="numeric" value="${escapeHtml(prod.precio_blis||'')}" placeholder="Sin precio"></div>
@@ -5919,7 +5921,7 @@ function adminEditorHtml(prod,i){
           <label><input type="checkbox" class="adm-disp-caja" ${prod.dispCaja?'checked':''}> Disponible por caja</label>
           <label><input type="checkbox" class="adm-pub-caja" ${prod.pubCaja?'checked':''}> Publicar caja en mayorista</label>
         </details>
-        <small>Las ofertas actuales corresponden únicamente al paquete.</small>
+        <small>Las ofertas del día y semana corresponden al paquete. La oferta unitaria es independiente.</small>
       </div>
       ${prod.imagenOriginalRaw?`<div class="admin-photo-link"><strong>Original:</strong> ${escapeHtml(prod.imagenOriginalRaw)}</div>`:''}
       <div class="admin-save-state" role="status" aria-live="polite"></div>
@@ -5970,7 +5972,7 @@ async function guardarAdminItem(i,box){
       const allowed=['.adm-precio','.adm-precio-unidad','.adm-precio-oferta'];
       const expected={'.adm-nombre':p.nombre,'.adm-cantidad':p.unidadesTexto,'.adm-cantidad-unidad':p.cantidadMayorTexto||'', '.adm-imagen':p.imagenEditadaRaw||'', '.adm-hasta':(/^\d{4}-\d{2}-\d{2}$/.test(p.hastaFecha||'')?p.hastaFecha:'')};
       for(const key in expected)if(box.querySelector(key).value!==String(expected[key])){alert('El Encargado solo puede modificar precios.');return;}
-      const checks={'.adm-publicar':p.publicado,'.adm-disponible':p.dispPaquete,'.adm-disponible-unidad':p.dispMayor,'.adm-oferta-dia':p.ofertaDia,'.adm-oferta-semana':p.ofertaSemana};
+      const checks={'.adm-publicar':p.publicado,'.adm-disponible':p.dispPaquete,'.adm-disponible-unidad':p.dispMayor,'.adm-oferta-dia':p.ofertaDia,'.adm-oferta-semana':p.ofertaSemana,'.adm-pub-oferta-unidad':p.pubOfertaUnidad};
       for(const key in checks)if(box.querySelector(key).checked!==!!checks[key]){alert('El Encargado solo puede modificar precios.');return;}
       if(box.querySelector('.admin-photo-picker').files.length){alert('Sin permiso para cambiar fotos.');return;}
     }
@@ -5980,7 +5982,7 @@ async function guardarAdminItem(i,box){
     const cantidadUnidad=box.querySelector('.adm-cantidad-unidad').value.trim();
     const precioOferta=box.querySelector('.adm-precio-oferta').value.trim();
     const val=s=>box.querySelector(s).value.trim(), chk=s=>box.querySelector(s).checked;
-    const nuevas={precio_blis:val('.adm-precio-blis'),cantidad_blis:val('.adm-cantidad-blis'),'hay disponibilidad por blis':chk('.adm-disp-blis')?'si':'no',precio_caja:val('.adm-precio-caja'),cantidad_caja:val('.adm-cantidad-caja'),'hay disponibilidad por caja':chk('.adm-disp-caja')?'si':'no',publicar_catalogo_unitario:chk('.adm-pub-unidad')?'si':'no',publicar_caja_mayorista:chk('.adm-pub-caja')?'si':'no',publicar_blis_mayorista:chk('.adm-pub-blis-mayor')?'si':'no',publicar_blis_minorista:chk('.adm-pub-blis-menor')?'si':'no'};
+    const nuevas={precio_blis:val('.adm-precio-blis'),cantidad_blis:val('.adm-cantidad-blis'),'hay disponibilidad por blis':chk('.adm-disp-blis')?'si':'no',precio_caja:val('.adm-precio-caja'),cantidad_caja:val('.adm-cantidad-caja'),'hay disponibilidad por caja':chk('.adm-disp-caja')?'si':'no',publicar_catalogo_unitario:chk('.adm-pub-unidad')?'si':'no',publicar_caja_mayorista:chk('.adm-pub-caja')?'si':'no',publicar_blis_mayorista:chk('.adm-pub-blis-mayor')?'si':'no',publicar_blis_minorista:chk('.adm-pub-blis-menor')?'si':'no',publicar_oferta_unitaria:chk('.adm-pub-oferta-unidad')?'si':'no'};
     for(const k of ['precio_blis','precio_caja'])if(nuevas[k]&&!/^\d+$/.test(nuevas[k])){alert('Precio inválido: '+k);return;}
     for(const [n,flags] of [['blis',['hay disponibilidad por blis','publicar_blis_mayorista','publicar_blis_minorista']],['caja',['hay disponibilidad por caja','publicar_caja_mayorista']]])if(flags.some(k=>nuevas[k]==='si')&&(!(Number(nuevas['precio_'+n])>0)||!nuevas['cantidad_'+n])){alert('Configura precio y cantidad de '+n);return;}
     if(nuevas.publicar_catalogo_unitario==='si'&&(!(Number(precioUnidad)>0)||!cantidadUnidad)){alert('Configura precio y cantidad de unidad');return;}
@@ -6033,7 +6035,7 @@ async function guardarAdminItem(i,box){
       if(resultado.id_item&&p.id_item&&String(resultado.id_item)!==String(p.id_item))throw new Error('El servidor devolvió un ID de producto diferente; actualiza el catálogo antes de continuar.');
       // El servidor confirmó el producto: actualizar SOLO su objeto y su tarjeta.
       Object.assign(p,{
-        precio_blis:nuevas.precio_blis,cantidad_blis:nuevas.cantidad_blis,dispBlis:nuevas['hay disponibilidad por blis']==='si',precio_caja:nuevas.precio_caja,cantidad_caja:nuevas.cantidad_caja,dispCaja:nuevas['hay disponibilidad por caja']==='si',pubUnidad:nuevas.publicar_catalogo_unitario==='si',pubCaja:nuevas.publicar_caja_mayorista==='si',pubBlisMayor:nuevas.publicar_blis_mayorista==='si',pubBlisMenor:nuevas.publicar_blis_minorista==='si',
+        precio_blis:nuevas.precio_blis,cantidad_blis:nuevas.cantidad_blis,dispBlis:nuevas['hay disponibilidad por blis']==='si',precio_caja:nuevas.precio_caja,cantidad_caja:nuevas.cantidad_caja,dispCaja:nuevas['hay disponibilidad por caja']==='si',pubUnidad:nuevas.publicar_catalogo_unitario==='si',pubCaja:nuevas.publicar_caja_mayorista==='si',pubBlisMayor:nuevas.publicar_blis_mayorista==='si',pubBlisMenor:nuevas.publicar_blis_minorista==='si',pubOfertaUnidad:nuevas.publicar_oferta_unitaria==='si',
         nombre,precioPaquete:Number(precio)||0,unidadesTexto:cantidad,unidadesNumero:parseInt(cantidad,10)||1,
         precioMayor:Number(precioUnidad)||0,cantidadMayorTexto:cantidadUnidad,dispPaquete,dispMayor,publicado,
         imagenEditadaRaw:imagen,imagenEditada:getImageUrl(imagen),imagen:getImageUrl(imagen||p.imagenOriginalRaw),
@@ -6560,5 +6562,11 @@ nav.onclick=function(){if(!allowed())return;panel.hidden=false;run();};document.
 body:not(.teus-v60-fullcart) #fullCartView{display:none!important;}
 @media(min-width:769px){body.teus-v60-fullcart #cartSidebar{visibility:hidden!important;pointer-events:none!important;}}
 </style>
+<style id="teus-v34-alinear">
+.adm-oferta-unitaria-panel{background:#fff3db;border:1px solid #efc477;border-radius:8px;padding:8px;margin:8px 0;color:#754000}.adm-oferta-unitaria-panel small{display:block;margin-top:4px;font-size:11px}
+#categoriesGrid>.card{border:2px solid transparent;transform:none!important;box-sizing:border-box}#categoriesGrid>.card>h2{min-height:var(--v34head,44px);margin:0 0 12px!important;padding:5px 6px 5px 8px!important;line-height:1.18;overflow-wrap:anywhere}
+#categoriesGrid>.card>.multi-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px!important}#categoriesGrid>.card>.multi-grid>.grid-item{display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:var(--v34item,0px);box-sizing:border-box}#categoriesGrid>.card>.multi-grid>.grid-item>span{min-height:var(--v34name,29px);display:block;overflow-wrap:anywhere;line-height:1.2;margin:5px 0 0!important}
+#categoriesGrid>.offers-card{background:#fffaf0;border-color:#f59e0b!important;animation:v34offer 2s ease-in-out infinite}#categoriesGrid>.offers-card>h2{background:#fff0d0;color:#a12b04;border-color:#ef8b00}@keyframes v34offer{50%{box-shadow:0 0 0 2px #ffc45c,0 3px 12px #e8b96566}}@media(prefers-reduced-motion:reduce){#categoriesGrid>.offers-card{animation:none}}@media(max-width:767px){#categoriesGrid>.card>.multi-grid{gap:10px!important}}
+</style><script id="teus-v34-alinear-js">(function(){var grid=document.getElementById('categoriesGrid');if(!grid)return;var pending=false;function align(){pending=false;if(!grid.clientWidth)return;var cards=Array.from(grid.children).filter(c=>c.classList.contains('card'));cards.forEach(c=>['--v34head','--v34name','--v34item'].forEach(k=>c.style.removeProperty(k)));var rows=[];cards.forEach(c=>{var row=rows.find(r=>Math.abs(r.y-c.offsetTop)<2);if(!row){row={y:c.offsetTop,cards:[]};rows.push(row)}row.cards.push(c)});rows.forEach(r=>{var h=44,n=29,m=0;r.cards.forEach(c=>{var e=c.querySelector('h2');if(e)h=Math.max(h,Math.ceil(e.getBoundingClientRect().height));c.querySelectorAll('.multi-grid>.grid-item>span').forEach(e=>n=Math.max(n,Math.ceil(e.getBoundingClientRect().height)))});r.cards.forEach(c=>{c.style.setProperty('--v34head',h+'px');c.style.setProperty('--v34name',n+'px')});r.cards.forEach(c=>c.querySelectorAll('.multi-grid>.grid-item').forEach(e=>m=Math.max(m,Math.ceil(e.getBoundingClientRect().height))));r.cards.forEach(c=>c.style.setProperty('--v34item',m+'px'))})}function schedule(){if(!pending){pending=true;requestAnimationFrame(align)}}if(window.MutationObserver)new MutationObserver(schedule).observe(grid,{childList:true});window.addEventListener('resize',schedule);window.addEventListener('pageshow',schedule);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(schedule);schedule()})();</script>
 </body>
 </html>
