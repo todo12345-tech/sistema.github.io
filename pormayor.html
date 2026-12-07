@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Todoenuno_store - Pedidos por Mayor V4.46 · Medio paquete y tarifa mayorista por unidad</title>
+<title>Todoenuno_store - Pedidos por Mayor V4.47 · Presentaciones compactas</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 * {
@@ -1677,7 +1677,28 @@ input,select,textarea {min-width:0;max-width:100%;}
 <style id="mayor-tarifa-v446">
 .mayor-tarifa-unidades-v446{padding:10px;border:1px solid #cbd9e7;border-radius:10px;background:#f4f8fc;color:#263d50;font-size:13px;display:grid;gap:7px}
 .mayor-modo-tarifa-v446,.mayor-rapidos-v446{display:flex;gap:6px}.mayor-modo-tarifa-v446 button,.mayor-rapidos-v446 button{flex:1;min-width:0;width:auto;padding:9px 5px!important;font-size:12px!important;min-height:36px;box-shadow:none;background:#fff;color:#234764;border:1px solid #a9bfd4;border-radius:8px}.mayor-modo-tarifa-v446 button[aria-pressed=true]{background:#246ca5;color:white;border-color:#246ca5}.mayor-modo-tarifa-v446 button:disabled{opacity:.5;cursor:not-allowed}.mayor-rapidos-v446 button{background:#e1edf8}.mayor-rapidos-v446 button:disabled{opacity:.5;cursor:not-allowed}#mayorTarifaFormulaV446{font-size:12px;line-height:1.35;overflow-wrap:anywhere}#medioPaqueteBtn{white-space:normal} @media(max-width:800px){.mayor-modo-tarifa-v446 button,.mayor-rapidos-v446 button{min-height:44px}}
-</style></head>
+</style>
+<style id="mayor-v447-fila-compacta">
+#modalCantidad #mayorPresentacionesGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin-bottom:4px!important;}
+#modalCantidad #mayorPresentacionesGrid.con-blis{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+#modalCantidad #mayorPresentacionesGrid>div{padding:8px 3px!important;min-width:0;}
+#modalCantidad #mayorPresentacionesGrid>div>b{font-size:clamp(10px,2.9vw,13px);white-space:nowrap;}
+#modalCantidad #mayorPresentacionesGrid>div>div{gap:3px!important;margin-top:5px!important;}
+#modalCantidad #mayorPresentacionesGrid [data-ptipo]{width:clamp(22px,2.3vw,30px)!important;min-width:0!important;flex:0 1 30px;height:30px!important;min-height:30px!important;padding:0!important;font-size:15px!important;box-shadow:none!important;border-radius:7px!important;}
+#modalCantidad #mayorPresentacionesGrid>div>div>span{min-width:0!important;font-size:17px!important;flex:1;overflow-wrap:anywhere;}
+#modalCantidad #mayorPresentacionesGrid .mayor-tarifa-v443{font-size:11px;line-height:1.15;margin-top:4px;overflow-wrap:anywhere;}
+@media(max-width:800px){
+#modalCantidad #mayorPresentacionesGrid{gap:3px!important;}
+#modalCantidad #mayorPresentacionesGrid>div{padding:5px 2px!important;border-radius:7px!important;}
+#modalCantidad #mayorPresentacionesGrid>div>div{gap:2px!important;}
+#modalCantidad #mayorPresentacionesGrid [data-ptipo]{width:23px!important;flex:0 1 23px;height:34px!important;min-height:34px!important;}
+#modalCantidad #mayorPresentacionesGrid>div>div>span{font-size:15px!important;}
+#modalCantidad #mayorPresentacionesGrid .mayor-tarifa-v443{font-size:10px;}
+#modalCantidad .mayor-tarifa-unidades-v446{padding:6px;gap:4px;}
+#modalCantidad .mayor-modal-der{gap:4px!important;}
+}
+</style>
+</head>
 <body>
 <div id="loginMayorOverlay">
  <div class="login-mayor-card">
