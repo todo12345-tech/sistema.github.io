@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="shortcut icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="apple-touch-icon" href="./teus.stock.png?v=40">
-    <title>Stock · Todoenuno Store · V59</title>
+    <title>Stock · Todoenuno Store · V60</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
@@ -822,6 +822,15 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 @media(max-width:600px){#viewOrganizacionV40{padding:12px!important;min-width:0;max-width:100%}#viewOrganizacionV40 .org59-nav{gap:4px;padding:5px}#viewOrganizacionV40 .org59-arrow{flex-basis:28px;width:28px!important}#viewOrganizacionV40 .stock-v43-quickcreate{padding:12px}#viewOrganizacionV40 .stock-v40-controls button{width:100%!important;white-space:normal}#viewOrganizacionV40 input:not([type=checkbox]):not([type=radio]),#viewOrganizacionV40 select{font-size:16px!important;max-width:100%;min-width:0}#viewOrganizacionV40 .stock-v40-layout{display:block}#viewOrganizacionV40 .stock-v40-layout>.stock-v40-card+.stock-v40-card{margin-top:10px}#viewOrganizacionV40 .stock-v40-list{max-height:270px}#viewOrganizacionV40 .stock-v40-pending-item{flex-wrap:wrap}}
 @media(max-width:360px){#viewOrganizacionV40{padding:9px!important}#viewOrganizacionV40 h2{font-size:16px}#viewOrganizacionV40 .stock-v40-card{padding:10px}#viewOrganizacionV40 #org59Tabs button{font-size:11px!important;padding:8px 9px!important}#viewOrganizacionV40 .stock-v43-createbar{display:block}#viewOrganizacionV40 #stockV43CrearAhora{width:100%!important;margin-top:10px!important;white-space:normal}}
 </style>
+<style id="org60-ui">
+#viewOrganizacionV40 .org60-cat-list{max-height:210px;overflow-y:auto;overflow-x:hidden;border:1px solid #c9d9e7;border-radius:9px;background:#fff;margin-top:7px;padding:4px;-webkit-overflow-scrolling:touch}
+#viewOrganizacionV40 .org60-cat-option{display:flex;align-items:center;gap:9px;text-align:left;width:100%;background:#fff;color:#23445e;border:0;border-radius:5px;padding:10px;margin:0;font-size:13px;white-space:normal;overflow-wrap:break-word;box-shadow:none;transform:none}
+#viewOrganizacionV40 .org60-cat-option:hover,#viewOrganizacionV40 .org60-cat-option:focus,#viewOrganizacionV40 .org60-cat-option[aria-pressed=true]{background:#e4f0fb;outline:2px solid #92bbdf;outline-offset:-2px}
+.org60-cat-photo{display:flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:46px;border-radius:6px;background:#edf3f8;overflow:hidden;color:#61809b}.org60-cat-photo img{width:100%;height:100%;object-fit:contain}.org60-cat-label{min-width:0;flex:1;overflow-wrap:break-word}.org60-cat-label strong,.org60-cat-label small{display:block}.org60-cat-label small{font-size:11px;color:#60758a;margin-top:3px}.org60-elegido{font-size:12px;color:#315b78;margin-top:7px;overflow-wrap:break-word}.org60-selection{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:9px 0}.org60-selection button{width:auto!important;margin:0;background:#e8f0f8;color:#234a6a;padding:8px;font-size:12px;box-shadow:none}.org60-selection strong{font-size:12px;color:#285d45}
+#stockV40Categorias .stock-v40-layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#stockV40Categorias .stock-v40-list{max-height:470px;overflow:auto;-webkit-overflow-scrolling:touch}#stockV40Categorias .stock-v40-list-row{padding:10px 8px;min-width:0}.org60-foto{width:76px;height:88px;flex:0 0 76px;display:flex;align-items:center;justify-content:center;border:1px solid #dce4ec;border-radius:8px;background:#f4f7fa;overflow:hidden}.stock-v40-list-row .org60-foto img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}.org60-sin-foto{font-size:10px;color:#66798b;text-align:center}.stock-v40-list-row .stock-v40-name strong{font-size:13px;line-height:1.4}.org60-resumen{background:#eff6fb;border:1px solid #d5e4f0;padding:13px;border-radius:9px;margin:16px 0 10px;font-weight:600;font-size:13px;color:#24445d}.org60-save{width:100%!important;background:#16814b!important;min-height:46px;white-space:normal}.org60-nota,.org60-status{display:block;font-size:12px;line-height:1.5;color:#52677b;margin-top:10px;overflow-wrap:break-word}.org60-status:empty{display:none}
+@media(max-width:800px){#stockV40Categorias .stock-v40-layout{display:block}#stockV40Categorias .stock-v40-layout>.stock-v40-card+.stock-v40-card{margin-top:12px}#stockV40Categorias .stock-v40-list{max-height:360px}}
+@media(max-width:360px){.org60-foto{width:56px;height:70px;flex-basis:56px}#stockV40Categorias .stock-v40-list-row{gap:7px;padding:8px 4px}.stock-v40-list-row .stock-v40-name strong{font-size:12px}.org60-selection button{flex:1 1 auto}.org60-selection strong{flex:1 1 100%}#viewOrganizacionV40 .org60-cat-list{max-height:165px}}
+</style>
 </head>
 <body>
 
@@ -876,7 +885,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     </div>
 
     <div class="container">
-        <h1><i class="fas fa-boxes"></i> Todoenuno_store - Inventario V59</h1>
+        <h1><i class="fas fa-boxes"></i> Todoenuno_store - Inventario V60</h1>
         <p class="subtitulo">Stock por ubicación · Inventario físico · Traspasos</p>
 
         <!-- STOCK V40: navegación modular sin modificar la lógica de los formularios -->
@@ -1215,29 +1224,30 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
           <div id="stockV43CreacionEstado" class="stock-v43-feedback" role="status" aria-live="polite">Escribe un nombre y pulsa «Crear categoría en Sheets».</div>
         </section></div>
         <div id="org59CategoriaComun" class="stock-v40-card org59-categoria" hidden>
-          <label for="stockV40CatOrigen" id="org59CatLabel">Categoría actual</label><select id="stockV40CatOrigen"><option value="">Cargando ITEMS...</option></select>
+          <label for="org60OrigenBuscar" id="org59CatLabel">Categoría actual</label><input id="org60OrigenBuscar" type="search" placeholder="Buscar categoría de origen..." autocomplete="off" aria-controls="org60OrigenResultados"/><div id="org60OrigenElegido" class="org60-elegido" aria-live="polite">Ninguna categoría seleccionada</div><div id="org60OrigenResultados" class="org60-cat-list" hidden></div><select id="stockV40CatOrigen" hidden aria-hidden="true" tabindex="-1"><option value="">Cargando ITEMS...</option></select>
         </div>
         <div id="stockV40Categorias" class="stock-v40-section" role="tabpanel" aria-labelledby="stockV40TabCategorias" hidden>
           <div class="stock-v40-layout">
             <div class="stock-v40-card">
               <h3>1. Selecciona los productos</h3>
-              <p>Marca únicamente los artículos que quieres trasladar.</p>
+              <p>Marca los productos que quieres cambiar de categoría. Toca una foto para ampliarla.</p>
               <label for="stockV40CatBuscar">Buscar dentro de la categoría</label><input id="stockV40CatBuscar" placeholder="Nombre o código ITEM..." autocomplete="off">
-              <div class="stock-v40-count" id="stockV40CatConteo">0 productos</div>
+              <div class="stock-v40-count" id="stockV40CatConteo">0 productos</div><div class="org60-selection"><button type="button" id="org60SeleccionarVisibles">Seleccionar visibles</button><button type="button" id="org60Desmarcar">Desmarcar todos</button><strong id="org60SeleccionCount" aria-live="polite">0 seleccionados</strong></div>
               <div class="stock-v40-list" id="stockV40CatLista" aria-label="Productos de la categoría"></div>
             </div>
             <div class="stock-v40-card">
-              <h3>2. Elige el destino</h3>
-              <p>Escribe o selecciona una categoría existente. Los productos no seleccionados no cambian.</p>
-              <label for="stockV40CatDestino">Categoría destino</label><input id="stockV40CatDestino" placeholder="Ej.: ENVASES PARA CREMAS" list="stockV40CategoriasDatalist" autocomplete="off">
-              <datalist id="stockV40CategoriasDatalist"></datalist>
-              <label for="stockV40Subcat">Subcategoría (opcional)</label><input id="stockV40Subcat" placeholder="Ej.: TARROS DE 10 G" autocomplete="off">
-              <div class="stock-v40-controls"><button type="button" id="stockV40MoverDraft" class="stock-v40-action stock-v40-primary"><i class="fas fa-arrow-right"></i> Preparar traslado</button></div>
-              <details class="org59-avanzado"><summary>Crear destino en el mismo borrador (opcional)</summary><p>Para crear una categoría por separado usa la pestaña Crear categoría.</p><button type="button" id="stockV40CrearCategoria" class="stock-v40-action stock-v40-secondary"><i class="fas fa-folder-plus"></i> Añadir categoría al borrador</button></details>
+              <h3>2. Categoría de destino</h3>
+              <p>Busca y elige la categoría a la que quieres mover los productos.</p>
+              <label for="stockV40CatDestino">Categoría destino</label><input id="stockV40CatDestino" type="search" placeholder="Buscar categoría de destino..." autocomplete="off" aria-controls="org60DestinoResultados">
+              <div id="org60DestinoElegido" class="org60-elegido" aria-live="polite">Elige una categoría existente</div><div id="org60DestinoResultados" class="org60-cat-list" hidden></div><datalist id="stockV40CategoriasDatalist"></datalist>
+              <input id="stockV40Subcat" type="hidden" value="">
+              <div class="org60-resumen" id="org60Resumen" aria-live="polite">Selecciona productos y una categoría de destino.</div>
+              <button type="button" id="stockV40MoverDraft" class="stock-v40-action stock-v40-primary org60-save" disabled><i class="fas fa-save"></i> Guardar cambios</button>
+              <div id="org60Estado" role="status" aria-live="polite" class="org60-status"></div><small class="org60-nota">Solo cambia la categoría en ITEMS y Stock. No mueve mercancía entre depósitos ni altera existencias.</small>
+              <button type="button" id="stockV40CrearCategoria" hidden>Crear destino</button>
             </div>
           </div>
-          <div class="stock-v40-card org59-confirmacion"><h3>3. Revisa y guarda</h3><p>Los traslados preparados todavía no se han aplicado. Confirma para actualizar ITEMS y Stock.</p><div class="stock-v40-pending"><strong style="font-size:12px">Cambios preparados</strong><div id="stockV40CatPendientes" class="stock-v40-count">Sin cambios preparados</div></div>
-          <div class="stock-v40-controls" id="org59MoverAcciones"><button type="button" id="stockV41GuardarCategorias" class="stock-v40-action stock-v40-primary"><i class="fas fa-check-circle"></i> Confirmar traslados en Sheets</button><button type="button" id="stockV40Exportar" class="stock-v40-action stock-v40-primary"><i class="fas fa-download"></i> Descargar borrador JSON</button><button type="button" id="stockV40Limpiar" class="stock-v40-action stock-v40-secondary"><i class="fas fa-eraser"></i> Limpiar borradores</button></div></div>
+          <div hidden><div id="stockV40CatPendientes"></div><button type="button" id="stockV41GuardarCategorias">Guardar</button><button type="button" id="stockV40Exportar">Exportar</button><button type="button" id="stockV40Limpiar">Limpiar</button></div>
         </div>
         <div id="org59Renombrar" class="stock-v40-section" role="tabpanel" aria-labelledby="stock59TabRenombrar" hidden><div class="stock-v42-renombre" style="margin-top:0;padding:14px;border:1px solid #b7d4ed;border-radius:11px;background:#f2f8ff">
                 <h3 style="margin:0 0 7px;font-size:15px"><i class="fas fa-pen"></i> Renombrar categoría completa</h3>
@@ -4653,8 +4663,18 @@ document.getElementById('stockV59Next').addEventListener('click',()=>{stockV59Bi
   function nombreItem(p){return texto(p.nombre);}
   function idItem(p){return texto(p.id_item);}
   function fotoItem(p){
-    var u=texto(p.imagen_editada||p.imagen_original||p.imagen||'');
-    return u && typeof convertirDriveAImagen==='function' ? convertirDriveAImagen(u) : u;
+    return fotoCandidatas60(p)[0]||'';
+  }
+  function fotoCandidatas60(p){
+    var lista=[p.imagen_editada,p.imagen_original,p.imagen,p.foto];
+    var id=clave(idItem(p));
+    if(id && typeof todosProductos!=='undefined'){
+      var fis=todosProductos.filter(function(r){return clave(getIdItem(r))===id;});
+      var urls=fis.map(function(r){return getImagenFisica58(r);}).filter(Boolean);
+      var unicas=urls.filter(function(v,i,a){return a.indexOf(v)===i;});
+      if(unicas.length===1)lista.push(unicas[0]);
+    }
+    return lista.map(function(v){return convertirDriveAImagen(texto(v));}).filter(function(v,i,a){return /^https?:\/\//i.test(v)&&a.indexOf(v)===i;});
   }
   function secciones(){
     // Primero los ITEMS con productos; despues solo encabezados sin productos.
@@ -4680,10 +4700,61 @@ document.getElementById('stockV59Next').addEventListener('click',()=>{stockV59Bi
   function itemRow(p,checked,onChange){
     var row=nod('label','stock-v40-list-row');
     var check=nod('input');check.type='checkbox';check.checked=!!checked;check.disabled=!idItem(p);check.addEventListener('change',function(){onChange(check.checked);});
-    var u=fotoItem(p);if(u){var img=nod('img');img.src=u;img.alt='';img.loading='lazy';img.onerror=function(){img.style.display='none';};row.appendChild(img);}
+    var urls=fotoCandidatas60(p), foto=nod('span','org60-foto'), img=nod('img'), ph=nod('span','org60-sin-foto'), ix=0;
+    ph.textContent='Sin foto';img.alt=nombreItem(p);img.hidden=true;foto.appendChild(img);foto.appendChild(ph);row.appendChild(foto);
+    function intentar(){if(ix>=urls.length){img.hidden=true;ph.hidden=false;return;}img.hidden=false;ph.hidden=true;img.src=urls[ix++];}
+    img.onerror=intentar;img.onload=function(){img.hidden=false;ph.hidden=true;};img.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(img.src&&typeof abrirLightbox==='function')abrirLightbox(img.src);});intentar();
     var content=nod('div','stock-v40-name');var name=nod('strong');name.textContent=nombreItem(p);content.appendChild(name);
     var sub=nod('small');sub.textContent=(idItem(p)?'ID: '+idItem(p):'Sin ID: no seleccionable')+' · '+texto(p.seccion);content.appendChild(sub);
     row.appendChild(content);row.appendChild(check);return row;
+  }
+  var org60Destino='';
+  function org60Elegir(tipo,valor){
+    var esOrigen=tipo==='Origen',input=el(esOrigen?'org60OrigenBuscar':'stockV40CatDestino');
+    input.value=valor;el('org60'+tipo+'Resultados').hidden=true;
+    if(esOrigen){var select=el('stockV40CatOrigen');if(select.value!==valor){select.value=valor;select.dispatchEvent(new Event('change'));}}
+    else org60Destino=valor;
+    org60ActualizarCategorias();org60ActualizarResumen();
+  }
+  function org60Resultados(tipo){
+    var esOrigen=tipo==='Origen',input=el(esOrigen?'org60OrigenBuscar':'stockV40CatDestino'),box=el('org60'+tipo+'Resultados'),q=clave(input.value),secs=secciones();
+    var elegida=esOrigen?el('stockV40CatOrigen').value:org60Destino;
+    if(clave(input.value)===clave(elegida))q='';
+    box.textContent='';var candidatas=secs.filter(function(c){return (!q||q.split(/\s+/).every(function(t){return clave(c).indexOf(t)>=0;}))&& (esOrigen||clave(c)!==clave(el('stockV40CatOrigen').value));});
+    var grupos=Object.create(null);filas().forEach(function(p){var k=clave(p.seccion);if(!grupos[k])grupos[k]=[];grupos[k].push(p);});
+    candidatas.forEach(function(c){var b=nod('button','org60-cat-option');b.type='button';var ps=grupos[clave(c)]||[], preview=nod('span','org60-cat-photo'), label=nod('span','org60-cat-label'), title=nod('strong'), count=nod('small');title.textContent=c;count.textContent=ps.length+' producto(s)';label.appendChild(title);label.appendChild(count);var foto='';for(var i=0;i<ps.length&&!foto;i++){var x=ps[i];foto=convertirDriveAImagen(texto(x.imagen_editada||x.imagen_original||x.imagen||x.foto));}if(/^https?:\/\//i.test(foto)){var img=nod('img');img.alt='';img.loading='lazy';img.onerror=function(){preview.textContent='';preview.appendChild(nod('i','fas fa-folder'));};img.src=foto;preview.appendChild(img);}else preview.appendChild(nod('i','fas fa-folder'));b.appendChild(preview);b.appendChild(label);b.setAttribute('aria-pressed',String(clave(c)===clave(elegida)));b.addEventListener('click',function(){org60Elegir(tipo,c);});box.appendChild(b);});
+    if(!candidatas.length)box.textContent='No se encontraron categorías. Crea una nueva en su pestaña si hace falta.';box.hidden=false;
+  }
+  function org60ActualizarCategorias(){
+    var o=el('stockV40CatOrigen').value, secs=secciones();
+    el('org60OrigenElegido').textContent=o?'Seleccionada: '+o:'Ninguna categoría seleccionada';if(el('org60OrigenResultados').hidden&&document.activeElement!==el('org60OrigenBuscar'))el('org60OrigenBuscar').value=o;
+    if(org60Destino&&(!secs.some(function(c){return clave(c)===clave(org60Destino);})||clave(o)===clave(org60Destino))){org60Destino='';el('stockV40CatDestino').value='';}
+    el('org60DestinoElegido').textContent=org60Destino?'Destino: '+org60Destino:'Elige una categoría existente';
+    if(!el('org60OrigenResultados').hidden)org60Resultados('Origen');if(!el('org60DestinoResultados').hidden)org60Resultados('Destino');
+  }
+  function org60ActualizarResumen(){
+    var n=Object.keys(v40.seleccionCategoria).length,o=el('stockV40CatOrigen').value,ok=!!(n&&o&&org60Destino&&clave(o)!==clave(org60Destino));
+    el('org60SeleccionCount').textContent=n+' seleccionado(s)';el('org60Resumen').textContent=ok?n+' producto(s): '+o+' → '+org60Destino:'Selecciona productos y una categoría de destino.';
+    el('stockV40MoverDraft').disabled=!ok||v41Busy;
+  }
+  function org60IniciarSelector(tipo){
+    var esOrigen=tipo==='Origen', input=el(esOrigen?'org60OrigenBuscar':'stockV40CatDestino'),box=el('org60'+tipo+'Resultados');
+    input.addEventListener('focus',function(){org60Resultados(tipo);});input.addEventListener('input',function(){if(!esOrigen){org60Destino='';el('org60DestinoElegido').textContent='Selecciona un resultado';org60ActualizarResumen();}org60Resultados(tipo);});
+    input.addEventListener('keydown',function(e){if(e.key==='Escape'){box.hidden=true;return;}if(e.key==='ArrowDown'||e.key==='Enter'){var b=box.querySelector('button');if(b&&!box.hidden){e.preventDefault();if(e.key==='Enter'&&box.querySelectorAll('button').length===1)b.click();else b.focus();}}});
+    box.addEventListener('keydown',function(e){if(e.key==='Escape'){box.hidden=true;input.focus();box.hidden=true;return;}var bs=Array.prototype.slice.call(box.querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bs[Math.max(0,Math.min(bs.length-1,i+(e.key==='ArrowDown'?1:-1)))].focus();}});
+    document.addEventListener('click',function(e){if(e.target!==input&&!box.contains(e.target))box.hidden=true;});
+  }
+  async function org60GuardarDirecto(){
+    if(!avisarAdmin()||v41Busy)return;
+    if(v41Pendientes().length||v42Pendiente()){aviso('Primero sincroniza los cambios anteriores pendientes en Stock.','warning');v41ActualizarRetry();return;}
+    var o=el('stockV40CatOrigen').value,d=org60Destino, elegidos=Object.keys(v40.seleccionCategoria).map(function(k){return v40.seleccionCategoria[k];});
+    if(!o||!d||clave(o)===clave(d)||!elegidos.length||!secciones().some(function(c){return clave(c)===clave(d);})){aviso('Selecciona productos y una categoría destino válida.','warning');return;}
+    var actuales=filas(),ids=elegidos.map(idItem);
+    if(ids.some(function(id){return !id||actuales.filter(function(p){return idItem(p)===id;}).length!==1||!actuales.some(function(p){return idItem(p)===id&&clave(p.seccion)===clave(o);});})){aviso('La categoría o el ITEM cambió. Actualiza la lista antes de guardar.','warning');return;}
+    if(!confirm('¿Guardar '+elegidos.length+' producto(s) de '+o+' en '+d+'? No se cambiarán cantidades ni ubicaciones.'))return;
+    v40.cambios=elegidos.map(function(p){return {id_item:idItem(p),nombre:nombreItem(p),origen:texto(p.seccion),destino:d,subcategoria:''};});v40.categoriasNuevas=[];
+    el('stockV40MoverDraft').disabled=true;el('stockV40MoverDraft').textContent='Guardando…';
+    try{await v41GuardarCategorias(true);}finally{v40.cambios=[];v40.categoriasNuevas=[];renderPendientes();el('stockV40MoverDraft').innerHTML='<i class="fas fa-save"></i> Guardar cambios';org60ActualizarResumen();}
   }
   function renderCategorias(){
     var sel=el('stockV40CatOrigen');if(!sel)return;
@@ -4691,14 +4762,14 @@ document.getElementById('stockV59Next').addEventListener('click',()=>{stockV59Bi
     secs.forEach(function(s){var o=nod('option');o.value=s;o.textContent=s;sel.appendChild(o);});
     sel.value=secs.find(function(s){return clave(s)===clave(prev);})||'';
     var data=el('stockV40CategoriasDatalist');data.replaceChildren();secs.forEach(function(s){var o=nod('option');o.value=s;data.appendChild(o);});
-    renderCatItems();renderPendientes();
+    org60ActualizarCategorias();renderCatItems();renderPendientes();
   }
   function renderCatItems(){
     var origen=texto(el('stockV40CatOrigen').value), search=clave(el('stockV40CatBuscar').value), box=el('stockV40CatLista');box.replaceChildren();
-    var items=filas().filter(function(p){return clave(p.seccion)===clave(origen)&&(!search||clave(p.nombre).includes(search)||clave(idItem(p)).includes(search));});
-    el('stockV40CatConteo').textContent=items.length+' producto(s) en la selección'+(items.length>100?' · mostrando 100':'');
+    var items=origen?filas().filter(function(p){return clave(p.seccion)===clave(origen)&&(!search||search.split(/\s+/).every(function(t){return clave(p.nombre+' '+idItem(p)).includes(t);}));}):[];
+    el('stockV40CatConteo').textContent=items.length+' producto(s) encontrados';org60ActualizarResumen();
     if(!items.length){mensajeEn(box,origen?'No hay productos coincidentes':'Selecciona una categoría para empezar');return;}
-    items.slice(0,100).forEach(function(p){var id=idItem(p);box.appendChild(itemRow(p,!!v40.seleccionCategoria[id],function(isChecked){if(isChecked)v40.seleccionCategoria[id]=p;else delete v40.seleccionCategoria[id];}));});
+    items.forEach(function(p){var id=idItem(p);box.appendChild(itemRow(p,!!v40.seleccionCategoria[id],function(isChecked){if(isChecked)v40.seleccionCategoria[id]=p;else delete v40.seleccionCategoria[id];org60ActualizarResumen();}));});
   }
   function renderGrupoItems(){
     var query=clave(el('stockV40GrupoBuscar').value),box=el('stockV40GrupoLista');box.replaceChildren();
@@ -4823,7 +4894,7 @@ document.getElementById('stockV59Next').addEventListener('click',()=>{stockV59Bi
     finally{v41Busy=false;v41ActualizarRetry();}
   }
   var v41Busy=false;
-  function v41Estado(t){var e=el('stockV41Estado');if(e)e.textContent=t;}
+  function v41Estado(t){var e=el('stockV41Estado');if(e)e.textContent=t;var m=el('org60Estado');if(m)m.textContent=t;}
   function v41Pendientes(){try{return JSON.parse(localStorage.getItem(V41_PENDIENTES_KEY)||'[]')}catch(_){return [];}}
   function v41GuardarPendientes(arr){try{localStorage.setItem(V41_PENDIENTES_KEY,JSON.stringify(arr));}catch(_){}}
   function v41ActualizarRetry(){
@@ -4861,11 +4932,11 @@ document.getElementById('stockV59Next').addEventListener('click',()=>{stockV59Bi
     }catch(e){v41Estado('ITEMS ya está actualizado, pero Stock sigue pendiente: '+e.message);aviso(e.message,'error');}
     finally{v41Busy=false;v41ActualizarRetry();}
   }
-  async function v41GuardarCategorias(){
+  async function v41GuardarCategorias(confirmado60){
     if(!avisarAdmin()||v41Busy)return;
     if(v41Pendientes().length||v42Pendiente()){aviso('Primero sincroniza los cambios anteriores pendientes en Stock.','warning');v41ActualizarRetry();return;}
     if(!v40.cambios.length&&!v40.categoriasNuevas.length){aviso('Prepara una categoría o movimiento primero.','warning');return;}
-    if(!confirm('¿Confirmas guardar '+v40.categoriasNuevas.length+' categoría(s) y '+v40.cambios.length+' movimiento(s) en ITEMS? Se creará un respaldo automático.\nLa sección en Stock se sincronizará sin cambiar cantidades.'))return;
+    if(confirmado60!==true&&!confirm('¿Confirmas guardar '+v40.categoriasNuevas.length+' categoría(s) y '+v40.cambios.length+' movimiento(s) en ITEMS? Se creará un respaldo automático.\nLa sección en Stock se sincronizará sin cambiar cantidades.'))return;
     v41Busy=true;v41Estado('Validando y guardando cambios en ITEMS...');
     try{
       var r=await postItemsJSON({accion:'aplicarOrganizacionCategorias',categorias:v40.categoriasNuevas,movimientos:v40.cambios});
@@ -4996,7 +5067,11 @@ document.getElementById('stockV59Next').addEventListener('click',()=>{stockV59Bi
     el('org59Prev').addEventListener('click',function(){tabs59.scrollLeft-=220;});el('org59Next').addEventListener('click',function(){tabs59.scrollLeft+=220;});
     tabs59.addEventListener('keydown',function(e){var i=botones59.indexOf(document.activeElement),j=i;if(i<0)return;if(e.key==='ArrowRight')j=(i+1)%botones59.length;else if(e.key==='ArrowLeft')j=(i+botones59.length-1)%botones59.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=botones59.length-1;else return;e.preventDefault();botones59[j].focus();botones59[j].click();});
     cambiarTab('crear');
-    el('stockV40MoverDraft').addEventListener('click',agregarMovimientos);
+    org60IniciarSelector('Origen');org60IniciarSelector('Destino');
+    el('org60SeleccionarVisibles').addEventListener('click',function(){if(v41Busy)return;el('stockV40CatLista').querySelectorAll('input[type=checkbox]:not(:disabled)').forEach(function(c){if(!c.checked){c.checked=true;c.dispatchEvent(new Event('change'));}});});
+    el('org60Desmarcar').addEventListener('click',function(){if(v41Busy)return;v40.seleccionCategoria={};renderCatItems();});
+    document.addEventListener('stockFotos58Actualizadas',function(){if(v40.tab==='categorias'&&v40.view==='organizacion'&&!v41Busy)renderCatItems();});
+    el('stockV40MoverDraft').addEventListener('click',org60GuardarDirecto);
     el('stockV40CrearCategoria').addEventListener('click',prepararCategoria);
     el('stockV40GrupoDraft').addEventListener('click',prepararGrupo);
     el('stockV40Recargar').addEventListener('click',async function(){if(typeof cargarCatalogo==='function')await cargarCatalogo();renderOrganizacionV40();aviso('Consulta de ITEMS finalizada.','info');});
