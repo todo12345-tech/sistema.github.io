@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistema de Gestión de Ventas V26.114</title>
+<title>Sistema de Gestión de Ventas V26.115</title>
 <!-- Icono exclusivo de Gestión de Ventas; colocar PNG junto a index.html en GitHub Pages. -->
 <link rel="icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
 <link rel="shortcut icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
@@ -1190,6 +1190,17 @@ body { max-width:100%; overflow-x:clip; }
 .teus109-resumen{background:#eef5fb;border:1px solid #dbe5ee;border-radius:10px;padding:12px;margin:8px 0 12px;display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left;font-size:14px;color:#193953}.teus109-resumen small{grid-column:1/-1;color:#64748b;font-size:12px}.teus109-menu{display:grid;gap:7px}.teus109-menu button{display:grid;grid-template-columns:30px minmax(0,1fr) 16px;align-items:center;gap:10px;text-align:left;background:#fff;color:#24435e;border:1px solid #dce5ed;border-radius:10px;padding:12px;font-size:14px;box-shadow:none;width:100%;transform:none}.teus109-menu button:hover,.teus109-menu button:focus-visible{background:#eaf4ff;border-color:#4a90e2;outline:none}.teus109-menu button>i:first-child{color:#2879b8;font-size:19px;text-align:center}.teus109-menu button b,.teus109-menu button small,.teus109-line small{display:block;overflow-wrap:anywhere}.teus109-menu button small{font-weight:400;color:#64748b;font-size:12px;margin-top:3px}.teus109-form{text-align:left;font-size:13px}.teus109-form label{font-size:12px;margin:9px 0 4px}.teus109-form input{font-size:16px;padding:9px}.teus109-line{border:1px solid #dce5ed;border-radius:9px;padding:10px;margin:7px 0;overflow-wrap:anywhere}.teus109-line small{color:#64748b;margin-top:5px;font-size:12px}.teus109-pago{display:grid;grid-template-columns:1fr 1fr;gap:8px}.teus109-check{display:flex;align-items:flex-start;gap:8px;font-weight:500!important}.teus109-check input{width:18px!important;height:18px;flex-shrink:0;margin-top:2px}@media(max-width:420px){.teus109-menu button{padding:9px;gap:7px}.teus109-pago{grid-template-columns:1fr}.teus109-form{font-size:12px}}
 </style>
 <style>.teus109-menu button.teus111-danger{border-color:#fecaca;background:#fff5f5;color:#991b1b}.teus109-menu button.teus111-danger>i:first-child{color:#b91c1c}.teus109-menu button:focus-visible{outline:3px solid #4a90e2;outline-offset:2px}</style>
+<style id="teus-v115">
+#teusVista115{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;z-index:1000650;background:rgba(18,32,49,.7)}
+#teusVista115 .teus-revision-panel{max-height:92vh;max-height:92dvh;width:min(940px,100%)}
+#teusVista115 .teus-revision-head small{display:block;color:#617386;font-size:12px;margin-top:4px}
+#teusVista115 .teus-revision-bulk input{flex:1 1 240px;min-width:0;font-size:16px}
+#teusResumen115{width:100%;font-size:12px;color:#475569}
+.teusFiltros115{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.teusFiltros115 button,.teusAcciones115 button,.teus-revisar115,.teus-redistribuir115{width:auto!important;padding:7px 10px!important;background:#eaf2fc!important;color:#245b91!important;border:1px solid #c9dbee!important;border-radius:8px!important;font-size:12px!important;box-shadow:none!important}.teusFiltros115 button.activo{background:#245b91!important;color:white!important}
+.teusOrigen115{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:9px 10px;background:#f3f6f8;border-radius:7px;margin:5px 0;font-size:13px;color:#475569}.teusOrigen115 b{white-space:normal;text-align:right}.teusOrigen115 i{margin-right:5px}.teusOrigen115 small{display:block;font-size:11px;margin-top:4px}.teusStock115{background:#eff8f3;color:#17663e}.teusError115{background:#fff1e8;color:#9a3412}.teusAviso115{font-size:12px;color:#245b91;margin:7px 0}.teusAcciones115{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.teusEditor115{margin-top:10px;border-top:1px solid #dbe4ec;padding-top:10px}.teusEditor115 p{font-size:12px;color:#64748b;margin-bottom:9px}.teusFila115{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #e7edf4;padding:8px 0}.teusFila115 small{display:block;font-size:11px;color:#64748b}.teusCant115{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.teusCant115 label{font-size:11px;margin:0;min-width:56px}.teusCant115 input{display:block;width:76px;padding:6px;font-size:16px;text-align:center;margin-top:4px}.teusEditor115 [data-aplicar115]{background:#245b91;font-size:12px;width:auto;padding:9px 14px}.teus-redistribuir115{display:inline-flex;margin:5px 0}.teus-revisar115{margin-right:auto}.teusCargando115{padding:20px;font-size:14px;color:#245b91}.teus-revision-item[hidden]{display:none!important}
+@media(max-width:520px){#teusVista115{padding:5px}#teusVista115 .teus-revision-body{padding:10px}#teusVista115 .teus-revision-head,#teusVista115 .teus-revision-foot{padding:10px}.teusFila115{align-items:flex-start;flex-direction:column}.teusCant115{justify-content:flex-start}.teusOrigen115{font-size:12px}.teusCant115 input{width:65px}}
+
+</style>
 </head>
 <body>
 <div id="imageLightbox" class="lightbox" aria-hidden="true">
@@ -2594,7 +2605,7 @@ function teusOrigenProductoCart(i){
  if(!i.detalleFisico)return '';
  if(i.origenManual114!==true&&i.origenTipo!=='EXTERNO')return '<span class="teus-origen-linea">Stock automático de la sucursal al guardar</span>';
  const as=i.asignacionesStock?.length?i.asignacionesStock:[{ubicacion:i.ubicacionSalida,detalleFisico:i.detalleFisico,origen_tipo:i.origenTipo}];
- const r=as.map(a=>{const d=a.detalleFisico||{};const c=[d.cajas?d.cajas+' caja(s)':'',d.paquetes?d.paquetes+' paquete(s)':'',d.unidades?d.unidades+' unidad(es)':''].filter(Boolean).join(' + ');const loc=a.ubicacion||a.ubicacionSalida||(a.origen_tipo==='EXTERNO'?'Externo':a.origen_tipo==='PENDIENTE_ORIGEN'?'Pendiente':'Sin ubicación');return c?(i.complemento_automatico_v113&&a.origen_tipo==='STOCK'?`${c} · ${loc} (salida según saldo)`:`${c} desde ${loc}`):''}).filter(Boolean);
+ const r=as.map(a=>{const d=a.detalleFisico||{};const c=[d.cajas?d.cajas+' caja(s)':'',d.paquetes?d.paquetes+' paquete(s)':'',d.unidades?d.unidades+' unidad(es)':''].filter(Boolean).join(' + ');const loc=a.ubicacion||a.ubicacionSalida||(a.origen_tipo==='COMPLEMENTO'?'Complemento comercial':a.origen_tipo==='EXTERNO'?'Externo':a.origen_tipo==='PENDIENTE_ORIGEN'?'Pendiente':'Sin ubicación');return c?(i.complemento_automatico_v113&&a.origen_tipo==='STOCK'?`${c} · ${loc} (salida según saldo)`:`${c} desde ${loc}`):''}).filter(Boolean);
  return r.length?'<span class="teus-origen-linea">📍 '+r.map(teusEsc).join(' · ')+'</span>':'';
 }
 // V26.91: la tarjeta muestra stock real y proyección del pedido, sin reservar ni descontar.
@@ -3560,10 +3571,11 @@ async function extraerDatosDelPedido() {
             cumpleanosClienteActual = cumpleanos; clienteCumpleanosInput.value = cumpleanos;
             actualizarListaItems(); actualizarPrevisualizacion();
             if (!productosContent.classList.contains('expanded')) { productosContent.classList.add('expanded'); productosHeader.querySelector('.collapsible-icon').classList.add('rotated'); }
-            Notificaciones.mostrar(`${productosEncontrados} productos importados · Stock automático al guardar`, 'info');
+            Notificaciones.mostrar(`${productosEncontrados} productos importados`, 'info');
             cargarPedidoTextarea.value = '';
             guardarBorradorVentaV26();
             if(idsSinResolver.length)Notificaciones.mostrar('IDs no encontrados en ITEMS: '+idsSinResolver.join(', ')+'. Revisa esos productos antes de guardar.', 'warning',8000);
+            await teusAbrirVista115(false);
         } else Notificaciones.mostrar('No se pudieron extraer productos', 'warning');
     } catch (error) { Notificaciones.mostrar('Error al procesar el texto', 'error'); }
 }
@@ -4145,35 +4157,114 @@ function limpiarBorradorVentaV26(){localStorage.removeItem(BORRADOR_VENTA_KEY);}
 // V26.114: una sola consulta de excedentes para el pedido, antes del cobro.
 let teusPreflight114=null,teusConsultando114=false;
 function teusDetallePedido114(){
- return items.flatMap(i=>{
+ return items.flatMap((i,linea115)=>{
   const f=i.detalleFisico||null,desc=String(i.descripcion||'').split(' - ')[0];
   const mp=desc.match(/paquete(?:s|\(s\))?\s+de\s+(\d+)\s+unidades/i),mc=desc.match(/caja(?:s|\(s\))?\s+de\s+(\d+)\s+paquetes/i);
   const upp=Number(mp?.[1]||i.unidadesPorPaquete||0),ppc=Number(mc?.[1]||i.paquetesPorCaja||0);
-  const base={productoCatalogo:!!i.productoCatalogo,id_item:i.id_item||'',nombre:i.nombreProducto||i.descripcion,seccion:i.seccion||'',presentacion:i.presentacion||'mixto',cantidad:i.cantidadFisica||1,detalleFisico:f,unidadesEquivalentes:i.unidadesEquivalentes||0,upp114:upp,ppc114:ppc};
+  const base={linea115,productoCatalogo:!!i.productoCatalogo,id_item:i.id_item||'',nombre:i.nombreProducto||i.descripcion,seccion:i.seccion||'',presentacion:i.presentacion||'mixto',cantidad:i.cantidadFisica||1,detalleFisico:f,unidadesEquivalentes:i.unidadesEquivalentes||0,upp114:upp,ppc114:ppc};
   // Un reparto explícito o externo se conserva. Los orígenes automáticos viejos
   // se recalculan, incluso cuando la revisión de importación los había marcado.
   const manual=i.origenManual114===true||(i.origenManual114===undefined&&!i.pedidoImportado&&i.origenTipo==='EXTERNO');
-  if(manual&&i.asignacionesStock?.length)return i.asignacionesStock.map(a=>({...base,...a,id_item:base.id_item||a.id_item||'',complemento_automatico_v113:true}));
+  if(manual&&i.asignacionesStock?.length)return i.asignacionesStock.map(a=>({...base,...a,linea115,id_item:base.id_item||a.id_item||'',complemento_automatico_v113:true}));
   if(manual)return [{...base,origen_tipo:i.origenTipo||'PENDIENTE_ORIGEN',ubicacion:i.ubicacionSalida||'',id_stock:i.id_stock||'',id_ubicacion:i.id_ubicacion||'',codigo_caja:i.codigo_caja||'',complemento_automatico_v113:true}];
   if(!f&&!base.id_item)return [{...base,origen_tipo:'SIN_REGISTRO'}];
   return [{...base,origen_tipo:'AUTO_LOCAL114'}];
  });
 }
-async function teusPrevisualizar114(){
- const ds=teusDetallePedido114(),suc=obtenerDatosSucursal(),firma=JSON.stringify([sucursalSeleccionada,ds]);
- const req={sucursal:suc.nombre,tipo_sucursal:suc.tipo,detalles_stock:ds};
- if(!ds.some(d=>d.origen_tipo==='AUTO_LOCAL114'))return {firma,ds};
- let p;
- try{p=await Promise.race([backendV26('previsualizar_stock114',req),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Consulta de stock sin respuesta')),10000))]);}
- catch(e){const r=await Swal.fire({title:'No se pudo consultar Stock',text:'Puedes guardar la venta igualmente. El servidor intentará descontar únicamente de esta sucursal al sincronizar. No se tocarán otros depósitos sin tu autorización.',icon:'warning',showCancelButton:true,confirmButtonText:'Continuar venta',cancelButtonText:'Reintentar luego'});return r.isConfirmed?{firma,ds}:null;}
- if(p.consultas.length){
-  const html=p.consultas.map(x=>`<section style="text-align:left;border:1px solid #dce5ed;border-radius:10px;padding:12px;margin:8px 0"><b>${teusEsc(x.nombre)}</b><div style="font-size:13px;color:#15803d;margin:5px 0">${teusEsc(suc.nombre)}: ${teusEsc(x.local)}</div><div style="font-size:13px;font-weight:700;margin:5px 0">Excedente: ${teusEsc(x.faltante)}</div><label style="font-size:12px">¿De dónde saldrá lo restante?</label><select data-origen114="${x.indice}" style="font-size:13px"><option value="SUGERIDO">${teusEsc(x.sugeridos.map(s=>s.ubicacion+': '+s.cantidad).join(' + ')+(x.complemento!=='0'?' + complemento: '+x.complemento:''))}</option>${x.candidatos.map(c=>`<option value="${teusEsc(c.id_stock)}">${teusEsc(c.ubicacion+(c.lote?' · '+c.lote:'')+' — hasta '+c.cantidad)}</option>`).join('')}<option value="COMPLEMENTO">Complemento comercial (no descontar otros depósitos)</option></select><small style="color:#64748b">Si el origen elegido no alcanza, lo restante se registra como complemento sin stock negativo.</small></section>`).join('');
-  const r=await Swal.fire({title:'Confirmar origen del excedente',html:'<p style="font-size:13px;text-align:left">Solo se muestran los artículos que superan el saldo local y tienen existencias en otras ubicaciones. El stock local disponible se descuenta automáticamente.</p>'+html,width:700,showCancelButton:true,confirmButtonText:'Confirmar y continuar',cancelButtonText:'Volver al pedido',preConfirm:()=>{const popup=Swal.getPopup();return p.consultas.map(x=>{const v=popup.querySelector('[data-origen114="'+x.indice+'"]').value;return {indice:x.indice,ids:v==='SUGERIDO'?x.sugeridos.map(c=>c.id_stock):v==='COMPLEMENTO'?[]:[v]};});}});
-  if(!r.isConfirmed)return null;
-  for(const x of r.value)ds[x.indice].otros_autorizados_114=x.ids;
- }
- return {firma,ds};
+// V26.115: previsualización de solo lectura, con distribución explícita editable.
+const teusClaves115=['cajas','paquetes','unidades','blis'];
+const teusFis115=f=>Object.fromEntries(teusClaves115.map(k=>[k,Number(f?.[k]||0)]));
+const teusTexto115=f=>teusClaves115.filter(k=>Number(f?.[k])>0).map(k=>`${f[k]} ${k==='blis'?'BLIS':k}`).join(' + ')||'0';
+const teusHay115=f=>teusClaves115.some(k=>Number(f?.[k])>0);
+let teusVistaAbierta115=false;
+function teusInvalidarOrigen115(i){
+ if(i.origenManual114){i.origenManual114=false;i.origenRevisado=false;i.asignacionesStock=[];i.origenTipo='PENDIENTE_ORIGEN';i.id_stock='';i.id_ubicacion='';i.codigo_caja='';i.ubicacionSalida='';}
 }
+function teusOriginales115(ds){return items.map((i,n)=>{
+ const d=ds.find(x=>x.linea115===n)||{};return {...d,linea115:n,detalleFisico:i.detalleFisico||null,unidadesEquivalentes:i.unidadesEquivalentes||0};
+});}
+async function teusConsultarVista115(ds,originales,suc){
+ return await Promise.race([backendV26('previsualizar_stock115',{sucursal:suc.nombre,tipo_sucursal:suc.tipo,detalles_stock:ds,lineas115:originales}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Stock no respondió a tiempo')),18000))]);
+}
+async function teusAbrirVista115(alGuardar=false,enfocar=-1){
+ if(teusVistaAbierta115||!items.length)return null;
+ teusVistaAbierta115=true;
+ const base=teusDetallePedido114(),firma=JSON.stringify([sucursalSeleccionada,base]),suc=obtenerDatosSucursal();
+ const originales=teusOriginales115(base),snapshot=items.slice();
+ let trabajo=base.map(d=>({...d})),vista=null,modificados=new Set(),expandido=enfocar,ocupado=false,overlay=null;
+ const sinCambios=()=>firma===JSON.stringify([sucursalSeleccionada,teusDetallePedido114()]);
+ const consulta=async()=>{vista=await teusConsultarVista115(trabajo,originales,suc);if(!sinCambios())throw new Error('El pedido cambió. Vuelve a revisar los orígenes.');};
+ const ajuste=()=>vista?.detalles.some(d=>d.ajuste115);
+ try{
+  if(alGuardar){
+   if(!trabajo.some(d=>d.origen_tipo==='AUTO_LOCAL114'||d.origen_tipo==='STOCK'))return {firma,ds:base};
+   try{await consulta();}catch(e){const r=await Swal.fire({title:'No se pudo comprobar Stock',text:'Puedes guardar la venta. Se conservarán los orígenes ya elegidos y el servidor revisará las existencias locales. No se autorizarán nuevos depósitos.',icon:'warning',showCancelButton:true,confirmButtonText:'Continuar venta',cancelButtonText:'Volver al pedido'});return r.isConfirmed?{firma,ds:base}:null;}
+   if(!vista.consultas.length&&!ajuste())return {firma,ds:base};
+  }
+  overlay=document.createElement('div');overlay.id='teusVista115';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','teusVistaTitulo115');
+  overlay.innerHTML=`<section class="teus-revision-panel"><header class="teus-revision-head"><div><h3 id="teusVistaTitulo115"><i class="fas fa-boxes"></i> Previsualización de orígenes</h3><small>${teusEsc(suc.nombre)} · ${alGuardar?'Antes de guardar la venta':'Revisión del pedido'}</small></div><button type="button" class="teus-revision-close" data-cerrar115 aria-label="Cerrar">×</button></header><div class="teus-revision-body"><div class="teus-revision-info">Distribución sugerida según las existencias. Puedes cambiar cualquier origen. <b>Todavía no se descuenta Stock.</b> Los complementos comerciales no generan alertas ni salidas físicas.</div><div class="teus-revision-bulk"><input type="search" id="teusBuscar115" placeholder="Buscar producto o ITEM…" aria-label="Buscar producto"><button type="button" data-recalcular115><i class="fas fa-sync-alt"></i> Recalcular</button><div id="teusResumen115"></div></div><div class="teusFiltros115"><button type="button" data-filtro115="todos">Todos</button><button type="button" data-filtro115="stock">Con stock</button><button type="button" data-filtro115="complemento">Complementos</button><button type="button" data-filtro115="consulta">Otros orígenes</button></div><div id="teusLista115"></div></div><footer class="teus-revision-foot"><span id="teusEstado115" aria-live="polite"></span><button type="button" data-confirmar115><i class="fas fa-check"></i> Confirmar orígenes${alGuardar?' y continuar':''}</button></footer></section>`;
+  document.body.appendChild(overlay);
+  const $=s=>overlay.querySelector(s),lista=$('#teusLista115'),estado=$('#teusEstado115'),aceptar=$('[data-confirmar115]');
+  let filtro='todos',resolver,terminado=false;
+  const resultado=new Promise(resolve=>resolver=resolve);
+  const cerrar=v=>{if(terminado)return;terminado=true;overlay.remove();document.removeEventListener('keydown',escape);resolver(v);};
+  const escape=e=>{if(e.key==='Escape'){e.preventDefault();cerrar(null);}};
+  document.addEventListener('keydown',escape);
+  $('[data-cerrar115]').onclick=()=>cerrar(null);
+  const filtrar=()=>{const q=normalizarTextoCatalogo($('#teusBuscar115').value);lista.querySelectorAll('[data-linea115]').forEach(el=>{el.hidden=!!q&&!normalizarTextoCatalogo(el.textContent).includes(q)||filtro!=='todos'&&!el.dataset.tipos115.split(' ').includes(filtro);});overlay.querySelectorAll('[data-filtro115]').forEach(b=>b.classList.toggle('activo',b.dataset.filtro115===filtro));};
+  const automatico=n=>{const o=originales[n];return {...o,origen_tipo:!o.detalleFisico&&!o.id_item?'SIN_REGISTRO':'AUTO_LOCAL114',id_stock:'',id_ubicacion:'',codigo_caja:'',ubicacion:'',otros_autorizados_114:undefined};};
+  const cambiar=(n,ds)=>{trabajo=trabajo.filter(d=>d.linea115!==n).concat(ds).sort((a,b)=>a.linea115-b.linea115);modificados.add(n);};
+  const pintar=()=>{
+   if(!vista||terminado)return;
+   const lineas=vista.detalles,consultas=new Set(vista.consultas.map(c=>c.linea115));
+   const detalles=n=>lineas.filter(d=>d.linea115===n);
+   const esComp=d=>d.origen_tipo==='COMPLEMENTO'||d.origen_tipo==='EXTERNO'||d.origen_tipo==='SIN_REGISTRO';
+   const esError=d=>String(d.origen_tipo).startsWith('PENDIENTE');
+   $('#teusResumen115').textContent=`${snapshot.length} productos · ${snapshot.filter((_,n)=>detalles(n).some(d=>d.origen_tipo==='STOCK')).length} con salida de Stock · ${snapshot.filter((_,n)=>detalles(n).some(esComp)).length} con complemento · Total: ${snapshot.reduce((t,i)=>t+Number(i.monto||0),0).toLocaleString('es-BO')} Bs`;
+   lista.innerHTML=snapshot.map((i,n)=>{
+    const ds=detalles(n),ops=vista.opciones.find(o=>o.linea115===n)?.filas||[],tipos=[ds.some(d=>d.origen_tipo==='STOCK')?'stock':'',ds.some(esComp)?'complemento':'',consultas.has(n)?'consulta':''].join(' ');
+    const foto=teusRevFoto(i,[]),puede=!!i.detalleFisico&&!!i.id_item&&!Number(i.detalleFisico.blis)&&(!ds.some(esError)||ops.length>0);
+    const lineasHtml=ds.map(d=>{const real=d.origen_tipo==='STOCK',err=esError(d),comp=esComp(d),titulo=real?(d.ubicacion||'Stock')+(d.codigo_caja?' · '+d.codigo_caja:''):err?'Revisión técnica':d.origen_tipo==='EXTERNO'?'Mercadería externa':d.origen_tipo==='SIN_REGISTRO'?'Sin salida física':'Complemento comercial';return `<div class="teusOrigen115 ${err||d.ajuste115?'teusError115':real?'teusStock115':''}"><span><i class="fas ${real?'fa-store':err?'fa-info-circle':'fa-box'}"></i> ${teusEsc(titulo)}${err||d.ajuste115?`<small>${teusEsc(d.ajuste115?'La distribución elegida supera las existencias conjuntas. Redistribuye o recalcula.':d.motivo115||'No se pudo verificar la salida física.')}</small>`:''}</span><b>${teusEsc(teusTexto115(d.detalleFisico))}</b></div>`;}).join('');
+    return `<article class="teus-revision-item" data-linea115="${n}" data-tipos115="${tipos}"><div class="teus-v2690-row"><div class="teus-v2690-foto">${foto?`<img src="${teusEsc(foto)}" alt="" loading="lazy" onerror="this.style.display='none'">`:'<i class="fas fa-box"></i>'}</div><div class="teus-v2690-datos"><h4>${teusEsc(i.nombreProducto||i.descripcion)}</h4><div class="teus-v2690-chips"><span class="teus-v2690-chip">${teusEsc(i.id_item||'Sin ITEM')}</span><span class="teus-v2690-chip">${teusEsc(i.seccion||'')}</span></div><div class="teus-v2690-sub">${teusEsc(i.descripcion)} · <b>${Number(i.monto||0).toLocaleString('es-BO')} Bs</b></div></div></div>${consultas.has(n)?'<div class="teusAviso115">Excedente local: propuesta de otros depósitos, sujeta a tu confirmación.</div>':''}${lineasHtml||'<div class="teusOrigen115">Sin salida física</div>'}<div class="teusAcciones115">${puede?`<button type="button" data-editar115="${n}"><i class="fas fa-exchange-alt"></i> ${expandido===n?'Cerrar redistribución':'Redistribuir'}</button><button type="button" data-auto115="${n}">Restaurar automático</button>`:''}</div>${expandido===n&&puede?editor(n,ops,ds):''}</article>`;
+   }).join('');
+   estado.textContent=ajuste()?'Revisa las asignaciones que exceden el saldo.':`${snapshot.length} productos preparados · No se ha descontado Stock`;
+   aceptar.disabled=!!ajuste()||ocupado||!!lista.querySelector('[data-editor115]');if(lista.querySelector('[data-editor115]'))estado.textContent='Aplica la redistribución o ciérrala antes de confirmar.';
+   filtrar();
+   lista.querySelectorAll('[data-editar115]').forEach(b=>b.onclick=()=>{expandido=expandido===Number(b.dataset.editar115)?-1:Number(b.dataset.editar115);pintar();});
+   lista.querySelectorAll('[data-auto115]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.auto115);cambiar(n,[automatico(n)]);recargar();});
+   lista.querySelectorAll('[data-editor115]').forEach(el=>{el.querySelectorAll('input').forEach(inp=>inp.oninput=()=>saldoEditor(el));el.querySelector('[data-aplicar115]').onclick=()=>aplicar(el);saldoEditor(el);});
+  };
+  function editor(n,ops,ds){const f=teusFis115(originales[n].detalleFisico),ks=teusClaves115.filter(k=>f[k]>0);return `<div class="teusEditor115" data-editor115="${n}"><p>Indica cuánto sacar de cada registro. El resto será complemento comercial. Los límites son por registro; se comprueba el pedido completo al aplicar.</p>${ops.map((r,j)=>{const prev=ds.find(d=>d.origen_tipo==='STOCK'&&String(d.id_stock)===r.id_stock);return `<div class="teusFila115"><div><b>${teusEsc(r.ubicacion)}${r.codigo_caja?' · '+teusEsc(r.codigo_caja):''}</b><small>Existencia física: ${teusEsc(teusTexto115(r.disponible))}</small></div><div class="teusCant115">${ks.map(k=>`<label>${k}<input type="text" inputmode="numeric" pattern="[0-9]*" data-fila115="${j}" data-k115="${k}" data-max115="${r.max[k]||0}" value="${Number(prev?.detalleFisico?.[k]||0)}" aria-label="${teusEsc(r.ubicacion+' '+k)}"></label>`).join('')}</div></div>`;}).join('')||'<p>No hay registros físicos compatibles disponibles.</p>'}<div data-saldo115 class="teusOrigen115"></div><button type="button" data-aplicar115>Aplicar distribución</button></div>`;}
+  function leerEditor(el){const n=Number(el.dataset.editor115),f=teusFis115(originales[n].detalleFisico),ops=vista.opciones.find(o=>o.linea115===n)?.filas||[],d=ops.map(()=>teusFis115({}));let valido=true;for(const input of el.querySelectorAll('input')){const v=input.value.trim(),num=Number(v||0),k=input.dataset.k115,j=Number(input.dataset.fila115);if(!/^\d*$/.test(v)||!Number.isSafeInteger(num)||num<0||num>Number(input.dataset.max115))valido=false;else d[j][k]=num;}const resto={...f};for(const a of d)for(const k of teusClaves115)resto[k]-=a[k];if(teusClaves115.some(k=>resto[k]<0))valido=false;return {n,ops,d,resto,valido};}
+  function saldoEditor(el){const v=leerEditor(el);el.querySelector('[data-saldo115]').textContent=v.valido?'Complemento comercial: '+teusTexto115(v.resto):'Revisa las cantidades: superan el pedido o el stock disponible.';el.querySelector('[data-aplicar115]').disabled=!v.valido||ocupado;}
+  function aplicar(el){const v=leerEditor(el);if(!v.valido||ocupado)return;const o=originales[v.n],a=[];for(let j=0;j<v.ops.length;j++){const r=v.ops[j],f=v.d[j];if(teusHay115(f))a.push({...o,origen_tipo:'STOCK',id_stock:r.id_stock,id_ubicacion:r.id_ubicacion,codigo_caja:r.codigo_caja,ubicacion:r.ubicacion,detalleFisico:f,unidadesEquivalentes:f.cajas*r.ppc*r.upp+f.paquetes*r.upp+f.unidades,complemento_automatico_v113:true});}if(teusHay115(v.resto))a.push({...o,origen_tipo:'COMPLEMENTO',id_stock:'',id_ubicacion:'',codigo_caja:'',ubicacion:'',detalleFisico:v.resto,unidadesEquivalentes:0});cambiar(v.n,a);expandido=-1;recargar();}
+  async function recargar(){if(ocupado||terminado)return;ocupado=true;aceptar.disabled=true;estado.textContent='Consultando existencias…';lista.innerHTML='<p class="teusCargando115"><i class="fas fa-spinner fa-spin"></i> Comprobando Stock actualizado…</p>';try{await consulta();ocupado=false;pintar();}catch(e){ocupado=false;vista=null;lista.textContent='No se pudo comprobar el inventario: '+e.message;estado.textContent='Recalcula o vuelve al pedido.';}}
+  $('#teusBuscar115').oninput=filtrar;overlay.querySelectorAll('[data-filtro115]').forEach(b=>b.onclick=()=>{filtro=b.dataset.filtro115;filtrar();});
+  $('[data-recalcular115]').onclick=()=>recargar();
+  aceptar.onclick=()=>{
+   if(ocupado||!vista||ajuste()||!sinCambios()||lista.querySelector('[data-editor115]'))return;
+   // Confirmar únicamente las elecciones explícitas y las propuestas de excedente.
+   const consultados=new Set(vista.consultas.map(c=>c.linea115));
+   for(let n=0;n<items.length;n++){
+    if(!modificados.has(n)&&!consultados.has(n))continue;
+    const i=items[n],ds=trabajo.filter(d=>d.linea115===n);
+    if(ds.length===1&&ds[0].origen_tipo==='AUTO_LOCAL114'&&!consultados.has(n)){teusInvalidarOrigen115(i);continue;}
+    const reales=vista.detalles.filter(d=>d.linea115===n);
+    // Nunca convertir una incidencia técnica en complemento comercial.
+    if(reales.some(d=>String(d.origen_tipo).startsWith('PENDIENTE')))continue;
+    if(!reales.length)continue;
+    i.origenManual114=true;i.origenRevisado=true;i.origenTipo='STOCK';i.id_stock='';i.id_ubicacion='';i.codigo_caja='';i.ubicacionSalida='';
+    i.asignacionesStock=reales.map(d=>({origen_tipo:d.origen_tipo,id_stock:d.origen_tipo==='STOCK'?d.id_stock:'',id_item:i.id_item,id_ubicacion:d.origen_tipo==='STOCK'?d.id_ubicacion:'',codigo_caja:d.origen_tipo==='STOCK'?d.codigo_caja:'',ubicacion:d.origen_tipo==='STOCK'?d.ubicacion:'',detalleFisico:d.detalleFisico,unidadesEquivalentes:d.unidadesEquivalentes||0}));
+    i.estadoStockPrevisto='APLICADO';
+   }
+   actualizarListaItems();actualizarPrevisualizacion();guardarBorradorVentaV26();
+   const ds=teusDetallePedido114();cerrar({firma:JSON.stringify([sucursalSeleccionada,ds]),ds});
+  };
+  if(vista)pintar();else await recargar();
+  return await resultado;
+ }finally{teusVistaAbierta115=false;if(overlay?.isConnected)overlay.remove();}
+}
+async function teusPrevisualizar114(){return await teusAbrirVista115(true);}
 
 async function guardarVentaCompleta() {
     if (guardandoVenta||teusConsultando114) return;
@@ -6057,7 +6148,7 @@ function cambiarPaquetesV2641(index,delta){
  const base=Number(item.monto||0)/actual;
  item.monto=Math.round(base*nueva*100)/100;
  item.descripcion=String(item.descripcion).replace(/^\s*\d+\s*paquete(?:s|\(s\))?\b/i,nueva===1?'1 paquete':nueva+' paquetes');
- if(item.detalleFisico){item.detalleFisico.paquetes=nueva;}
+ if(item.detalleFisico){item.detalleFisico.paquetes=nueva;teusInvalidarOrigen115(item);}
  // Las unidades_equivalentes solo se escalan si se conocen de una fuente fiable.
  if(Number(item.unidadesEquivalentes)>0){item.unidadesEquivalentes=Math.round(Number(item.unidadesEquivalentes)*nueva/actual);}
  actualizarListaItems();actualizarPrevisualizacion();guardarBorradorVentaV26();
@@ -6103,7 +6194,7 @@ function teusModalItem(index,soloLectura=false){
    if(inputCantidad&&(!Number.isSafeInteger(nueva)||nueva<1)){Notificaciones.mostrar('La cantidad debe ser un entero positivo','warning');return}
    if(inputCantidad&&nueva!==cant){
      // Si cambió la cantidad física se exige resolver stock al confirmar; no asumir un descuento validado.
-     if(a.detalleFisico)a.detalleFisico.paquetes=nueva;
+     if(a.detalleFisico){a.detalleFisico.paquetes=nueva;teusInvalidarOrigen115(a);}
      if(Number(a.unidadesEquivalentes)>0)a.unidadesEquivalentes=Math.round(Number(a.unidadesEquivalentes)*nueva/cant);
      if(a.origenTipo==='STOCK')a.estadoStockPrevisto='PENDIENTE_STOCK';
    }
@@ -6139,7 +6230,7 @@ function teusPrepararArrastre(){
 
 function actualizarListaItems() {
     productosLista.innerHTML = '';
-    const toolbar=document.createElement('div');toolbar.className='teus-cart-toolbar';toolbar.innerHTML='<button type="button" class="teus-vaciar"><i class="fas fa-trash-alt"></i> Vaciar todo</button>';toolbar.querySelector('button').onclick=teusVaciarPedido;productosLista.appendChild(toolbar);
+    const toolbar=document.createElement('div');toolbar.className='teus-cart-toolbar';toolbar.innerHTML='<button type="button" class="teus-vaciar"><i class="fas fa-trash-alt"></i> Vaciar todo</button>';toolbar.querySelector('button').onclick=teusVaciarPedido;const revisar115=document.createElement('button');revisar115.type='button';revisar115.className='teus-revisar115';revisar115.innerHTML='<i class="fas fa-boxes"></i> Revisar orígenes';revisar115.onclick=()=>teusAbrirVista115(false);toolbar.prepend(revisar115);productosLista.appendChild(toolbar);
     let subtotal = 0;
     if (items.length === 0) { productosLista.innerHTML = `<div class="empty-cart"><i class="fas fa-shopping-cart"></i><p>No hay productos</p></div>`; totalCompra.textContent = '0'; return; }
     items.forEach((item, index) => {
@@ -6152,9 +6243,10 @@ function actualizarListaItems() {
                     <span class="producto-descripcion" title="${item.descripcion}">${item.descripcion}</span>
                     <span class="producto-precio-unitario">Precio editable</span>
                     ${teusOrigenProductoCart(item)}
+                    ${item.detalleFisico?`<button type="button" class="teus-redistribuir115" data-index="${index}"><i class="fas fa-exchange-alt"></i> Redistribuir</button>`:''}
                     ${teusV2691DetalleStockCarrito(item)}
                     ${item.ventaExcepcional ? '<span class="teus-excepcion-aviso">AGOTADO EN ITEMS · VENTA EXCEPCIONAL · SIN DESCUENTO DE STOCK</span>' : ''}
-                    ${item.pedidoImportado ? `<span style="display:block;font-size:11px;color:#475569;font-weight:750">PEDIDO PAGADO · ${item.origenManual114?'Origen elegido':'Stock automático al guardar'}</span>` : ''}
+                    ${item.pedidoImportado ? `<span style="display:block;font-size:11px;color:#475569;font-weight:750">PEDIDO PAGADO · ${item.origenManual114?'Distribución confirmada':'Stock automático al guardar'}</span>` : ''}
                     <div class="teus-item-controls">
                         ${paqueteEditableV2641(item) ? `<button type="button" class="teus-paquetes" data-index="${index}" data-delta="-1" title="Quitar un paquete" aria-label="Quitar un paquete"><i class="fas fa-minus"></i></button><span class="teus-qty">${paqueteEditableV2641(item)} paq.</span><button type="button" class="teus-paquetes" data-index="${index}" data-delta="1" title="Agregar un paquete" aria-label="Agregar un paquete"><i class="fas fa-plus"></i></button>` : ''}
                         <span style="font-size:11px;color:#64748b">Mantén y arrastra con el asa</span>
@@ -6187,6 +6279,7 @@ function actualizarListaItems() {
     totalCompra.textContent = total.toFixed(2).replace(/\.00$/,'');
     document.querySelectorAll('.precio-item-editable').forEach(inp => { inp.addEventListener('change', function(){ const i=Number(this.dataset.index); const v=Math.max(0,Math.round(Number(String(this.value).replace(/[^0-9]/g,''))||0)); if(items[i]){items[i].monto=v; actualizarListaItems(); actualizarPrevisualizacion(); guardarBorradorVentaV26();} }); inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){e.preventDefault();this.blur();} }); });
     productosLista.querySelectorAll('.teus-paquetes').forEach(btn=>btn.addEventListener('click',()=>cambiarPaquetesV2641(Number(btn.dataset.index),Number(btn.dataset.delta))));
+    productosLista.querySelectorAll('.teus-redistribuir115').forEach(btn=>btn.addEventListener('click',()=>teusAbrirVista115(false,Number(btn.dataset.index))));
     productosLista.querySelectorAll('.teus-ver').forEach(btn=>btn.addEventListener('click',()=>teusMostrarDetalleItem(Number(btn.dataset.index))));
     productosLista.querySelectorAll('.teus-editar').forEach(btn=>btn.addEventListener('click',()=>teusModalItem(Number(btn.dataset.index))));
     teusPrepararArrastre();
