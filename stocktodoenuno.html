@@ -1,4 +1,4 @@
-<!-- TEUS · Stock V58 · Fotos de ITEMS actualizadas · BLIS opcional · buscador inteligente para registrar existencias · teus.stock.png -->
+<!-- TEUS · Stock V62 · Campos numéricos sin flechas ni cambios por rueda · BLIS opcional · buscador inteligente para registrar existencias · teus.stock.png -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="shortcut icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="apple-touch-icon" href="./teus.stock.png?v=40">
-    <title>Stock · Todoenuno Store · V61</title>
+    <title>Stock · Todoenuno Store · V62</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
@@ -866,6 +866,28 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 @media(max-width:430px){#stockForm{grid-template-columns:minmax(0,1fr)!important;padding:10px}#stockForm .form-group.full{grid-column:1/-1!important}#stockForm .stock61-photo-card{grid-column:1/-1!important}#stockForm .mov-grid{grid-template-columns:minmax(0,1fr)}#stockForm #stockBlisCampos .form-group{min-width:0}#modalConfirmarRegistro .confirm-registro-grid{grid-template-columns:minmax(0,1fr)} }
 @media(max-width:360px){#stockForm{padding:8px;gap:9px}.stock61-photo-card .stock61-photo{width:74px;flex-basis:74px;height:95px}.stock61-photo-card{padding:8px;gap:8px}.stock61-photo-info strong{font-size:12px}#modalConfirmarRegistro{padding:4px}#modalConfirmarRegistro .modal-card{max-height:calc(100vh - 8px);max-height:calc(100dvh - 8px)}#modalConfirmarRegistro .modal-footer .modal-btn{flex:1 1 100px}}
 </style>
+<!-- V62: conservar validación numérica nativa y evitar cambios accidentales con el touchpad. -->
+<style id="stock-v62-numeros">
+input[type="number"] { -webkit-appearance: textfield !important; -moz-appearance: textfield !important; appearance: textfield !important; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none !important; margin: 0 !important; display: none !important; }
+</style>
+<script id="stock-v62-rueda">
+(function () {
+    function protegerCantidad(event) {
+        var campo = event.target;
+        // Quitar el foco antes de la acción nativa de la rueda: permite seguir
+        // desplazando la página sin incrementar/disminuir el valor del campo.
+        if (campo && campo.tagName === 'INPUT' && campo.type === 'number' && document.activeElement === campo) {
+            campo.blur();
+        }
+    }
+    // Delegación: cubre también campos numéricos creados después de cargar la página.
+    document.addEventListener('wheel', protegerCantidad, true);
+    document.addEventListener('mousewheel', protegerCantidad, true);
+    document.addEventListener('DOMMouseScroll', protegerCantidad, true);
+})();
+</script>
 </head>
 <body>
 
@@ -920,7 +942,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     </div>
 
     <div class="container">
-        <h1><i class="fas fa-boxes"></i> Todoenuno_store - Inventario V61</h1>
+        <h1><i class="fas fa-boxes"></i> Todoenuno_store - Inventario V62</h1>
         <p class="subtitulo">Stock por ubicación · Inventario físico · Traspasos</p>
 
         <!-- STOCK V40: navegación modular sin modificar la lógica de los formularios -->
