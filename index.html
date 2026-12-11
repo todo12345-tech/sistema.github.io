@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistema de Gestión de Ventas V26.113</title>
+<title>Sistema de Gestión de Ventas V26.114</title>
 <!-- Icono exclusivo de Gestión de Ventas; colocar PNG junto a index.html en GitHub Pages. -->
 <link rel="icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
 <link rel="shortcut icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
@@ -2555,7 +2555,7 @@ function renderVentaSmartStock(){
     const res=resumenMaestroVentaV2683(ventaSmartFilas);
     html='<div class="teus-maestro-resumen-v2683"><b>Existencias del producto: </b>'+teusEsc(res.descripcion||'Sin cantidades')+'<div><strong>'+ (res.invalidas?'Equivalencias incompletas; total parcial: ':'Total equivalente: ')+res.unidades.toLocaleString('es-BO')+' unidades</strong></div></div>'; 
    html+='<div class="venta-stock-cards">'+ventaSmartFilas.map((r,i)=>{const u=r.ubicacion||'Sin ubicación',sel=String(r.id_stock)===String(ventaSmartFilaOrigen()?.id_stock||''),saldo=teusTextoSaldoStock(r);return `<div class="venta-stock-card ${saldo.libre<=0?'v2648-sin-stock':''} ${sel?'selected':''}" data-vstock="${i}"><div class="loc"><i class="fas fa-map-marker-alt"></i> ${teusEsc(u)}</div><div class="qty">Stock en Sheets: ${nStock(r.cajas)} caja(s) · ${nStock(r.paquetes)} paquete(s) · ${nStock(r.unidades)} unidad(es)</div><div class="eq">${saldo.reservado?`<span style="color:#b45309">Ya agregado al pedido: ${teusPresentacionesEnCarrito(r.id_stock) || `${saldo.reservado} unidades equivalentes`}</span><br>`:''}<strong>Disponible para esta venta: ${saldo.descripcion}</strong><br>${saldo.libre} de ${saldo.total} unidades equivalentes</div><div class="pick">${sel?'✓ Ubicación de salida seleccionada':saldo.libre<=0?'Sin saldo · usar como origen de complemento':'Clic para usar esta ubicación'}</div></div>`}).join('')+'</div>';
- }else html='<div class="teus-stock-aviso-rojo"><strong>⚠ SIN STOCK REGISTRADO</strong><span class="teus-stock-aviso-sub">Este producto no tiene existencias físicas registradas en Stock. Puedes agregarlo igualmente como venta externa o con origen pendiente, sin descontar inventario.</span></div>';
+ }else html='<div style="padding:9px;background:#f1f5f9;color:#475569;border-radius:8px"><strong>Sin stock registrado</strong><span class="teus-stock-aviso-sub">Puedes vender normalmente. Se comprobarán las existencias de la sucursal al guardar.</span></div>';
  if(ventaSmartFilas.length && ventaSmartFilas.every(r => unidadesTotalesFilaVenta(r)-teusReservadas(r.id_stock)<=0)){
    html += '<div style="padding:8px;color:#475569;background:#f1f5f9;border-radius:8px">Sin existencias libres registradas. Con una ubicación identificada, la venta se registra como complemento sin descuento físico.</div>';
  }
@@ -2592,6 +2592,7 @@ function teusDetalleEnCarrito(nombre){
 }
 function teusOrigenProductoCart(i){
  if(!i.detalleFisico)return '';
+ if(i.origenManual114!==true&&i.origenTipo!=='EXTERNO')return '<span class="teus-origen-linea">Stock automático de la sucursal al guardar</span>';
  const as=i.asignacionesStock?.length?i.asignacionesStock:[{ubicacion:i.ubicacionSalida,detalleFisico:i.detalleFisico,origen_tipo:i.origenTipo}];
  const r=as.map(a=>{const d=a.detalleFisico||{};const c=[d.cajas?d.cajas+' caja(s)':'',d.paquetes?d.paquetes+' paquete(s)':'',d.unidades?d.unidades+' unidad(es)':''].filter(Boolean).join(' + ');const loc=a.ubicacion||a.ubicacionSalida||(a.origen_tipo==='EXTERNO'?'Externo':a.origen_tipo==='PENDIENTE_ORIGEN'?'Pendiente':'Sin ubicación');return c?(i.complemento_automatico_v113&&a.origen_tipo==='STOCK'?`${c} · ${loc} (salida según saldo)`:`${c} desde ${loc}`):''}).filter(Boolean);
  return r.length?'<span class="teus-origen-linea">📍 '+r.map(teusEsc).join(' · ')+'</span>':'';
@@ -2687,14 +2688,14 @@ function actualizarVentaSmart(){
   else if(ventaSmartOrigen==='__DISTRIBUIDO__'){ayuda.textContent='Distribución asignada. Puedes revisarla antes de confirmar.';ayuda.classList.remove('alerta');}
   else if(filaActiva && pedido>disponible){
    const falta=pedido-disponible;
-   ayuda.innerHTML=`<strong>Salida de ${teusEsc(filaActiva.ubicacion)} según existencias.</strong> El saldo no disponible se registra como complemento comercial, sin descontar otras ubicaciones. ${suma?'Si salió de otro lugar, puedes indicarlo.':''} <button type="button" id="teusSugerirReparto">Repartir orígenes (opcional)</button>`;
+   ayuda.innerHTML=`<strong>Salida de ${teusEsc(filaActiva.ubicacion)} según existencias.</strong> El saldo se comprueba al guardar. ${suma?'Si hay existencias en otro depósito, podrás confirmar el origen del excedente.':'Si no hay otro stock, se registra como complemento.'} <button type="button" id="teusSugerirReparto">Repartir orígenes (opcional)</button>`;
    ayuda.classList.remove('alerta');
    ayuda.querySelector('button').onclick=()=>document.getElementById('teusSmartRepartir')?.click();
   }else if(filaActiva){ayuda.textContent=`✓ ${pedido} unidades equivalentes desde ${filaActiva.ubicacion}. Quedan ${disponible-pedido} para agregar de esta ubicación.`;ayuda.classList.remove('alerta');}
-  else {ayuda.textContent=teusOrigenManual112?'Origen pendiente elegido: la venta se registrará sin salida física.':'No hay una ubicación automática inequívoca. Selecciona una ubicación o confirma mercancía externa / pendiente.';ayuda.classList.toggle('alerta',!teusOrigenManual112);}
+  else {ayuda.textContent=teusOrigenManual112?'Origen pendiente elegido: la venta se registrará sin salida física.':'El sistema comprobará el stock de tu sucursal al guardar. Si no hay existencias locales, la venta continúa normalmente.';ayuda.classList.remove('alerta');}
   if(ventaSmartCant.blis>0&&ventaSmartOrigen!=='__EXTERNO__'){ayuda.textContent='La presentación BLIS requiere revisión física especial. Se registrará como pendiente, sin alterar el inventario.';ayuda.classList.add('alerta');}
  }
- document.getElementById('ventaCntBlis').textContent=ventaSmartCant.blis||0;document.getElementById('ventaCntCajas').textContent=ventaSmartCant.cajas;document.getElementById('ventaCntPaquetes').textContent=ventaSmartCant.paquetes;document.getElementById('ventaCntUnidades').textContent=ventaSmartCant.unidades;const e=empaqueVentaSmart(),part=[];if(ventaSmartCant.cajas)part.push(`${ventaSmartCant.cajas} caja(s)`);if(ventaSmartCant.paquetes)part.push(`${ventaSmartCant.paquetes} paquete(s)`);if(ventaSmartCant.unidades)part.push(`${ventaSmartCant.unidades} unidad(es)`);document.getElementById('ventaSmartResumen').textContent=ventaSmartUE()?descripcionCantidadV26(ventaSmartCant,e):'Selecciona al menos 1 caja, paquete o unidad para habilitar Agregar';ventaActualizarOpcionesPrecioV2685();const hb=document.getElementById('ventaHalfBtn');if(hb)hb.style.display='none';const fila=ventaSmartFilaOrigen(),warn=document.getElementById('ventaSmartWarning');if(ventaSmartOrigen==='__EXTERNO__'){warn.style.display='block';warn.innerHTML=(ventaSmartProducto?.disponiblePaquete===false&&ventaSmartProducto?.disponibleUnidad===false)?'<i class="fas fa-exclamation-circle"></i> <b>Venta excepcional · agotado en ITEMS.</b> Puedes registrarla si tienes físicamente el producto. No se descontará Stock registrado mientras mantengas esta opción.':'<i class="fas fa-globe"></i> <b>Venta externa.</b> Esta venta se registrará normalmente y NO descontará tu Stock.'}else if(ventaSmartFilas.length&&!ventaSmartOrigen){warn.style.display='block';warn.innerHTML='<i class="fas fa-map-marker-alt"></i> <b>Stock pendiente de definir.</b> Si sabes de dónde salió físicamente, selecciona la ubicación. Si no lo sabes, puedes continuar: la venta se guardará pero NO se descontará de ninguna ubicación.'}else if(fila&&ventaSmartUE()>unidadesTotalesFilaVenta(fila)-teusReservadas(fila.id_stock)){warn.style.display='none';warn.innerHTML=''}else{warn.style.display='none';warn.innerHTML=''}const price=document.getElementById('ventaSmartPrecio');if(price&&!price.dataset.manual){const ps=ventaSmartUE()>0?ventaSmartPrecioSugerido():0;price.value=ps?String(ps.toFixed(2).replace(/\.00$/,'')):''};document.getElementById('ventaSmartConfirm').disabled=!teusStockListo112||ventaSmartUE()<=0 ||(ventaSmartOrigen==='__DISTRIBUIDO__'&&!teusSmartAsignaciones?.length)}
+ document.getElementById('ventaCntBlis').textContent=ventaSmartCant.blis||0;document.getElementById('ventaCntCajas').textContent=ventaSmartCant.cajas;document.getElementById('ventaCntPaquetes').textContent=ventaSmartCant.paquetes;document.getElementById('ventaCntUnidades').textContent=ventaSmartCant.unidades;const e=empaqueVentaSmart(),part=[];if(ventaSmartCant.cajas)part.push(`${ventaSmartCant.cajas} caja(s)`);if(ventaSmartCant.paquetes)part.push(`${ventaSmartCant.paquetes} paquete(s)`);if(ventaSmartCant.unidades)part.push(`${ventaSmartCant.unidades} unidad(es)`);document.getElementById('ventaSmartResumen').textContent=ventaSmartUE()?descripcionCantidadV26(ventaSmartCant,e):'Selecciona al menos 1 caja, paquete o unidad para habilitar Agregar';ventaActualizarOpcionesPrecioV2685();const hb=document.getElementById('ventaHalfBtn');if(hb)hb.style.display='none';const fila=ventaSmartFilaOrigen(),warn=document.getElementById('ventaSmartWarning');if(ventaSmartOrigen==='__EXTERNO__'){warn.style.display='block';warn.innerHTML=(ventaSmartProducto?.disponiblePaquete===false&&ventaSmartProducto?.disponibleUnidad===false)?'<i class="fas fa-exclamation-circle"></i> <b>Venta excepcional · agotado en ITEMS.</b> Puedes registrarla si tienes físicamente el producto. No se descontará Stock registrado mientras mantengas esta opción.':'<i class="fas fa-globe"></i> <b>Venta externa.</b> Esta venta se registrará normalmente y NO descontará tu Stock.'}else if(ventaSmartFilas.length&&!ventaSmartOrigen&&teusOrigenManual112){warn.style.display='block';warn.innerHTML='<i class="fas fa-map-marker-alt"></i> <b>Stock pendiente de definir.</b> Si sabes de dónde salió físicamente, selecciona la ubicación. Si no lo sabes, puedes continuar: la venta se guardará pero NO se descontará de ninguna ubicación.'}else if(fila&&ventaSmartUE()>unidadesTotalesFilaVenta(fila)-teusReservadas(fila.id_stock)){warn.style.display='none';warn.innerHTML=''}else{warn.style.display='none';warn.innerHTML=''}const price=document.getElementById('ventaSmartPrecio');if(price&&!price.dataset.manual){const ps=ventaSmartUE()>0?ventaSmartPrecioSugerido():0;price.value=ps?String(ps.toFixed(2).replace(/\.00$/,'')):''};document.getElementById('ventaSmartConfirm').disabled=!teusStockListo112||ventaSmartUE()<=0 ||(ventaSmartOrigen==='__DISTRIBUIDO__'&&!teusSmartAsignaciones?.length)}
 async function abrirVentaSmart(producto){const consulta=++teusConsultaSmart112;teusOrigenManual112=false;teusStockListo112=false;teusStockId112='';ventaSmartFilas=[];document.getElementById('ventaSmartConfirm').disabled=true;ventaPrecioModoV2685='unidad';ventaSmartProducto=producto;document.getElementById('teusBlisCounter').hidden=!(producto.precioBlis>0&&producto.unidadesBlis>0);document.getElementById('teusBlisPrice').textContent=producto.unidadesBlis+' unidades · Bs '+(producto.precioBlis||0);ventaSmartCant={cajas:0,paquetes:0,unidades:0,blis:0};teusSmartAsignaciones=null;ventaSmartOrigen='';document.getElementById('ventaSmartPrecio').dataset.manual='';document.getElementById('ventaSmartNombre').textContent=producto.nombre||'Producto';const infoCarrito=document.getElementById('teusYaCarrito');const detalles=teusDetalleEnCarrito(producto.nombre);infoCarrito.innerHTML=detalles;infoCarrito.style.display=detalles?'block':'none';const img=document.getElementById('ventaSmartImg');if(producto.imagen){img.src=producto.imagen;img.style.display='inline-block'}else img.style.display='none';document.getElementById('ventaSmartModal').style.display='flex';ventaSmartTipoActivo='unidades';setTimeout(()=>{const b=document.querySelector('[data-vtipo="unidades"][data-delta="1"]');if(b)b.focus()},50);document.getElementById('ventaSmartStock').innerHTML='<span><i class="fas fa-spinner fa-spin"></i> Consultando stock...</span>';let errorStock112=false;
  try{await cargarStockInventario();}catch(e){errorStock112=true;}
  if(consulta!==teusConsultaSmart112||ventaSmartProducto!==producto)return;
@@ -2820,7 +2821,7 @@ document.getElementById('ventaSmartModal').addEventListener('keydown',function(e
 });
 document.getElementById('ventaSmartPrecio').addEventListener('input',function(){this.value=this.value.replace(/[^0-9.,]/g,'').replace(',','.').replace(/(\..*)\./g,'$1');this.dataset.manual='1'});
 document.getElementById('ventaSmartClose').addEventListener('click',()=>cerrarVentaSmart(true));document.getElementById('ventaSmartCancel').addEventListener('click',()=>cerrarVentaSmart(true));document.getElementById('ventaSmartModal').addEventListener('click',e=>{if(e.target.id==='ventaSmartModal')cerrarVentaSmart(true)});
-document.getElementById('ventaSmartConfirm').addEventListener('click',()=>{if(!teusStockListo112||!ventaSmartProducto||ventaSmartUE()<=0)return;teusAutoOrigen112();if(!ventaSmartOrigen&&!teusOrigenManual112&&!ventaSmartCant.blis){Notificaciones.mostrar('Selecciona el origen real: una ubicación, mercadería externa o pendiente. No se encontró un origen automático inequívoco.','warning',6500);return;}if(ventaSmartCant.blis>0&&ventaSmartOrigen!=='__EXTERNO__'){ventaSmartOrigen='';teusStockId112='';teusSmartAsignaciones=null;}const origenFisico=ventaSmartFilaOrigen();/* V26.113: el servidor descuenta el saldo físico disponible y registra el complemento. Repartir queda opcional. */if(ventaSmartOrigen==='__DISTRIBUIDO__'&&(!teusSmartAsignaciones?.length||teusSmartAsignaciones.reduce((n,a)=>n+(a.unidadesEquivalentes||0),0)!==ventaSmartUE())){Notificaciones.mostrar('Completa la distribución física antes de agregar','warning');return;}const monto=Number(document.getElementById('ventaSmartPrecio').value);if(!monto||monto<=0){Notificaciones.mostrar('Ingresa el precio total del producto','warning');return}const part=[];if(ventaSmartCant.cajas)part.push(`${ventaSmartCant.cajas} caja(s)`);if(ventaSmartCant.paquetes)part.push(`${ventaSmartCant.paquetes} paquete(s)`);if(ventaSmartCant.unidades)part.push(`${ventaSmartCant.unidades} unidad(es)`);const fila=ventaSmartFilaOrigen();let estadoPrev='APLICADO';if(!ventaSmartOrigen)estadoPrev='PENDIENTE_ORIGEN';else if(!fila||ventaSmartUE()>unidadesTotalesFilaVenta(fila)-teusReservadas(fila.id_stock))estadoPrev=fila?'COMPLEMENTO':'PENDIENTE_STOCK';items.push({id:Date.now(),complemento_automatico_v113:!!fila&&!ventaSmartCant.blis,origenRevisado:!!fila,ventaExcepcional:(ventaSmartProducto.disponiblePaquete===false&&ventaSmartProducto.disponibleUnidad===false&&ventaSmartOrigen==='__EXTERNO__'),id_item:ventaSmartProducto.id_item||'',modoPrecio:ventaPrecioModoV2685,descripcion:`${descripcionCantidadV26(ventaSmartCant,empaqueVentaSmart())} - ${ventaSmartProducto.nombre}`,monto,productoCatalogo:true,nombreProducto:ventaSmartProducto.nombre,seccion:ventaSmartProducto.seccion||'',presentacion:presentacionRealVentaV2650(ventaSmartCant),cantidadFisica:1,detalleFisico:{...ventaSmartCant},unidadesPorBlis:empaqueVentaSmart().upb,unidadesPorPaquete:empaqueVentaSmart().upp,asignacionesStock:ventaSmartOrigen==='__DISTRIBUIDO__'?[...(teusSmartAsignaciones||[])]:[],origenTipo:ventaSmartOrigen==='__EXTERNO__'?'EXTERNO':(ventaSmartOrigen?'STOCK':'PENDIENTE_ORIGEN'),ubicacionSalida:ventaSmartOrigen==='__EXTERNO__'?'':(ventaSmartOrigen||''),id_stock:fila?.id_stock||'',id_ubicacion:fila?.id_ubicacion||'',codigo_caja:fila?.codigo_caja||'',unidadesEquivalentes:ventaSmartUE(),estadoStockPrevisto:ventaSmartOrigen==='__EXTERNO__'?'EXTERNO':estadoPrev,imagen:(ventaSmartProducto.imagen||'')});actualizarListaItems();actualizarPrevisualizacion();
+document.getElementById('ventaSmartConfirm').addEventListener('click',()=>{if(!teusStockListo112||!ventaSmartProducto||ventaSmartUE()<=0)return;teusAutoOrigen112();if(ventaSmartCant.blis>0&&ventaSmartOrigen!=='__EXTERNO__'){ventaSmartOrigen='';teusStockId112='';teusSmartAsignaciones=null;}const origenFisico=ventaSmartFilaOrigen();/* V26.113: el servidor descuenta el saldo físico disponible y registra el complemento. Repartir queda opcional. */if(ventaSmartOrigen==='__DISTRIBUIDO__'&&(!teusSmartAsignaciones?.length||teusSmartAsignaciones.reduce((n,a)=>n+(a.unidadesEquivalentes||0),0)!==ventaSmartUE())){Notificaciones.mostrar('Completa la distribución física antes de agregar','warning');return;}const monto=Number(document.getElementById('ventaSmartPrecio').value);if(!monto||monto<=0){Notificaciones.mostrar('Ingresa el precio total del producto','warning');return}const part=[];if(ventaSmartCant.cajas)part.push(`${ventaSmartCant.cajas} caja(s)`);if(ventaSmartCant.paquetes)part.push(`${ventaSmartCant.paquetes} paquete(s)`);if(ventaSmartCant.unidades)part.push(`${ventaSmartCant.unidades} unidad(es)`);const fila=ventaSmartFilaOrigen();let estadoPrev='APLICADO';if(!ventaSmartOrigen)estadoPrev='PENDIENTE_ORIGEN';else if(!fila||ventaSmartUE()>unidadesTotalesFilaVenta(fila)-teusReservadas(fila.id_stock))estadoPrev=fila?'COMPLEMENTO':'PENDIENTE_STOCK';items.push({id:Date.now(),origenManual114:teusOrigenManual112,paquetesPorCaja:empaqueVentaSmart().ppc,complemento_automatico_v113:!!fila&&!ventaSmartCant.blis,origenRevisado:!!fila,ventaExcepcional:(ventaSmartProducto.disponiblePaquete===false&&ventaSmartProducto.disponibleUnidad===false&&ventaSmartOrigen==='__EXTERNO__'),id_item:ventaSmartProducto.id_item||'',modoPrecio:ventaPrecioModoV2685,descripcion:`${descripcionCantidadV26(ventaSmartCant,empaqueVentaSmart())} - ${ventaSmartProducto.nombre}`,monto,productoCatalogo:true,nombreProducto:ventaSmartProducto.nombre,seccion:ventaSmartProducto.seccion||'',presentacion:presentacionRealVentaV2650(ventaSmartCant),cantidadFisica:1,detalleFisico:{...ventaSmartCant},unidadesPorBlis:empaqueVentaSmart().upb,unidadesPorPaquete:empaqueVentaSmart().upp,asignacionesStock:ventaSmartOrigen==='__DISTRIBUIDO__'?[...(teusSmartAsignaciones||[])]:[],origenTipo:ventaSmartOrigen==='__EXTERNO__'?'EXTERNO':(ventaSmartOrigen?'STOCK':'PENDIENTE_ORIGEN'),ubicacionSalida:ventaSmartOrigen==='__EXTERNO__'?'':(ventaSmartOrigen||''),id_stock:fila?.id_stock||'',id_ubicacion:fila?.id_ubicacion||'',codigo_caja:fila?.codigo_caja||'',unidadesEquivalentes:ventaSmartUE(),estadoStockPrevisto:ventaSmartOrigen==='__EXTERNO__'?'EXTERNO':estadoPrev,imagen:(ventaSmartProducto.imagen||'')});actualizarListaItems();actualizarPrevisualizacion();
         productosContent.classList.add('expanded');
         const iconoProductosSmart = productosHeader.querySelector('.collapsible-icon');
         if (iconoProductosSmart) iconoProductosSmart.classList.add('rotated');if(!productosContent.classList.contains('expanded')){productosContent.classList.add('expanded');productosHeader.querySelector('.collapsible-icon').classList.add('rotated')}cerrarVentaSmart(true);Notificaciones.mostrar('Producto agregado a la venta','success',2000)});
@@ -3447,7 +3448,7 @@ document.getElementById('teusRevisionAceptar').onclick=()=>{
  if(document.getElementById('teusRevisionAceptar').disabled)return;
  document.querySelectorAll('#teusRevisionLista select').forEach(sel=>{
   const i=items[Number(sel.dataset.revisionIndex)],v=sel.value;
-  i.origenRevisado=true;
+  i.origenRevisado=true;i.origenManual114=true;
   if(v==='repartir'){i.origenTipo='STOCK';i.id_stock='';i.ubicacionSalida='';i.estadoStockPrevisto='APLICADO';}
   else if(v.startsWith('stock:')){
    i.asignacionesStock=[];const r=teusRevisionStockActual.find(x=>String(x.id_stock)===v.slice(6));
@@ -3525,7 +3526,7 @@ async function extraerDatosDelPedido() {
                 detalleFisico: {...d},
                 ubicacionSalida: '',
                 origenTipo: 'PENDIENTE_ORIGEN',
-                pedidoImportado: true, origenRevisado: false,
+                pedidoImportado: true, origenRevisado: false, origenManual114:false,
                 id_item_importado: idReferenciado,
                 id_item: idReferenciado || '',
                 unidadesEquivalentes: (d.unidades||0)
@@ -3559,11 +3560,10 @@ async function extraerDatosDelPedido() {
             cumpleanosClienteActual = cumpleanos; clienteCumpleanosInput.value = cumpleanos;
             actualizarListaItems(); actualizarPrevisualizacion();
             if (!productosContent.classList.contains('expanded')) { productosContent.classList.add('expanded'); productosHeader.querySelector('.collapsible-icon').classList.add('rotated'); }
-            Notificaciones.mostrar(`${productosEncontrados} productos importados · Revisar origen antes de guardar`, 'info');
+            Notificaciones.mostrar(`${productosEncontrados} productos importados · Stock automático al guardar`, 'info');
             cargarPedidoTextarea.value = '';
             guardarBorradorVentaV26();
             if(idsSinResolver.length)Notificaciones.mostrar('IDs no encontrados en ITEMS: '+idsSinResolver.join(', ')+'. Revisa esos productos antes de guardar.', 'warning',8000);
-            await abrirRevisionMayorV2653();
         } else Notificaciones.mostrar('No se pudieron extraer productos', 'warning');
     } catch (error) { Notificaciones.mostrar('Error al procesar el texto', 'error'); }
 }
@@ -3639,6 +3639,7 @@ async function regularizarStockUI108(index,btn,authGestion=null){
 async function teusRevisarReintento107(v){
  if(teusSubiendo107.has(String(v.id_venta||v.referencia_venta)))return false;
  let ds=v.detalles_stock;try{if(typeof ds==='string')ds=JSON.parse(ds);}catch(_){ds=[];}if(!Array.isArray(ds)||!ds.length)return true;
+ if(ds.some(d=>d.origen_tipo==='AUTO_LOCAL114'))return true;
  try{await cargarStockInventario();}catch(e){const r=await Swal.fire({title:'No se pudo actualizar Stock',text:'Puedes subir la venta original sin cambiar sus orígenes. El servidor comprobará las existencias.',icon:'warning',showCancelButton:true,confirmButtonText:'Subir original',cancelButtonText:'Cancelar'});return r.isConfirmed;}
  const filas=Array.isArray(stockCache)?stockCache:[];
  const datos=ds.map((d,i)=>({d,i,filas:filas.filter(r=>String(r.id_item||'').trim().toUpperCase()===String(d.id_item||'').trim().toUpperCase()&&d.id_item&&r.id_stock)}));
@@ -4141,16 +4142,48 @@ function guardarBorradorVentaV26(){try{localStorage.setItem(BORRADOR_VENTA_KEY,J
 function restaurarBorradorVentaV26(){try{const d=JSON.parse(localStorage.getItem(BORRADOR_VENTA_KEY)||'null');if(!d||!Array.isArray(d.items)||!d.items.length)return;items=d.items;nombreClienteActual=d.nombreClienteActual||'';telefonoClienteActual=d.telefonoClienteActual||'';direccionClienteActual=d.direccionClienteActual||'';departamentoClienteActual=d.departamentoClienteActual||'';cumpleanosClienteActual=d.cumpleanosClienteActual||'';actualizarListaItems();actualizarPrevisualizacion();Notificaciones.mostrar('Venta en curso restaurada','info',2500);}catch(e){}}
 function limpiarBorradorVentaV26(){localStorage.removeItem(BORRADOR_VENTA_KEY);}
 
+// V26.114: una sola consulta de excedentes para el pedido, antes del cobro.
+let teusPreflight114=null,teusConsultando114=false;
+function teusDetallePedido114(){
+ return items.flatMap(i=>{
+  const f=i.detalleFisico||null,desc=String(i.descripcion||'').split(' - ')[0];
+  const mp=desc.match(/paquete(?:s|\(s\))?\s+de\s+(\d+)\s+unidades/i),mc=desc.match(/caja(?:s|\(s\))?\s+de\s+(\d+)\s+paquetes/i);
+  const upp=Number(mp?.[1]||i.unidadesPorPaquete||0),ppc=Number(mc?.[1]||i.paquetesPorCaja||0);
+  const base={productoCatalogo:!!i.productoCatalogo,id_item:i.id_item||'',nombre:i.nombreProducto||i.descripcion,seccion:i.seccion||'',presentacion:i.presentacion||'mixto',cantidad:i.cantidadFisica||1,detalleFisico:f,unidadesEquivalentes:i.unidadesEquivalentes||0,upp114:upp,ppc114:ppc};
+  // Un reparto explícito o externo se conserva. Los orígenes automáticos viejos
+  // se recalculan, incluso cuando la revisión de importación los había marcado.
+  const manual=i.origenManual114===true||(i.origenManual114===undefined&&!i.pedidoImportado&&i.origenTipo==='EXTERNO');
+  if(manual&&i.asignacionesStock?.length)return i.asignacionesStock.map(a=>({...base,...a,id_item:base.id_item||a.id_item||'',complemento_automatico_v113:true}));
+  if(manual)return [{...base,origen_tipo:i.origenTipo||'PENDIENTE_ORIGEN',ubicacion:i.ubicacionSalida||'',id_stock:i.id_stock||'',id_ubicacion:i.id_ubicacion||'',codigo_caja:i.codigo_caja||'',complemento_automatico_v113:true}];
+  if(!f&&!base.id_item)return [{...base,origen_tipo:'SIN_REGISTRO'}];
+  return [{...base,origen_tipo:'AUTO_LOCAL114'}];
+ });
+}
+async function teusPrevisualizar114(){
+ const ds=teusDetallePedido114(),suc=obtenerDatosSucursal(),firma=JSON.stringify([sucursalSeleccionada,ds]);
+ const req={sucursal:suc.nombre,tipo_sucursal:suc.tipo,detalles_stock:ds};
+ if(!ds.some(d=>d.origen_tipo==='AUTO_LOCAL114'))return {firma,ds};
+ let p;
+ try{p=await Promise.race([backendV26('previsualizar_stock114',req),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Consulta de stock sin respuesta')),10000))]);}
+ catch(e){const r=await Swal.fire({title:'No se pudo consultar Stock',text:'Puedes guardar la venta igualmente. El servidor intentará descontar únicamente de esta sucursal al sincronizar. No se tocarán otros depósitos sin tu autorización.',icon:'warning',showCancelButton:true,confirmButtonText:'Continuar venta',cancelButtonText:'Reintentar luego'});return r.isConfirmed?{firma,ds}:null;}
+ if(p.consultas.length){
+  const html=p.consultas.map(x=>`<section style="text-align:left;border:1px solid #dce5ed;border-radius:10px;padding:12px;margin:8px 0"><b>${teusEsc(x.nombre)}</b><div style="font-size:13px;color:#15803d;margin:5px 0">${teusEsc(suc.nombre)}: ${teusEsc(x.local)}</div><div style="font-size:13px;font-weight:700;margin:5px 0">Excedente: ${teusEsc(x.faltante)}</div><label style="font-size:12px">¿De dónde saldrá lo restante?</label><select data-origen114="${x.indice}" style="font-size:13px"><option value="SUGERIDO">${teusEsc(x.sugeridos.map(s=>s.ubicacion+': '+s.cantidad).join(' + ')+(x.complemento!=='0'?' + complemento: '+x.complemento:''))}</option>${x.candidatos.map(c=>`<option value="${teusEsc(c.id_stock)}">${teusEsc(c.ubicacion+(c.lote?' · '+c.lote:'')+' — hasta '+c.cantidad)}</option>`).join('')}<option value="COMPLEMENTO">Complemento comercial (no descontar otros depósitos)</option></select><small style="color:#64748b">Si el origen elegido no alcanza, lo restante se registra como complemento sin stock negativo.</small></section>`).join('');
+  const r=await Swal.fire({title:'Confirmar origen del excedente',html:'<p style="font-size:13px;text-align:left">Solo se muestran los artículos que superan el saldo local y tienen existencias en otras ubicaciones. El stock local disponible se descuenta automáticamente.</p>'+html,width:700,showCancelButton:true,confirmButtonText:'Confirmar y continuar',cancelButtonText:'Volver al pedido',preConfirm:()=>{const popup=Swal.getPopup();return p.consultas.map(x=>{const v=popup.querySelector('[data-origen114="'+x.indice+'"]').value;return {indice:x.indice,ids:v==='SUGERIDO'?x.sugeridos.map(c=>c.id_stock):v==='COMPLEMENTO'?[]:[v]};});}});
+  if(!r.isConfirmed)return null;
+  for(const x of r.value)ds[x.indice].otros_autorizados_114=x.ids;
+ }
+ return {firma,ds};
+}
+
 async function guardarVentaCompleta() {
-    if (guardandoVenta) return;
-    if (items.some(i=>i.pedidoImportado && !i.origenRevisado)) {
-        Notificaciones.mostrar('Revisa de qué ubicación sale cada producto del pedido importado antes de registrar la venta.', 'warning', 5500);
-        await abrirRevisionMayorV2653(); return;
-    }
-    if (items.some(i=>i.asignacionesStock?.length&&!teusVerificarAsignaciones(i,i.asignacionesStock))) {Notificaciones.mostrar('La distribución de Stock del pedido cambió. Revisa nuevamente antes de guardar.','warning',5500);return;}
+    if (guardandoVenta||teusConsultando114) return;
     if (!validarFormulario()) { Notificaciones.mostrar('Agrega al menos un producto', 'warning'); return; }
     if(esVendedorV2670() && sinCajaV2666() && estadoCajaHoyV2620!=='OPERANDO') {Notificaciones.mostrar('Vendedor: es obligatoria una apertura real para registrar ventas.','warning',6000);return;}
     if (!cajaAbierta) { Notificaciones.mostrar('Debe abrir la caja antes de guardar', 'warning'); mostrarModalAperturaCaja(); return; }
+    teusConsultando114=true;actionGuardarVenta.disabled=true;
+    try{teusPreflight114=await teusPrevisualizar114();}catch(e){Notificaciones.mostrar('No se pudo preparar Stock: '+e.message,'error');return;}finally{teusConsultando114=false;actionGuardarVenta.disabled=false;}
+    if(!teusPreflight114)return;
+    if(teusPreflight114.firma!==JSON.stringify([sucursalSeleccionada,teusDetallePedido114()])){Notificaciones.mostrar('El pedido cambió. Vuelve a guardar para comprobar Stock.','info');return;}
     metodoPagoModal.style.display = 'flex';
     metodoPagoSeleccionado = 'Efectivo';
     metodoPagoOptions.forEach(o => o.classList.remove('selected'));
@@ -4219,6 +4252,7 @@ async function guardarVentaConMetodoPago() {
         Notificaciones.mostrar('Ya estamos registrando esta venta.', 'warning', 2500);
         return;
     }
+    if(!teusPreflight114||teusPreflight114.firma!==JSON.stringify([sucursalSeleccionada,teusDetallePedido114()])){metodoPagoModal.style.display='none';Notificaciones.mostrar('El pedido cambió. Comprueba nuevamente antes de cobrar.','info');return;}
     try { desgloseCambioV2633(); }
     catch (e) { Notificaciones.mostrar(e.message, 'error', 6500); return; }
     guardandoVenta = true;
@@ -4287,13 +4321,13 @@ function guardarVentaLocal() {
     const diaSemana = dias[new Date().getDay()];
     const idVentaInterno = `VTA-${new Date().toISOString().slice(0,10).replace(/-/g,'')}-${Date.now().toString().slice(-8)}-${Math.random().toString(36).slice(2,5).toUpperCase()}`;
     const clienteVenta = String(nombreClienteActual || '').trim() || 'Cliente General';
-    const datosVenta = { id: clienteVenta, referencia_venta: idVentaInterno, id_venta: idVentaInterno, nombre_cliente: clienteVenta, telefono: telefonoClienteActual || '', direccion: direccionClienteActual || '', departamento: departamentoClienteActual || '', cumpleaños: cumpleanosClienteActual || '', fecha: new Date().toLocaleDateString('es-ES'), hora: new Date().toLocaleTimeString('es-ES'), sucursal: datosSucursal.nombre, ubicacion: datosSucursal.ubicacion, productos: items.map(teus97LineaGuardada).join(' | '), montos: items.map(i => (Number.isFinite(Number(i.monto)) ? Number(i.monto) : 0).toFixed(2)).join(' | '), detalles_stock: items.flatMap(i => i.asignacionesStock?.length ? i.asignacionesStock.map(a=>({productoCatalogo:!!i.productoCatalogo,id_item:i.id_item||a.id_item||'',nombre:i.nombreProducto||i.descripcion,seccion:i.seccion||'',presentacion:presentacionRealVentaV2650(a.detalleFisico),cantidad:1,origen_tipo:a.origen_tipo||'STOCK',ubicacion:a.ubicacion,id_stock:a.id_stock,id_ubicacion:a.id_ubicacion,codigo_caja:a.codigo_caja,unidadesEquivalentes:a.unidadesEquivalentes,detalleFisico:a.detalleFisico})) : [{productoCatalogo:!!i.productoCatalogo,id_item:i.id_item||'',nombre:i.nombreProducto||i.descripcion,seccion:i.seccion||'',presentacion:i.presentacion||'mixto',cantidad:i.cantidadFisica||1,origen_tipo:i.origenTipo||((i.ubicacionSalida||'')?'STOCK':'SIN_REGISTRO'),complemento_automatico_v113:i.complemento_automatico_v113===true,ubicacion:i.ubicacionSalida||'',id_stock:i.id_stock||'',id_ubicacion:i.id_ubicacion||'',codigo_caja:i.codigo_caja||'',unidadesEquivalentes:i.unidadesEquivalentes||'',detalleFisico:i.detalleFisico||null}]), total_venta: (Number.isFinite(Number(total)) ? Number(total) : 0).toFixed(2), numero_productos: items.length, timestamp: generarTimestampVentaUnico(), tipo_sucursal: datosSucursal.tipo, usuario: currentUser.nombre, observaciones: '', apertura_caja: '', cierre_caja: '', sincronizada: false, dia: diaSemana, efectivo_recibido:metodoPagoData.efectivo_recibido||metodoPagoData.monto_efectivo||'',devuelto_qr:metodoPagoData.cambio_qr||0, INGRESO_EFECTIVO:'', ...metodoPagoData };
+    const datosVenta = { id: clienteVenta, referencia_venta: idVentaInterno, id_venta: idVentaInterno, nombre_cliente: clienteVenta, telefono: telefonoClienteActual || '', direccion: direccionClienteActual || '', departamento: departamentoClienteActual || '', cumpleaños: cumpleanosClienteActual || '', fecha: new Date().toLocaleDateString('es-ES'), hora: new Date().toLocaleTimeString('es-ES'), sucursal: datosSucursal.nombre, ubicacion: datosSucursal.ubicacion, productos: items.map(teus97LineaGuardada).join(' | '), montos: items.map(i => (Number.isFinite(Number(i.monto)) ? Number(i.monto) : 0).toFixed(2)).join(' | '), detalles_stock: teusPreflight114?teusPreflight114.ds:teusDetallePedido114(), total_venta: (Number.isFinite(Number(total)) ? Number(total) : 0).toFixed(2), numero_productos: items.length, timestamp: generarTimestampVentaUnico(), tipo_sucursal: datosSucursal.tipo, usuario: currentUser.nombre, observaciones: '', apertura_caja: '', cierre_caja: '', sincronizada: false, dia: diaSemana, efectivo_recibido:metodoPagoData.efectivo_recibido||metodoPagoData.monto_efectivo||'',devuelto_qr:metodoPagoData.cambio_qr||0, INGRESO_EFECTIVO:'', ...metodoPagoData };
     ventasDelDia.push(datosVenta);
     guardarVentasLocalSeguro();
     ventasCajaActual.push(datosVenta);
     localStorage.setItem('ventasCajaActual', JSON.stringify(ventasCajaActual));
     crearBackupAutomatico();
-    items = [];
+    items = [];teusPreflight114=null;
     nombreClienteActual = ''; telefonoClienteActual = ''; direccionClienteActual = ''; departamentoClienteActual = ''; cumpleanosClienteActual = '';
     clienteNombreInput.value = ''; clienteTelefonoInput.value = ''; clienteDireccionInput.value = ''; clienteDepartamentoInput.value = ''; clienteCumpleanosInput.value = '';
     actualizarListaItems(); actualizarPrevisualizacion();
@@ -6120,7 +6154,7 @@ function actualizarListaItems() {
                     ${teusOrigenProductoCart(item)}
                     ${teusV2691DetalleStockCarrito(item)}
                     ${item.ventaExcepcional ? '<span class="teus-excepcion-aviso">AGOTADO EN ITEMS · VENTA EXCEPCIONAL · SIN DESCUENTO DE STOCK</span>' : ''}
-                    ${item.pedidoImportado ? `<span style="display:block;font-size:11px;color:${item.origenRevisado?'#15803d':'#b45309'};font-weight:750">PEDIDO PAGADO · ${item.origenRevisado?'Origen revisado':'REVISAR ORIGEN'}</span>` : ''}
+                    ${item.pedidoImportado ? `<span style="display:block;font-size:11px;color:#475569;font-weight:750">PEDIDO PAGADO · ${item.origenManual114?'Origen elegido':'Stock automático al guardar'}</span>` : ''}
                     <div class="teus-item-controls">
                         ${paqueteEditableV2641(item) ? `<button type="button" class="teus-paquetes" data-index="${index}" data-delta="-1" title="Quitar un paquete" aria-label="Quitar un paquete"><i class="fas fa-minus"></i></button><span class="teus-qty">${paqueteEditableV2641(item)} paq.</span><button type="button" class="teus-paquetes" data-index="${index}" data-delta="1" title="Agregar un paquete" aria-label="Agregar un paquete"><i class="fas fa-plus"></i></button>` : ''}
                         <span style="font-size:11px;color:#64748b">Mantén y arrastra con el asa</span>
