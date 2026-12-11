@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistema de Gestión de Ventas V26.109</title>
+<title>Sistema de Gestión de Ventas V26.110</title>
 <!-- Icono exclusivo de Gestión de Ventas; colocar PNG junto a index.html en GitHub Pages. -->
 <link rel="icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
 <link rel="shortcut icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
@@ -3324,9 +3324,12 @@ function teusRevFiltrar(){
  const q=normalizarTextoCatalogo(document.getElementById('teusRevisionBuscar')?.value||'');
  document.querySelectorAll('#teusRevisionLista .teus-revision-item').forEach(el=>el.classList.toggle('teus-bulk-oculto',!!q&&!normalizarTextoCatalogo(el.textContent).includes(q)));
 }
-function teusRevDetalleUnidades(n,r){
- const e=teusEquivFila(r);let total=Math.max(0,Math.floor(n));const porCaja=e.ppc*e.upp;
- const cajas=Math.floor(total/porCaja);total-=cajas*porCaja;
+// V26.110: no convertir paquetes en cajas por una equivalencia ausente o ficticia.
+function teusRevDetalleUnidades(n,r,solicitado){
+ const e=teusEquivFila(r);let total=Math.max(0,Math.floor(n));
+ const ppc=teusInt(r.paquetes_por_caja), porCaja=ppc*e.upp;
+ const cajas=ppc>0&&teusInt(solicitado?.cajas)>0?Math.min(teusInt(solicitado.cajas),Math.floor(total/porCaja)):0;
+ total-=cajas*porCaja;
  const paquetes=Math.floor(total/e.upp);const unidades=total-paquetes*e.upp;
  return {cajas,paquetes,unidades};
 }
@@ -3360,13 +3363,13 @@ function teusRevAutoAsignar(){
    if(teusEquivFila(r).upp!==teusEquivFila(ref).upp||teusEquivFila(r).ppc!==teusEquivFila(ref).ppc)continue;
    const k=String(r.id_stock),libre=Math.max(0,teusRevBaseDisponible(r)-(usados.get(k)||0));
    const tomar=Math.min(falta,libre);if(tomar<=0)continue;
-   al.push({origen_tipo:'STOCK',id_stock:r.id_stock,id_item:r.id_item||'',id_ubicacion:r.id_ubicacion||'',codigo_caja:r.codigo_caja||'',ubicacion:r.ubicacion||'',detalleFisico:teusRevDetalleUnidades(tomar,r),unidadesEquivalentes:tomar});
+   al.push({origen_tipo:'STOCK',id_stock:r.id_stock,id_item:r.id_item||'',id_ubicacion:r.id_ubicacion||'',codigo_caja:r.codigo_caja||'',ubicacion:r.ubicacion||'',detalleFisico:teusRevDetalleUnidades(tomar,r,i.detalleFisico),unidadesEquivalentes:tomar});
    usados.set(k,(usados.get(k)||0)+tomar);falta-=tomar;if(!falta)break;
   }
   if(!al.length){sel.value='pendiente';i.asignacionesStock=[];pendientes++;continue;}
   if(al.length===1&&!falta){sel.value='stock:'+String(al[0].id_stock);i.asignacionesStock=[];asignados++;}
   else{
-   if(falta){al.push({origen_tipo:'PENDIENTE_ORIGEN',id_stock:'',detalleFisico:teusRevDetalleUnidades(falta,ref),unidadesEquivalentes:falta});pendientes++;}
+   if(falta){al.push({origen_tipo:'PENDIENTE_ORIGEN',id_stock:'',detalleFisico:teusRevDetalleUnidades(falta,ref,i.detalleFisico),unidadesEquivalentes:falta});pendientes++;}
    else asignados++;
    sel.value='repartir';i.asignacionesStock=al;combinados++;
   }
@@ -3386,7 +3389,7 @@ function teusRevMarcarPendientes(){
    const e={upp:Math.max(1,Number(ref?.unidades_por_paquete)||Number(i.unidadesPorPaquete)||Number(i.numUnidades)||1),ppc:Math.max(1,Number(ref?.paquetes_por_caja)||Number(i.paquetesPorCaja)||1)};
    const requerido=teusUEDetalle(i.detalleFisico||{},e);
    const ya=al.reduce((n,a)=>n+teusUEDetalle(a.detalleFisico||{},e),0);
-   if(ya>0&&ya<requerido){const falta=requerido-ya;al.push({origen_tipo:'PENDIENTE_ORIGEN',id_stock:'',detalleFisico:teusRevDetalleUnidades(falta,ref||{unidades_por_paquete:e.upp,paquetes_por_caja:e.ppc}),unidadesEquivalentes:falta});i.asignacionesStock=al;pendientes++;continue;}
+   if(ya>0&&ya<requerido){const falta=requerido-ya;al.push({origen_tipo:'PENDIENTE_ORIGEN',id_stock:'',detalleFisico:teusRevDetalleUnidades(falta,ref||{unidades_por_paquete:e.upp,paquetes_por_caja:0},i.detalleFisico),unidadesEquivalentes:falta});i.asignacionesStock=al;pendientes++;continue;}
   }
   sel.value='pendiente';i.asignacionesStock=[];pendientes++;
  }
@@ -3596,8 +3599,8 @@ async function regularizarStockUI108(index,btn){
   if(!auth){const a=await Swal.fire({title:'Autorizar regularización',input:'password',inputLabel:'Contraseña de '+editor,showCancelButton:true,confirmButtonText:'Continuar',cancelButtonText:'Cancelar',inputValidator:x=>!x?'Ingresa tu contraseña':undefined});if(!a.isConfirmed)return;auth={usuario:editor,password:a.value};}
   const base={id_venta:v.id_venta,sucursal,usuario:editor,autorizacion_editor:auth};
   const data=await backendV26('consultar_stock_pendiente',base);
-  const cards=data.pendientes.map(x=>`<div style="text-align:left;border:1px solid #dce5ed;border-radius:10px;padding:12px;margin:8px 0"><b>${teusEsc(x.nombre)}</b><div style="font-size:12px;color:#64748b">${teusEsc(x.id_item)} · Pendiente: <b>${teusEsc(x.cantidad)}</b></div><div style="font-size:12px;color:#b45309;margin:6px 0">${teusEsc(x.motivo)}</div>${x.verificable?`<label style="font-size:12px">Origen real de la mercancía pendiente</label><select data-reg108="${x.indice}" style="font-size:13px"><option value="">Dejar pendiente</option>${x.candidatos.map(c=>`<option value="${teusEsc(c.id_stock)}" ${c.id_stock===x.sugerido?'selected':''}>${teusEsc(c.ubicacion)}${c.codigo_caja?' · '+teusEsc(c.codigo_caja):''} — descontar hasta ${teusEsc(c.disponible)}${c.upp?' ('+c.upp+' u/paquete)':''}</option>`).join('')}<option value="EXTERNO">Todo este pendiente es mercadería externa</option></select><div data-info108="${x.indice}" style="font-size:12px;margin:8px 0;color:#176b43"></div><label data-label108="${x.indice}" style="font-weight:500;font-size:12px;display:flex;gap:7px;align-items:center"><input type="checkbox" data-ext108="${x.indice}" style="width:auto"> Confirmo que solo el faltante es externo</label>`:'<p style="font-size:12px">Falta identificar el producto o la cantidad original. No se hará un descuento a ciegas.</p>'}</div>`).join('');
-  const r=await Swal.fire({title:'Regularizar stock de la venta',html:`<div style="font-size:13px;text-align:left"><b>Venta en la nube · Bs ${teusEsc(v.total_venta)}</b><p>Ya descontadas: ${data.descontado} unidades equivalentes. No se repite el cobro ni la salida anterior. Confirma de dónde salió cada pendiente.</p>${cards}</div>`,width:690,showCancelButton:true,confirmButtonText:'Confirmar regularización',cancelButtonText:'Cancelar',didOpen:()=>{const popup=Swal.getPopup();for(const x of data.pendientes){const sel=popup.querySelector('[data-reg108="'+x.indice+'"]');if(!sel)continue;const ck=popup.querySelector('[data-ext108="'+x.indice+'"]'),lbl=popup.querySelector('[data-label108="'+x.indice+'"]'),out=popup.querySelector('[data-info108="'+x.indice+'"]');const update=()=>{const c=x.candidatos.find(c=>c.id_stock===sel.value);ck.checked=false;ck.disabled=!c||!c.tiene_faltante;lbl.style.display=ck.disabled?'none':'flex';out.textContent=c?'Salida sugerida: '+c.disponible+(c.tiene_faltante?' · Faltante: '+c.faltante:' · Sin faltante'):sel.value==='EXTERNO'?'Se confirmará como externo sin descontar Stock.':'Se mantiene pendiente.';};sel.addEventListener('change',update);update();}},preConfirm:()=>{const popup=Swal.getPopup(),selecciones=[...popup.querySelectorAll('[data-reg108]')].filter(e=>e.value).map(e=>({indice:Number(e.dataset.reg108),origen:e.value,ue_vista:(data.pendientes.find(x=>x.indice===Number(e.dataset.reg108))?.candidatos.find(c=>c.id_stock===e.value)?.ue||0),faltante_externo:popup.querySelector('[data-ext108="'+e.dataset.reg108+'"]').checked}));if(!selecciones.length){Swal.showValidationMessage('Selecciona al menos un origen confirmado.');return false;}return selecciones;}});
+  const cards=data.pendientes.map(x=>`<div style="text-align:left;border:1px solid #dce5ed;border-radius:10px;padding:12px;margin:8px 0"><b>${teusEsc(x.nombre)}</b><div style="font-size:12px;color:#64748b">${teusEsc(x.id_item)} · Pendiente: <b>${teusEsc(x.cantidad)}</b></div><div style="font-size:12px;color:#b45309;margin:6px 0">${teusEsc(x.motivo)}</div>${x.verificable?`<label style="font-size:12px">Origen real de la mercancía pendiente</label><select data-reg108="${x.indice}" style="font-size:13px"><option value="">Dejar pendiente</option>${x.candidatos.map(c=>`<option value="${teusEsc(c.id_stock)}" ${c.id_stock===x.sugerido?'selected':''}>${teusEsc(c.ubicacion)}${c.codigo_caja?' · '+teusEsc(c.codigo_caja):''} — descontar hasta ${teusEsc(c.disponible)}${c.upp?' ('+c.upp+' u/paquete)':''}</option>`).join('')}<option value="EXTERNO">Este detalle salió de mercadería externa (sin descontar Stock)</option></select><div data-info108="${x.indice}" style="font-size:12px;margin:8px 0;color:#176b43"></div><label data-label108="${x.indice}" style="font-weight:500;font-size:12px;display:flex;gap:7px;align-items:center"><input type="checkbox" data-ext108="${x.indice}" style="width:auto"> Confirmo que solo el faltante es externo</label>`:'<p style="font-size:12px">Falta identificar el producto o la cantidad original. No se hará un descuento a ciegas.</p>'}</div>`).join('');
+  const r=await Swal.fire({title:'Regularizar stock de la venta',html:`<div style="font-size:13px;text-align:left"><b>Venta en la nube · Bs ${teusEsc(v.total_venta)}</b><p>Ya descontadas: ${data.descontado} unidades equivalentes. No se repite el cobro ni la salida anterior. Confirma de dónde salió cada pendiente.</p>${data.correcciones110?`<p style="background:#e8f4fd;border-radius:8px;padding:10px;color:#174c78"><b>Presentación verificada:</b> se corrigió la confusión entre cajas y paquetes utilizando la venta original. Selecciona Comercial para lo que salió de tu tienda y Externo solo para lo que realmente fue externo.</p>`:''}${cards}</div>`,width:690,showCancelButton:true,confirmButtonText:'Confirmar regularización',cancelButtonText:'Cancelar',didOpen:()=>{const popup=Swal.getPopup();for(const x of data.pendientes){const sel=popup.querySelector('[data-reg108="'+x.indice+'"]');if(!sel)continue;const ck=popup.querySelector('[data-ext108="'+x.indice+'"]'),lbl=popup.querySelector('[data-label108="'+x.indice+'"]'),out=popup.querySelector('[data-info108="'+x.indice+'"]');const update=()=>{const c=x.candidatos.find(c=>c.id_stock===sel.value);ck.checked=false;ck.disabled=!c||!c.tiene_faltante;lbl.style.display=ck.disabled?'none':'flex';out.textContent=c?'Salida sugerida: '+c.disponible+(c.tiene_faltante?' · Faltante: '+c.faltante:' · Sin faltante'):sel.value==='EXTERNO'?'Se confirmará como externo sin descontar Stock.':'Se mantiene pendiente.';};sel.addEventListener('change',update);update();}},preConfirm:()=>{const popup=Swal.getPopup(),selecciones=[...popup.querySelectorAll('[data-reg108]')].filter(e=>e.value).map(e=>({indice:Number(e.dataset.reg108),origen:e.value,ue_vista:(data.pendientes.find(x=>x.indice===Number(e.dataset.reg108))?.candidatos.find(c=>c.id_stock===e.value)?.ue||0),faltante_externo:popup.querySelector('[data-ext108="'+e.dataset.reg108+'"]').checked}));if(!selecciones.length){Swal.showValidationMessage('Selecciona al menos un origen confirmado.');return false;}return selecciones;}});
   if(!r.isConfirmed)return;
   if(!currentUser||currentUser.username!==editor||sucursalSeleccionada!==sucursal)throw new Error('La sesión cambió; vuelve a abrir la venta.');
   const res=await backendV26('regularizar_stock_venta',{...base,revision:data.revision,selecciones:r.value});
