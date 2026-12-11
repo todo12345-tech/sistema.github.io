@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="shortcut icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="apple-touch-icon" href="./teus.stock.png?v=40">
-    <title>Stock · Todoenuno Store · V60</title>
+    <title>Stock · Todoenuno Store · V61</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
@@ -831,6 +831,41 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 @media(max-width:800px){#stockV40Categorias .stock-v40-layout{display:block}#stockV40Categorias .stock-v40-layout>.stock-v40-card+.stock-v40-card{margin-top:12px}#stockV40Categorias .stock-v40-list{max-height:360px}}
 @media(max-width:360px){.org60-foto{width:56px;height:70px;flex-basis:56px}#stockV40Categorias .stock-v40-list-row{gap:7px;padding:8px 4px}.stock-v40-list-row .stock-v40-name strong{font-size:12px}.org60-selection button{flex:1 1 auto}.org60-selection strong{flex:1 1 100%}#viewOrganizacionV40 .org60-cat-list{max-height:165px}}
 </style>
+<style id="stock-v61-fotos-registro">
+.stock61-photo-card{display:flex;align-items:center;gap:16px;min-width:0;max-width:100%;padding:12px;border:1px solid #c9dbea;border-radius:12px;background:#f1f7fc;color:#243d54;grid-column:1/-1;box-sizing:border-box;margin:0 0 10px}
+#stockForm #previewContainer{margin:0;background:#fff;border:1px solid #c9dbea;align-items:center}
+.stock61-photo-card .stock61-photo{position:relative;flex:0 0 108px;width:108px;height:132px;min-height:0;padding:0;margin:0;border:1px solid #d7e3ed;border-radius:9px;background:#fff;box-shadow:none;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.stock61-photo-card .stock61-photo:disabled{opacity:1;cursor:default;transform:none}
+.stock61-photo-card .stock61-photo:hover{transform:none;box-shadow:none}
+.stock61-photo-card .stock61-photo img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;box-shadow:none;border-radius:0}
+.stock61-photo-card .stock61-photo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;color:#60768b;font-size:11px;font-style:normal;line-height:1.35;word-break:break-word;white-space:normal}
+.stock61-photo-info{flex:1;min-width:0;max-width:100%;word-break:break-word;overflow-wrap:break-word;line-height:1.4}
+.stock61-photo-info small{display:block;font-size:10px;letter-spacing:.05em;color:#526e87;font-weight:800;margin-bottom:6px}
+.stock61-photo-info strong{display:block;font-size:16px;color:#1c354b;margin-bottom:5px}
+.stock61-photo-info span{display:block;font-size:12px;color:#526e87;font-style:normal}
+.stock61-photo-info .stock61-photo-status{margin-top:7px;color:#21689e;font-weight:600}
+#modalConfirmarRegistro .modal-card{display:flex;flex-direction:column;overflow:hidden;max-height:92vh;max-height:92dvh}
+#modalConfirmarRegistro .modal-header,#modalConfirmarRegistro .modal-footer{flex:0 0 auto;position:relative;min-width:0}
+#modalConfirmarRegistro .modal-body{flex:1 1 auto;min-height:0;overflow:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#modalConfirmarRegistro .confirm-registro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#modalConfirmarRegistro .confirm-registro-item{min-width:0;overflow-wrap:break-word;word-break:break-word}
+#modalConfirmarRegistro .modal-close{flex:0 0 36px;min-height:36px;min-width:36px}
+#lightbox{z-index:110100}#lightbox img{object-fit:contain}
+@media(max-width:700px){
+ #stockForm{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #stockForm .form-group{min-width:0;max-width:100%}#stockForm input:not([type=checkbox]),#stockForm select,#stockForm textarea{min-width:0;max-width:100%;font-size:16px!important}
+ #stockForm .ubicacion-acciones-v6 button{min-width:0!important;width:100%;flex:1 1 100%!important;margin:0;white-space:normal}
+ #stockForm .guia-registro,#stockForm #stockV59Panel,#stockForm .stock61-photo-card{min-width:0;max-width:100%;grid-column:1/-1!important}
+ #modalConfirmarRegistro{padding:8px;align-items:center;box-sizing:border-box}
+ #modalConfirmarRegistro .modal-card{width:100%;max-width:100%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:12px}
+ #modalConfirmarRegistro .modal-header{padding:10px 12px}#modalConfirmarRegistro .modal-header h3{font-size:15px;line-height:1.3;min-width:0}
+ #modalConfirmarRegistro .modal-body{padding:10px}#modalConfirmarRegistro .modal-footer{padding:8px;display:flex;flex-wrap:wrap;gap:6px}
+ #modalConfirmarRegistro .modal-footer .modal-btn{flex:1 1 120px;width:auto;min-width:0;min-height:44px;font-size:12px;padding:9px 6px;white-space:normal;line-height:1.25}
+ .stock61-photo-card{gap:10px;padding:9px}.stock61-photo-card .stock61-photo{flex-basis:86px;width:86px;height:106px}.stock61-photo-info strong{font-size:13px}.stock61-photo-info span{font-size:11px}
+}
+@media(max-width:430px){#stockForm{grid-template-columns:minmax(0,1fr)!important;padding:10px}#stockForm .form-group.full{grid-column:1/-1!important}#stockForm .stock61-photo-card{grid-column:1/-1!important}#stockForm .mov-grid{grid-template-columns:minmax(0,1fr)}#stockForm #stockBlisCampos .form-group{min-width:0}#modalConfirmarRegistro .confirm-registro-grid{grid-template-columns:minmax(0,1fr)} }
+@media(max-width:360px){#stockForm{padding:8px;gap:9px}.stock61-photo-card .stock61-photo{width:74px;flex-basis:74px;height:95px}.stock61-photo-card{padding:8px;gap:8px}.stock61-photo-info strong{font-size:12px}#modalConfirmarRegistro{padding:4px}#modalConfirmarRegistro .modal-card{max-height:calc(100vh - 8px);max-height:calc(100dvh - 8px)}#modalConfirmarRegistro .modal-footer .modal-btn{flex:1 1 100px}}
+</style>
 </head>
 <body>
 
@@ -885,7 +920,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     </div>
 
     <div class="container">
-        <h1><i class="fas fa-boxes"></i> Todoenuno_store - Inventario V60</h1>
+        <h1><i class="fas fa-boxes"></i> Todoenuno_store - Inventario V61</h1>
         <p class="subtitulo">Stock por ubicación · Inventario físico · Traspasos</p>
 
         <!-- STOCK V40: navegación modular sin modificar la lógica de los formularios -->
@@ -992,6 +1027,13 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
                 </div>
                 <span class="autocomplete-hint"><i class="fas fa-info-circle"></i> Escribe 2+ letras para buscar en el maestro ITEMS. Si no existe, usa el botón CREAR NUEVO ITEM.</span>
             </div>
+            <div class="preview stock61-photo-card" id="previewContainer" style="display:none" aria-live="polite">
+                <button type="button" class="stock61-photo" id="stock61PreviewOpen" disabled aria-label="Ampliar foto del producto">
+                    <img id="previewImg" alt="Foto del producto" style="display:none">
+                    <span class="stock61-photo-placeholder" id="stock61PreviewPlaceholder"><i class="fas fa-image" aria-hidden="true"></i> Sin foto</span>
+                </button>
+                <div class="stock61-photo-info"><small>PRODUCTO SELECCIONADO</small><strong id="stock61PreviewName"></strong><span id="stock61PreviewMeta"></span><span id="stock61PreviewStatus" class="stock61-photo-status"></span></div>
+            </div>
             <div class="form-group">
                 <label for="seccion"><i class="fas fa-folder"></i> Sección / Categoría <span class="req">*</span></label>
                 <input type="text" id="seccion" name="data[seccion]" placeholder="Se autocompleta o escríbela">
@@ -1078,10 +1120,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
               <input id="stockV59Motivo" type="text" maxlength="110" placeholder="Ej.: mercadería encontrada en otra caja" autocomplete="off">
               <div class="stock-v59-panel-help">Al confirmar, se registrará una <b>ENTRADA</b> en Movimientos con el usuario, fecha, referencia y cantidades antes/después.</div>
             </div>
-            <div class="preview" id="previewContainer" style="display: none;">
-                <img id="previewImg" src="" alt="Vista previa" title="Toca para ver en grande" style="cursor:zoom-in">
-                <span><i class="fas fa-eye"></i> Vista previa de la imagen</span>
-            </div>
+
 
             <div class="form-group full" style="background:#eaf4ff;border:1px solid #b8dcff;border-radius:8px;padding:12px;color:#2c3e50;font-size:12px;">
                 <strong><i class="fas fa-brain"></i> Regla para no duplicar stock:</strong>
@@ -1525,6 +1564,10 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   <div class="modal-card" style="max-width:720px">
     <div class="modal-header"><h3><i class="fas fa-clipboard-check"></i> Revisa antes de registrar</h3><button class="modal-close" id="cerrarConfirmarRegistroBtn">&times;</button></div>
     <div class="modal-body">
+      <div class="stock61-photo-card" id="stock61ReviewCard">
+        <button type="button" class="stock61-photo" id="stock61ReviewOpen" disabled aria-label="Ampliar foto antes de registrar"><img id="stock61ReviewImg" alt="Foto del producto a registrar" style="display:none"><span class="stock61-photo-placeholder" id="stock61ReviewPlaceholder"><i class="fas fa-image" aria-hidden="true"></i> Sin foto</span></button>
+        <div class="stock61-photo-info"><small>COMPRUEBA EL PRODUCTO</small><strong id="stock61ReviewName"></strong><span id="stock61ReviewMeta"></span><span id="stock61ReviewStatus" class="stock61-photo-status"></span></div>
+      </div>
       <div class="alerta-regla"><strong>Importante:</strong> este registro será la fotografía real del inventario desde esta fecha y hora. Las ventas anteriores no se descontarán después.</div>
       <div id="confirmarRegistroContenido" class="resumen-registro"></div><div id="avisoSumaExistente"></div>
       <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:10px;margin-top:12px;font-size:12px;line-height:1.5">
@@ -2378,25 +2421,17 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         // ITEMS: equivalencia comercial sugerida para Stock (si es numérica)
         const cantPaq = parseFloat(String(p.cantidad_paquete || '').replace(',', '.'));
         if (Number.isFinite(cantPaq) && cantPaq > 0) document.getElementById('unidades_por_paquete').value = cantPaq;
-        const imgUrl = convertirDriveAImagen(p.imagen_editada || p.imagen_original || p.imagen || '');
-        document.getElementById('imagen').value = imgUrl;
-        const contenedor = document.getElementById('previewContainer');
-        const img = document.getElementById('previewImg');
-        if (imgUrl) {
-            img.src = imgUrl;
-            img.onerror = () => { contenedor.style.display = 'none'; };
-            img.onload = () => { contenedor.style.display = 'flex'; };
-        } else { contenedor.style.display = 'none'; }
+        stock61SeleccionarFoto(p);
         autocompleteList.classList.remove('active');
         autocompleteList.innerHTML = '';
         Notificaciones.mostrar(`✅ Datos autocompletados: ${p.nombre}`, 'success', 2500);
         if(typeof stockV59RefreshMatches==='function') stockV59RefreshMatches();
-        document.getElementById('cajas').focus();
+        stock61FocoCantidad();
     }
 
     nombreInput.addEventListener('input', function() {
         const actual=normalizarItemClave(this.value);
-        if(!itemSeleccionadoMaestro || normalizarItemClave(itemSeleccionadoMaestro.nombre)!==actual){ itemSeleccionadoMaestro=null; document.getElementById('id_item').value=''; stockBlisConfigMain(0); }
+        if(!itemSeleccionadoMaestro || normalizarItemClave(itemSeleccionadoMaestro.nombre)!==actual){ itemSeleccionadoMaestro=null; document.getElementById('id_item').value=''; stockBlisConfigMain(0); stock61LimpiarFoto(); }
         if(typeof stockV59RefreshMatches==='function')stockV59RefreshMatches();
         clearTimeout(stockV55SearchTimer);
         stockV55SearchTimer=setTimeout(()=>mostrarSugerencias(this.value.trim()),75);
@@ -2692,19 +2727,67 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         else cont.textContent = `${total} de ${totalGeneral} productos`;
     }
 
-    document.getElementById('previewImg').addEventListener('click', function() {
-        if (this.src) abrirLightbox(this.src);
+    // V61: foto visible arriba y en la revisión, con identidad exacta y respaldo visual.
+    var stock61FotoManual=false;
+    function stock61Url(v){
+        var u=convertirDriveAImagen(String(v||'').trim());
+        return /^https?:\/\//i.test(u)?u:'';
+    }
+    function stock61Maestro(p){
+        var id=String(p&&p.id_item||'').trim().toUpperCase();
+        if(!id)return p||{};
+        var coincidencias=(itemsMaestroReales||[]).filter(function(x){return String(x.id_item||'').trim().toUpperCase()===id;});
+        return coincidencias.length===1?coincidencias[0]:(p||{});
+    }
+    function stock61Fotos(p,url){
+        var m=stock61Maestro(p), lista=[url,m.imagen_editada,m.imagen_original,m.imagen,p&&p.imagen];
+        var out=[];lista.forEach(function(x){var u=stock61Url(x);if(u&&out.indexOf(u)===-1)out.push(u);});return out;
+    }
+    function stock61MostrarFoto(tipo,p,url){
+        p=p||{};
+        var el=function(k){return document.getElementById('stock61'+tipo+k);};
+        var img=tipo==='Preview'?document.getElementById('previewImg'):el('Img');
+        var boton=el('Open'),ph=el('Placeholder'),estado=el('Status'),fotos=stock61Fotos(p,url),idx=0;
+        var token=(img._stock61Token||0)+1;img._stock61Token=token;
+        el('Name').textContent=p.nombre||'Producto sin identificar';
+        el('Meta').textContent=[p.id_item,p.seccion].filter(Boolean).join(' · ');
+        if(tipo==='Preview')document.getElementById('previewContainer').style.display='flex';
+        img.style.display='none';ph.style.display='flex';boton.disabled=true;
+        img.onload=null;img.onerror=null;img.removeAttribute('src');
+        function intentar(){
+            if(img._stock61Token!==token)return;
+            if(idx>=fotos.length){ph.textContent='Sin foto disponible';estado.textContent='No se pudo mostrar la fotografía.';return;}
+            ph.textContent='Cargando foto…';estado.textContent='';
+            var actual=fotos[idx++];
+            img.onload=function(){if(img._stock61Token!==token)return;img.style.display='block';ph.style.display='none';boton.disabled=false;estado.textContent='Toca la foto para ampliar';};
+            img.onerror=intentar;img.src=actual;
+        }
+        intentar();
+    }
+    function stock61SeleccionarFoto(p){
+        stock61FotoManual=false;
+        var m=stock61Maestro(p), url=stock61Url(m.imagen_editada||m.imagen_original||m.imagen||p.imagen||'');
+        document.getElementById('imagen').value=url;
+        stock61MostrarFoto('Preview',p,url);
+    }
+    function stock61LimpiarFoto(){
+        stock61FotoManual=false;
+        var img=document.getElementById('previewImg');img._stock61Token=(img._stock61Token||0)+1;img.onload=null;img.onerror=null;img.removeAttribute('src');img.style.display='none';
+        document.getElementById('imagen').value='';document.getElementById('previewContainer').style.display='none';document.getElementById('stock61PreviewOpen').disabled=true;
+    }
+    function stock61FocoCantidad(){
+        if(window.innerWidth<=700){document.getElementById('nombre').blur();return;}
+        try{document.getElementById('cajas').focus({preventScroll:true});}catch(e){document.getElementById('cajas').focus();}
+    }
+    ['Preview','Review'].forEach(function(tipo){document.getElementById('stock61'+tipo+'Open').addEventListener('click',function(){var img=document.getElementById(tipo==='Preview'?'previewImg':'stock61ReviewImg');if(!this.disabled&&img.getAttribute('src'))abrirLightbox(img.src);});});
+    document.getElementById('imagen').addEventListener('input',function(){
+        stock61FotoManual=true;
+        var p=itemSeleccionadoMaestro||{nombre:document.getElementById('nombre').value,id_item:document.getElementById('id_item').value,seccion:document.getElementById('seccion').value};
+        stock61MostrarFoto('Preview',p,this.value);
     });
-
-    document.getElementById('imagen').addEventListener('input', function() {
-        const url = this.value.trim();
-        const contenedor = document.getElementById('previewContainer');
-        const img = document.getElementById('previewImg');
-        if (url && url.startsWith('http')) {
-            img.src = url;
-            img.onerror = () => { contenedor.style.display = 'none'; };
-            img.onload = () => { contenedor.style.display = 'flex'; };
-        } else { contenedor.style.display = 'none'; }
+    document.getElementById('stockForm').addEventListener('reset',function(){stock61LimpiarFoto();itemSeleccionadoMaestro=null;});
+    document.addEventListener('stockFotos58Actualizadas',function(){
+        if(!stock61FotoManual&&itemSeleccionadoMaestro&&document.getElementById('id_item').value)stock61SeleccionarFoto(itemSeleccionadoMaestro);
     });
 
     // ============================================================
@@ -3480,7 +3563,6 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         avisoSuma.innerHTML=existenteMismaUbicacion?`<div class="modo-suma-aviso"><strong>Este producto ya tiene stock en ${dataObj.ubicacion}.</strong><br>Lo que estás registrando se interpretará como <strong>mercadería adicional encontrada</strong>. No reemplazará lo anterior. Antes de guardar, el sistema volverá a consultar Google Sheets y sumará sobre el valor más reciente.</div>`:'';
         dataObj.__sumar_existente=!!existenteMismaUbicacion;
         document.getElementById('confirmarRegistroContenido').innerHTML=`
-          <div style="font-size:16px;font-weight:800;margin-bottom:8px">${dataObj.nombre}</div>
           <div class="confirm-registro-grid">
             <div class="confirm-registro-item"><strong>📍 Ubicación</strong><br>${dataObj.ubicacion}</div>
             <div class="confirm-registro-item"><strong>📂 Sección</strong><br>${dataObj.seccion}</div>
@@ -3493,7 +3575,9 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
           </div>
           <div style="margin-top:10px"><span class="origen-producto-badge">ITEM MAESTRO</span> El producto se toma desde la hoja <strong>item</strong>; Stock solo registra existencia física.</div>
           ${upp?`<div style="margin-top:10px"><strong>Recuerda:</strong> esas ${upp} son unidades DE VENTA por paquete, no necesariamente piezas físicas.</div>`:''}`;
+        stock61MostrarFoto('Review',dataObj, dataObj.imagen);
         document.getElementById('modalConfirmarRegistro').classList.add('active');
+        document.querySelector('#modalConfirmarRegistro .modal-body').scrollTop=0;
     }
 
     document.getElementById('stockForm').addEventListener('submit',(e)=>{
@@ -3810,9 +3894,9 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     function seleccionarItemParecidoParaStock(){
         if(!itemParecidoDetectado)return; const p=itemParecidoDetectado; itemSeleccionadoMaestro=p; cerrarCrearItem();
         document.getElementById('nombre').value=p.nombre||''; document.getElementById('seccion').value=p.seccion||'';
-        document.getElementById('imagen').value=convertirDriveAImagen(p.imagen_original||p.imagen_editada||'');
+        document.getElementById('id_item').value=p.id_item||'';stock61SeleccionarFoto(p);
         const m=String(p.cantidad_paquete||'').match(/\d+(?:[.,]\d+)?/); if(m)document.getElementById('unidades_por_paquete').value=m[0].replace(',','.');
-        document.getElementById('nombre').scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>document.getElementById('cajas').focus(),300);
+        document.getElementById('nombre').scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(stock61FocoCantidad,300);
         Notificaciones.mostrar('Usaremos el item que ya existía. Ahora registra la mercadería recibida.','success',6500);
     }
     function confirmarItemComoDiferente(){
@@ -3996,9 +4080,9 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             await cargarCatalogo();
             const creado=buscarItemMaestroExacto(nombre,seccion)||{...payload,imagen_original:imagenOriginal}; itemSeleccionadoMaestro=creado; cerrarCrearItem();
             document.getElementById('nombre').value=creado.nombre||nombre; document.getElementById('seccion').value=creado.seccion||seccion; document.getElementById('id_item').value=creado.id_item||resp.id_item||'';
-            document.getElementById('imagen').value=convertirDriveAImagen(creado.imagen_original||creado.imagen_editada||resp.imagen_original||imagenOriginal||'');
+            stock61SeleccionarFoto(Object.assign({},creado,{id_item:creado.id_item||resp.id_item||'',imagen:creado.imagen||resp.imagen_original||imagenOriginal||''}));
             const cant=creado.cantidad_paquete||creado['cantidad paquete']||payload.cantidadPaquete||''; const m=String(cant).match(/\d+(?:[.,]\d+)?/); if(m)document.getElementById('unidades_por_paquete').value=m[0].replace(',','.');
-            document.getElementById('nombre').scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>document.getElementById('cajas').focus(),350);
+            document.getElementById('nombre').scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(stock61FocoCantidad,350);
             Notificaciones.mostrar(`📦 AHORA REGISTRAS STOCK DE: ${nombre} · SECCIÓN: ${seccion}`,'info',9000);
         }catch(e){console.error(e);Notificaciones.mostrar('No se pudo crear el item: '+e.message,'error',8000);}
         finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-save"></i> Crear item y continuar a Stock';}
@@ -4508,11 +4592,11 @@ function stockV59Elegir(p){
  stockV59Elegido={id_stock:getIdStock(p)};
  stockBlisConfigMain(getUnidadesPorBlis(p));
  document.getElementById('codigo_caja').value=getCodigoCaja(p);
- const fields=[['unidades_por_paquete',getUnidadesPorPaquete(p)],['paquetes_por_caja',getPaquetesPorCaja(p)],['imagen',getImagenFisica58(p)],['fecha_vencimiento',getFechaVencimiento(p)],['precio_compra_china',getPrecioChina(p)]];
+ const fields=[['unidades_por_paquete',getUnidadesPorPaquete(p)],['paquetes_por_caja',getPaquetesPorCaja(p)],['imagen',getImagen(p)],['fecha_vencimiento',getFechaVencimiento(p)],['precio_compra_china',getPrecioChina(p)]];
  fields.forEach(([id,value])=>{const field=document.getElementById(id);if(field&&value!==''&&value!==null&&value!==undefined){if(id==='fecha_vencimiento'){let date=String(value).trim();const m=date.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)date=m[3]+'-'+m[2]+'-'+m[1];if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;value=date;}field.value=value;}});
  // Solo lo recibido ahora. Los totales antiguos permanecen intactos en Sheets.
  ['cajas','paquetes','unidades'].forEach(id=>{document.getElementById(id).value='0';});
- stockV59RefreshMatches();document.getElementById('paquetes').focus();
+ stock61MostrarFoto('Preview',p,document.getElementById('imagen').value);stockV59RefreshMatches();if(window.innerWidth>700)document.getElementById('paquetes').focus();
  Notificaciones.mostrar('✅ Registro seleccionado. Introduce solo las cantidades nuevas.','success',4500);
 }
 window.stockV59RefreshMatches=stockV59RefreshMatches;
