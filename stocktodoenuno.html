@@ -1,4 +1,4 @@
-<!-- TEUS · Stock V56 · BLIS opcional · buscador inteligente para registrar existencias · teus.stock.png -->
+<!-- TEUS · Stock V58 · Fotos de ITEMS actualizadas · BLIS opcional · buscador inteligente para registrar existencias · teus.stock.png -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="shortcut icon" type="image/png" href="./teus.stock.png?v=40">
     <link rel="apple-touch-icon" href="./teus.stock.png?v=40">
-    <title>Stock · Todoenuno Store · V56</title>
+    <title>Stock · Todoenuno Store · V58</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
@@ -798,7 +798,12 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 #stockV58AvisoFiltro button{background:#fff;color:#17649f;border:1px solid #a0c9f0;border-radius:7px;padding:6px 10px;margin:0;width:auto;grid-column:auto;font-size:12px}
 @media(max-width:480px){#stockV58SeccionesModal .v58-encabezado{padding:14px}#stockV58SeccionesModal .v58-lista{padding:10px}#stockV58SeccionesModal .v58-seccion{font-size:12px}}
 </style>
-</head>
+<style>
+@media(min-width:1000px){.item-main-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.stock57-add-card{border-color:#a7d9bb!important;background:#f4fbf6!important}.stock57-add-card button,#stock57Guardar{background:#15803d!important;width:100%;margin:0}
+#stock57Modal{z-index:10000;padding:12px}#stock57Modal .modal-card{max-width:650px;max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;overflow:hidden}#stock57Modal .modal-header,#stock57Modal .modal-footer{flex-shrink:0}#stock57Modal .modal-body{overflow:auto;min-height:0;-webkit-overflow-scrolling:touch;padding:15px}#stock57Modal input{font-size:16px;min-width:0}#stock57Lista{max-height:245px;overflow:auto;margin:8px 0}.stock57-result{width:100%;background:#f5f8fc;color:#23394f;text-align:left;justify-content:flex-start;padding:9px;margin:5px 0;border:1px solid #d6e2ed;min-width:0;font-size:13px}.stock57-result[aria-selected=true]{background:#e6f5eb;border-color:#15803d}.stock57-result img{width:43px;height:52px;object-fit:contain;flex-shrink:0;border-radius:6px}.stock57-result span{min-width:0;overflow-wrap:break-word}.stock57-result small{display:block;font-weight:400;margin-top:4px;color:#516579}.stock57-result:focus{outline:2px solid #2563eb;outline-offset:-2px}#stock57Elegido,#stock57Resumen{background:#f0f7f3;padding:10px;border-radius:8px;font-size:13px;line-height:1.55;overflow-wrap:break-word;margin:8px 0}#stock57Cant{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#stock57Cant input{width:100%;padding:10px 4px;text-align:center}#stock57Estado{font-size:12px;line-height:1.5;margin:8px 0;overflow-wrap:break-word}#stock57Modal .modal-footer button{flex:1;min-width:0;font-size:13px}#stock57Modal [hidden]{display:none!important}
+@media(max-width:480px){#stock57Modal{padding:4px}#stock57Modal .modal-card{max-height:96vh;max-height:96dvh}#stock57Modal .modal-body,#stock57Modal .modal-header,#stock57Modal .modal-footer{padding:9px}#stock57Modal .modal-header h3{font-size:15px}#stock57Cant{grid-template-columns:repeat(2,minmax(0,1fr))}#stock57Lista{max-height:160px}#stock57Modal .modal-footer{gap:5px}}
+</style></head>
 <body>
 
 <button id="btnCambiarUsuarioV6" type="button" onclick="cambiarUsuarioStock()"
@@ -924,7 +929,12 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
                 <p>Busca abajo el producto que ya existe en ITEMS y registra únicamente lo que llegó físicamente.</p>
                 <button type="button" id="btnEnfocarItemExistente" style="margin:0;background:linear-gradient(135deg,#4a90e2,#2c3e50)"><i class="fas fa-boxes-stacked"></i> BUSCAR ITEM EXISTENTE</button>
             </div>
-            <div class="item-action-card nuevo">
+            <div class="item-action-card stock57-add-card">
+ <span class="item-chip" style="background:#dcfce7;color:#166534">STOCK YA REGISTRADO</span>
+ <h3><i class="fas fa-plus-circle"></i> Aumentar stock</h3>
+ <p>Busca una existencia física y suma lo que llegó, sin repetir sus datos ni crear otro ITEM.</p>
+ <button type="button" id="stock57Abrir"><i class="fas fa-plus"></i> AUMENTAR STOCK</button>
+ </div><div class="item-action-card nuevo">
                 <span class="item-chip" style="background:#fff3cd;color:#856404">PRODUCTO NUEVO</span>
                 <h3><i class="fas fa-plus-circle"></i> ¿No existe todavía?</h3>
                 <p>Si es un producto realmente nuevo, créalo aquí. El sistema revisa duplicados, guarda su foto original y después te lleva a registrar su primera existencia.</p>
@@ -1322,7 +1332,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
                 </div>
                 <div class="form-group">
                     <label for="editImagen"><i class="fas fa-image"></i> URL de la Imagen</label>
-                    <input type="url" id="editImagen">
+                    <input type="url" id="editImagen"><small style="color:#64748b;font-size:11px">Foto de respaldo del registro. Si el ITEM tiene foto actualizada, se muestra la de ITEMS.</small>
                 </div>
                 <div class="form-group solo-admin">
                     <label for="editPrecioChina"><i class="fas fa-yen-sign"></i> Precio de Compra China <span style="color:#e67e22; font-size:11px;">(Solo admin)</span></label>
@@ -1847,20 +1857,21 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         const s = getStockPrincipal(item);
         return !estaAgotado(item) && s.valor <= UMBRAL_STOCK_BAJO;
     }
-    // V31: priorizar foto del stock, y si falta, recurrir al maestro ITEMS.
-    // imagen_original es la foto casera; imagen_editada es opcional.
+    // V58: ITEMS es la fuente de la foto comercial. No modifica la fila física.
+    function getImagenFisica58(item) {
+        return String(item.imagen || item.foto || item.imagen_editada || item.imagen_original || '').trim();
+    }
     function getImagen(item) {
-        const propia = item.imagen || item.foto || item.imagen_editada || item.imagen_original || '';
-        if (propia) return propia;
-        const id = String(item.id_item || '').trim();
-        const nombre = String(item.nombre || '').trim().toLocaleUpperCase('es');
-        const seccion = String(item.seccion || '').trim().toLocaleUpperCase('es');
-        const maestro = (itemsMaestroReales || []).find(p =>
-            (id && String(p.id_item || '').trim() === id) ||
-            (String(p.nombre || '').trim().toLocaleUpperCase('es') === nombre &&
-             String(p.seccion || '').trim().toLocaleUpperCase('es') === seccion)
-        );
-        return maestro ? (maestro.imagen_editada || maestro.imagen_original || maestro.imagen || '') : '';
+        const clave = v => String(v || '').trim().toUpperCase();
+        const id = clave(item.id_item);
+        const nombre = clave(item.nombre), seccion = clave(item.seccion);
+        const filas = itemsMaestroReales || [];
+        // Si existe ID, no aceptar coincidencias por nombre ni variantes de otro ITEM.
+        const matches = id ? filas.filter(p => clave(p.id_item) === id) :
+            (nombre && seccion ? filas.filter(p => clave(p.nombre) === nombre && clave(p.seccion) === seccion) : []);
+        const maestro = matches.length === 1 ? matches[0] : null;
+        const actual = maestro ? [maestro.imagen_editada, maestro.imagen_original, maestro.imagen].map(v=>String(v||'').trim()).find(Boolean) : '';
+        return actual || getImagenFisica58(item);
     }
     function getPrecioChina(item) { return item.precio_de_compra_china || item['precio de compra china'] || ''; }
     function getUsuario(item) { return item.usuario_quien_agrego_o_edito || ''; }
@@ -2181,30 +2192,48 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         });
     }
 
-    async function cargarCatalogo() {
+    let stockFotos58Secuencia = 0, stockFotos58Ultima = 0, stockFotos58EnCurso = 0;
+    function stockFotos58Firma(filas) {
+        return JSON.stringify(filas.map(p=>[p.id_item,p.nombre,p.seccion,p.imagen_editada,p.imagen_original,p.imagen]));
+    }
+    async function cargarCatalogo(soloFotos = false) {
+        if(soloFotos && stockFotos58EnCurso) return;
+        const peticion = ++stockFotos58Secuencia;
+        stockFotos58EnCurso++;
         try {
-            const r = await fetch(URL_CATALOGO + '&_t=' + Date.now());
+            const r = await fetch(URL_CATALOGO + '&_t=' + Date.now(), {cache:'no-store'});
             if (!r.ok) throw new Error('Status ' + r.status);
-            const texto = await r.text();
-            const datos = parsearCSV(texto);
-
-            // Conservamos TODOS los ITEMS reales para validaciones/duplicados.
-            itemsMaestroReales = datos.filter(p => p.nombre && p.nombre.trim() !== '');
-
-            // El selector de STOCK usa únicamente productos físicos.
+            const datos = parsearCSV(await r.text());
+            const nuevos = datos.filter(p => p.nombre && p.nombre.trim() !== '');
+            if (!nuevos.length || !nuevos.some(p=>String(p.id_item||'').trim())) throw new Error('ITEMS no devolvió registros verificables');
+            if(peticion !== stockFotos58Secuencia) return;
+            const cambio = stockFotos58Firma(itemsMaestroReales) !== stockFotos58Firma(nuevos);
+            stockFotos58Ultima = Date.now();
+            itemsMaestroReales = nuevos;
             catalogoProductos = filtrarItemsFisicosParaStock(itemsMaestroReales);
             if(typeof stockV55BuildIndex==='function')stockV55BuildIndex();
-
-            console.log('✅ ITEMS reales cargados:', itemsMaestroReales.length);
-            console.log('📦 Productos físicos mostrados en STOCK:', catalogoProductos.length);
-
-            if(typeof refrescarSeccionesCrearItem==='function') refrescarSeccionesCrearItem();
-            if(typeof renderOrganizacionV40==='function') renderOrganizacionV40();
-            if(typeof stockV46Render==='function') stockV46Render();
+            // No reiniciar filtros ni página; si inventario llegó primero, refrescar sus fotos.
+            if(cambio && currentUser) {
+                const tabla = document.getElementById('tablaStock');
+                if(tabla && tabla.querySelector('.check-item')) renderizarTabla();
+                document.dispatchEvent(new Event('stockFotos58Actualizadas'));
+                if(autocompleteList.classList.contains('active') && nombreInput.value.trim().length>=2) mostrarSugerencias(nombreInput.value.trim());
+            }
+            if(!soloFotos) {
+                if(typeof refrescarSeccionesCrearItem==='function') refrescarSeccionesCrearItem();
+                if(typeof renderOrganizacionV40==='function') renderOrganizacionV40();
+                if(typeof stockV46Render==='function') stockV46Render();
+            }
         } catch (e) {
-            console.error('❌ Error catálogo:', e);
-        }
+            console.error('Error catálogo: se conserva la última lectura válida de ITEMS', e);
+        } finally { stockFotos58EnCurso--; }
     }
+    function stockFotos58Refrescar() {
+        if(currentUser && !document.hidden && Date.now()-stockFotos58Ultima >= 15000) cargarCatalogo(true);
+    }
+    window.addEventListener('focus', stockFotos58Refrescar);
+    document.addEventListener('visibilitychange', stockFotos58Refrescar);
+    setInterval(stockFotos58Refrescar, 90000);
 
     // ============================================================
     // 🔍 AUTOCOMPLETADO
@@ -3027,7 +3056,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         if(!base){Notificaciones.mostrar('El producto debe existir en ITEMS/Stock. Si es nuevo, usa CREAR NUEVO ITEM.','warning',7000);return;}
         const btn=document.getElementById('confirmarEntradaExternaBtn');btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Registrando...';
         try{
-            const res=await stockApi('registrarStock',{seccion:getSeccion(base),nombre:getNombre(base),id_item:getIdItem(base),codigo_caja:getCodigoCaja(base),cajas:c,paquetes:p,unidades:u,blis:b,unidades_por_blis:getUnidadesPorBlis(base)||'',unidades_por_paquete:getUnidadesPorPaquete(base)||'',paquetes_por_caja:getPaquetesPorCaja(base)||'',ubicacion:destino,imagen:getImagen(base),vencimiento:getFechaVencimiento(base),origen,referencia:generarReferenciaOperacion('ENTRADA'),sucursal:destino});
+            const res=await stockApi('registrarStock',{seccion:getSeccion(base),nombre:getNombre(base),id_item:getIdItem(base),codigo_caja:getCodigoCaja(base),cajas:c,paquetes:p,unidades:u,blis:b,unidades_por_blis:getUnidadesPorBlis(base)||'',unidades_por_paquete:getUnidadesPorPaquete(base)||'',paquetes_por_caja:getPaquetesPorCaja(base)||'',ubicacion:destino,imagen:getImagenFisica58(base),vencimiento:getFechaVencimiento(base),origen,referencia:generarReferenciaOperacion('ENTRADA'),sucursal:destino});
             Notificaciones.mostrar(`✅ Entrada registrada${res.id_stock?' · '+res.id_stock:''}`,'success',6000);cerrarEntradaExterna();setTimeout(cargarInventario,1200);
         }catch(e){Notificaciones.mostrar('No se pudo registrar entrada: '+e.message,'error',7000);}
         finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-plus-circle"></i> Registrar entrada';}
@@ -3245,7 +3274,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         document.getElementById('editCodigoCaja').value = getCodigoCaja(item);
         document.getElementById('editDescripcion').value = getDescripcion(item);
         document.getElementById('editUbicacion').value = getUbicacion(item);
-        document.getElementById('editImagen').value = getImagen(item);
+        document.getElementById('editImagen').value = getImagenFisica58(item);
         document.getElementById('editPrecioChina').value = getPrecioChina(item);
         document.getElementById('modalEditar').classList.add('active');
     }
@@ -4151,6 +4180,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     document.getElementById('recargarTablaBtn').addEventListener('click', async function() {
         this.disabled = true;
         this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Cargando...';
+        await cargarCatalogo(true);
         await cargarInventario();
         this.disabled = false;
         this.innerHTML = '<i class="fas fa-sync-alt"></i> Recargar';
@@ -4459,7 +4489,7 @@ function stockV59Elegir(p){
  stockV59Elegido={id_stock:getIdStock(p)};
  stockBlisConfigMain(getUnidadesPorBlis(p));
  document.getElementById('codigo_caja').value=getCodigoCaja(p);
- const fields=[['unidades_por_paquete',getUnidadesPorPaquete(p)],['paquetes_por_caja',getPaquetesPorCaja(p)],['imagen',getImagen(p)],['fecha_vencimiento',getFechaVencimiento(p)],['precio_compra_china',getPrecioChina(p)]];
+ const fields=[['unidades_por_paquete',getUnidadesPorPaquete(p)],['paquetes_por_caja',getPaquetesPorCaja(p)],['imagen',getImagenFisica58(p)],['fecha_vencimiento',getFechaVencimiento(p)],['precio_compra_china',getPrecioChina(p)]];
  fields.forEach(([id,value])=>{const field=document.getElementById(id);if(field&&value!==''&&value!==null&&value!==undefined){if(id==='fecha_vencimiento'){let date=String(value).trim();const m=date.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)date=m[3]+'-'+m[2]+'-'+m[1];if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;value=date;}field.value=value;}});
  // Solo lo recibido ahora. Los totales antiguos permanecen intactos en Sheets.
  ['cajas','paquetes','unidades'].forEach(id=>{document.getElementById(id).value='0';});
@@ -5515,5 +5545,22 @@ document.getElementById('stockV59Next').addEventListener('click',()=>{stockV59Bi
     <div class="v58-lista" id="stockV58ListaSecciones"></div>
   </div>
 </div>
-</body>
+<div id="stock57Modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="stock57Titulo"><div class="modal-card"><div class="modal-header"><h3 id="stock57Titulo"><i class="fas fa-boxes-stacked"></i> Aumentar stock</h3><button type="button" class="modal-close" id="stock57Cerrar" aria-label="Cerrar">×</button></div><div class="modal-body"><label for="stock57Buscar">Buscar producto, ITEM, ubicación o caja</label><input id="stock57Buscar" type="search" placeholder="Ej.: ruleros lila, Comercial…" autocomplete="off"><div id="stock57Lista" role="listbox" aria-label="Existencias registradas"></div><div id="stock57Elegido" hidden></div><div id="stock57Campos" hidden><p style="font-size:12px;margin:10px 0">Ingresa solo las cantidades nuevas que llegaron.</p><div id="stock57Cant"><label>Cajas<input inputmode="numeric" pattern="[0-9]*" data-stock57="cajas" value="0"></label><label>Paquetes<input inputmode="numeric" pattern="[0-9]*" data-stock57="paquetes" value="0"></label><label>Unidades<input inputmode="numeric" pattern="[0-9]*" data-stock57="unidades" value="0"></label><label id="stock57BlisLabel">BLIS<input inputmode="numeric" pattern="[0-9]*" data-stock57="blis" value="0"></label></div><div id="stock57Resumen"></div></div><div id="stock57Estado" role="status" aria-live="polite"></div></div><div class="modal-footer"><button type="button" class="modal-btn modal-btn-cancel" id="stock57Cancelar">Cancelar</button><button type="button" class="modal-btn modal-btn-save" id="stock57Guardar" disabled><i class="fas fa-check"></i> Aumentar stock</button></div></div></div><script>
+(function(){
+ var el=function(id){return document.getElementById(id);}, m=el('stock57Modal'), buscar=el('stock57Buscar'), lista=el('stock57Lista'), guardar=el('stock57Guardar'), estado=el('stock57Estado'), campos=el('stock57Campos'), elegido=null, ocupado=false, incierto=false, ref='', inputs=Array.prototype.slice.call(m.querySelectorAll('[data-stock57]'));
+ var keys=['cajas','paquetes','unidades','blis'];
+ function norm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();}
+ function esc(x){return stockV59Esc(x);}
+ function fis(p){return {cajas:getCajas(p),paquetes:getPaquetes(p),unidades:getUnidades(p),blis:getBlis(p)};}
+ function texto(f){return keys.filter(function(k){return f[k]>0;}).map(function(k){var sing={cajas:'caja',paquetes:'paquete',unidades:'unidad',blis:'BLIS'};return f[k]+' '+(f[k]===1||k==='blis'?sing[k]:k);}).join(' + ')||'0 unidades';}
+ function valores(){var x={},ok=true;inputs.forEach(function(i){var t=i.value.trim(),n=t===''?0:Number(t);if((t!==''&&!/^\d+$/.test(t))||!Number.isSafeInteger(n)||n<0||i.disabled&&n>0)ok=false;x[i.dataset.stock57]=n;});return {x:x,ok:ok};}
+ function resumen(){var z=valores();guardar.disabled=ocupado||incierto||!elegido||!z.ok||!keys.some(function(k){return z.x[k]>0;});if(!elegido)return;var a=fis(elegido),b={};keys.forEach(function(k){b[k]=a[k]+z.x[k];});el('stock57Resumen').textContent=z.ok?'Actual: '+texto(a)+' · Entrada: '+texto(z.x)+' · Resultado estimado: '+texto(b):'Ingresa cantidades enteras no negativas.';}
+ function pintar(){var q=norm(buscar.value).split(/\s+/).filter(Boolean);var rows=todosProductos.filter(function(p){return getIdStock(p)&&getIdItem(p)&&q.every(function(t){return norm([getNombre(p),getIdItem(p),getUbicacion(p),getCodigoCaja(p),getSeccion(p)].join(' ')).indexOf(t)>=0;});}).sort(function(a,b){return (getNombre(a)+getUbicacion(a)).localeCompare(getNombre(b)+getUbicacion(b),'es');});lista.innerHTML='';rows.slice(0,40).forEach(function(p){var b=document.createElement('button');b.type='button';b.className='stock57-result';b.setAttribute('role','option');b.setAttribute('aria-selected',String(!!elegido&&getIdStock(elegido)===getIdStock(p)));var url=convertirDriveAImagen(getImagen(p));b.innerHTML=(url?'<img src="'+esc(url)+'" alt="" onerror="this.style.display=\'none\'">':'')+'<span><b>'+esc(getNombre(p))+'</b><small>'+esc(getIdItem(p)+' · '+getUbicacion(p)+(getCodigoCaja(p)?' · '+getCodigoCaja(p):''))+'</small><small>'+esc(texto(fis(p)))+'</small></span>';b.onclick=function(){seleccionar(p);};lista.appendChild(b);});if(!rows.length)lista.textContent='No hay registros físicos que coincidan.';else if(rows.length>40){var small=document.createElement('small');small.textContent='Mostrando 40 de '+rows.length+' registros. Afina la búsqueda.';lista.appendChild(small);}}
+ function seleccionar(p){if(ocupado||incierto)return;elegido=p;ref='';inputs.forEach(function(i){var k=i.dataset.stock57;i.value='0';i.disabled=(k==='cajas'&&!(getPaquetesPorCaja(p)>0&&getUnidadesPorPaquete(p)>0))||(k==='paquetes'&&!(getUnidadesPorPaquete(p)>0))||(k==='blis'&&!(getUnidadesPorBlis(p)>0));});el('stock57BlisLabel').hidden=!(getUnidadesPorBlis(p)>0);campos.hidden=false;el('stock57Elegido').hidden=false;el('stock57Elegido').textContent=getNombre(p)+' · '+getUbicacion(p)+(getCodigoCaja(p)?' · '+getCodigoCaja(p):'')+' · '+getIdItem(p);estado.textContent='';pintar();resumen();}
+ function cerrar(){if(ocupado)return;m.classList.remove('active');}
+ el('stock57Abrir').onclick=async function(){if(!currentUser)return;if(incierto){m.classList.add('active');return;}elegido=null;ref='';campos.hidden=true;el('stock57Elegido').hidden=true;buscar.value='';buscar.disabled=false;lista.textContent='Consultando inventario…';estado.textContent='';m.classList.add('active');ocupado=true;resumen();try{await cargarCatalogo(true);await cargarInventario();}finally{ocupado=false;pintar();resumen();buscar.focus();}};
+ document.addEventListener('stockFotos58Actualizadas',function(){if(m.classList.contains('active')&&!ocupado&&!incierto)pintar();});buscar.oninput=pintar;buscar.onkeydown=function(e){if(e.key==='ArrowDown'){var b=lista.querySelector('button');if(b){e.preventDefault();b.focus();}}};lista.onkeydown=function(e){var bs=Array.prototype.slice.call(lista.querySelectorAll('button')),n=bs.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();var next=n+(e.key==='ArrowDown'?1:-1);if(next<0)buscar.focus();else if(bs[next])bs[next].focus();}};inputs.forEach(function(i){i.oninput=resumen;});el('stock57Cerrar').onclick=cerrar;el('stock57Cancelar').onclick=cerrar;m.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});
+ guardar.onclick=async function(){var z=valores();if(guardar.disabled||!elegido||!z.ok)return;var p=elegido;if(!confirm('¿Sumar '+texto(z.x)+' a '+getNombre(p)+' en '+getUbicacion(p)+'?'))return;ocupado=true;buscar.disabled=true;inputs.forEach(function(i){i.disabled=true;});ref=ref||('ENTRADA-RAPIDA-'+Date.now()+'-'+Math.random().toString(36).slice(2,10).toUpperCase());resumen();estado.textContent='Registrando entrada…';try{var r=await stockApi('aumentarStock57',Object.assign({id_stock:getIdStock(p),id_item:getIdItem(p),id_ubicacion:getIdUbicacion(p),ubicacion:getUbicacion(p),codigo_caja:getCodigoCaja(p),referencia:ref},z.x));ocupado=false;cerrar();Notificaciones.mostrar('Stock aumentado correctamente. '+(r.referencia||''),'success');await cargarInventario();}catch(e){ocupado=false;incierto=true;estado.textContent='No se pudo confirmar la entrada: '+e.message+'. Referencia: '+ref+'. Revisa Stock y Bitácora antes de repetir. Recarga la página una vez comprobado.';resumen();}};
+})();
+</script></body>
 </html>
