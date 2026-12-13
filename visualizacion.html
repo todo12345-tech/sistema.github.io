@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <!-- TodoenUno Store: ícono de Visualización de Ventas para GitHub y celular -->
 <link rel="icon" type="image/png" href="./teus-visualizacion-ventas-icono.png?v=1">
 <link rel="shortcut icon" type="image/png" href="./teus-visualizacion-ventas-icono.png?v=1">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Visualización">
 <meta name="application-name" content="Visualización Ventas">
-<title>Todoenuno_store - Visualización V4.1 · Filtros de cobro</title>
+<title>Todoenuno_store - Visualización V5.1 · Panel administrativo</title>
 <style>
 * {
 margin: 0;
@@ -1155,6 +1155,16 @@ body{padding:0;background:#eef2f8} .app-container{max-width:1600px;margin:auto}.
 @media(max-width:480px){.te41-filter-area{margin:8px 6px 0;padding:9px}.te41-filter-buttons{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.te41-filter-btn{padding:10px 3px;font-size:11px}.te41-payment-grid{gap:6px}.te41-payment-box{padding:8px 6px}.te41-payment-box strong{font-size:13px}.te41-payment-box span{font-size:10px}.te41-mobile-total{padding:8px 6px}.te41-mobile-total strong{font-size:13px}}
 @media(max-width:340px){.te41-filter-btn{font-size:10px;padding:9px 2px}.te41-filter-area{margin:7px 4px 0}.te41-mobile-lines .v32-line{grid-template-columns:minmax(0,1fr) 66px;gap:5px;padding:7px 4px}.te41-mobile-lines .v32-prod,.te41-mobile-lines .v32-amount{font-size:11px;overflow-wrap:anywhere}.te41-mobile-total{font-size:11px}.te41-mobile-total strong{font-size:12px}}
 </style>
+
+<style id="v51-modern">
+:root{--ink:#162b3e;--muted:#52657a;--line:#dbe4ed;--blue:#195b97;--paper:#fff;--bg:#f1f5f9}
+html,body{max-width:100%;margin:0;background:#f1f5f9;color:#162b3e}body{padding:0}.app-container{max-width:none}.app-header{background:#142e46;padding:14px 20px;box-shadow:none}.app-header h1{font-size:22px;letter-spacing:-.4px}.app-header p{font-size:12px}.sync-badge{animation:none;background:#3b586e;white-space:normal}.main-content{padding:18px 22px 40px 218px;min-width:0}.container{max-width:1500px;border:0;box-shadow:none;background:transparent;overflow:visible;margin:0 auto}.v51-nav{position:fixed;left:0;top:0;bottom:0;width:196px;background:#142e46;padding:108px 12px 16px;z-index:10;display:flex;flex-direction:column;gap:7px}.app-header{position:relative;z-index:11}.v51-nav button{border:0;background:transparent;color:#c8d7e5;padding:13px 10px;border-radius:9px;text-align:left;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:10px}.v51-nav button.active{background:#2e597a;color:#fff}.v51-nav button i{width:18px;text-align:center}.v51-panel[hidden],.v51-photo-modal[hidden]{display:none!important}.v51-panel{min-width:0}.v51-heading{font-size:24px;font-weight:750;letter-spacing:-.4px;margin:0 0 12px}.v51-scope{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.5}.controls{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:18px;gap:10px}.filters-row{grid-template-columns:minmax(140px,1fr) minmax(140px,1fr) minmax(140px,1fr) minmax(200px,2fr);gap:8px}.filters-row>*{min-width:0}.filters-row #searchInput{grid-column:4;grid-row:1}.filters-row #v51Seller{grid-column:3;grid-row:1}.filters-row #sheetSelector{grid-column:1;grid-row:1}.filters-row #dateFilter{grid-column:2;grid-row:1}select,input[type=text],input[type=date],input[type=week],input[type=month]{border:1px solid #cdd9e5;background:white;font-size:16px;min-height:42px;padding:8px 10px;width:100%;max-width:100%;margin:0;border-radius:8px}.quick-filters{grid-column:1/-1;gap:6px}.quick-filter-btn{border-radius:7px;font-size:13px;padding:9px 12px;background:white;color:#23445c}.quick-filter-btn.active{background:#195b97;color:white}.buttons-row{display:flex;flex-wrap:wrap;gap:7px}.buttons-row .btn,.nav-btn,.liquidity-btn,.back-to-table-btn{background:#eaf1f7;color:#195b97;border:1px solid #d5e1ec;border-radius:8px;box-shadow:none;font-size:13px;padding:9px 12px;min-height:40px;width:auto;flex:1;transform:none}.btn:hover,.nav-btn:hover,.liquidity-btn:hover{transform:none;box-shadow:none;background:#dce9f5}.nav-buttons{padding:0;margin:0;background:none;border:0;gap:7px}.v51-date-nav{display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0}.v51-date-nav .nav-buttons{flex:0 1 230px}.v51-date-nav .nav-btn{white-space:nowrap}.v51-fresh{border-top:1px solid var(--line);padding-top:8px;color:var(--muted);font-size:12px}.v51-fresh summary{cursor:pointer;font-weight:600;padding:6px 0}.v35-freshness{box-shadow:none;background:#f8fafc;border-radius:8px}.sheet-source-indicator{background:transparent;color:var(--muted);box-shadow:none;padding:7px;text-align:left;font-size:12px}.day-panel{padding:0;background:none;border:0;display:block}.total-ventas-box{background:#142e46;box-shadow:none;text-align:left;border-radius:14px;margin:0 0 12px;padding:20px;color:white}.total-ventas-label{font-size:12px;text-transform:none;margin-bottom:8px}.total-ventas-amount{font-size:36px;font-weight:750;letter-spacing:-1px}.dynamic-dashboard{padding:0;background:none;border:0}.dynamic-grid{gap:10px;margin:0 0 12px}.dynamic-card,.v51-card{border:1px solid var(--line);background:white;border-radius:12px;box-shadow:none;padding:15px;min-width:0}.dynamic-card .k{font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600}.dynamic-card .v{font-size:24px;color:var(--ink);font-weight:750;overflow-wrap:break-word}.dynamic-card .sub{font-size:11px;color:var(--muted)}.dynamic-two{gap:12px}.v51-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.te41-payment-summary{margin-bottom:12px}.te41-payment-grid{gap:8px}.te41-payment-box{background:#f3f6fa!important;border:1px solid var(--line);border-radius:8px;padding:12px}.te41-payment-box strong{font-size:19px}.branch-box{border:1px solid var(--line);border-left:3px solid #276ca5;background:#f7fafc}.branch-box.feria{border-left-color:#15856a}.rank-row{align-items:center;padding:8px 0;border-bottom:1px solid #e8edf2;font-size:13px}.rank-name{flex:1;min-width:0;white-space:normal;overflow-wrap:break-word}.rank-value{color:#195b97}.v51-card h3{font-size:15px;margin-bottom:10px}.v51-card p{font-size:12px;line-height:1.5;color:var(--muted)}.v51-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.v51-compare strong{display:block;font-size:21px;overflow-wrap:break-word}.v51-compare small{color:var(--muted);font-size:11px}.v51-bar{display:grid;grid-template-columns:54px minmax(0,1fr) 90px;align-items:center;gap:7px;margin:7px 0;font-size:12px}.v51-track{height:9px;background:#e8eef4;border-radius:4px;overflow:hidden}.v51-track span{display:block;height:100%;background:#397ba9;border-radius:4px}.v51-bar b{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}.v51-photo{float:left;width:46px;height:54px;border:1px solid #d8e2eb;background:#f3f6f9;border-radius:7px;overflow:hidden;padding:0;margin:0 8px 4px 0;cursor:zoom-in;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;color:#73869b;font-size:10px;line-height:1.1;text-align:center}.v51-photo img{width:100%;height:100%;object-fit:contain;display:block}.v51-photo[disabled]{cursor:default}.v51-photo-modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(11,23,36,.84);z-index:10001;display:flex;align-items:center;justify-content:center;padding:14px}.v51-photo-modal>div{position:relative;background:white;border-radius:12px;padding:12px;max-width:96%;max-height:94vh;overflow:auto}.v51-photo-modal img{display:block;max-width:100%;max-height:76vh;object-fit:contain;margin:auto}.v51-photo-modal p{font-size:13px;margin-top:8px}.v51-photo-modal button{display:block;margin-left:auto;margin-bottom:8px;border:0;border-radius:8px;background:#e7edf4;font-size:24px;width:44px;height:44px;cursor:pointer}.teus-sale-line,.v32-line{align-items:center;min-height:52px}.teus-sale-name,.v32-prod{overflow-wrap:break-word;min-width:0}.v3-section-heading{padding:0 0 10px}.te41-filter-area{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:12px}.te41-filter-btn{border-radius:7px;min-height:40px}.table-container{padding:0;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:white}.v3-sale-card{border-radius:10px;border:1px solid var(--line);box-shadow:none}.total-final-box{background:#142e46;margin:12px 0;border-radius:10px;text-align:left}.total-final-amount{font-size:25px}.v51-cash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.v51-cash-row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e4eaf0;padding:9px 0;font-size:12px}.v51-cash-row b{text-align:right;overflow-wrap:break-word}.v51-muted{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 0}.liquidity-calendar{background:white;border:1px solid var(--line);border-radius:12px}.liquidity-buttons{padding:0 0 12px;background:none;border:0}.calendar-day-card{border:1px solid var(--line);box-shadow:none;border-radius:9px}.liquidity-summary{background:#142e46}.login-container{border:1px solid var(--line);box-shadow:0 12px 32px #152e4617}.login-header{background:#142e46}.login-btn{background:#195b97}.v51-legacy{display:none!important}.v51-photo-state{font-size:11px;color:var(--muted);margin-bottom:8px}.v51-photo-state button{border:0;color:#195b97;background:none;font-weight:700;cursor:pointer;padding:4px}
+@media(max-width:1100px){.filters-row{grid-template-columns:repeat(2,minmax(0,1fr))}.filters-row #v51Seller{grid-column:1;grid-row:2}.filters-row #searchInput{grid-column:2;grid-row:2}.dynamic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v51-cash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.main-content{padding:12px 12px 88px}.v51-nav{top:auto;bottom:0;left:0;right:0;width:auto;padding:6px 4px 8px;background:#fff;border-top:1px solid #dbe4ed;flex-direction:row;gap:0;z-index:35;box-shadow:0 -3px 14px #142e4611}.v51-nav button{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;color:#53677b;font-size:11px;padding:8px 2px}.v51-nav button i{font-size:18px}.v51-nav button.active{color:#195b97;background:#e9f2fa}.v51-grid{grid-template-columns:1fr}.app-header{padding:12px}.app-header h1{font-size:19px}.v51-heading{font-size:21px}.te41-payment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.table-container{overflow:hidden}.table-container table{display:none}.v3-mobile-cards{display:grid;padding:8px;gap:8px}.v51-photo{width:41px;height:49px;margin-right:6px}.v51-cash-grid{grid-template-columns:1fr}.v51-date-nav{flex-wrap:wrap}.v51-date-nav .nav-buttons{flex:1 0 100%}.dynamic-card .v{font-size:20px}.v51-nav button span{white-space:normal}.controls{padding:10px}.v51-bar{grid-template-columns:44px minmax(0,1fr) 77px}.v51-compare strong{font-size:18px}}
+@media(max-width:480px){.app-header{flex-direction:column;gap:8px;align-items:stretch}.app-header>div:first-child{text-align:left}.user-info{width:100%;max-width:none;flex-wrap:nowrap}.logout-btn{width:auto;min-height:38px}.main-content{padding:8px 6px 82px}.controls{padding:8px}.filters-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.filters-row #sheetSelector{grid-column:1/-1;grid-row:1}.filters-row #dateFilter{grid-column:1/-1;grid-row:2}.filters-row #v51Seller{grid-column:1/-1;grid-row:3}.filters-row #searchInput{grid-column:1/-1;grid-row:4}.quick-filters{grid-row:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.quick-filter-btn{font-size:10px;padding:8px 2px;min-height:40px}.buttons-row .btn{min-width:44%;font-size:12px}.dynamic-grid{gap:6px}.dynamic-card,.v51-card{padding:11px}.dynamic-card .v{font-size:17px}.total-ventas-amount{font-size:30px}.te41-payment-box strong{font-size:14px}.te41-payment-box{padding:8px}.v51-nav button{font-size:10px}.v51-photo{width:36px;height:45px}.v51-heading{font-size:20px}.v51-compare strong{font-size:16px}.v51-bar{grid-template-columns:42px minmax(0,1fr) 76px;gap:4px}.rank-row{font-size:12px}.v51-nav button i{font-size:16px}}
+@media print{.v51-nav,.controls,.app-header,.v51-photo-modal{display:none!important}.main-content{padding:0}.v51-panel{box-shadow:none}}
+</style>
+
 </head>
 <body>
 <!-- PANTALLA DE LOGIN -->
@@ -1193,8 +1203,8 @@ body{padding:0;background:#eef2f8} .app-container{max-width:1600px;margin:auto}.
 <div class="app-container" id="appScreen">
 <div class="app-header">
 <div style="position: relative;">
-<h1><i class="fas fa-chart-line"></i> Ventas</h1>
-<p>Conectado a Google Sheets
+<h1>Todoenuno Store</h1>
+<p>Visualización de ventas
 <span id="sheetIndicator" class="sheet-indicator sheet-comercial">Comercial</span>
 </p>
 <div class="sync-badge" id="syncBadge">
@@ -1221,7 +1231,7 @@ body{padding:0;background:#eef2f8} .app-container{max-width:1600px;margin:auto}.
 <p id="currentDate">09/03/2026</p>
 </div>
 <div class="total-ventas-box">
-<div class="total-ventas-label"><i class="fas fa-shopping-cart"></i> Total de Ventas Registradas en el Día</div>
+<div class="total-ventas-label"><i class="fas fa-shopping-cart"></i> Ventas del periodo</div>
 <div class="total-ventas-amount" id="totalVentasDia">Bs. 0.00</div>
 </div>
 <div class="attendance-panel">
@@ -1257,7 +1267,8 @@ body{padding:0;background:#eef2f8} .app-container{max-width:1600px;margin:auto}.
 <option value="ambas">Ambas sucursales</option>
 </select>
 <input type="date" id="dateFilter">
-<input type="text" id="searchInput" placeholder="Buscar en todo el historial (producto, usuario...)">
+<input type="text" id="searchInput" placeholder="Buscar producto, ITEM o cliente">
+<select id="v51Seller" aria-label="Vendedor"><option value="">Todos los vendedores</option></select>
 <div class="quick-filters" id="quickFilters">
 <button type="button" class="quick-filter-btn active" data-range="hoy">Hoy</button>
 <button type="button" class="quick-filter-btn" data-range="ayer">Ayer</button>
@@ -1321,8 +1332,8 @@ body{padding:0;background:#eef2f8} .app-container{max-width:1600px;margin:auto}.
 <div class="dynamic-dashboard" id="dynamicDashboard">
 <div class="dynamic-title"><i class="fas fa-chart-pie"></i> Resumen inteligente</div><div id="dashDataQualityV3" class="v3-quality">Datos basados en los campos disponibles</div>
 <div class="dynamic-grid">
-<div class="dynamic-card"><div class="k">Ventas QR</div><div class="v" id="dashQR">Bs. 0.00</div><div class="sub">Cobros registrados por QR</div></div>
-<div class="dynamic-card"><div class="k">Ventas Efectivo</div><div class="v" id="dashEfectivo">Bs. 0.00</div><div class="sub">Solo ventas, sin apertura</div></div>
+<div class="dynamic-card"><div class="k">QR total</div><div class="v" id="dashQR">Bs. 0.00</div><div class="sub">Cobros registrados por QR</div></div>
+<div class="dynamic-card"><div class="k">Efectivo total</div><div class="v" id="dashEfectivo">Bs. 0.00</div><div class="sub">Solo ventas, sin apertura</div></div>
 <div class="dynamic-card"><div class="k">N.º de ventas</div><div class="v" id="dashCantidad">0</div><div class="sub">No cuenta apertura/cierre</div></div>
 <div class="dynamic-card"><div class="k">Ticket promedio</div><div class="v" id="dashPromedio">Bs. 0.00</div><div class="sub">Promedio por venta</div></div>
 </div>
@@ -1432,7 +1443,11 @@ Siguiente <i class="fas fa-chevron-right"></i>
 </div>
 </div>
 <div class="notification-container" id="notificationContainer"></div>
+<div id="v51PhotoModal" class="v51-photo-modal" role="dialog" aria-modal="true" aria-label="Foto de producto" hidden><div><button id="v51PhotoClose" type="button" aria-label="Cerrar imagen">×</button><img id="v51PhotoLarge" alt="Foto ampliada"><p id="v51PhotoCaption"></p></div></div>
 <script>
+if(!String.prototype.padStart)String.prototype.padStart=function(n,p){var s=String(this),f=String(p===undefined?" ":p);if(!f)return s;while(s.length<n)s=(f+s).slice(-n);return s;};
+if(!Object.entries)Object.entries=function(o){return Object.keys(o).map(function(k){return [k,o[k]];});};
+if(!NodeList.prototype.forEach)NodeList.prototype.forEach=Array.prototype.forEach;
 // ===================== SISTEMA DE LOGIN =====================
 const usuarios = {};
 const LOGIN_SHEET_ID = '1blxokXYIGCs7brVwfVlyrYocrVk8B-2aPsY7X-maqok';
@@ -1614,6 +1629,7 @@ window.addEventListener('storage', e => {
 setInterval(sessionStillValid, 15000);
 
 document.addEventListener('DOMContentLoaded', function() {
+    v51Setup();
     const savedUser = localStorage.getItem(SESSION_KEY);
     if (savedUser) {
         try {
@@ -1681,6 +1697,7 @@ function showApp() {
     loginScreen.style.display = 'none';
     appScreen.style.display = 'block';
     initializeVentasSystem();
+    v51LoadPhotos();
     startAutoRefresh();
 }
 
@@ -1770,10 +1787,10 @@ const TEUS_SHEET_NAMES = {
   comercial:['comercial','Comercial'],
   feria:['feria','Feria','Feria Barrio Lindo']
 };
-function teNorm(v){return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();}
+function teNorm(v){return String(v==null?'':v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();}
 function teBranchEvidence(row){
   const fields=['tipo_sucursal','sucursal','nombre_sucursal','sede','local','ubicacion'];
-  const vals=fields.map(k=>row[k]).filter(v=>String(v??'').trim());
+  const vals=fields.map(k=>row[k]).filter(v=>String(v==null?'':v).trim());
   if(!vals.length)return null;
   const evidence=vals.map(teNorm);
   if(evidence.some(v=>/feria|barrio lindo/.test(v)))return 'feria';
@@ -1869,13 +1886,13 @@ function parseCSV(csvText) {
     if(rows.length<2) return [];
     const headers=rows[0].map(h=>String(h).replace(/^\uFEFF/,'').trim().toLowerCase());
     return rows.slice(1).map((vals,idx)=>{
-        const obj={}; headers.forEach((h,i)=>obj[h]=String(vals[i]??'').trim());
+        const obj={}; headers.forEach((h,i)=>obj[h]=String(vals[i]==null?'':vals[i]).trim());
         obj.__teSourceIndex=idx+2; // Referencia en el CSV, no número garantizado de fila física.
         return obj;
     }).filter(obj=>Object.entries(obj).some(([k,v])=>k!=='__teSourceIndex'&&v!==''));
 }
 
-function moneyV3(v){const z=String(v??'').replace(/\s/g,'').replace(/Bs\.?/ig,'');if(!z)return 0;const n=Number(z.includes(',')&&!z.includes('.')?z.replace(',','.'):z.replace(/,/g,''));return Number.isFinite(n)?n:0;}
+function moneyV3(v){const z=String(v==null?'':v).replace(/\s/g,'').replace(/Bs\.?/ig,'');if(!z)return 0;const n=Number(z.includes(',')&&!z.includes('.')?z.replace(',','.'):z.replace(/,/g,''));return Number.isFinite(n)?n:0;}
 function isSaleV3(x){return x.tipo==='venta'&&!/ANULAD|ELIMINAD/i.test(x.estado_venta||'');}
 function paymentV3(v){const m=normalize(v.metodo_pago||''),t=Number(v.total)||0,e=Number(v.monto_efectivo)||0,q=Number(v.monto_qr)||0,has=e!==0||q!==0;if(has){if(e+q>t+.011){return {ef:Math.max(0,e),qr:Math.max(0,q),warning:true};}return {ef:Math.max(0,e),qr:Math.max(0,q),warning:false};}if(m.includes('mixto'))return {ef:0,qr:0,warning:true};if(m.includes('qr'))return {ef:0,qr:t};if(m.includes('efectivo'))return {ef:t,qr:0};return {ef:0,qr:0,warning:true};}
 function openingV3(){return te41DateBase.filter(x=>x.tipo==='apertura').sort((a,b)=>a.hora.localeCompare(b.hora));}
@@ -1932,7 +1949,7 @@ montos: montosField ? (item[montosField] || '') : '',
 direccion: direccionField ? String(item[direccionField] || '').trim() : '', departamento: departamentoField ? String(item[departamentoField] || '').trim() : '',
  canal_mayor: String(item['tipo_venta']||item['canal_venta']||item['origen_venta']||item['tipo_pedido']||item['canal']||item['mayorista']||item['es_mayor']||''),
  efectivo_recibido:moneyV3(item['efectivo_recibido']),cambio_efectivo:moneyV3(item['cambio_efectivo']),devuelto_qr:moneyV3(item['devuelto_qr']||item['cambio_qr']),
- ingreso_efectivo:moneyV3(item['ingreso_efectivo']), moneda_monto_registrado:[item['ingreso_efectivo'],item['monto_efectivo']].some(v=>String(v??'').trim()!=='' && moneyV3(v)!==0), estado_venta:String(item['estado_venta']||''), observaciones:String(item['observaciones']||''), id_venta:String(item['id_venta']||'')
+ ingreso_efectivo:moneyV3(item['ingreso_efectivo']), moneda_monto_registrado:[item['ingreso_efectivo'],item['monto_efectivo']].some(v=>String(v==null?'':v).trim()!=='' && moneyV3(v)!==0), estado_venta:String(item['estado_venta']||''), observaciones:String(item['observaciones']||''), id_venta:String(item['id_venta']||'')
 };
 });
 }
@@ -1946,10 +1963,10 @@ const todayStr = `${year}-${month}-${day}`;
 ventasElements.dateFilter.value = todayStr;
 updateDayPanel(todayStr);
 updateSheetSourceIndicator();
-ventasElements.dateFilter.addEventListener('change',function(){quickRange='personalizado';document.querySelectorAll('.quick-filter-btn').forEach(b=>b.classList.remove('active'));updateDayPanel(this.value);filterData();});
+if(!v51Initialized){v51Initialized=true;ventasElements.dateFilter.addEventListener('change',function(){quickRange='personalizado';document.querySelectorAll('.quick-filter-btn').forEach(b=>b.classList.remove('active'));updateDayPanel(this.value);filterData();});
 ventasElements.searchInput.addEventListener('input', filterData);
-ventasElements.sheetSelector.addEventListener('change', function() { currentSheet = this.value; updateSheetIndicator(); updateSheetSourceIndicator(); teUpdateFreshness(); loadData(); });
-document.querySelectorAll('.quick-filter-btn').forEach(btn=>btn.addEventListener('click',()=>{quickRange=btn.dataset.range;document.querySelectorAll('.quick-filter-btn').forEach(b=>b.classList.toggle('active',b===btn));aplicarFechaRapida(quickRange);}));
+ventasElements.sheetSelector.addEventListener('change', function() { currentSheet = this.value; document.getElementById('v51Seller').value=''; updateSheetIndicator(); updateSheetSourceIndicator(); teUpdateFreshness(); loadData(); });
+document.querySelectorAll('.quick-filter-btn').forEach(btn=>btn.addEventListener('click',()=>{quickRange=btn.dataset.range;document.querySelectorAll('.quick-filter-btn').forEach(b=>b.classList.toggle('active',b===btn));aplicarFechaRapida(quickRange);}));}
 loadData();
 }
 
@@ -2005,7 +2022,7 @@ function teGoToLastRecordedDate(){
  document.querySelectorAll('.quick-filter-btn').forEach(b=>b.classList.remove('active'));
  updateDayPanel(record.fechaFiltro);
  filterData();
- document.getElementById('normalTableContainer')?.scrollIntoView({behavior:'smooth',block:'start'});
+ if(document.getElementById('normalTableContainer'))document.getElementById('normalTableContainer').scrollIntoView();
 }
 function teUpdateFreshness(){
  const sources=currentSheet==='ambas'?['comercial','feria']:[currentSheet];
@@ -2019,7 +2036,7 @@ function teUpdateFreshness(){
  if(rowNote)rowNote.textContent=single&&single.posicionOrigen?'Registro n.º '+(single.posicionOrigen-1)+' del CSV (fila estimada '+single.posicionOrigen+'). La fila real puede variar si hay filas vacías.':sources.length>1?'Selecciona una sucursal para ver el último registro de cada hoja.':'Sin posición disponible';
  const go=document.getElementById('goToLastRowDate');
  if(go){go.disabled=!single||!teDateValid(single.fechaFiltro);go.textContent=single&&teDateValid(single.fechaFiltro)?'Ver registros del '+teDisplayDate(single).split(' · ')[0]:'Ver esa fecha';}
- const rows=sources.flatMap(k=>teLastData[k]||[]);
+ const rows=[].concat.apply([],sources.map(k=>teLastData[k]||[]));
  const newestSale=teNewest(rows,isSaleV3);
  set('lastSaleAt',teDisplayDate(newestSale));
  const warnings=sources.filter(k=>teLastError[k]).map(k=>`${k==='feria'?'Feria':'Comercial'}: ${teLastError[k]}`);
@@ -2040,11 +2057,11 @@ async function loadData() {
     const seq=++teLoadSequence;
     const selected=currentSheet;
     // No presentar ventas de una sucursal anterior mientras se cambia de origen.
-    allData=[];filteredData=[];filterData();
+    v51LoadingSales=true;allData=[];filteredData=[];filterData();
     updateSyncBadge('loading','Verificando hojas...');
     ventasElements.dataError.style.display='none';
     const sources=selected==='ambas'?['comercial','feria']:[selected];
-    const results=await Promise.allSettled(sources.map(k=>loadDataFromGoogleSheets(k)));
+    const results=await Promise.all(sources.map(k=>loadDataFromGoogleSheets(k).then(value=>({status:'fulfilled',value:value}),reason=>({status:'rejected',reason:reason}))));
     if(seq!==teLoadSequence||selected!==currentSheet)return;
     const data=[];let success=0;
     results.forEach((result,i)=>{
@@ -2057,14 +2074,15 @@ async function loadData() {
         data.push(...result.value);
       }else{
         teLastData[k]=[];
-        teLastError[k]=result.reason?.message||'Error de lectura';
+        teLastError[k]=(result.reason&&result.reason.message)||'Error de lectura';
         console.warn('Lectura no verificada de '+k,result.reason);
       }
     });
     allData=data.sort((a,b)=>`${b.fechaFiltro||''}T${b.hora||''}`.localeCompare(`${a.fechaFiltro||''}T${a.hora||''}`));
     lastSyncTime=success?new Date():lastSyncTime;
-    teUpdateFreshness();
+    v51LoadingSales=false;teUpdateFreshness();
     filterData();
+    v51LoadPhotos();
     updateNavButtons();
     if(!success){
       updateSyncBadge('error','Origen no verificado');
@@ -2107,14 +2125,20 @@ function te41SetFilter(f){te41PaymentFilter=f;filterData();}
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-te41-filter]');if(btn)te41SetFilter(btn.dataset.te41Filter);});
 function filterData() {
 const selectedDate=ventasElements.dateFilter.value,searchTerm=ventasElements.searchInput.value.trim();let dataSource=allData;
-if(searchTerm)dataSource=dataSource.filter(i=>matchesSearch(i,searchTerm));else if(quickRange==='semana'||quickRange==='mes')dataSource=dataSource.filter(i=>fechaEnRangoRapido(i.fechaFiltro,quickRange));else if(selectedDate)dataSource=dataSource.filter(i=>i.fechaFiltro===selectedDate);
+if(quickRange==='semana'||quickRange==='mes')dataSource=dataSource.filter(i=>fechaEnRangoRapido(i.fechaFiltro,quickRange));else if(selectedDate)dataSource=dataSource.filter(i=>i.fechaFiltro===selectedDate);
+if(quickRange==='semana'||quickRange==='mes')dataSource=dataSource.filter(i=>i.fechaFiltro<=selectedDate);
+v51CashBase=dataSource.slice();
+v51SellerOptions(dataSource);
+const seller=document.getElementById('v51Seller').value;
+if(searchTerm)dataSource=dataSource.filter(i=>matchesSearch(i,searchTerm));
+if(seller)dataSource=dataSource.filter(i=>isSaleV3(i)&&teNorm(i.usuario)===seller);
 te41DateBase=[...dataSource];
 filteredData=dataSource.filter(v=>te41Matches(v,te41PaymentFilter)).sort((a,b)=>{
  const ak=String(a.fechaFiltro||'')+'T'+String(a.hora||'').padStart(8,'0');
  const bk=String(b.fechaFiltro||'')+'T'+String(b.hora||'').padStart(8,'0');
  return bk.localeCompare(ak);
 });allUsers.clear();filteredData.forEach(i=>{if(i.usuario&&i.tipo==='venta')allUsers.add(i.usuario);});
-if(selectedDate)updateDayPanel(selectedDate);findAttendanceHours(selectedDate);findCashControl(selectedDate);if(quickRange==='hoy'||quickRange==='ayer')checkMultipleOpenClose(selectedDate);calculateTotalVentasDia();calculateStatistics();updateMobileSummary(selectedDate);updateDynamicDashboard();te41UpdatePaymentSummary();currentPage=1;displayData();updateNavButtons();
+if(selectedDate)updateDayPanel(selectedDate);findAttendanceHours(selectedDate);findCashControl(selectedDate);if(currentSheet!=='ambas'&&!seller&&!searchTerm&&(quickRange==='hoy'||quickRange==='ayer'))checkMultipleOpenClose(selectedDate);calculateTotalVentasDia();calculateStatistics();updateMobileSummary(selectedDate);updateDynamicDashboard();te41UpdatePaymentSummary();currentPage=1;displayData();updateNavButtons();v51Render();
 }
 function findAttendanceHours(date){const a=openingV3(),c=closingV3(),lastA=a[a.length-1],lastC=c[c.length-1];ventasElements.horaApertura.textContent=lastA?lastA.hora.slice(0,5):'Sin abrir';ventasElements.usuarioOperando.textContent=lastA?(lastA.usuario||'—'):'—';const status=lastC&&(!lastA||lastC.hora>=lastA.hora)?'Cerrado':lastA?'Operando':'Sin abrir';ventasElements.horaCierre.textContent=status==='Cerrado'?lastC.hora.slice(0,5):status;ventasElements.horaCierre.classList.remove('operando','operando-alert','cierre-alert');if(status==='Operando')ventasElements.horaCierre.classList.add('operando');const st=document.getElementById('estadoOperativoV3');if(st)st.textContent=status;}
 
@@ -2140,7 +2164,7 @@ ventasElements.totalVentasDia.textContent = 'Bs. ' + total.toFixed(2);
 
 function calculateStatistics(){const ventas=te41DateBase.filter(isSaleV3),total=ventas.reduce((n,x)=>n+x.total,0),ef=ventas.reduce((n,x)=>n+paymentV3(x).ef,0),a=openingV3(),c=closingV3(),ini=a[a.length-1],fin=c[c.length-1],monedas=te41DateBase.filter(x=>x.tipo==='monedas').reduce((n,x)=>n+cashMoveV3(x),0),efCambio=ventas.reduce((n,x)=>n+x.cambio_efectivo,0),recibido=ventas.reduce((n,x)=>n+(x.efectivo_recibido||paymentV3(x).ef+x.cambio_efectivo),0);ventasElements.aperturaEfectivoValue.textContent=ini?ini.monto_efectivo.toFixed(2):'Sin abrir';ventasElements.ventasDiaValue.textContent=total.toFixed(2);ventasElements.ventasEfectivoValue.textContent=ef.toFixed(2);const dineroSinMonedas=ini?(ini.monto_efectivo+recibido-efCambio):null;ventasElements.totalSalesValue.textContent=ini?(dineroSinMonedas+monedas).toFixed(2):'Sin abrir';const desgloseTarjeta=document.getElementById('desgloseCajaTarjeta');if(desgloseTarjeta)desgloseTarjeta.textContent=ini?'Dinero en caja '+dineroSinMonedas.toFixed(2)+' Bs + Monedas '+monedas.toFixed(2)+' Bs':'Sin apertura registrada';ventasElements.cierreEfectivoValue.textContent=fin?fin.monto_efectivo.toFixed(2):'Pendiente';const extra=document.getElementById('cashBreakdownV3');if(extra)extra.textContent='Monedas +'+monedas.toFixed(2)+' Bs · Cambio efectivo −'+efCambio.toFixed(2)+' Bs · Cambio QR '+ventas.reduce((n,x)=>n+x.devuelto_qr,0).toFixed(2)+' Bs';}
 
-function escV2(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));}
+function escV2(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));}
 function updateDynamicDashboard(){const ventas=te41DateBase.filter(isSaleV3),total=ventas.reduce((n,v)=>n+v.total,0),qr=ventas.reduce((n,v)=>n+paymentV3(v).qr,0),ef=ventas.reduce((n,v)=>n+paymentV3(v).ef,0);const set=(id,x)=>{const e=document.getElementById(id);if(e)e.textContent=x};set('dashQR','Bs. '+qr.toFixed(2));set('dashEfectivo','Bs. '+ef.toFixed(2));set('dashCantidad',ventas.length);set('dashPromedio','Bs. '+(ventas.length?total/ventas.length:0).toFixed(2));for(const [k,id,ic] of [['comercial','dashComercial','dashComercialCount'],['feria','dashFeria','dashFeriaCount']]){const v=ventas.filter(x=>x.hoja_origen===k);set(id,'Bs. '+v.reduce((n,x)=>n+x.total,0).toFixed(2));set(ic,v.length+' ventas');}const vm=new Map();ventas.forEach(v=>{const k=v.usuario||'Sin usuario',o=vm.get(k)||{t:0,n:0};o.t+=v.total;o.n++;vm.set(k,o);});document.getElementById('dashVendedores').innerHTML=[...vm].sort((a,b)=>b[1].t-a[1].t).slice(0,5).map(([k,v])=>'<div class="rank-row"><span class="rank-name">'+escV2(k)+' · '+v.n+'</span><span class="rank-value">Bs. '+v.t.toFixed(2)+'</span></div>').join('')||'Sin ventas';const pm=new Map();ventas.forEach(v=>String(v.productos||'').split('|').map(x=>x.trim()).filter(Boolean).forEach(p=>{const k=p.replace(/^\d+\s*(unidad(?:es)?|paquete(?:s)?|caja(?:s)?|dc|docena(?:s)?)?\s*[-–:]?\s*/i,'').trim()||p;pm.set(k,(pm.get(k)||0)+1)}));document.getElementById('dashProductos').innerHTML=[...pm].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>'<div class="rank-row"><span class="rank-name">'+escV2(k)+'</span><span class="rank-value">'+n+' apariciones</span></div>').join('')||'Sin productos';const alert=ventas.filter(v=>paymentV3(v).warning).length;set('dashDataQualityV3',alert?alert+' pago(s) requieren revisión':'Pagos conciliados según campos disponibles');}
 
 function updateMobileSummary(date) {
@@ -2168,6 +2192,7 @@ showNotification('info', 'Fecha Futura', 'No se puede navegar a fechas futuras',
 return;
 }
 const newDateStr = `${newDate.getFullYear()}-${String(newDate.getMonth()+1).padStart(2,'0')}-${String(newDate.getDate()).padStart(2,'0')}`;
+quickRange='personalizado';document.querySelectorAll('.quick-filter-btn').forEach(b=>b.classList.remove('active'));
 ventasElements.dateFilter.value = newDateStr;
 updateDayPanel(newDateStr);
 filterData();
@@ -2213,7 +2238,7 @@ function teusPairedSales(item){
  for(let i=0;i<count;i++){
    const n=products[i]||'Producto no identificado';
    const a=amounts[i]||'';
-   rows+='<div class="teus-sale-line"><span class="teus-sale-name">'+escV2(n)+'</span><span class="teus-sale-price'+(a?'':' teus-missing')+'">'+(a?escV2(a):'Sin monto individual')+'</span></div>';
+   rows+='<div class="teus-sale-line"><span class="teus-sale-name">'+v51ProductPhoto(n)+escV2(n)+'</span><span class="teus-sale-price'+(a?'':' teus-missing')+'">'+(a?escV2(a):'Sin monto individual')+'</span></div>';
  }
  return rows;
 }
@@ -2270,7 +2295,7 @@ if(mobileCards) mobileCards.innerHTML=filteredData.map(v=>{
   const rows=Array.from({length:count},(_,i)=>{
     const product=rawProducts[i]||'Producto sin descripción';
     const amount=rawAmounts[i];
-    return '<div class="v32-line"><span class="v32-prod">'+escV2(product)+'</span><span class="v32-amount'+(amount?'':' unmatched')+'">'+(amount?'Bs. '+escV2(amount):'Sin monto individual')+'</span></div>';
+    return '<div class="v32-line"><span class="v32-prod">'+v51ProductPhoto(product)+escV2(product)+'</span><span class="v32-amount'+(amount?'':' unmatched')+'">'+(amount?'Bs. '+escV2(amount):'Sin monto individual')+'</span></div>';
   }).join('');
   const mismatch=rawProducts.length!==rawAmounts.length && !isCoins && isSale;
   const caption=isCoins?'🪙 Monedas agregadas':v.tipo==='apertura'?'APERTURA DE CAJA':v.tipo==='cierre'?'CIERRE DE CAJA':v.id;
@@ -2282,11 +2307,11 @@ if(mobileCards) mobileCards.innerHTML=filteredData.map(v=>{
    // Cuatro productos inmediatamente visibles; restantes expandibles sin desplazamiento lateral.
    const visibleLines=isSale?Array.from({length:Math.min(4,count)},(_,i)=>{
      const product=rawProducts[i]||'Producto sin descripción';const amt=rawAmounts[i];
-     return '<div class="v32-line"><span class="v32-prod">'+escV2(product)+'</span><span class="v32-amount'+(amt?'':' unmatched')+'">'+(amt?'Bs. '+escV2(amt):'Sin monto individual')+'</span></div>';
+     return '<div class="v32-line"><span class="v32-prod">'+v51ProductPhoto(product)+escV2(product)+'</span><span class="v32-amount'+(amt?'':' unmatched')+'">'+(amt?'Bs. '+escV2(amt):'Sin monto individual')+'</span></div>';
    }).join(''):lines;
    const extraLines=isSale&&count>4?Array.from({length:count-4},(_,i)=>{
      const pos=i+4;const product=rawProducts[pos]||'Producto sin descripción';const amt=rawAmounts[pos];
-     return '<div class="v32-line"><span class="v32-prod">'+escV2(product)+'</span><span class="v32-amount'+(amt?'':' unmatched')+'">'+(amt?'Bs. '+escV2(amt):'Sin monto individual')+'</span></div>';
+     return '<div class="v32-line"><span class="v32-prod">'+v51ProductPhoto(product)+escV2(product)+'</span><span class="v32-amount'+(amt?'':' unmatched')+'">'+(amt?'Bs. '+escV2(amt):'Sin monto individual')+'</span></div>';
    }).join(''):'';
    const extraSection=extraLines?'<details class="te41-mobile-extra"><summary>Ver más ('+(count-4)+' productos)</summary><div class="v32-lines">'+extraLines+'</div></details>':'';
    return '<article class="v3-sale-card'+(v.tipo==='apertura'?' v34-card-open':v.tipo==='cierre'?' v34-card-close':'')+'">'
@@ -2318,7 +2343,7 @@ filterData();
 
 function exportToExcel() {
 if (filteredData.length === 0) { alert('No hay datos para exportar'); return; }
-const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const csvCell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
 const headers = ["Sucursal","ID","Dirección","Departamento","Fecha","Hora","Productos","Montos","Total Venta","Método","Usuario"];
 const rows=filteredData.map(item=>[
  item.hoja_origen||item.sucursal||'',item.id,item.direccion||'',item.departamento||'',item.fecha,item.hora,
@@ -2350,23 +2375,23 @@ function stopAutoRefresh() { if (dataInterval) { clearInterval(dataInterval); da
 
 function showLiquidity(mode) {
 currentLiquidityMode = mode;
-normalTableContainer.style.display = 'none';
+normalTableContainer.style.display = 'block';
 liquidityCalendarDiv.style.display = 'block';
 periodSelectorDiv.innerHTML = '';
 if (mode === 'week') {
 const label = document.createElement('label'); label.textContent = 'Selecciona semana: ';
-const weekInput = document.createElement('input'); weekInput.type = 'week'; weekInput.id = 'weekSelector';
+const weekInput = document.createElement('input'); weekInput.type = 'week'; weekInput.id = 'weekSelector';weekInput.placeholder='AAAA-W01';weekInput.setAttribute('aria-label','Semana (AAAA-W01)');
 const baseDate = ventasElements.dateFilter.value ? new Date(ventasElements.dateFilter.value + 'T12:00:00') : new Date();
 const year = baseDate.getFullYear();
 const weekNumber = getWeekNumber(baseDate);
-const defaultWeek = `${year}-W${weekNumber.toString().padStart(2,'0')}`;
+const thursday=new Date(baseDate);thursday.setDate(thursday.getDate()+3-(thursday.getDay()+6)%7);const defaultWeek = `${thursday.getFullYear()}-W${weekNumber.toString().padStart(2,'0')}`;
 weekInput.value = defaultWeek;
 weekInput.addEventListener('change', () => updateLiquidityByWeek(weekInput.value));
 periodSelectorDiv.appendChild(label); periodSelectorDiv.appendChild(weekInput);
 updateLiquidityByWeek(defaultWeek);
 } else {
 const label = document.createElement('label'); label.textContent = 'Selecciona mes: ';
-const monthInput = document.createElement('input'); monthInput.type = 'month'; monthInput.id = 'monthSelector';
+const monthInput = document.createElement('input'); monthInput.type = 'month'; monthInput.id = 'monthSelector';monthInput.placeholder='AAAA-MM';monthInput.setAttribute('aria-label','Mes (AAAA-MM)');
 const baseDate = ventasElements.dateFilter.value ? new Date(ventasElements.dateFilter.value + 'T12:00:00') : new Date();
 const defaultMonth = `${baseDate.getFullYear()}-${(baseDate.getMonth()+1).toString().padStart(2,'0')}`;
 monthInput.value = defaultMonth;
@@ -2396,13 +2421,14 @@ return { start: weekStart, end: weekEnd };
 }
 
 function updateLiquidityByWeek(weekValue) {
-if (!weekValue) return;
+if (!/^\d{4}-W(?:0[1-9]|[1-4]\d|5[0-3])$/.test(weekValue)) return;
 const [year, weekStr] = weekValue.split('-W');
 const weekNumber = parseInt(weekStr, 10);
-const { start, end } = getDateRangeOfWeek(parseInt(year), weekNumber);
+const jan4=new Date(Number(year),0,4);jan4.setDate(jan4.getDate()-(jan4.getDay()+6)%7+(weekNumber-1)*7);const start=jan4,end=new Date(start);end.setDate(end.getDate()+6);
 liquidityTitle.textContent = `Liquidez Semanal (${start.toLocaleDateString('es-ES')} - ${end.toLocaleDateString('es-ES')})`;
 const ventasPeriodo = allData.filter(item => {
 if (!isSaleV3(item)) return false;
+const sv=v51El('v51Seller').value, q=ventasElements.searchInput.value.trim();if((sv&&teNorm(item.usuario)!==sv)||(q&&!matchesSearch(item,q)))return false;
 const itemDate = new Date(item.fechaFiltro + 'T00:00:00');
 return itemDate >= start && itemDate <= end;
 });
@@ -2410,13 +2436,14 @@ displayLiquidityData(ventasPeriodo);
 }
 
 function updateLiquidityByMonth(monthValue) {
-if (!monthValue) return;
+if (!/^\d{4}-(?:0[1-9]|1[0-2])$/.test(monthValue)) return;
 const [year, month] = monthValue.split('-');
 const start = new Date(parseInt(year), parseInt(month)-1, 1);
 const end = new Date(parseInt(year), parseInt(month), 0);
 liquidityTitle.textContent = `Liquidez Mensual (${start.toLocaleDateString('es-ES', {year:'numeric', month:'long'})})`;
 const ventasPeriodo = allData.filter(item => {
 if (!isSaleV3(item)) return false;
+const sv=v51El('v51Seller').value, q=ventasElements.searchInput.value.trim();if((sv&&teNorm(item.usuario)!==sv)||(q&&!matchesSearch(item,q)))return false;
 const itemDate = new Date(item.fechaFiltro + 'T00:00:00');
 return itemDate >= start && itemDate <= end;
 });
@@ -2457,8 +2484,42 @@ normalTableContainer.style.display = 'block';
 }
 
 window.addEventListener('resize', () => { if(ventasElements.dateFilter.value) updateMobileSummary(ventasElements.dateFilter.value); });
-document.addEventListener('keydown', function(e) { if (e.key === 'F12' || (e.ctrlKey && e.key === 'u') || (e.ctrlKey && e.shiftKey && e.key === 'I')) { e.preventDefault(); return false; } });
-document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
+
+
+
+// V5.1: panel administrativo de solo lectura y fotos exactas desde ITEMS.
+var v51CashBase=[],v51LoadingSales=false,v51Initialized=false,v51ById=new Map(),v51ByName=new Map(),v51PhotoState='Sin consultar',v51PhotoTask=null,v51PhotoAt=0,v51View='resumen',v51LastPhotoButton=null;
+function v51El(id){return document.getElementById(id);}
+function v51Money(n){return Number(n||0).toLocaleString('es-BO',{minimumFractionDigits:0,maximumFractionDigits:2})+' Bs';}
+function v51Name(s){return teNorm(s).replace(/\s+/g,' ').trim();}
+function v51Line(s){var raw=String(s||''),m=raw.match(/\bITM-[A-Z0-9]+(?:-[A-Z0-9]+)*\b/i),clean=raw.replace(/\s*-\s*\bITM-[A-Z0-9]+(?:-[A-Z0-9]+)*\b/ig,'').replace(/^ITM-[A-Z0-9-]+\s*-\s*/i,'').trim();var parts=clean.split(' - ');if(parts.length>1&&/^\s*\d/.test(parts[0]))clean=parts.slice(1).join(' - ');else clean=clean.replace(/^\d+(?:[.,]\d+)?\s+(?:unidades?|paquetes?|cajas?|blis|docenas?|dc)\s*[-–:]?\s*/i,'');return {id:m?m[0].toUpperCase():'',name:clean};}
+function v51Url(s){s=String(s||'').trim();if(!/^https:\/\//i.test(s))return '';if(/^https:\/\/drive\.google\.com\//i.test(s)){var m=s.match(/\/file\/d\/([\w-]+)/)||s.match(/[?&]id=([\w-]+)/);if(m)return 'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w400';}return s;}
+function v51Index(rows){var ids=new Map(),names=new Map();rows.forEach(function(r){var h={};Object.keys(r).forEach(function(k){h[teNorm(k).replace(/[\s_]+/g,'_')]=r[k];});var id=String(h.id_item||'').trim().toUpperCase(),name=String(h.nombre||'').trim();if(!name)return;var urls=[v51Url(h.imagen_editada),v51Url(h.imagen_original)].filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i;});var rec={id:id,name:name,urls:urls};if(id){if(ids.has(id))ids.set(id,null);else ids.set(id,rec);}var key=v51Name(name);if(names.has(key))names.set(key,null);else names.set(key,rec);});v51ById=ids;v51ByName=names;}
+function v51Match(line){var p=v51Line(line);return p.id?v51ById.get(p.id):v51ByName.get(v51Name(p.name));}
+function v51ProductPhoto(line){var rec=v51Match(line);if(!rec||!rec.urls.length)return '<span class="v51-photo" title="Sin fotografía identificada">Sin foto</span>';return '<button type="button" class="v51-photo" data-v51-src="'+escV2(rec.urls[0])+'" data-v51-alt="'+escV2(rec.urls[1]||'')+'" data-v51-name="'+escV2(rec.name)+'" aria-label="Ampliar foto de '+escV2(rec.name)+'"><img loading="lazy" src="'+escV2(rec.urls[0])+'" alt="" referrerpolicy="no-referrer"></button>';}
+function v51PhotoStatus(){var e=v51El('v51PhotoStatus');if(e)e.innerHTML=escV2(v51PhotoState)+' <button type="button" id="v51PhotoRetry">Actualizar fotos</button>';}
+function v51LoadPhotos(force){if(!currentUser)return;if(v51PhotoTask)return v51PhotoTask;if(!force&&Date.now()-v51PhotoAt<300000)return;v51PhotoState='Consultando fotos de ITEMS…';v51PhotoStatus();v51PhotoTask=fetch('https://docs.google.com/spreadsheets/d/1m9A2-dW71FWU8tgmjx7haibO052AUDM6tqiMQuaGhOw/gviz/tq?tqx=out:csv&sheet=item&_='+Date.now(),{cache:'no-store',credentials:'omit'}).then(function(r){if(!r.ok)throw Error('ITEMS no disponible');return r.text();}).then(function(csv){if(/^\s*</.test(csv))throw Error('ITEMS no accesible');var rows=parseCSV(csv);if(!rows.length||!Object.keys(rows[0]).some(function(k){return teNorm(k)==='imagen_editada';})||!Object.keys(rows[0]).some(function(k){return teNorm(k)==='nombre';}))throw Error('Columnas de ITEMS no reconocidas');v51Index(rows);v51PhotoAt=Date.now();v51PhotoState='Fotos actuales de ITEMS · '+rows.length+' artículos';if(currentUser){displayData();v51Render();}}).catch(function(){v51PhotoState=v51PhotoAt?'No se pudieron renovar las fotos; se muestran las últimas consultadas.':'Fotos de ITEMS no disponibles. Puedes reintentar.';}).then(function(){v51PhotoTask=null;v51PhotoStatus();});return v51PhotoTask;}
+function v51SellerOptions(rows){var el=v51El('v51Seller'),old=el.value,map=new Map();rows.filter(isSaleV3).forEach(function(r){if(r.usuario)map.set(teNorm(r.usuario),r.usuario);});el.innerHTML='<option value="">Todos los vendedores</option>';Array.from(map.keys()).sort().forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=map.get(k);el.appendChild(o);});if(old&&!map.has(old)){var o=document.createElement('option');o.value=old;o.textContent=old+' (sin ventas en periodo)';el.appendChild(o);}el.value=old;}
+function v51Date(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function v51Period(){var d=new Date((ventasElements.dateFilter.value||v51Date(new Date()))+'T12:00:00'),start=new Date(d),end=new Date(d);if(quickRange==='semana'){start.setDate(start.getDate()-(start.getDay()+6)%7);}if(quickRange==='mes')start.setDate(1);var days=Math.round((end-start)/86400000)+1,prevEnd=new Date(start),prevStart=new Date(start);prevEnd.setDate(prevEnd.getDate()-1);prevStart.setDate(prevStart.getDate()-days);return {a:v51Date(start),b:v51Date(end),pa:v51Date(prevStart),pb:v51Date(prevEnd)};}
+function v51DateLabel(s){return s.split('-').reverse().join('/');}
+function v51ScopeRows(rows,a,b){return rows.filter(function(r){return r.fechaFiltro>=a&&r.fechaFiltro<=b;});}
+function v51Render(){if(!v51El('v51Scope'))return;var period=v51Period(),label=v51DateLabel(period.a)+(period.a===period.b?'':' – '+v51DateLabel(period.b)),seller=v51El('v51Seller').value,search=ventasElements.searchInput.value.trim();var source=currentSheet==='ambas'?'Comercial + Feria':currentSheet==='feria'?'Feria Barrio Lindo':'Comercial';v51El('v51Scope').textContent=source+' · '+label+(seller?' · '+v51El('v51Seller').selectedOptions[0].textContent:'')+(search?' · Búsqueda: '+search:'');v51El('dayName').textContent=period.a===period.b?daysOfWeek[new Date(period.a+'T12:00:00').getDay()]:'Periodo seleccionado';v51El('currentDate').textContent=label;v51El('totalVentasDia').textContent=v51Money(te41DateBase.filter(isSaleV3).reduce(function(n,r){return n+r.total;},0));v51PhotoStatus();
+['comercial','feria'].forEach(function(k){if(currentSheet!=='ambas'&&currentSheet!==k){v51El(k==='comercial'?'dashComercial':'dashFeria').textContent='No consultada';v51El(k==='comercial'?'dashComercialCount':'dashFeriaCount').textContent='Selecciona ambas sucursales';}else if(teLastError[k]){v51El(k==='comercial'?'dashComercial':'dashFeria').textContent='Sin verificar';}});
+var sales=te41DateBase.filter(isSaleV3),prev=v51ScopeRows(allData,period.pa,period.pb).filter(isSaleV3).filter(function(r){return (!seller||teNorm(r.usuario)===seller)&&(!search||matchesSearch(r,search));}),sum=function(a){return a.reduce(function(n,r){return n+r.total;},0);},now=sum(sales),before=sum(prev),ready=!v51LoadingSales&&(currentSheet==='ambas'?['comercial','feria']:[currentSheet]).every(function(k){return teLastQuery[k]&&!teLastError[k];});var compare=v51El('v51Compare');compare.innerHTML='<div class="v51-compare"><div><small>'+escV2(label)+'</small><strong>'+v51Money(now)+'</strong></div><div><small>'+v51DateLabel(period.pa)+(period.pa===period.pb?'':' – '+v51DateLabel(period.pb))+'</small><strong>'+ (ready?v51Money(before):'Sin verificar')+'</strong></div></div><p>'+(!ready?'Consulta incompleta; comparación no disponible.':before>0?'Variación del periodo: '+((now-before)/before*100).toFixed(1)+'%': 'Periodo anterior sin ventas registradas; no se calcula porcentaje.')+'</p>';
+var hour=Array(24).fill(0),unknown=0;sales.forEach(function(r){var m=String(r.hora||'').match(/^\s*(\d{1,2}):\d{2}/);if(m&&Number(m[1])<24)hour[Number(m[1])]+=r.total;else unknown++;});var max=Math.max.apply(null,hour.concat([1]));v51El('v51Hours').innerHTML=hour.map(function(v,h){return v>0?'<div class="v51-bar"><span>'+String(h).padStart(2,'0')+':00</span><div class="v51-track"><span style="width:'+Math.max(0,v/max*100)+'%"></span></div><b>'+v51Money(v)+'</b></div>':'';}).join('')||'<p>Sin ventas con hora válida.</p>';if(unknown)v51El('v51Hours').innerHTML+='<p>'+unknown+' venta(s) sin hora reconocida.</p>';
+var top=new Map();sales.forEach(function(r){String(r.productos||'').split('|').map(function(p){return p.trim();}).filter(Boolean).forEach(function(p){var parsed=v51Line(p),rec=v51Match(p),key=rec&&rec.id?rec.id:parsed.id||v51Name(parsed.name);var entry=top.get(key)||{p:p,name:rec?rec.name:parsed.name,n:0};entry.n++;top.set(key,entry);});});v51El('dashProductos').innerHTML=Array.from(top.values()).sort(function(a,b){return b.n-a.n;}).slice(0,10).map(function(x){return '<div class="rank-row"><span class="rank-name">'+v51ProductPhoto(x.p)+escV2(x.name)+'</span><span class="rank-value">'+x.n+' registros</span></div>';}).join('')||'Sin productos';
+// La caja usa el periodo y sucursal, nunca el filtro de vendedor/producto.
+var groups=new Map();v51ScopeRows(v51CashBase,period.a,period.b).forEach(function(r){var key=r.fechaFiltro+'|'+r.hoja_origen;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);});var keys=Array.from(groups.keys()).sort().reverse();v51El('v51CashCards').innerHTML=keys.map(function(k){var rows=groups.get(k),a=rows.filter(function(r){return r.tipo==='apertura';}).sort(function(a,b){return a.hora.localeCompare(b.hora);}),c=rows.filter(function(r){return r.tipo==='cierre';}).sort(function(a,b){return a.hora.localeCompare(b.hora);}),op=a[a.length-1],cl=c[c.length-1],v=rows.filter(isSaleV3),ef=v.reduce(function(n,r){return n+paymentV3(r).ef;},0),coins=rows.filter(function(r){return r.tipo==='monedas';}).reduce(function(n,r){return n+cashMoveV3(r);},0),valid=op&&a.length===1&&c.length<=1&&!v.some(function(r){return paymentV3(r).warning;}),st=cl&&(!op||cl.hora>=op.hora)?'Cerrada':op?'Abierta':'Sin apertura';var fields=[['Estado',st],['Apertura',op?v51Money(op.monto_efectivo)+' · '+op.hora.slice(0,5):'Sin registro'],['Usuario',op?op.usuario||'—':'—'],['Efectivo de ventas',v51Money(ef)],['Sencillo ingresado',v51Money(coins)],['Efectivo esperado (provisional)',valid?v51Money(op.monto_efectivo+ef+coins):'No verificable'],['Cierre contado',cl?v51Money(cl.monto_efectivo)+' · '+cl.hora.slice(0,5):'Sin cierre']];return '<div class="v51-card"><h3>'+v51DateLabel(k.split('|')[0])+' · '+(k.split('|')[1]==='feria'?'Feria':'Comercial')+'</h3>'+fields.map(function(f){return '<div class="v51-cash-row"><span>'+escV2(f[0])+'</span><b>'+escV2(f[1])+'</b></div>';}).join('')+(a.length>1||c.length>1?'<p>Varias aperturas o cierres: revisar registros individuales.</p>':'')+'</div>';}).join('')||'<div class="v51-card">Sin movimientos de caja en este periodo.</div>';
+if(v51View==='liquidez'){var week=v51El('weekSelector'),month=v51El('monthSelector');if(week)updateLiquidityByWeek(week.value);if(month)updateLiquidityByMonth(month.value);}}
+function v51Section(name){v51View=name;document.querySelectorAll('.v51-panel').forEach(function(e){e.hidden=e.id!=='v51-'+name;});document.querySelectorAll('[data-v51-view]').forEach(function(b){var on=b.getAttribute('data-v51-view')===name;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});if(name==='liquidez'){showLiquidity(currentLiquidityMode);normalTableContainer.style.display='block';}else{liquidityCalendarDiv.style.display='none';normalTableContainer.style.display='block';}window.scrollTo(0,0);}
+function v51Setup(){var root=document.querySelector('.container'),controls=root.querySelector('.controls'),nav=document.createElement('nav');nav.className='v51-nav';nav.setAttribute('aria-label','Secciones');var sections=[['resumen','Resumen','fa-chart-pie'],['ventas','Ventas','fa-receipt'],['caja','Caja','fa-wallet'],['analisis','Análisis','fa-chart-bar'],['liquidez','Liquidez','fa-calendar']];nav.innerHTML=sections.map(function(a){return '<button type="button" data-v51-view="'+a[0]+'"><i class="fas '+a[2]+'"></i><span>'+a[1]+'</span></button>';}).join('');appScreen.appendChild(nav);var day=root.querySelector('.day-panel'),dash=v51El('dynamicDashboard'),grid=dash.querySelector('.dynamic-grid'),cards=dash.querySelectorAll('.dynamic-two>.dynamic-card'),legacy=document.createElement('div');legacy.className='v51-legacy';root.appendChild(legacy);var panels={};sections.forEach(function(a){var p=document.createElement('section');p.className='v51-panel';p.id='v51-'+a[0];p.innerHTML='<h2 class="v51-heading">'+a[1]+'</h2>';root.appendChild(p);panels[a[0]]=p;});root.insertBefore(controls,root.firstChild);var scope=document.createElement('p');scope.id='v51Scope';scope.className='v51-scope';root.insertBefore(scope,controls.nextSibling);var dn=document.createElement('div');dn.className='v51-date-nav';dn.appendChild(day.querySelector('.day-info'));dn.appendChild(v51El('navButtons'));controls.insertBefore(dn,controls.firstChild);var fresh=document.createElement('details');fresh.className='v51-fresh';fresh.innerHTML='<summary>Estado de sincronización y origen de datos</summary>';fresh.appendChild(v51El('freshnessPanel'));fresh.appendChild(v51El('sheetSourceIndicator'));controls.appendChild(fresh);panels.resumen.appendChild(day.querySelector('.total-ventas-box'));panels.resumen.appendChild(grid);panels.resumen.appendChild(cards[3]);panels.resumen.appendChild(cards[0]);var comparison=document.createElement('div');comparison.className='v51-card';comparison.style.marginTop='12px';comparison.innerHTML='<h3>Comparación con periodo anterior</h3><div id="v51Compare"></div>';panels.resumen.appendChild(comparison);panels.resumen.appendChild(v51El('dashDataQualityV3'));var photo=document.createElement('div');photo.id='v51PhotoStatus';photo.className='v51-photo-state';panels.ventas.appendChild(photo);panels.ventas.appendChild(root.querySelector('.v3-section-heading'));panels.ventas.appendChild(v51El('te41FilterArea'));panels.ventas.appendChild(normalTableContainer);panels.ventas.appendChild(totalFinalBox);panels.ventas.appendChild(v51El('pagination'));panels.caja.insertAdjacentHTML('beforeend','<p class="v51-muted">Caja completa por fecha y sucursal, independiente de la búsqueda o vendedor. Efectivo esperado provisional: no incluye retiros no registrados en esta fuente.</p><div class="v51-cash-grid" id="v51CashCards"></div>');panels.analisis.insertAdjacentHTML('beforeend','<div class="v51-grid" id="v51AnalysisGrid"><div class="v51-card"><h3>Ventas por hora</h3><div id="v51Hours"></div></div></div><p class="v51-muted">Productos: número de apariciones en los detalles registrados, no unidades físicas. Las fotos corresponden a la ficha actual de ITEMS.</p>');v51El('v51AnalysisGrid').appendChild(cards[1]);panels.analisis.appendChild(cards[2]);panels.liquidez.insertAdjacentHTML('beforeend','<p class="v51-muted">El calendario tiene su propio selector semanal o mensual. Se aplica la sucursal, búsqueda y vendedor.</p>');panels.liquidez.appendChild(root.querySelector('.liquidity-buttons'));panels.liquidez.appendChild(liquidityCalendarDiv);legacy.appendChild(day);legacy.appendChild(root.querySelector('.stats'));legacy.appendChild(dash);legacy.appendChild(mobileSummary);legacy.appendChild(root.querySelector('.final-space'));backToTableBtn.textContent='Ver ventas';backToTableBtn.addEventListener('click',function(){v51Section('ventas');});v51El('v51Seller').addEventListener('change',filterData);v51Section('resumen');v51PhotoStatus();}
+
+document.addEventListener('click',function(e){var el=e.target.closest('[data-v51-view]');if(el)v51Section(el.getAttribute('data-v51-view'));if(e.target.id==='v51PhotoRetry')v51LoadPhotos(true);var b=e.target.closest('button[data-v51-src]');if(b&&!b.disabled){v51LastPhotoButton=b;v51El('v51PhotoLarge').src=b.getAttribute('data-v51-src');v51El('v51PhotoCaption').textContent=b.getAttribute('data-v51-name')+' · Foto actual de ITEMS';v51El('v51PhotoModal').hidden=false;v51El('v51PhotoClose').focus();}if(e.target.id==='v51PhotoClose'||e.target.id==='v51PhotoModal')v51ClosePhoto();});
+function v51ClosePhoto(){v51El('v51PhotoModal').hidden=true;v51El('v51PhotoLarge').removeAttribute('src');if(v51LastPhotoButton&&document.contains(v51LastPhotoButton))v51LastPhotoButton.focus();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!v51El('v51PhotoModal').hidden)v51ClosePhoto();});
+document.addEventListener('error',function(e){var img=e.target;if(img.tagName!=='IMG')return;var b=img.parentNode;if(!b||!b.hasAttribute('data-v51-src'))return;var alt=b.getAttribute('data-v51-alt');if(alt){b.setAttribute('data-v51-alt','');b.setAttribute('data-v51-src',alt);img.src=alt;}else{b.disabled=true;b.textContent='Sin foto';}},true);
+
 </script>
 </body>
 </html>
