@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistema de Gestión de Ventas V26.119</title>
+<title>Sistema de Gestión de Ventas V26.121</title>
 <!-- V26.119: optimización exclusiva del navegador; compatible con backend V26.116. -->
 <!-- Icono exclusivo de Gestión de Ventas; colocar PNG junto a index.html en GitHub Pages. -->
 <link rel="icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
@@ -1432,26 +1432,13 @@ body { max-width:100%; overflow-x:clip; }
                             <button type="button" id="historialDiaSiguienteV2664" title="Día siguiente"><i class="fas fa-chevron-right"></i></button>
                             <button type="button" id="historialVolverHoyV2664" class="historial-hoy-v2664"><i class="fas fa-calendar-day"></i> Hoy</button>
                         </div>
-                        <div id="historialEstadoV2664" class="historial-admin-v2664-status"></div><small style="display:block;font-size:11px;color:#6b5e41;margin-top:6px">Los botones de impresión usan la fecha seleccionada. El resumen de caja sigue siendo solo de hoy.</small>
+                        <div id="historialEstadoV2664" class="historial-admin-v2664-status"></div><small style="display:block;font-size:11px;color:#6b5e41;margin-top:6px">El resumen y los movimientos corresponden a la fecha elegida. Imprimir permite elegir hoy u otra fecha consultada.</small>
                     </div>
                     <div id="avisoSincronizacionV2619" style="display:none;padding:9px 12px;margin:7px 0;background:#fff8e8;border:1px solid #f2ddb0;border-radius:7px;font-size:12px"></div>
                     <button type="button" id="reintentarPendientesV2619" style="width:auto;background:#226e9e;padding:8px 12px;font-size:12px;margin:5px 0 8px;"><i class="fas fa-cloud-upload-alt"></i> Subir pendientes a Sheets</button>
-<div class="teus-dia-bar-v2695"><strong><i class="fas fa-receipt"></i> Movimientos · Más recientes primero</strong><div class="teus-dia-actions-v2695"><button type="button" id="teusIrResumenV2695" onclick="document.getElementById('teusResumenDetalleV2695').scrollIntoView({block:'start',behavior:'smooth'})"><i class="fas fa-chart-pie"></i> Ver resumen de caja</button><button id="imprimirResumenDiaBtn" class="imprimir-resumen-dia-btn"><i class="fas fa-print"></i> Imprimir Resumen de la Fecha Seleccionada</button>
-                        <button id="imprimirTodasVentasDiaBtn" class="imprimir-resumen-dia-btn"><i class="fas fa-print"></i> Imprimir Ventas de la Fecha Seleccionada</button></div></div><div id="teusMiniDiaV2695" class="teus-mini-dia-v2695" aria-live="polite"></div>
-                    <div id="avisoHistorialV2621" role="status" style="display:none;margin:10px 0;padding:10px 12px;border:1px solid #d5e3f3;background:#f4f8fd;color:#294967;border-radius:7px;font-size:12px;"></div>
-                    <div class="compacto ventas-table-container">
-                        <table class="tabla-ventas-dia">
-                            <thead>
-                                <tr>
-                                    <th>Nombre</th><th>Teléfono</th><th>Dirección</th><th>Departamento</th><th title="Cumpleaños">🎂</th><th>Hora</th><th colspan="2">Productos e importes</th><th>Método Pago</th><th title="Observaciones">📝</th><th>Guardado</th><th>Acciones</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tablaVentasDia"></tbody>
-                        </table>
-                    </div>
-                    <div class="no-ventas" id="noVentasDiaMessage" style="display: none;"><i class="fas fa-receipt"></i><p>No hay ventas registradas hoy</p></div>
+<div class="teus-dia-bar-v2695"><strong><i class="fas fa-receipt"></i> Movimientos · Más recientes primero</strong><div class="teus-dia-actions-v2695"><button type="button" id="imprimirDiaV26120" class="imprimir-resumen-dia-btn"><i class="fas fa-print"></i> Imprimir <i class="fas fa-chevron-down" aria-hidden="true"></i></button></div></div>
 <div id="teusResumenDetalleV2695">                    <div class="resumen-ventas-dia">
-                        <h3>Resumen del Día · Caja de hoy</h3>
+                        <h3 id="teusFechaResumen121">Resumen de caja y ventas</h3>
                         <div id="teusReporteDiaV2693" class="teus-v2693-diario" aria-live="polite"></div>
                         <div class="teus-resumen-legacy" hidden><div class="resumen-fila"><strong><i class="fas fa-cash-register"></i> Apertura de Caja:</strong><span class="resumen-valor-dia"><span id="aperturaCajaDia">0</span> Bs</span></div>
                         <div class="resumen-fila"><strong><i class="fas fa-chart-line"></i> Total Recaudado:</strong><span class="resumen-valor-dia"><span id="totalRecaudadoDia">0</span> Bs</span></div>
@@ -1464,6 +1451,19 @@ body { max-width:100%; overflow-x:clip; }
                         </div>
                     </div>
 </div>
+                    <div id="avisoHistorialV2621" role="status" style="display:none;margin:10px 0;padding:10px 12px;border:1px solid #d5e3f3;background:#f4f8fd;color:#294967;border-radius:7px;font-size:12px;"></div>
+                    <div class="compacto ventas-table-container">
+                        <table class="tabla-ventas-dia">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th><th>Teléfono</th><th>Dirección</th><th>Departamento</th><th title="Cumpleaños">🎂</th><th>Hora</th><th colspan="2">Productos e importes</th><th>Método Pago</th><th title="Observaciones">📝</th><th>Guardado</th><th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaVentasDia"></tbody>
+                        </table>
+                    </div>
+                    <div class="no-ventas" id="noVentasDiaMessage" style="display: none;"><i class="fas fa-receipt"></i><p>No hay ventas registradas hoy</p></div>
+
                 </div>
             </div>
 
@@ -2025,8 +2025,7 @@ const totalEnCajaDia = document.getElementById('totalEnCajaDia');
 const cierreEfectivoDia = document.getElementById('cierreEfectivoDia');
 const tablaVentasDia = document.getElementById('tablaVentasDia');
 const noVentasDiaMessage = document.getElementById('noVentasDiaMessage');
-const imprimirResumenDiaBtn = document.getElementById('imprimirResumenDiaBtn');
-const imprimirTodasVentasDiaBtn = document.getElementById('imprimirTodasVentasDiaBtn');
+const imprimirDiaV26120 = document.getElementById('imprimirDiaV26120');
 const estadisticasHeader = document.getElementById('estadisticasHeader');
 const estadisticasContent = document.getElementById('estadisticasContent');
 const previewHeader = document.getElementById('previewHeader');
@@ -4095,6 +4094,7 @@ async function cargarVentasDiaDesdeSheet({notificar=true, forzar=false, silencio
             if (!huboCambioGoogle && ultimaFirmaGoogleVentas) {
                 cajaVentasLeidasV2617=true;
                 pintarCajaDesdeVentasV2617();
+                teusActualizarReporteDiarioV2693();
                 if (fuenteTexto && miSecuencia === lecturaGoogleVentasSecuencia) {
                     fuenteTexto.innerHTML =
                         `Google Sheets conectado · ${filasGoogle.length} registro(s)`;
@@ -4127,6 +4127,7 @@ async function cargarVentasDiaDesdeSheet({notificar=true, forzar=false, silencio
             actualizarResumenHoyInicio();
             cajaVentasLeidasV2617=true;
             pintarCajaDesdeVentasV2617();
+            teusActualizarReporteDiarioV2693();
 
             if (fuenteTexto) {
                 fuenteTexto.innerHTML =
@@ -4632,7 +4633,7 @@ function configurarEventListeners() {
     menuInicio.addEventListener('click', function(e) { e.preventDefault(); cambiarSeccion('inicio'); });
     menuVentasDia.addEventListener('click', function(e) { e.preventDefault(); cambiarSeccion('ventasDia'); });
     const recargarVentasDiaBtn = document.getElementById('recargarVentasDiaBtn');
-    if (recargarVentasDiaBtn) recargarVentasDiaBtn.addEventListener('click', function() { cargarVentasDiaDesdeSheet({notificar:true}); });
+    if (recargarVentasDiaBtn) recargarVentasDiaBtn.addEventListener('click', function() { cargarVentasDiaDesdeSheet({notificar:true}); const f=fechaParaImpresionV2680(); if(f!==fechaISOHoyV2664())consultarCajaHistorica121(f,true); else consultarMovimientosCajaV2617({forzar:true}); });
     const retryV2619=document.getElementById('reintentarPendientesV2619'); if(retryV2619)retryV2619.addEventListener('click',reintentarPendientesJornadaV2619);
     // Si vuelves a la pestaña/ventana, revisa Google inmediatamente.
     document.addEventListener('visibilitychange', function() {
@@ -4808,8 +4809,7 @@ function configurarEventListeners() {
     montoRecibido.addEventListener('input', calcularCambio);
     extendSessionBtn.addEventListener('click', hideSessionWarning);
     logoutTimeoutBtn.addEventListener('click', cerrarSesionAutomatica);
-    imprimirResumenDiaBtn.addEventListener('click', function() { imprimirResumenVentasDia(); });
-    imprimirTodasVentasDiaBtn.addEventListener('click', function() { consultarCierreAntesDeImprimirV2667(); });
+    imprimirDiaV26120.addEventListener('click', abrirImpresionDiaV26120);
 }
 
 // V26.66: modo SIN CAJA solo local al dispositivo y por fecha/sucursal.
@@ -5270,11 +5270,11 @@ function obtenerMontosVenta(venta, cantidadProductos) {
 
 // V26.80: permiso de consulta e impresión histórica sin conceder permisos de edición.
 function puedeConsultarHistoricoV2680(){return !!currentUser && ['admin','encargado'].includes(normalizarRolSistema(currentUser.rol));}
-// V26.64: la fecha de consulta solo modifica la tabla, nunca el resumen de caja de hoy.
+// V26.121: resumen y tabla comparten fecha de consulta; la caja operativa sigue siendo de hoy.
 let fechaHistoricaAdminV2664 = null;
 function fechaISOHoyV2664(){
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const partes=diaLocalV2617().split('/');
+    return `${partes[2]}-${partes[1].padStart(2,'0')}-${partes[0].padStart(2,'0')}`;
 }
 function fechaComparableISO_V2664(iso){
     const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -5350,7 +5350,6 @@ function actualizarVentasDelDia() {
     const totalEnCaja = aperturaMonto + ventasEfectivo + monedasAgregadas;
     const monedasAgregadasDia = document.getElementById('monedasAgregadasDia');
     if (monedasAgregadasDia) monedasAgregadasDia.textContent = monedasAgregadas.toFixed(2).replace(/\.00$/,'');
-    teusActualizarReporteDiarioV2693(ventasNormales, todasVentasHoy, aperturaMonto, cierreMonto);
     totalVentasDia.textContent = ventasNormales.length;
     totalRecaudadoDia.textContent = totalRecaudado.toFixed(2).replace(/\.00$/,'');
     promedioVentaDia.textContent = promedio.toFixed(2).replace(/\.00$/,'');
@@ -5358,43 +5357,21 @@ function actualizarVentasDelDia() {
     ventasEfectivoDia.textContent = ventasEfectivo.toFixed(2).replace(/\.00$/,'');
     totalEnCajaDia.textContent = totalEnCaja.toFixed(2).replace(/\.00$/,'');
     cierreEfectivoDia.textContent = cierreMonto.toFixed(2).replace(/\.00$/,'');
-    // Los totales anteriores SIEMPRE son solo de hoy. Si hoy no hubo ventas,
-    // no escondemos el historial que ya leyó Google: mostramos las últimas 50
-    // operaciones de fechas anteriores, con un aviso inequívoco.
+    // El resumen visible usa exactamente la misma fecha que la tabla.
+    // Los IDs legacy anteriores se mantienen para no alterar la caja operativa.
     const avisoHistorialV2621 = document.getElementById('avisoHistorialV2621');
-    let registrosTablaV2621 = todasVentasHoy;
     configurarNavegadorHistoricoV2664();
     refrescarNavegadorHistoricoV2664();
-    const fechaElegidaV2664 = puedeConsultarHistoricoV2680() ? (fechaHistoricaAdminV2664 || fechaISOHoyV2664()) : fechaISOHoyV2664();
-    const consultandoOtroDiaV2664 = puedeConsultarHistoricoV2680() && fechaElegidaV2664 !== fechaISOHoyV2664();
+    const fechaElegidaV2664 = fechaParaImpresionV2680();
+    const consultandoOtroDiaV2664 = fechaElegidaV2664 !== fechaISOHoyV2664();
     const esVistaHistoricaV2664 = consultandoOtroDiaV2664;
-    if (consultandoOtroDiaV2664) {
-        const fechaBuscadaV2664=fechaComparableISO_V2664(fechaElegidaV2664);
-        registrosTablaV2621=ventasDelDia.filter(perteneceVentaASucursal).filter(v=>fechaComparableVentas(v.fecha)===fechaBuscadaV2664);
-        const aviso=document.getElementById('historialEstadoV2664');
-        if(aviso)aviso.textContent=`${registrosTablaV2621.length} registro(s) del ${fechaElegidaV2664} · El resumen superior sigue mostrando solo las cifras de HOY.`;
-        if(avisoHistorialV2621){avisoHistorialV2621.style.display='block';avisoHistorialV2621.textContent=`Consulta administrativa del ${fechaElegidaV2664}. Los registros de esta fecha no alteran la caja de hoy.`;}
-    } else if (todasVentasHoy.length === 0) {
-        const anteriores = ventasDelDia
-            .filter(perteneceVentaASucursal)
-            .filter(v => fechaComparableVentas(v.fecha) !== hoyCmp)
-            .sort((a,b)=>{
-                const da=String(a.fecha||'').match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-                const db=String(b.fecha||'').match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-                const ta=da?new Date(+da[3],+da[2]-1,+da[1]).getTime():0;
-                const tb=db?new Date(+db[3],+db[2]-1,+db[1]).getTime():0;
-                return (tb-ta)||String(b.hora||'').localeCompare(String(a.hora||''));
-            });
-        registrosTablaV2621=anteriores.slice(0,50);
-        if (avisoHistorialV2621) {
-            avisoHistorialV2621.style.display=anteriores.length?'block':'none';
-            avisoHistorialV2621.textContent=anteriores.length
-              ? `No hay ventas de hoy. Mostrando ${registrosTablaV2621.length} registro(s) anteriores de esta sucursal como historial (no suman al resumen de hoy).`
-              : '';
-        }
-    } else if (avisoHistorialV2621) {
-        avisoHistorialV2621.style.display='none';
-    }
+    const registrosTablaV2621 = consultandoOtroDiaV2664
+      ? ventasDelDia.filter(perteneceVentaASucursal).filter(v=>fechaComparableVentas(v.fecha)===fechaComparableISO_V2664(fechaElegidaV2664))
+      : todasVentasHoy;
+    const aviso=document.getElementById('historialEstadoV2664');
+    if(aviso)aviso.textContent=`${registrosTablaV2621.length} registro(s) del ${fechaLegibleImpresionV2680(fechaElegidaV2664)} · Resumen y movimientos de esta fecha.`;
+    if(avisoHistorialV2621){avisoHistorialV2621.style.display='none';avisoHistorialV2621.textContent='';}
+    teusActualizarReporteDiarioV2693();
     if (!registrosTablaV2621.length) { tablaVentasDia.innerHTML = ''; noVentasDiaMessage.style.display = 'block'; noVentasDiaMessage.querySelector('p').textContent=consultandoOtroDiaV2664?'No hay ventas en la fecha seleccionada':'No hay ventas registradas hoy';return; }
     noVentasDiaMessage.style.display = 'none';
     let tablaHTML = '';
@@ -5929,32 +5906,58 @@ function imprimirNotaVentaGuardada(venta) {
 }
 
 // V26.80: impresiones de ventas de una fecha verificada, SIN incluir otras sucursales.
-function fechaParaImpresionV2680(){
+function fechaParaImpresionV2680(fechaSolicitada){
     const hoy=fechaISOHoyV2664();
-    const elegida=puedeConsultarHistoricoV2680() ? (fechaHistoricaAdminV2664 || hoy) : hoy;
+    const elegida=puedeConsultarHistoricoV2680() ? (fechaSolicitada || fechaHistoricaAdminV2664 || hoy) : hoy;
     return (/^\d{4}-\d{2}-\d{2}$/.test(elegida) && elegida<=hoy) ? elegida : hoy;
 }
-function ventasParaImpresionV2680(){
-    const iso=fechaParaImpresionV2680();
+function ventasParaImpresionV2680(fechaSolicitada){
+    const iso=fechaParaImpresionV2680(fechaSolicitada);
     const cmp=fechaComparableISO_V2664(iso);
     return (Array.isArray(ventasDelDia)?ventasDelDia:[]).filter(perteneceVentaASucursal)
        .filter(v=>fechaComparableVentas(v.fecha)===cmp)
        .filter(v=>!esAperturaV2617(v)&&!esCierreV2617(v)&&!esMonedasV2620(v)&&!esAnuladaV2620(v));
 }
-function fechaLegibleImpresionV2680(){
-    const [a,m,d]=fechaParaImpresionV2680().split('-');
+function fechaLegibleImpresionV2680(fechaSolicitada){
+    const [a,m,d]=fechaParaImpresionV2680(fechaSolicitada).split('-');
     return d+'/'+m+'/'+a;
 }
-function impresionFechaEsHoyV2680(){return fechaParaImpresionV2680()===fechaISOHoyV2664();}
+function impresionFechaEsHoyV2680(fechaSolicitada){return fechaParaImpresionV2680(fechaSolicitada)===fechaISOHoyV2664();}
 
-async function consultarCierreAntesDeImprimirV2667(){
+// V26.120: un solo control, fecha y formato independientes; nunca cambia el historial abierto.
+async function abrirImpresionDiaV26120(){
+    if(!currentUser)return;
+    const usuario=currentUser.username, sucursal=sucursalSeleccionada;
+    const hoy=fechaISOHoyV2664(), elegida=fechaParaImpresionV2680();
+    const historico=puedeConsultarHistoricoV2680();
+    const formato=()=>document.getElementById('teusFormatoImpresion120').value;
+    const r=await Swal.fire({
+        title:'Imprimir ventas',
+        html:'<div class="teus-impresion-v26120"><label for="teusFormatoImpresion120">¿Qué deseas imprimir?</label><select id="teusFormatoImpresion120"><option value="detalle">Ventas detalladas</option><option value="resumen">Resumen de ventas</option></select><p>Elige el día. La fecha que estás consultando no cambiará.</p></div>',
+        showCancelButton:true,showDenyButton:historico,
+        confirmButtonText:'Hoy · '+fechaLegibleImpresionV2680(hoy),
+        denyButtonText:'Fecha seleccionada · '+fechaLegibleImpresionV2680(elegida),
+        cancelButtonText:'Cancelar',confirmButtonColor:'#2476b5',denyButtonColor:'#315d7b',
+        preConfirm:formato,preDeny:formato,
+        customClass:{popup:'teus-print-popup-v26120',actions:'teus-print-actions-v26120'}
+    });
+    if(!r.isConfirmed&&!r.isDenied)return;
+    if(!currentUser||currentUser.username!==usuario||sucursalSeleccionada!==sucursal)return;
+    if(r.isDenied&&!puedeConsultarHistoricoV2680())return;
+    const fecha=r.isDenied?elegida:hoy;
+    if(r.value==='resumen')imprimirResumenVentasDia(fecha);
+    else if(r.value==='detalle')await consultarCierreAntesDeImprimirV2667(fecha);
+}
+
+async function consultarCierreAntesDeImprimirV2667(fechaSolicitada){
     if(!currentUser) return;
+    const fecha=fechaParaImpresionV2680(fechaSolicitada), usuario=currentUser.username, sucursal=sucursalSeleccionada;
     const h=obtenerHoraDecimal();
     // Una consulta histórica nunca inicia un cierre de caja de hoy.
-    if(!impresionFechaEsHoyV2680()){imprimirTodasVentasDia();return;}
+    if(!impresionFechaEsHoyV2680(fecha)){imprimirTodasVentasDia(fecha);return;}
     // No interrumpir la impresión fuera del horario de recordatorio.
     if(h<17.5 || h>=20 || sinCajaV2666() || !cajaAbierta || estadoCajaHoyV2620!=='OPERANDO'){
-        imprimirTodasVentasDia();
+        imprimirTodasVentasDia(fecha);
         return;
     }
     const r=await Swal.fire({
@@ -5965,19 +5968,20 @@ async function consultarCierreAntesDeImprimirV2667(){
         confirmButtonColor:'#16835f',denyButtonColor:'#2476b5',
         reverseButtons:true
     });
+    if(!currentUser||currentUser.username!==usuario||sucursalSeleccionada!==sucursal||fecha!==fechaISOHoyV2664())return;
     if(r.isConfirmed){
         // Se imprime el listado antes de abrir la ventana de cierre.
         // Nunca registra cierre automáticamente: requiere monto y confirmación.
-        imprimirTodasVentasDia();
+        imprimirTodasVentasDia(fecha);
         mostrarModalCierreCaja();
     } else if(r.isDenied){
-        imprimirTodasVentasDia();
+        imprimirTodasVentasDia(fecha);
     }
 }
 
-function imprimirTodasVentasDia() {
-    const hoy = fechaLegibleImpresionV2680();
-    const ventasHoy = ventasParaImpresionV2680();
+function imprimirTodasVentasDia(fechaSolicitada) {
+    const hoy = fechaLegibleImpresionV2680(fechaSolicitada);
+    const ventasHoy = ventasParaImpresionV2680(fechaSolicitada);
     if (ventasHoy.length === 0) { Notificaciones.mostrar('No hay ventas para la fecha seleccionada', 'warning'); return; }
 
     const iframe = document.createElement('iframe');
@@ -6582,8 +6586,10 @@ function teusV2693Unidad(v){
  const lineas=String(v.productos||'').split(/\s*\|\s*/);
  return lineas.some(t=>/^\s*(?:\d+\s*)?(?:unidad(?:es)?|pieza(?:s)?)\b/i.test(t)||/\+\s*\d+\s*unidad(?:es)?\b/i.test(t));
 }
-function teusResumenContableV2693(soloTurno=false){
- const hoy=(Array.isArray(ventasDelDia)?ventasDelDia:[]).filter(fechaVentaV2617).filter(perteneceVentaASucursal).filter(v=>!esAnuladaV2620(v));
+function teusResumenContableV2693(soloTurno=false, fechaConsulta){
+ const historica=!!fechaConsulta&&fechaConsulta!==fechaISOHoyV2664();
+ const coincide=historica?v=>fechaComparableVentas(v.fecha)===fechaComparableISO_V2664(fechaConsulta):fechaVentaV2617;
+ const hoy=(Array.isArray(ventasDelDia)?ventasDelDia:[]).filter(coincide).filter(perteneceVentaASucursal).filter(v=>!esAnuladaV2620(v));
  const orden=[...hoy].sort((a,b)=>(horaVentaV2617(a)??-1)-(horaVentaV2617(b)??-1));
  const aperturas=orden.filter(esAperturaV2617),apertura=aperturas.length?aperturas[aperturas.length-1]:null;
  const desde=apertura?(horaVentaV2617(apertura)??-1):null;
@@ -6594,9 +6600,22 @@ function teusResumenContableV2693(soloTurno=false){
  const monedas=incluidos.filter(esMonedasV2620).reduce((s,v)=>s+numeroCajaV2617(v.INGRESO_EFECTIVO),0);
  const r={apertura,fin:ultimoCierre,desde, hasta, ventas:normales.length, total:0,cash:0,qr:0,tarjeta:0,desconocido:0,mixtas:0,soloEfectivo:0,soloQR:0,soloTarjeta:0,unitarias:0,monedas,pendientes:0,turno:soloTurno,aperturaMonto:apertura?numeroCajaV2617(apertura.monto_efectivo):0,registros:normales};
  for(const v of normales){const p=teusV2693Pago(v);r.total+=p.total;r.cash+=p.cash;r.qr+=p.qr;r.tarjeta+=p.tarjeta;r.desconocido+=p.desconocido;if(p.mixto)r.mixtas++;else if(p.cash)r.soloEfectivo++;else if(p.qr)r.soloQR++;else if(p.tarjeta)r.soloTarjeta++;if(teusV2693Unidad(v))r.unitarias++;if(v.sincronizada===false)r.pendientes++;}
- const manualOk=cajaManualV2617.estado==='ok' && cajaManualV2617.fecha===diaLocalV2617() && cajaManualV2617.sucursal===String(sucursalSeleccionada);
- const retiros=manualOk&&apertura?cajaManualV2617.movimientos.filter(x=>x.tipo==='RETIRO_EFECTIVO'&&(horaVentaV2617(x)??-1)>=desde&&(hasta===null||(horaVentaV2617(x)??-1)<=hasta)).reduce((s,x)=>s+numeroCajaV2617(x.monto),0):0;
+ const manual=historica?estadoCajaHistorica121(fechaConsulta):cajaManualV2617;
+ const manualOk=manual.estado==='ok' && (historica?manual.fecha===fechaConsulta:manual.fecha===diaLocalV2617()) && manual.sucursal===String(sucursalSeleccionada);
+ const enTurno=v=>(horaVentaV2617(v)??-1)>=desde&&(hasta===null||(horaVentaV2617(v)??-1)<=hasta);
+ const retiros=manualOk&&apertura?manual.movimientos.filter(x=>x.tipo==='RETIRO_EFECTIVO'&&enTurno(x)).reduce((s,x)=>s+numeroCajaV2617(x.monto),0):0;
  r.retiros=retiros;r.movimientosVerificados=manualOk;r.efectivoEsperado=r.aperturaMonto+r.cash+r.monedas-r.retiros;
+ // El saldo de una caja histórica se calcula desde su última apertura, no desde ventas de otro turno.
+ if(historica){
+   const turno=apertura?orden.filter(enTurno):[];
+   const efectivoTurno=turno.filter(v=>!esAperturaV2617(v)&&!esCierreV2617(v)&&!esMonedasV2620(v)).reduce((n,v)=>n+teusV2693Pago(v).cash,0);
+   const monedasTurno=turno.filter(esMonedasV2620).reduce((n,v)=>n+numeroCajaV2617(v.INGRESO_EFECTIVO),0);
+   r.efectivoEsperado=r.aperturaMonto+efectivoTurno+monedasTurno-retiros;
+   r.retirosDia=manualOk?manual.movimientos.filter(x=>x.tipo==='RETIRO_EFECTIVO').reduce((n,v)=>n+numeroCajaV2617(v.monto),0):null;
+   r.estadoHistorico=ultimoCierre?'Cerrada':apertura?'Sin cierre registrado':orden.some(esCierreV2617)?'Cierre sin apertura':'Sin apertura registrada';
+   r.ultimoTurno=aperturas.length>1;
+ }
+ r.estadoMovimientos=manual.estado;
  r.cierreRegistrado=ultimoCierre?numeroCajaV2617(ultimoCierre.monto_efectivo):null;
  return r;
 }
@@ -6607,17 +6626,52 @@ function teusPintarPreCierreV2693(){
  const diferencia=contado===null?'Escribe el efectivo contado':(r.movimientosVerificados?f(contado-r.efectivoEsperado):'Provisional · retiros sin verificar');
  el.innerHTML='<b>Resumen del turno verificado</b><div><span>Ventas: '+r.ventas+'</span><strong>'+f(r.total)+'</strong></div><div><span>QR recibido</span><strong>'+f(r.qr)+'</strong></div><div><span>Efectivo de ventas</span><strong>'+f(r.cash)+'</strong></div><div><span>Operaciones mixtas / con unidades sueltas</span><strong>'+r.mixtas+' / '+r.unitarias+'</strong></div><div><span>Monedas ingresadas</span><strong>'+f(r.monedas)+'</strong></div><div><span>Retiros</span><strong>'+(r.movimientosVerificados?f(r.retiros):'Sin verificar')+'</strong></div><div><span>Efectivo esperado</span><strong>'+f(r.efectivoEsperado)+(r.movimientosVerificados?'':' (provisional)')+'</strong></div><div><span>Diferencia con lo contado</span><strong>'+diferencia+'</strong></div>'+(r.pendientes?'<p>⚠ '+r.pendientes+' ventas sin sincronizar.</p>':'');
 }
+// V26.121 · Lectura histórica aislada de la caja actual. Sin escrituras ni cambios de sesión.
+var cajaHistorica121;
+function estadoCajaHistorica121(fecha){
+ const suc=String(sucursalSeleccionada||'');
+ return cajaHistorica121&&cajaHistorica121.fecha===fecha&&cajaHistorica121.sucursal===suc?cajaHistorica121:{estado:'pendiente',fecha,sucursal:suc,movimientos:[]};
+}
+function consultarCajaHistorica121(fecha,forzar=false){
+ if(!puedeConsultarHistoricoV2680()||!fecha||fecha===fechaISOHoyV2664()||fecha!==fechaParaImpresionV2680())return;
+ const suc=String(sucursalSeleccionada||'');if(!suc)return;
+ const anterior=estadoCajaHistorica121(fecha);
+ if(anterior.estado==='cargando'||(!forzar&&anterior.actualizado&&Date.now()-anterior.actualizado<30000))return anterior.promesa;
+ const entrada={estado:'cargando',fecha,sucursal:suc,movimientos:[],actualizado:Date.now()};
+ cajaHistorica121=entrada;
+ const fechaReq=fechaLegibleImpresionV2680(fecha);
+ entrada.promesa=Promise.race([backendV26('resumen_caja',{sucursal:suc,fecha:fechaReq}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Consulta de caja histórica agotada')),8000))]).then(r=>{
+   if(!Array.isArray(r.movimientos)||fechaComparableVentas(r.fecha)!==fechaComparableISO_V2664(fecha))throw new Error('Fecha histórica no verificada');
+   entrada.estado='ok';entrada.movimientos=r.movimientos;
+ }).catch(()=>{entrada.estado='error';}).then(()=>{
+   entrada.actualizado=Date.now();entrada.promesa=null;
+   if(cajaHistorica121===entrada&&puedeConsultarHistoricoV2680()&&String(sucursalSeleccionada)===suc&&fechaParaImpresionV2680()===fecha)teusActualizarReporteDiarioV2693();
+ });
+ return entrada.promesa;
+}
 function teusActualizarReporteDiarioV2693(){
  const el=document.getElementById('teusReporteDiaV2693');if(!el)return;
- const r=teusResumenContableV2693(false),f=teusV2693Moneda;
+ const fecha=fechaParaImpresionV2680(),historica=fecha!==fechaISOHoyV2664(),legible=fechaLegibleImpresionV2680(fecha);
+ if(historica&&ventasDiaEstaVisible())consultarCajaHistorica121(fecha);
+ const titulo=document.getElementById('teusFechaResumen121');if(titulo)titulo.textContent='Resumen '+(historica?'del '+legible:'de hoy · '+legible)+' · Caja y ventas';
+ const r=teusResumenContableV2693(false,fecha),f=teusV2693Moneda;
  const caja=r.apertura?(r.movimientosVerificados?f(r.efectivoEsperado):f(r.efectivoEsperado)+' · provisional'):'Sin apertura verificada';
- const mini=document.getElementById('teusMiniDiaV2695');if(mini)mini.innerHTML='<div><span>Ventas de hoy</span><b>'+r.ventas+' · '+f(r.total)+'</b></div><div><span>QR de hoy</span><b>'+f(r.qr)+'</b></div><div><span>Efectivo de ventas hoy</span><b>'+f(r.cash)+'</b></div><div><span>Caja de hoy</span><b>'+ (estadoCajaHoyV2620==='OPERANDO'?'Abierta':estadoCajaHoyV2620==='CERRADA'?'Cerrada':estadoCajaHoyV2620==='SIN_CAJA'?'Sin caja':'Sin apertura')+'</b></div>';
- el.innerHTML=`<div class="teus-v2693-grid">
-  <div class="teus-v2693-metric"><span>Ventas realizadas</span><strong>${r.ventas}</strong><small>${f(r.total)} cobrados</small></div>
-  <div class="teus-v2693-metric"><span>Ventas por QR</span><strong>${f(r.qr)}</strong><small>${r.soloQR} solo QR · incluye parte QR de mixtos</small></div>
-  <div class="teus-v2693-metric"><span>Efectivo de ventas</span><strong>${f(r.cash)}</strong><small>${r.soloEfectivo} solo efectivo · incluye parte efectivo de mixtos</small></div>
-  <div class="teus-v2693-metric"><span>Estado de caja</span><strong>${estadoCajaHoyV2620==='OPERANDO'?'Abierta':estadoCajaHoyV2620==='CERRADA'?'Cerrada':estadoCajaHoyV2620==='SIN_CAJA'?'Sin caja':'Sin apertura'}</strong><small>${r.cierreRegistrado===null?'Sin cierre contado':'Cierre registrado'}</small></div><div class="teus-v2693-metric"><span>Ventas mixtas / con unidades sueltas</span><strong>${r.mixtas} / ${r.unitarias}</strong><small>Operaciones, no importes adicionales</small></div>
- <div class="teus-v2693-metric"><span>Promedio por venta</span><strong>${f(r.ventas?r.total/r.ventas:0)}</strong></div></div><div class="teus-v2693-concilia"><div><span>Apertura de caja</span><b>${r.apertura?f(r.aperturaMonto):'Sin registro'}</b></div><div><span>Monedas o sencillo ingresado</span><b>+ ${f(r.monedas)}</b></div><div><span>Retiros registrados</span><b>${r.movimientosVerificados?'- '+f(r.retiros):'No verificados'}</b></div><div><span>Efectivo esperado (no incluye QR)</span><b>${caja}</b></div><div><span>Cierre contado</span><b>${r.cierreRegistrado===null?'Sin cierre':f(r.cierreRegistrado)}</b></div></div><p class="teus-v2693-nota">Solo operaciones de hoy en esta sucursal, excluyendo anulaciones. ${r.pendientes?'⚠ '+r.pendientes+' venta(s) aún sin sincronizar. ':''}Las unidades sueltas se identifican por el detalle escrito; no se contabilizan como otra venta. ${r.desconocido?'⚠ '+f(r.desconocido)+' sin método de pago identificable.':''}</p>`;
+ const estado=historica?r.estadoHistorico:estadoCajaHoyV2620==='OPERANDO'?'Abierta':estadoCajaHoyV2620==='CERRADA'?'Cerrada':estadoCajaHoyV2620==='SIN_CAJA'?'Sin caja':'Sin apertura';
+ const metrica=(nombre,valor,detalle,clase)=>'<div class="teus120-metrica '+(clase||'')+'"><span>'+nombre+'</span><b>'+valor+'</b>'+(detalle?'<small>'+detalle+'</small>':'')+'</div>';
+ el.innerHTML='<div class="teus120-grid">'+[
+  metrica(historica?'Ventas de la fecha':'Ventas de hoy',f(r.total),r.ventas+' venta(s)','teus120-principal'),
+  metrica(historica?'QR de la fecha':'QR de hoy',f(r.qr),r.soloQR+' solo QR','teus120-principal'),
+  metrica('Efectivo de ventas',f(r.cash),r.soloEfectivo+' solo efectivo','teus120-principal'),
+  metrica('Estado de caja',estado,'','teus120-principal'),
+  metrica('Mixtas / unidades sueltas',r.mixtas+' / '+r.unitarias,'Operaciones'),
+  metrica('Promedio por venta',f(r.ventas?r.total/r.ventas:0)),
+  metrica('Apertura de caja',r.apertura?f(r.aperturaMonto):'Sin registro'),
+  metrica('Sencillo ingresado','+ '+f(r.monedas)),
+  metrica('Retiros registrados',r.movimientosVerificados?'- '+f(historica?r.retirosDia:r.retiros):r.estadoMovimientos==='cargando'?'Consultando…':'No verificados'),
+  metrica('Efectivo esperado',r.apertura?f(r.efectivoEsperado):caja,(r.ultimoTurno?'Último turno · ':'')+(r.apertura&&!r.movimientosVerificados?'Provisional · sin verificar retiros':'No incluye QR'),'teus120-principal'),
+  metrica('Cierre contado',r.cierreRegistrado===null?'Sin cierre':f(r.cierreRegistrado))
+ ].join('')+'</div><p class="teus120-nota">'+legible+' · Esta sucursal · Sin anulaciones. QR y efectivo incluyen su parte de pagos mixtos. Las unidades sueltas no se cuentan como otra venta.'+(r.pendientes?' <strong>⚠ '+r.pendientes+' venta(s) sin sincronizar.</strong>':'')+(r.desconocido?' <strong>⚠ '+f(r.desconocido)+' sin método de pago identificable.</strong>':'')+'</p>';
+
 }
 function mostrarResumenCierre(r){
  const f=teusV2693Moneda,esc=escaparHTMLV268;
@@ -6710,9 +6764,9 @@ function limpiarBackupsAntiguos() {
     for (let i = 0; i < localStorage.length; i++) { const clave = localStorage.key(i); if (clave && clave.startsWith('backup_ventas_')) { try { const fechaBackup = new Date(clave.replace('backup_ventas_', '')); if (ahora - fechaBackup.getTime() > sieteDias) localStorage.removeItem(clave); } catch (e) {} } }
 }
 
-function imprimirResumenVentasDia() {
-    const hoy = fechaLegibleImpresionV2680();
-    const ventasHoy = ventasParaImpresionV2680();
+function imprimirResumenVentasDia(fechaSolicitada) {
+    const hoy = fechaLegibleImpresionV2680(fechaSolicitada);
+    const ventasHoy = ventasParaImpresionV2680(fechaSolicitada);
     if (ventasHoy.length === 0) { Notificaciones.mostrar('No hay ventas para la fecha seleccionada', 'warning'); return; }
     let resumen = { efectivo: 0, qr: 0, mixto: 0, total: 0, numeroVentas: ventasHoy.length };
     ventasHoy.forEach(venta => { const monto = Number(String(venta.total_venta || '0').replace(',','.')) || 0; const tipo=String(venta.metodo_pago||'').trim().toLowerCase(); resumen.total += monto; if(tipo==='efectivo') resumen.efectivo+=monto; else if(tipo==='qr') resumen.qr+=monto; else if(tipo==='mixto'){resumen.mixto+=monto; resumen.efectivo+=Number(String(venta.monto_efectivo||'0').replace(',','.'))||0; resumen.qr+=Number(String(venta.monto_qr||'0').replace(',','.'))||0;}  });
@@ -7321,7 +7375,7 @@ async function consultarMovimientosCajaV2617({forzar=false}={}){
         cajaManualV2617={estado:'error',sucursal:suc,fecha,ingresos:0,retiros:0,movimientos:[],actualizado:Date.now(),promesa:null};
         console.warn('Movimientos de caja no verificados:',e.message||e);
       }
-    }finally{pintarCajaDesdeVentasV2617();}
+    }finally{pintarCajaDesdeVentasV2617();if(fechaParaImpresionV2680()===fechaISOHoyV2664())teusActualizarReporteDiarioV2693();}
   })();
   cajaManualV2617.promesa=tarea;
   return tarea;
@@ -7672,4 +7726,18 @@ async function gestionSeccion111(modo,base,data,auth,valido,id){
 }
 
 </script>
+<style id="teus-v26120-resumen-unico">
+#seccionVentasDia #teusResumenDetalleV2695{margin:0 0 10px;min-width:0}
+#seccionVentasDia #teusResumenDetalleV2695 .resumen-ventas-dia{background:transparent;border:0;padding:0;margin:0;min-width:0}
+#seccionVentasDia #teusResumenDetalleV2695 h3{font-size:12px;margin:0 0 6px;color:#52677b}
+#seccionVentasDia .teus120-grid{display:flex;flex-wrap:wrap;margin:-3px}
+#seccionVentasDia .teus120-metrica{box-sizing:border-box;flex:1 1 15%;min-width:0;margin:3px;padding:7px 9px;border:1px solid #dce5ed;border-radius:7px;background:#f5f9fc;overflow-wrap:break-word;word-wrap:break-word}
+#seccionVentasDia .teus120-principal{background:#eef5fb;border-color:#d4e3f0}
+#seccionVentasDia .teus120-metrica span,#seccionVentasDia .teus120-metrica small{display:block;font-size:10px;line-height:1.3;color:#51677b}
+#seccionVentasDia .teus120-metrica b{display:block;font-size:15px;line-height:1.25;margin:3px 0;color:#193b57;font-variant-numeric:tabular-nums}
+#seccionVentasDia .teus120-nota{font-size:10px;line-height:1.4;color:#52677b;margin:6px 0 0}
+.teus-impresion-v26120{text-align:left;font-size:14px;color:#294967}.teus-impresion-v26120 label{display:block;font-weight:600;margin-bottom:6px}.teus-impresion-v26120 select{box-sizing:border-box;width:100%;font-size:16px!important;padding:10px;border:1px solid #c6d5e4;border-radius:7px;background:#fff;color:#203b54}.teus-impresion-v26120 p{font-size:12px;margin:10px 0 0}
+@media(max-width:1050px){#seccionVentasDia .teus120-metrica{flex-basis:22%}}
+@media(max-width:650px){#seccionVentasDia .teus120-metrica{flex-basis:44%;padding:7px}#seccionVentasDia .teus120-metrica b{font-size:14px}#seccionVentasDia .teus-dia-actions-v2695{width:auto}#seccionVentasDia .teus-dia-actions-v2695 button{min-height:36px} .teus-print-popup-v26120{max-width:calc(100vw - 18px)!important}.teus-print-actions-v26120{display:flex!important;flex-direction:column!important;width:100%;padding:0 10px;box-sizing:border-box}.teus-print-actions-v26120 button{width:100%!important;white-space:normal!important;margin:3px 0!important;min-height:42px}}
+</style>
 </html>
