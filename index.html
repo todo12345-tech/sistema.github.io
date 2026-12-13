@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistema de Gestión de Ventas V26.116</title>
+<title>Sistema de Gestión de Ventas V26.119</title>
+<!-- V26.119: optimización exclusiva del navegador; compatible con backend V26.116. -->
 <!-- Icono exclusivo de Gestión de Ventas; colocar PNG junto a index.html en GitHub Pages. -->
 <link rel="icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
 <link rel="shortcut icon" type="image/png" href="./teus-sistema-ventas-icono.png?v=2675">
@@ -1166,7 +1167,7 @@ body { max-width:100%; overflow-x:clip; }
 /* Precio unitario únicamente cuando ITEMS H habilita venta por unidad. */
 #autocompleteList .teus-precios-buscador{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;flex:0 0 auto;max-width:125px;min-width:0;padding-left:6px;text-align:right}
 #autocompleteList .teus-precios-buscador .autocomplete-item-precio{padding-left:0!important;max-width:100%!important;white-space:normal!important}
-#autocompleteList .teus-precio-unidad{font-size:11px;line-height:1.2;color:#137a45;font-weight:750;white-space:normal;overflow-wrap:anywhere}
+#autocompleteList .teus-unidad-no118{color:#64748b!important;font-weight:600!important}#autocompleteList .teus-unidad-no118 small{display:block;font-size:9px;font-weight:500}#autocompleteList .teus-precio-unidad{font-size:11px;line-height:1.2;color:#137a45;font-weight:750;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:600px){#autocompleteList .teus-precios-buscador{max-width:98px;padding-left:3px;gap:2px}#autocompleteList .teus-precio-unidad{font-size:10px}}
 @media(max-width:360px){#autocompleteList .teus-precios-buscador{max-width:78px}#autocompleteList .teus-precio-unidad{font-size:9px}}
 </style>
@@ -1771,7 +1772,17 @@ async function cargarUsuariosLogin() {
         return true;
     } catch(e){ console.error(e); usuariosCargados=false; return false; }
 }
-async function cargarStockInventario() {
+// V26.118: compartir lecturas concurrentes; solo la captura de un producto reutiliza una lectura reciente.
+let teusStockLectura118=null,teusStockFecha118=0,teusStockRevision118=0;
+function cargarStockInventario(reciente=false){
+ if(reciente&&teusStockFecha118&&Date.now()-teusStockFecha118<12000)return Promise.resolve(stockCache);
+ if(teusStockLectura118){if(teusStockLectura118.revision119===teusStockRevision118)return teusStockLectura118;return teusStockLectura118.then(()=>cargarStockInventario(reciente),()=>cargarStockInventario(reciente));}
+ const revision=teusStockRevision118;
+ const p=teusLeerStock118().then(f=>{if(revision===teusStockRevision118)teusStockFecha118=Date.now();return f;});
+ p.revision119=revision;teusStockLectura118=p;
+ const limpiar=()=>{if(teusStockLectura118===p)teusStockLectura118=null;};p.then(limpiar,limpiar);return p;
+}
+async function teusLeerStock118() {
     try{
         const nonce=`${Date.now()}_${Math.random().toString(36).slice(2)}`;
         const urls=[
@@ -1788,7 +1799,7 @@ async function cargarStockInventario() {
                 if(!csv.trim()||ini.includes('<html')||ini.includes('<!doctype html'))throw new Error('Google Stock devolvió HTML');
                 const filas=objCsvInicio(csv);
                 if(!filas.length)throw new Error('La hoja stock no devolvió filas');
-                if(JSON.stringify(stockCache)!==JSON.stringify(filas))stockCache=filas;
+                if(JSON.stringify(stockCache)!==JSON.stringify(filas)){stockCache=filas;teusInvalidarVistaRapida118();}
                 return stockCache;
             }catch(e){ultimoError=e;}
         }
@@ -2278,7 +2289,7 @@ function cargarCatalogo() {
 let firmasFuentesV2648={stock:'',catalogo:''};
 let refrescandoV2648=false;
 async function actualizarFuentesV2648(){
- if(document.hidden||refrescandoV2648)return;
+ if(document.hidden||refrescandoV2648||!currentUser||teusConsultando114||guardandoVenta||teusSubiendo107.size)return;
  refrescandoV2648=true;
  try{
    const copiaStock=JSON.stringify(stockCache);
@@ -2292,9 +2303,9 @@ async function actualizarFuentesV2648(){
    }
    if((cambioStock||cambioCatalogo) && descripcionProducto?.value.trim().length>=2)
      mostrarSugerencias(descripcionProducto.value.trim());
- }finally{refrescandoV2648=false;}
+ }finally{refrescandoV2648=false;teusPrepararRapida118();}
 }
-setInterval(actualizarFuentesV2648,5000);
+setInterval(actualizarFuentesV2648,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)actualizarFuentesV2648();});
 function estadoStockV2648(p){
  const r=filasStockProductoVenta(p);
@@ -2307,6 +2318,11 @@ function formatearPrecio(valor) {
 
 const autocompleteList = document.getElementById('autocompleteList');
 
+function teusPrecioUnidad118(p){
+ const precio=Number(p.precioUnidad)||0;
+ if(precio>0)return `<div class="teus-precio-unidad${p.disponibleUnidad===false?' teus-unidad-no118':''}">Unidad: ${formatearPrecio(precio)} Bs${p.disponibleUnidad===false?' <small>· no disponible en ITEMS</small>':''}</div>`;
+ return '<div class="teus-precio-unidad teus-unidad-no118">Sin precio unitario registrado</div>';
+}
 function mostrarSugerencias(query) {
     if (query.length < 2) {
         autocompleteList.classList.remove('active');
@@ -2380,7 +2396,7 @@ function mostrarSugerencias(query) {
             </div>
             <div class="teus-precios-buscador">
                 <div class="autocomplete-item-precio">${precio > 0 ? formatearPrecio(precio) + ' Bs' : '—'}</div>
-                ${p.disponibleUnidad === true && Number(p.precioUnidad) > 0 ? `<div class="teus-precio-unidad">Unidad: ${formatearPrecio(p.precioUnidad)} Bs</div>` : ''}
+                ${teusPrecioUnidad118(p)}
             </div>
         </div>`;
     });
@@ -2724,7 +2740,7 @@ function actualizarVentaSmart(){
  }
  document.getElementById('ventaCntBlis').textContent=ventaSmartCant.blis||0;document.getElementById('ventaCntCajas').textContent=ventaSmartCant.cajas;document.getElementById('ventaCntPaquetes').textContent=ventaSmartCant.paquetes;document.getElementById('ventaCntUnidades').textContent=ventaSmartCant.unidades;const e=empaqueVentaSmart(),part=[];if(ventaSmartCant.cajas)part.push(`${ventaSmartCant.cajas} caja(s)`);if(ventaSmartCant.paquetes)part.push(`${ventaSmartCant.paquetes} paquete(s)`);if(ventaSmartCant.unidades)part.push(`${ventaSmartCant.unidades} unidad(es)`);document.getElementById('ventaSmartResumen').textContent=ventaSmartUE()?descripcionCantidadV26(ventaSmartCant,e):'Selecciona al menos 1 caja, paquete o unidad para habilitar Agregar';ventaActualizarOpcionesPrecioV2685();const hb=document.getElementById('ventaHalfBtn');if(hb)hb.style.display='none';const fila=ventaSmartFilaOrigen(),warn=document.getElementById('ventaSmartWarning');if(ventaSmartOrigen==='__EXTERNO__'){warn.style.display='block';warn.innerHTML=(ventaSmartProducto?.disponiblePaquete===false&&ventaSmartProducto?.disponibleUnidad===false)?'<i class="fas fa-exclamation-circle"></i> <b>Venta excepcional · agotado en ITEMS.</b> Puedes registrarla si tienes físicamente el producto. No se descontará Stock registrado mientras mantengas esta opción.':'<i class="fas fa-globe"></i> <b>Venta externa.</b> Esta venta se registrará normalmente y NO descontará tu Stock.'}else if(ventaSmartFilas.length&&!ventaSmartOrigen&&teusOrigenManual112){warn.style.display='block';warn.innerHTML='<i class="fas fa-map-marker-alt"></i> <b>Stock pendiente de definir.</b> Si sabes de dónde salió físicamente, selecciona la ubicación. Si no lo sabes, puedes continuar: la venta se guardará pero NO se descontará de ninguna ubicación.'}else if(fila&&ventaSmartUE()>unidadesTotalesFilaVenta(fila)-teusReservadas(fila.id_stock)){warn.style.display='none';warn.innerHTML=''}else{warn.style.display='none';warn.innerHTML=''}const price=document.getElementById('ventaSmartPrecio');if(price&&!price.dataset.manual){const ps=ventaSmartUE()>0?ventaSmartPrecioSugerido():0;price.value=ps?String(ps.toFixed(2).replace(/\.00$/,'')):''};document.getElementById('ventaSmartConfirm').disabled=!teusStockListo112||ventaSmartUE()<=0 ||(ventaSmartOrigen==='__DISTRIBUIDO__'&&!teusSmartAsignaciones?.length)}
 async function abrirVentaSmart(producto){const consulta=++teusConsultaSmart112;teusOrigenManual112=false;teusStockListo112=false;teusStockId112='';ventaSmartFilas=[];document.getElementById('ventaSmartConfirm').disabled=true;ventaPrecioModoV2685='unidad';ventaSmartProducto=producto;document.getElementById('teusBlisCounter').hidden=!(producto.precioBlis>0&&producto.unidadesBlis>0);document.getElementById('teusBlisPrice').textContent=producto.unidadesBlis+' unidades · Bs '+(producto.precioBlis||0);ventaSmartCant={cajas:0,paquetes:0,unidades:0,blis:0};teusSmartAsignaciones=null;ventaSmartOrigen='';document.getElementById('ventaSmartPrecio').dataset.manual='';document.getElementById('ventaSmartNombre').textContent=producto.nombre||'Producto';const infoCarrito=document.getElementById('teusYaCarrito');const detalles=teusDetalleEnCarrito(producto.nombre);infoCarrito.innerHTML=detalles;infoCarrito.style.display=detalles?'block':'none';const img=document.getElementById('ventaSmartImg');if(producto.imagen){img.src=producto.imagen;img.style.display='inline-block'}else img.style.display='none';document.getElementById('ventaSmartModal').style.display='flex';ventaSmartTipoActivo='unidades';setTimeout(()=>{const b=document.querySelector('[data-vtipo="unidades"][data-delta="1"]');if(b)b.focus()},50);document.getElementById('ventaSmartStock').innerHTML='<span><i class="fas fa-spinner fa-spin"></i> Consultando stock...</span>';let errorStock112=false;
- try{await cargarStockInventario();}catch(e){errorStock112=true;}
+ try{await cargarStockInventario(true);}catch(e){errorStock112=true;}
  if(consulta!==teusConsultaSmart112||ventaSmartProducto!==producto)return;
  ventaSmartFilas=errorStock112?[]:filasStockProductoVenta(producto);
  teusStockListo112=true;teusAutoOrigen112();
@@ -3692,18 +3708,25 @@ async function sincronizarVentaIndividualANube(venta) {
         guardarVentasLocalSeguro();
         const id107=String(venta.id_venta||venta.referencia_venta);
         if(teusSubiendo107.has(id107))return false;
-        clave107=id107;teusSubiendo107.add(clave107);venta.__subiendoV2639=true;
-        const res=await backendV26('confirmar_venta',{venta});
+        clave107=id107;teusSubiendo107.add(clave107);venta.__subiendoV2639=true;teusInvalidarVistaRapida118();
+        // Reintentar una sola vez si la red no confirmó la respuesta. Mismo ID y datos.
+        let res;
+        try{res=await backendV26('confirmar_venta',{venta});}catch(e){
+          if(!(e instanceof TypeError)||navigator.onLine===false)throw e;
+          await new Promise(r=>setTimeout(r,800));
+          res=await backendV26('confirmar_venta',{venta});
+        }
         if(!res.ok)throw new Error(res.error||'No se confirmó la operación');
         delete venta.__subiendoV2639;
         venta.sincronizada=true;
         delete venta.errorSincronizacion;
         venta.id_venta=res.id_venta||venta.id_venta;
         venta.estado_stock=res.estado_stock||'';venta.resumen_stock=res.resumen_stock||'';
+        teusStockFecha118=0;teusStockRevision118++;teusInvalidarVistaRapida118();
         if(['PARCIAL','PENDIENTE','REVISAR','REVISAR_LEGADO'].includes(venta.estado_stock))Notificaciones.mostrar('Venta en la nube. '+venta.resumen_stock,'warning',9000);
         cargarStockInventario().then(()=>{if(descripcionProducto&&descripcionProducto.value.trim().length>=2)mostrarSugerencias(descripcionProducto.value.trim());}).catch(()=>{});
         guardarVentasLocalSeguro();
-        r99VerificarItems(venta);
+        setTimeout(()=>r99VerificarItems(venta),1200);
         mostrarEstadoSincronizacionV2619('');
         if(typeof actualizarVentasDelDia==='function')actualizarVentasDelDia();
         return true;
@@ -3718,7 +3741,7 @@ async function sincronizarVentaIndividualANube(venta) {
         if(typeof actualizarVentasDelDia==='function')actualizarVentasDelDia();
         Notificaciones.mostrar(`No se confirmó en Sheets: ${detalle}. El registro queda LOCAL y puedes reintentarlo desde Sincronización → Subir.`, 'error', 9500);
         return false;
-    } finally {if(clave107)teusSubiendo107.delete(clave107);}
+    } finally {if(clave107){teusSubiendo107.delete(clave107);teusPrepararRapida118();}}
 }
 
 // Reintento seguro desde Ventas del Día: NO envía de golpe ventas antiguas ni otras sucursales.
@@ -4172,6 +4195,28 @@ function limpiarBorradorVentaV26(){localStorage.removeItem(BORRADOR_VENTA_KEY);}
 
 // V26.114: una sola consulta de excedentes para el pedido, antes del cobro.
 let teusPreflight114=null,teusConsultando114=false;
+// V26.118: preconsulta de solo lectura mientras se prepara el pedido.
+// No autoriza depósitos ni reutiliza una propuesta que cambió de firma.
+let teusRapida118=null,teusRapidaPendiente118=null,teusRapidaTimer118=null,teusEpoch118=0;
+const teusVigencia118=15000;
+function teusInvalidarVistaRapida118(){teusEpoch118++;teusRapida118=null;teusRapidaPendiente118=null;}
+function teusFirmaRapida118(ds){return JSON.stringify([sucursalSeleccionada,ds]);}
+function teusVistaRapida118(ds,originales,suc){
+ const firma=teusFirmaRapida118(ds),epoch=teusEpoch118,inicio=Date.now();
+ if(!teusSubiendo107.size&&teusRapida118&&teusRapida118.firma===firma&&Date.now()-teusRapida118.fecha<teusVigencia118)return Promise.resolve(teusRapida118.vista);
+ if(!teusSubiendo107.size&&teusRapidaPendiente118&&teusRapidaPendiente118.firma===firma&&teusRapidaPendiente118.epoch===epoch)return teusRapidaPendiente118.p;
+ const p=teusConsultarVista115(ds,originales,suc).then(v=>{if(epoch===teusEpoch118&&!teusSubiendo107.size&&firma===teusFirmaRapida118(teusDetallePedido114()))teusRapida118={firma,vista:v,fecha:inicio};return v;});
+ teusRapidaPendiente118={firma,epoch,p};const fin=()=>{if(teusRapidaPendiente118&&teusRapidaPendiente118.p===p)teusRapidaPendiente118=null;};p.then(fin,fin);return p;
+}
+function teusPrepararRapida118(){
+ clearTimeout(teusRapidaTimer118);
+ if(!items.length||!currentUser||!sucursalSeleccionada||document.hidden||navigator.onLine===false||teusVistaAbierta115||teusConsultando114||guardandoVenta||teusSubiendo107.size||document.getElementById('metodoPagoModal').style.display==='flex')return;
+ teusRapidaTimer118=setTimeout(()=>{
+  if(!items.length||!currentUser||document.hidden||navigator.onLine===false||teusVistaAbierta115||teusConsultando114||guardandoVenta||teusSubiendo107.size||document.getElementById('metodoPagoModal').style.display==='flex')return;
+  const ds=teusDetallePedido114(),suc=obtenerDatosSucursal();if(!suc||!ds.some(d=>d.origen_tipo==='AUTO_LOCAL114'||d.origen_tipo==='STOCK'))return;
+  teusVistaRapida118(ds,teusOriginales115(ds),suc).catch(()=>{});
+ },250);
+}
 function teusDetallePedido114(){
  return items.flatMap((i,linea115)=>{
   const f=i.detalleFisico||null,desc=String(i.descripcion||'').split(' - ')[0];
@@ -4209,12 +4254,13 @@ async function teusAbrirVista115(alGuardar=false,enfocar=-1){
  const originales=teusOriginales115(base),snapshot=items.slice();
  let trabajo=base.map(d=>({...d})),vista=null,modificados=new Set(),expandido=enfocar,ocupado=false,overlay=null;
  const sinCambios=()=>firma===JSON.stringify([sucursalSeleccionada,teusDetallePedido114()]);
- const consulta=async()=>{vista=await teusConsultarVista115(trabajo,originales,suc);if(!sinCambios())throw new Error('El pedido cambió. Vuelve a revisar los orígenes.');};
+ let fechaVista118=0,epochVista118=-1;
+ const consulta=async(rapida=false)=>{const inicio=Date.now(),epoch=teusEpoch118;vista=await (rapida?teusVistaRapida118(trabajo,originales,suc):teusConsultarVista115(trabajo,originales,suc));fechaVista118=rapida&&teusRapida118&&teusRapida118.vista===vista?teusRapida118.fecha:inicio;epochVista118=epoch;if(!sinCambios())throw new Error('El pedido cambió. Vuelve a revisar los orígenes.');};
  const ajuste=()=>vista?.detalles.some(d=>d.ajuste115);
  try{
   if(alGuardar){
    if(!trabajo.some(d=>d.origen_tipo==='AUTO_LOCAL114'||d.origen_tipo==='STOCK'))return {firma,ds:base};
-   try{await consulta();}catch(e){const r=await Swal.fire({title:'No se pudo comprobar Stock',text:'Puedes guardar la venta. Se conservarán los orígenes ya elegidos y el servidor revisará las existencias locales. No se autorizarán nuevos depósitos.',icon:'warning',showCancelButton:true,confirmButtonText:'Continuar venta',cancelButtonText:'Volver al pedido'});return r.isConfirmed?{firma,ds:base}:null;}
+   try{await consulta(true);}catch(e){const r=await Swal.fire({title:'No se pudo comprobar Stock',text:'Puedes guardar la venta. Se conservarán los orígenes ya elegidos y el servidor revisará las existencias locales. No se autorizarán nuevos depósitos.',icon:'warning',showCancelButton:true,confirmButtonText:'Continuar venta',cancelButtonText:'Volver al pedido'});return r.isConfirmed?{firma,ds:base}:null;}
    if(!vista.consultas.length&&!ajuste())return {firma,ds:base};
   }
   overlay=document.createElement('div');overlay.id='teusVista115';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','teusVistaTitulo115');
@@ -4274,6 +4320,8 @@ async function teusAbrirVista115(alGuardar=false,enfocar=-1){
     i.estadoStockPrevisto='APLICADO';
    }
    const ds=teusDetallePedido114();const firmaFinal=JSON.stringify([sucursalSeleccionada,ds]);teusVista116Cache={firma:firmaFinal,detalles:vista.detalles};
+   // Revisión confirmada: conserva la consulta completa únicamente si no quedan propuestas sin confirmar.
+   if(epochVista118===teusEpoch118&&!teusSubiendo107.size&&Date.now()-fechaVista118<teusVigencia118&&!vista.detalles.some(d=>String(d.origen_tipo).startsWith('PENDIENTE')))teusRapida118={firma:firmaFinal,fecha:fechaVista118,vista:{...vista,consultas:[]}};
    actualizarListaItems();actualizarPrevisualizacion();guardarBorradorVentaV26();
    cerrar({firma:firmaFinal,ds});
   };
@@ -4288,8 +4336,8 @@ async function guardarVentaCompleta() {
     if (!validarFormulario()) { Notificaciones.mostrar('Agrega al menos un producto', 'warning'); return; }
     if(esVendedorV2670() && sinCajaV2666() && estadoCajaHoyV2620!=='OPERANDO') {Notificaciones.mostrar('Vendedor: es obligatoria una apertura real para registrar ventas.','warning',6000);return;}
     if (!cajaAbierta) { Notificaciones.mostrar('Debe abrir la caja antes de guardar', 'warning'); mostrarModalAperturaCaja(); return; }
-    teusConsultando114=true;actionGuardarVenta.disabled=true;
-    try{teusPreflight114=await teusPrevisualizar114();}catch(e){Notificaciones.mostrar('No se pudo preparar Stock: '+e.message,'error');return;}finally{teusConsultando114=false;actionGuardarVenta.disabled=false;}
+    teusConsultando114=true;actionGuardarVenta.disabled=true;const textoGuardar118=actionGuardarVenta.innerHTML;actionGuardarVenta.innerHTML='<i class="fas fa-spinner fa-spin"></i> Comprobando pedido…';
+    try{teusPreflight114=await teusPrevisualizar114();}catch(e){Notificaciones.mostrar('No se pudo preparar Stock: '+e.message,'error');return;}finally{teusConsultando114=false;actionGuardarVenta.disabled=false;actionGuardarVenta.innerHTML=textoGuardar118;}
     if(!teusPreflight114)return;
     if(teusPreflight114.firma!==JSON.stringify([sucursalSeleccionada,teusDetallePedido114()])){Notificaciones.mostrar('El pedido cambió. Vuelve a guardar para comprobar Stock.','info');return;}
     metodoPagoModal.style.display = 'flex';
@@ -4431,11 +4479,11 @@ function guardarVentaLocal() {
     const clienteVenta = String(nombreClienteActual || '').trim() || 'Cliente General';
     const datosVenta = { id: clienteVenta, referencia_venta: idVentaInterno, id_venta: idVentaInterno, nombre_cliente: clienteVenta, telefono: telefonoClienteActual || '', direccion: direccionClienteActual || '', departamento: departamentoClienteActual || '', cumpleaños: cumpleanosClienteActual || '', fecha: new Date().toLocaleDateString('es-ES'), hora: new Date().toLocaleTimeString('es-ES'), sucursal: datosSucursal.nombre, ubicacion: datosSucursal.ubicacion, productos: items.map(teus97LineaGuardada).join(' | '), montos: items.map(i => (Number.isFinite(Number(i.monto)) ? Number(i.monto) : 0).toFixed(2)).join(' | '), detalles_stock: teusPreflight114?teusPreflight114.ds:teusDetallePedido114(), total_venta: (Number.isFinite(Number(total)) ? Number(total) : 0).toFixed(2), numero_productos: items.length, timestamp: generarTimestampVentaUnico(), tipo_sucursal: datosSucursal.tipo, usuario: currentUser.nombre, observaciones: '', apertura_caja: '', cierre_caja: '', sincronizada: false, dia: diaSemana, efectivo_recibido:metodoPagoData.efectivo_recibido||metodoPagoData.monto_efectivo||'',devuelto_qr:metodoPagoData.cambio_qr||0, INGRESO_EFECTIVO:'', ...metodoPagoData };
     ventasDelDia.push(datosVenta);
-    guardarVentasLocalSeguro();
+    if(!guardarVentasLocalSeguro()){ventasDelDia.pop();throw new Error('No hay espacio para guardar la venta. El pedido se conserva; libera espacio antes de confirmar.');}
     ventasCajaActual.push(datosVenta);
-    localStorage.setItem('ventasCajaActual', JSON.stringify(ventasCajaActual));
-    crearBackupAutomatico();
-    items = [];teusPreflight114=null;
+    try{localStorage.setItem('ventasCajaActual', JSON.stringify(ventasCajaActual));}catch(e){console.warn('La venta quedó respaldada en ventasDelDia; no se pudo actualizar la copia de caja.',e);}
+    setTimeout(()=>crearBackupAutomatico(),0);
+    items = [];teusPreflight114=null;teusInvalidarVistaRapida118();
     nombreClienteActual = ''; telefonoClienteActual = ''; direccionClienteActual = ''; departamentoClienteActual = ''; cumpleanosClienteActual = '';
     clienteNombreInput.value = ''; clienteTelefonoInput.value = ''; clienteDireccionInput.value = ''; clienteDepartamentoInput.value = ''; clienteCumpleanosInput.value = '';
     actualizarListaItems(); actualizarPrevisualizacion();
@@ -4648,6 +4696,11 @@ function configurarEventListeners() {
     confirmAutorizacion.addEventListener('click', function() { confirmarAutorizacionEliminar(); });
 
     actionGuardarVenta.addEventListener('click', function() { guardarVentaCompleta(); });
+    // El usuario puede acercarse al botón mientras termina de preparar el pedido.
+    // No se escribe inventario: la consulta se comparte con Guardar venta.
+    actionGuardarVenta.addEventListener('mouseenter',teusPrepararRapida118);
+    actionGuardarVenta.addEventListener('focus',teusPrepararRapida118);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)teusPrepararRapida118();});
     actionImprimir.addEventListener('click', function() {
         if (!validarFormulario()) { Notificaciones.mostrar('Agrega al menos un producto', 'warning'); return; }
         if (!cajaAbierta) { Notificaciones.mostrar('Debe abrir la caja antes', 'warning'); mostrarModalAperturaCaja(); return; }
@@ -6246,6 +6299,7 @@ function teusPrepararArrastre(){
 }
 
 function actualizarListaItems() {
+    teusPrepararRapida118();
     productosLista.innerHTML = '';
     const toolbar=document.createElement('div');toolbar.className='teus-cart-toolbar';toolbar.innerHTML='<button type="button" class="teus-vaciar"><i class="fas fa-trash-alt"></i> Vaciar todo</button>';toolbar.querySelector('button').onclick=teusVaciarPedido;const revisar115=document.createElement('button');revisar115.type='button';revisar115.className='teus-revisar115';revisar115.innerHTML='<i class="fas fa-boxes"></i> Revisar orígenes';revisar115.onclick=()=>teusAbrirVista115(false);toolbar.prepend(revisar115);productosLista.appendChild(toolbar);
     let subtotal = 0;
