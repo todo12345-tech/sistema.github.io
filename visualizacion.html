@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Visualización">
 <meta name="application-name" content="Visualización Ventas">
-<title>Todoenuno_store - Visualización V5.1 · Panel administrativo</title>
+<title>Todoenuno Store - Visualización V5.3 · Análisis por periodo</title>
 <style>
 * {
 margin: 0;
@@ -1165,6 +1165,50 @@ html,body{max-width:100%;margin:0;background:#f1f5f9;color:#162b3e}body{padding:
 @media print{.v51-nav,.controls,.app-header,.v51-photo-modal{display:none!important}.main-content{padding:0}.v51-panel{box-shadow:none}}
 </style>
 
+<style id="v52-layout-fix">
+/* V5.2: una sola estructura de navegación y contenido, sin doble margen. */
+.v52-shell{min-width:0;width:100%}
+.app-header>div:first-child{min-width:0}
+.buttons-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.buttons-row .btn{width:100%;min-width:0;justify-content:center;line-height:1.25;white-space:normal;color:#195b97;background:#eaf1f7}
+.v51-nav button:focus:not(:focus-visible){outline:none}
+.v51-nav button:focus-visible{outline:2px solid #8bc9fa;outline-offset:2px}
+@media screen and (min-width:901px){
+  #appScreen{margin:0;max-width:none;width:100%;overflow:visible}
+  .app-header{position:sticky;top:0;z-index:45;min-height:88px;display:flex;align-items:center;flex-direction:row;gap:16px;padding:12px 20px}
+  .app-header>div:first-child{width:auto;flex:1 1 auto;text-align:left}
+  .app-header .user-info{flex:0 1 auto;min-width:0;width:auto;max-width:45%}
+  .app-header .user-details{min-width:0;overflow-wrap:break-word}
+  .app-header .logout-btn{flex-shrink:0}
+  .v52-shell{display:flex;align-items:flex-start;min-height:calc(100vh - var(--v52-header-height,88px));background:linear-gradient(to right,#142e46 0,#142e46 196px,#f1f5f9 196px,#f1f5f9 100%)}
+  .v51-nav{position:sticky;top:var(--v52-header-height,88px);bottom:auto;left:auto;flex:0 0 196px;width:196px;max-height:calc(100vh - var(--v52-header-height,88px));overflow-y:auto;overflow-x:hidden;padding:12px 12px 16px;z-index:10}
+  .main-content{flex:1 1 0%;width:0;min-width:0;max-width:100%;padding:18px 20px 40px}
+  .main-content>.container{width:100%;max-width:none;margin:0;min-width:0}
+  .v51-panel,.controls,.filters-row,.table-container{min-width:0;max-width:100%}
+  .filters-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}
+  .v51-nav button{flex-shrink:0}
+}
+@media screen and (min-width:901px) and (max-width:1100px){
+  .filters-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .main-content{padding:14px 14px 32px}
+}
+@media screen and (max-width:900px){
+  .v52-shell{display:block;background:none}
+  .v51-nav{position:fixed;top:auto;bottom:0;left:0;right:0}
+  .main-content{width:100%;min-width:0}
+  .app-header{position:relative;top:auto}
+}
+@media screen and (max-width:480px){
+  .buttons-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .buttons-row .btn{min-width:0;font-size:12px;padding:9px 6px}
+}
+@media print{.v52-shell{display:block}.main-content{width:100%;padding:0}}
+</style>
+
+<style id="v53-periods">
+#dateFilter[hidden]{display:none!important}.filters-row #v53OpenDate{grid-column:2;grid-row:1}.v53-date-button,.v53-shortcut,.v53-calendar button,.v53-daylink{min-height:44px;border:1px solid #cdd9e5;border-radius:8px;background:#fff;color:#23445c;font-size:14px;font-weight:650;cursor:pointer;padding:8px 10px}.v53-date-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:16px}.v53-date-button:hover,.v53-shortcut:hover,.v53-daylink:hover{background:#edf5fc}.quick-filters{display:flex;flex-wrap:wrap;gap:6px}.quick-filter-btn,.v53-shortcut{min-height:42px;padding:8px 16px}.v51-date-nav .nav-buttons{flex:0 1 350px}.v51-date-nav .nav-btn{white-space:normal;min-width:0}.v53-calendar[hidden]{display:none!important}.v53-calendar{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:10005;background:rgba(15,35,55,.58);display:flex;align-items:center;justify-content:center;padding:10px}.v53-calendar-inner{width:100%;max-width:470px;max-height:94vh;overflow:auto;background:#fff;border-radius:14px;padding:16px;box-shadow:0 14px 45px #142e4633}.v53-cal-head,.v53-cal-nav{display:flex;align-items:center;gap:6px;justify-content:space-between;margin-bottom:10px}.v53-cal-head h2{font-size:19px}.v53-cal-nav select{flex:1;min-width:0;font-size:16px;padding:7px 4px}.v53-cal-nav button{min-width:44px;padding:7px}.v53-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.v53-cal-grid span{font-size:12px;color:#607489;padding:6px 0}.v53-cal-grid button{padding:5px 0;min-width:0;min-height:43px}.v53-cal-grid button.selected{background:#195b97;color:white}.v53-cal-grid button.inperiod:not(.selected){background:#e9f2fa}.v53-cal-grid button:disabled,.v53-calendar button:disabled{opacity:.35;cursor:default}.v53-calendar p{font-size:12px;line-height:1.5;color:#607489;margin:10px 0}.v53-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}.v53-kpis .v51-card small{display:block;font-size:12px;color:#607489;margin-bottom:8px}.v53-kpis strong{display:block;font-size:22px;overflow-wrap:break-word}.v53-analysis-chart{margin-bottom:12px}.v53-analysis-chart .v51-bar{grid-template-columns:100px minmax(0,1fr) 100px}.v53-rows{display:grid;gap:5px}.v53-liq-row{display:grid;grid-template-columns:minmax(90px,1.2fr) repeat(3,minmax(0,1fr)) minmax(56px,.65fr);align-items:center;gap:8px;padding:10px 6px;border-bottom:1px solid #e1e8ee;font-size:13px}.v53-liq-row small{display:block;color:#607489;font-size:10px;margin-bottom:4px}.v53-liq-row b{overflow-wrap:break-word}.v53-daylink{padding:6px;font-size:12px}.v53-liq-date{font-weight:700}.v53-liq-date span{display:block;font-weight:400;color:#607489;font-size:11px}.v53-notice{font-size:12px;color:#8a5a0e;margin:8px 0}.liquidity-calendar{padding:14px}.liquidity-header{margin-bottom:10px}.liquidity-summary{background:transparent;color:#18324a;padding:0;text-align:left;margin:0}.v53-liq-total{margin:0 0 12px}.v53-calendar button:focus-visible,.v53-date-button:focus-visible{outline:3px solid #2570ac;outline-offset:2px}
+@media(max-width:1100px){.v53-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.filters-row #v53OpenDate{grid-column:1/-1;grid-row:2}.v53-calendar-inner{padding:10px}.v53-cal-grid{gap:3px}.v53-cal-grid button{min-height:40px}.v53-cal-nav button{min-width:38px}.v53-cal-nav select{padding:5px 2px}.quick-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.quick-filter-btn,.v53-shortcut{padding:7px 3px;font-size:12px}.v53-kpis{gap:6px}.v53-kpis .v51-card{padding:10px}.v53-kpis strong{font-size:17px}.v53-analysis-chart .v51-bar{grid-template-columns:58px minmax(0,1fr) 72px;font-size:11px}.v53-liq-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0}.v53-liq-date{grid-column:1/-1}.v53-liq-row .v53-daylink{min-height:40px}.liquidity-calendar{padding:9px}.v53-cal-head h2{font-size:16px}.v51-date-nav .nav-buttons{flex:1 0 100%}}
+</style>
 </head>
 <body>
 <!-- PANTALLA DE LOGIN -->
@@ -1266,23 +1310,22 @@ html,body{max-width:100%;margin:0;background:#f1f5f9;color:#162b3e}body{padding:
 <option value="feria">Feria</option>
 <option value="ambas">Ambas sucursales</option>
 </select>
-<input type="date" id="dateFilter">
+<input type="date" id="dateFilter" hidden><button type="button" id="v53OpenDate" class="v53-date-button" aria-haspopup="dialog"><i class="fas fa-calendar-alt"></i><span>Elegir fecha</span></button>
 <input type="text" id="searchInput" placeholder="Buscar producto, ITEM o cliente">
 <select id="v51Seller" aria-label="Vendedor"><option value="">Todos los vendedores</option></select>
 <div class="quick-filters" id="quickFilters">
-<button type="button" class="quick-filter-btn active" data-range="hoy">Hoy</button>
-<button type="button" class="quick-filter-btn" data-range="ayer">Ayer</button>
-<button type="button" class="quick-filter-btn" data-range="semana">Esta semana</button>
-<button type="button" class="quick-filter-btn" data-range="mes">Este mes</button>
+<button type="button" class="quick-filter-btn active" data-range="personalizado">Día</button>
+<button type="button" class="quick-filter-btn" data-range="semana">Semana</button>
+<button type="button" class="quick-filter-btn" data-range="mes">Mes</button>
+<button type="button" class="v53-shortcut" onclick="v53GoToday()">Hoy</button>
+<button type="button" class="v53-shortcut" onclick="v53GoYesterday()">Ayer</button>
 </div>
 </div>
 <div class="buttons-row">
 <button class="btn btn-primary" onclick="filterData()">
 <i class="fas fa-filter"></i> Filtrar
 </button>
-<button class="btn btn-success" onclick="showToday()">
-<i class="fas fa-calendar-day"></i> Hoy
-</button>
+
 <button class="btn btn-warning" onclick="loadData()">
 <i class="fas fa-sync-alt"></i> Actualizar
 </button>
@@ -1696,6 +1739,7 @@ function showApp() {
     userAvatar.textContent = currentUser.nombre.charAt(0).toUpperCase();
     loginScreen.style.display = 'none';
     appScreen.style.display = 'block';
+    v52HeaderSize();
     initializeVentasSystem();
     v51LoadPhotos();
     startAutoRefresh();
@@ -1960,13 +2004,13 @@ const year = today.getFullYear();
 const month = String(today.getMonth() + 1).padStart(2, '0');
 const day = String(today.getDate()).padStart(2, '0');
 const todayStr = `${year}-${month}-${day}`;
-ventasElements.dateFilter.value = todayStr;
+quickRange='personalizado';ventasElements.dateFilter.value = todayStr;
 updateDayPanel(todayStr);
 updateSheetSourceIndicator();
 if(!v51Initialized){v51Initialized=true;ventasElements.dateFilter.addEventListener('change',function(){quickRange='personalizado';document.querySelectorAll('.quick-filter-btn').forEach(b=>b.classList.remove('active'));updateDayPanel(this.value);filterData();});
 ventasElements.searchInput.addEventListener('input', filterData);
 ventasElements.sheetSelector.addEventListener('change', function() { currentSheet = this.value; document.getElementById('v51Seller').value=''; updateSheetIndicator(); updateSheetSourceIndicator(); teUpdateFreshness(); loadData(); });
-document.querySelectorAll('.quick-filter-btn').forEach(btn=>btn.addEventListener('click',()=>{quickRange=btn.dataset.range;document.querySelectorAll('.quick-filter-btn').forEach(b=>b.classList.toggle('active',b===btn));aplicarFechaRapida(quickRange);}));}
+document.querySelectorAll('.quick-filter-btn').forEach(btn=>btn.addEventListener('click',()=>{quickRange=btn.dataset.range;filterData();}));}
 loadData();
 }
 
@@ -2022,7 +2066,7 @@ function teGoToLastRecordedDate(){
  document.querySelectorAll('.quick-filter-btn').forEach(b=>b.classList.remove('active'));
  updateDayPanel(record.fechaFiltro);
  filterData();
- if(document.getElementById('normalTableContainer'))document.getElementById('normalTableContainer').scrollIntoView();
+ v51Section('ventas');
 }
 function teUpdateFreshness(){
  const sources=currentSheet==='ambas'?['comercial','feria']:[currentSheet];
@@ -2125,8 +2169,7 @@ function te41SetFilter(f){te41PaymentFilter=f;filterData();}
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-te41-filter]');if(btn)te41SetFilter(btn.dataset.te41Filter);});
 function filterData() {
 const selectedDate=ventasElements.dateFilter.value,searchTerm=ventasElements.searchInput.value.trim();let dataSource=allData;
-if(quickRange==='semana'||quickRange==='mes')dataSource=dataSource.filter(i=>fechaEnRangoRapido(i.fechaFiltro,quickRange));else if(selectedDate)dataSource=dataSource.filter(i=>i.fechaFiltro===selectedDate);
-if(quickRange==='semana'||quickRange==='mes')dataSource=dataSource.filter(i=>i.fechaFiltro<=selectedDate);
+const period=v51Period();dataSource=v51ScopeRows(dataSource,period.a,period.b);
 v51CashBase=dataSource.slice();
 v51SellerOptions(dataSource);
 const seller=document.getElementById('v51Seller').value;
@@ -2178,36 +2221,9 @@ mobileFecha.textContent = dayName ? `${formattedDate} ${dayName.toLowerCase()}` 
 mobileUsuarios.textContent = Array.from(allUsers).join(', ') || '--';
 }
 
-function changeDay(direction) {
-const currentDateStr = ventasElements.dateFilter.value;
-if (!currentDateStr) return;
-const currentDate = new Date(currentDateStr + 'T12:00:00');
-if (isNaN(currentDate)) return;
-const newDate = new Date(currentDate);
-newDate.setDate(currentDate.getDate() + direction);
-const today = new Date(); today.setHours(0,0,0,0);
-const newDateMidnight = new Date(newDate); newDateMidnight.setHours(0,0,0,0);
-if (newDateMidnight > today) {
-showNotification('info', 'Fecha Futura', 'No se puede navegar a fechas futuras', 3000);
-return;
-}
-const newDateStr = `${newDate.getFullYear()}-${String(newDate.getMonth()+1).padStart(2,'0')}-${String(newDate.getDate()).padStart(2,'0')}`;
-quickRange='personalizado';document.querySelectorAll('.quick-filter-btn').forEach(b=>b.classList.remove('active'));
-ventasElements.dateFilter.value = newDateStr;
-updateDayPanel(newDateStr);
-filterData();
-}
+function changeDay(direction){var d=v53Anchor(),mode=v53Mode();if(mode==='semana'){d.setDate(d.getDate()+direction*7);}else if(mode==='mes'){d.setDate(1);d.setMonth(d.getMonth()+direction);}else{d.setDate(d.getDate()+direction);}var today=v53Today();if(v51Date(d)>today){if(direction>0&&mode==='semana'&&v53PeriodFor(d,mode).a<=today)d=new Date(today+'T12:00:00');else return;}v53SetDate(v51Date(d));}
 
-function updateNavButtons() {
-const currentDateStr = ventasElements.dateFilter.value;
-if (!currentDateStr) { btnAtras.disabled = btnAdelante.disabled = true; return; }
-const currentDate = new Date(currentDateStr + 'T12:00:00');
-if (isNaN(currentDate)) { btnAtras.disabled = btnAdelante.disabled = true; return; }
-const today = new Date(); today.setHours(0,0,0,0);
-const currentMidnight = new Date(currentDate); currentMidnight.setHours(0,0,0,0);
-btnAtras.disabled = false;
-btnAdelante.disabled = (currentMidnight >= today);
-}
+function updateNavButtons(){var period=v51Period(),mode=v53Mode();btnAtras.disabled=false;btnAdelante.disabled=period.b>=v53Today();btnAtras.innerHTML='<i class="fas fa-chevron-left"></i> '+(mode==='semana'?'Semana anterior':mode==='mes'?'Mes anterior':'Día anterior');btnAdelante.innerHTML=(mode==='semana'?'Semana siguiente':mode==='mes'?'Mes siguiente':'Día siguiente')+' <i class="fas fa-chevron-right"></i>';document.querySelectorAll('.quick-filter-btn').forEach(function(b){var active=b.dataset.range===mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');});var picker=v51El('v53OpenDate');if(picker)picker.querySelector('span').textContent=v51DateLabel(v51Date(v53Anchor()));}
 
 function v34Money(n){return 'Bs. '+Number(n||0).toFixed(2);}
 function v34Split(v){
@@ -2373,33 +2389,7 @@ showUpdateNotification('Datos de ejemplo cargados', 2000);
 function startAutoRefresh() { if (dataInterval) clearInterval(dataInterval); dataInterval = setInterval(() => {if(!document.hidden && sessionStillValid())loadData();}, 180000); }
 function stopAutoRefresh() { if (dataInterval) { clearInterval(dataInterval); dataInterval = null; } }
 
-function showLiquidity(mode) {
-currentLiquidityMode = mode;
-normalTableContainer.style.display = 'block';
-liquidityCalendarDiv.style.display = 'block';
-periodSelectorDiv.innerHTML = '';
-if (mode === 'week') {
-const label = document.createElement('label'); label.textContent = 'Selecciona semana: ';
-const weekInput = document.createElement('input'); weekInput.type = 'week'; weekInput.id = 'weekSelector';weekInput.placeholder='AAAA-W01';weekInput.setAttribute('aria-label','Semana (AAAA-W01)');
-const baseDate = ventasElements.dateFilter.value ? new Date(ventasElements.dateFilter.value + 'T12:00:00') : new Date();
-const year = baseDate.getFullYear();
-const weekNumber = getWeekNumber(baseDate);
-const thursday=new Date(baseDate);thursday.setDate(thursday.getDate()+3-(thursday.getDay()+6)%7);const defaultWeek = `${thursday.getFullYear()}-W${weekNumber.toString().padStart(2,'0')}`;
-weekInput.value = defaultWeek;
-weekInput.addEventListener('change', () => updateLiquidityByWeek(weekInput.value));
-periodSelectorDiv.appendChild(label); periodSelectorDiv.appendChild(weekInput);
-updateLiquidityByWeek(defaultWeek);
-} else {
-const label = document.createElement('label'); label.textContent = 'Selecciona mes: ';
-const monthInput = document.createElement('input'); monthInput.type = 'month'; monthInput.id = 'monthSelector';monthInput.placeholder='AAAA-MM';monthInput.setAttribute('aria-label','Mes (AAAA-MM)');
-const baseDate = ventasElements.dateFilter.value ? new Date(ventasElements.dateFilter.value + 'T12:00:00') : new Date();
-const defaultMonth = `${baseDate.getFullYear()}-${(baseDate.getMonth()+1).toString().padStart(2,'0')}`;
-monthInput.value = defaultMonth;
-monthInput.addEventListener('change', () => updateLiquidityByMonth(monthInput.value));
-periodSelectorDiv.appendChild(label); periodSelectorDiv.appendChild(monthInput);
-updateLiquidityByMonth(defaultMonth);
-}
-}
+function showLiquidity(mode){liquidityCalendarDiv.style.display='block';v53RenderLiquidity();}
 
 function getWeekNumber(date) {
 const tempDate = new Date(date.valueOf());
@@ -2501,7 +2491,12 @@ function v51PhotoStatus(){var e=v51El('v51PhotoStatus');if(e)e.innerHTML=escV2(v
 function v51LoadPhotos(force){if(!currentUser)return;if(v51PhotoTask)return v51PhotoTask;if(!force&&Date.now()-v51PhotoAt<300000)return;v51PhotoState='Consultando fotos de ITEMS…';v51PhotoStatus();v51PhotoTask=fetch('https://docs.google.com/spreadsheets/d/1m9A2-dW71FWU8tgmjx7haibO052AUDM6tqiMQuaGhOw/gviz/tq?tqx=out:csv&sheet=item&_='+Date.now(),{cache:'no-store',credentials:'omit'}).then(function(r){if(!r.ok)throw Error('ITEMS no disponible');return r.text();}).then(function(csv){if(/^\s*</.test(csv))throw Error('ITEMS no accesible');var rows=parseCSV(csv);if(!rows.length||!Object.keys(rows[0]).some(function(k){return teNorm(k)==='imagen_editada';})||!Object.keys(rows[0]).some(function(k){return teNorm(k)==='nombre';}))throw Error('Columnas de ITEMS no reconocidas');v51Index(rows);v51PhotoAt=Date.now();v51PhotoState='Fotos actuales de ITEMS · '+rows.length+' artículos';if(currentUser){displayData();v51Render();}}).catch(function(){v51PhotoState=v51PhotoAt?'No se pudieron renovar las fotos; se muestran las últimas consultadas.':'Fotos de ITEMS no disponibles. Puedes reintentar.';}).then(function(){v51PhotoTask=null;v51PhotoStatus();});return v51PhotoTask;}
 function v51SellerOptions(rows){var el=v51El('v51Seller'),old=el.value,map=new Map();rows.filter(isSaleV3).forEach(function(r){if(r.usuario)map.set(teNorm(r.usuario),r.usuario);});el.innerHTML='<option value="">Todos los vendedores</option>';Array.from(map.keys()).sort().forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=map.get(k);el.appendChild(o);});if(old&&!map.has(old)){var o=document.createElement('option');o.value=old;o.textContent=old+' (sin ventas en periodo)';el.appendChild(o);}el.value=old;}
 function v51Date(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function v51Period(){var d=new Date((ventasElements.dateFilter.value||v51Date(new Date()))+'T12:00:00'),start=new Date(d),end=new Date(d);if(quickRange==='semana'){start.setDate(start.getDate()-(start.getDay()+6)%7);}if(quickRange==='mes')start.setDate(1);var days=Math.round((end-start)/86400000)+1,prevEnd=new Date(start),prevStart=new Date(start);prevEnd.setDate(prevEnd.getDate()-1);prevStart.setDate(prevStart.getDate()-days);return {a:v51Date(start),b:v51Date(end),pa:v51Date(prevStart),pb:v51Date(prevEnd)};}
+function v53Today(){return v51Date(new Date());}
+function v53Mode(){return quickRange==='semana'||quickRange==='mes'?quickRange:'personalizado';}
+function v53Anchor(){var s=ventasElements.dateFilter.value||v53Today();if(!teDateValid(s)||s>v53Today())s=v53Today();return new Date(s+'T12:00:00');}
+function v53PeriodFor(d,mode){var start=new Date(d),end=new Date(d),today=v53Today();if(mode==='semana'){start.setDate(start.getDate()-(start.getDay()+6)%7);end=new Date(start);end.setDate(end.getDate()+6);}else if(mode==='mes'){start.setDate(1);end=new Date(start.getFullYear(),start.getMonth()+1,0,12);}if(v51Date(end)>today)end=new Date(today+'T12:00:00');var days=Math.round((end-start)/86400000)+1,prevEnd=new Date(start),prevStart=new Date(start);if(mode==='mes'){prevStart.setMonth(prevStart.getMonth()-1);prevEnd=new Date(start.getFullYear(),start.getMonth(),0,12);var full=new Date(start.getFullYear(),start.getMonth()+1,0,12);if(v51Date(end)!==v51Date(full)){var cut=new Date(prevStart);cut.setDate(Math.min(days,prevEnd.getDate()));prevEnd=cut;}}else{prevStart.setDate(prevStart.getDate()-(mode==='semana'?7:1));prevEnd=new Date(prevStart);prevEnd.setDate(prevEnd.getDate()+days-1);}return {a:v51Date(start),b:v51Date(end),pa:v51Date(prevStart),pb:v51Date(prevEnd)};}
+function v51Period(){return v53PeriodFor(v53Anchor(),v53Mode());}
+
 function v51DateLabel(s){return s.split('-').reverse().join('/');}
 function v51ScopeRows(rows,a,b){return rows.filter(function(r){return r.fechaFiltro>=a&&r.fechaFiltro<=b;});}
 function v51Render(){if(!v51El('v51Scope'))return;var period=v51Period(),label=v51DateLabel(period.a)+(period.a===period.b?'':' – '+v51DateLabel(period.b)),seller=v51El('v51Seller').value,search=ventasElements.searchInput.value.trim();var source=currentSheet==='ambas'?'Comercial + Feria':currentSheet==='feria'?'Feria Barrio Lindo':'Comercial';v51El('v51Scope').textContent=source+' · '+label+(seller?' · '+v51El('v51Seller').selectedOptions[0].textContent:'')+(search?' · Búsqueda: '+search:'');v51El('dayName').textContent=period.a===period.b?daysOfWeek[new Date(period.a+'T12:00:00').getDay()]:'Periodo seleccionado';v51El('currentDate').textContent=label;v51El('totalVentasDia').textContent=v51Money(te41DateBase.filter(isSaleV3).reduce(function(n,r){return n+r.total;},0));v51PhotoStatus();
@@ -2511,14 +2506,35 @@ var hour=Array(24).fill(0),unknown=0;sales.forEach(function(r){var m=String(r.ho
 var top=new Map();sales.forEach(function(r){String(r.productos||'').split('|').map(function(p){return p.trim();}).filter(Boolean).forEach(function(p){var parsed=v51Line(p),rec=v51Match(p),key=rec&&rec.id?rec.id:parsed.id||v51Name(parsed.name);var entry=top.get(key)||{p:p,name:rec?rec.name:parsed.name,n:0};entry.n++;top.set(key,entry);});});v51El('dashProductos').innerHTML=Array.from(top.values()).sort(function(a,b){return b.n-a.n;}).slice(0,10).map(function(x){return '<div class="rank-row"><span class="rank-name">'+v51ProductPhoto(x.p)+escV2(x.name)+'</span><span class="rank-value">'+x.n+' registros</span></div>';}).join('')||'Sin productos';
 // La caja usa el periodo y sucursal, nunca el filtro de vendedor/producto.
 var groups=new Map();v51ScopeRows(v51CashBase,period.a,period.b).forEach(function(r){var key=r.fechaFiltro+'|'+r.hoja_origen;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);});var keys=Array.from(groups.keys()).sort().reverse();v51El('v51CashCards').innerHTML=keys.map(function(k){var rows=groups.get(k),a=rows.filter(function(r){return r.tipo==='apertura';}).sort(function(a,b){return a.hora.localeCompare(b.hora);}),c=rows.filter(function(r){return r.tipo==='cierre';}).sort(function(a,b){return a.hora.localeCompare(b.hora);}),op=a[a.length-1],cl=c[c.length-1],v=rows.filter(isSaleV3),ef=v.reduce(function(n,r){return n+paymentV3(r).ef;},0),coins=rows.filter(function(r){return r.tipo==='monedas';}).reduce(function(n,r){return n+cashMoveV3(r);},0),valid=op&&a.length===1&&c.length<=1&&!v.some(function(r){return paymentV3(r).warning;}),st=cl&&(!op||cl.hora>=op.hora)?'Cerrada':op?'Abierta':'Sin apertura';var fields=[['Estado',st],['Apertura',op?v51Money(op.monto_efectivo)+' · '+op.hora.slice(0,5):'Sin registro'],['Usuario',op?op.usuario||'—':'—'],['Efectivo de ventas',v51Money(ef)],['Sencillo ingresado',v51Money(coins)],['Efectivo esperado (provisional)',valid?v51Money(op.monto_efectivo+ef+coins):'No verificable'],['Cierre contado',cl?v51Money(cl.monto_efectivo)+' · '+cl.hora.slice(0,5):'Sin cierre']];return '<div class="v51-card"><h3>'+v51DateLabel(k.split('|')[0])+' · '+(k.split('|')[1]==='feria'?'Feria':'Comercial')+'</h3>'+fields.map(function(f){return '<div class="v51-cash-row"><span>'+escV2(f[0])+'</span><b>'+escV2(f[1])+'</b></div>';}).join('')+(a.length>1||c.length>1?'<p>Varias aperturas o cierres: revisar registros individuales.</p>':'')+'</div>';}).join('')||'<div class="v51-card">Sin movimientos de caja en este periodo.</div>';
-if(v51View==='liquidez'){var week=v51El('weekSelector'),month=v51El('monthSelector');if(week)updateLiquidityByWeek(week.value);if(month)updateLiquidityByMonth(month.value);}}
-function v51Section(name){v51View=name;document.querySelectorAll('.v51-panel').forEach(function(e){e.hidden=e.id!=='v51-'+name;});document.querySelectorAll('[data-v51-view]').forEach(function(b){var on=b.getAttribute('data-v51-view')===name;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});if(name==='liquidez'){showLiquidity(currentLiquidityMode);normalTableContainer.style.display='block';}else{liquidityCalendarDiv.style.display='none';normalTableContainer.style.display='block';}window.scrollTo(0,0);}
-function v51Setup(){var root=document.querySelector('.container'),controls=root.querySelector('.controls'),nav=document.createElement('nav');nav.className='v51-nav';nav.setAttribute('aria-label','Secciones');var sections=[['resumen','Resumen','fa-chart-pie'],['ventas','Ventas','fa-receipt'],['caja','Caja','fa-wallet'],['analisis','Análisis','fa-chart-bar'],['liquidez','Liquidez','fa-calendar']];nav.innerHTML=sections.map(function(a){return '<button type="button" data-v51-view="'+a[0]+'"><i class="fas '+a[2]+'"></i><span>'+a[1]+'</span></button>';}).join('');appScreen.appendChild(nav);var day=root.querySelector('.day-panel'),dash=v51El('dynamicDashboard'),grid=dash.querySelector('.dynamic-grid'),cards=dash.querySelectorAll('.dynamic-two>.dynamic-card'),legacy=document.createElement('div');legacy.className='v51-legacy';root.appendChild(legacy);var panels={};sections.forEach(function(a){var p=document.createElement('section');p.className='v51-panel';p.id='v51-'+a[0];p.innerHTML='<h2 class="v51-heading">'+a[1]+'</h2>';root.appendChild(p);panels[a[0]]=p;});root.insertBefore(controls,root.firstChild);var scope=document.createElement('p');scope.id='v51Scope';scope.className='v51-scope';root.insertBefore(scope,controls.nextSibling);var dn=document.createElement('div');dn.className='v51-date-nav';dn.appendChild(day.querySelector('.day-info'));dn.appendChild(v51El('navButtons'));controls.insertBefore(dn,controls.firstChild);var fresh=document.createElement('details');fresh.className='v51-fresh';fresh.innerHTML='<summary>Estado de sincronización y origen de datos</summary>';fresh.appendChild(v51El('freshnessPanel'));fresh.appendChild(v51El('sheetSourceIndicator'));controls.appendChild(fresh);panels.resumen.appendChild(day.querySelector('.total-ventas-box'));panels.resumen.appendChild(grid);panels.resumen.appendChild(cards[3]);panels.resumen.appendChild(cards[0]);var comparison=document.createElement('div');comparison.className='v51-card';comparison.style.marginTop='12px';comparison.innerHTML='<h3>Comparación con periodo anterior</h3><div id="v51Compare"></div>';panels.resumen.appendChild(comparison);panels.resumen.appendChild(v51El('dashDataQualityV3'));var photo=document.createElement('div');photo.id='v51PhotoStatus';photo.className='v51-photo-state';panels.ventas.appendChild(photo);panels.ventas.appendChild(root.querySelector('.v3-section-heading'));panels.ventas.appendChild(v51El('te41FilterArea'));panels.ventas.appendChild(normalTableContainer);panels.ventas.appendChild(totalFinalBox);panels.ventas.appendChild(v51El('pagination'));panels.caja.insertAdjacentHTML('beforeend','<p class="v51-muted">Caja completa por fecha y sucursal, independiente de la búsqueda o vendedor. Efectivo esperado provisional: no incluye retiros no registrados en esta fuente.</p><div class="v51-cash-grid" id="v51CashCards"></div>');panels.analisis.insertAdjacentHTML('beforeend','<div class="v51-grid" id="v51AnalysisGrid"><div class="v51-card"><h3>Ventas por hora</h3><div id="v51Hours"></div></div></div><p class="v51-muted">Productos: número de apariciones en los detalles registrados, no unidades físicas. Las fotos corresponden a la ficha actual de ITEMS.</p>');v51El('v51AnalysisGrid').appendChild(cards[1]);panels.analisis.appendChild(cards[2]);panels.liquidez.insertAdjacentHTML('beforeend','<p class="v51-muted">El calendario tiene su propio selector semanal o mensual. Se aplica la sucursal, búsqueda y vendedor.</p>');panels.liquidez.appendChild(root.querySelector('.liquidity-buttons'));panels.liquidez.appendChild(liquidityCalendarDiv);legacy.appendChild(day);legacy.appendChild(root.querySelector('.stats'));legacy.appendChild(dash);legacy.appendChild(mobileSummary);legacy.appendChild(root.querySelector('.final-space'));backToTableBtn.textContent='Ver ventas';backToTableBtn.addEventListener('click',function(){v51Section('ventas');});v51El('v51Seller').addEventListener('change',filterData);v51Section('resumen');v51PhotoStatus();}
+v53RenderAnalysis();if(v51View==='liquidez')v53RenderLiquidity();}
+function v52HeaderSize(){var h=appScreen.querySelector('.app-header');if(h&&h.offsetHeight>0)appScreen.style.setProperty('--v52-header-height',h.offsetHeight+'px');}
+function v52Layout(nav){var main=appScreen.querySelector('.main-content'),header=appScreen.querySelector('.app-header'),shell=document.createElement('div');shell.className='v52-shell';appScreen.insertBefore(shell,main);shell.appendChild(nav);shell.appendChild(main);window.addEventListener('resize',v52HeaderSize);if(typeof ResizeObserver==='function'){var ro=new ResizeObserver(v52HeaderSize);ro.observe(header);}else if(typeof MutationObserver==='function'){var mo=new MutationObserver(v52HeaderSize);mo.observe(header,{childList:true,subtree:true,characterData:true});}v52HeaderSize();}
+function v51Section(name){var changed=v51View!==name;v51View=name;document.querySelectorAll('.v51-panel').forEach(function(e){e.hidden=e.id!=='v51-'+name;});document.querySelectorAll('[data-v51-view]').forEach(function(b){var on=b.getAttribute('data-v51-view')===name;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});if(name==='liquidez'){showLiquidity(currentLiquidityMode);normalTableContainer.style.display='block';}else{liquidityCalendarDiv.style.display='none';normalTableContainer.style.display='block';}if(changed)window.scrollTo(0,0);}
+function v51Setup(){var root=document.querySelector('.container'),controls=root.querySelector('.controls'),nav=document.createElement('nav');nav.className='v51-nav';nav.setAttribute('aria-label','Secciones');var sections=[['resumen','Resumen','fa-chart-pie'],['ventas','Ventas','fa-receipt'],['caja','Caja','fa-wallet'],['analisis','Análisis','fa-chart-bar'],['liquidez','Liquidez','fa-calendar']];nav.innerHTML=sections.map(function(a){return '<button type="button" data-v51-view="'+a[0]+'"><i class="fas '+a[2]+'"></i><span>'+a[1]+'</span></button>';}).join('');appScreen.appendChild(nav);v52Layout(nav);var day=root.querySelector('.day-panel'),dash=v51El('dynamicDashboard'),grid=dash.querySelector('.dynamic-grid'),cards=dash.querySelectorAll('.dynamic-two>.dynamic-card'),legacy=document.createElement('div');legacy.className='v51-legacy';root.appendChild(legacy);var panels={};sections.forEach(function(a){var p=document.createElement('section');p.className='v51-panel';p.id='v51-'+a[0];p.innerHTML='<h2 class="v51-heading">'+a[1]+'</h2>';root.appendChild(p);panels[a[0]]=p;});root.insertBefore(controls,root.firstChild);var scope=document.createElement('p');scope.id='v51Scope';scope.className='v51-scope';root.insertBefore(scope,controls.nextSibling);var dn=document.createElement('div');dn.className='v51-date-nav';dn.appendChild(day.querySelector('.day-info'));dn.appendChild(v51El('navButtons'));controls.insertBefore(dn,controls.firstChild);var fresh=document.createElement('details');fresh.className='v51-fresh';fresh.innerHTML='<summary>Estado de sincronización y origen de datos</summary>';fresh.appendChild(v51El('freshnessPanel'));fresh.appendChild(v51El('sheetSourceIndicator'));controls.appendChild(fresh);panels.resumen.appendChild(day.querySelector('.total-ventas-box'));panels.resumen.appendChild(grid);panels.resumen.appendChild(cards[3]);panels.resumen.appendChild(cards[0]);var comparison=document.createElement('div');comparison.className='v51-card';comparison.style.marginTop='12px';comparison.innerHTML='<h3>Comparación con periodo anterior</h3><div id="v51Compare"></div>';panels.resumen.appendChild(comparison);panels.resumen.appendChild(v51El('dashDataQualityV3'));var photo=document.createElement('div');photo.id='v51PhotoStatus';photo.className='v51-photo-state';panels.ventas.appendChild(photo);panels.ventas.appendChild(root.querySelector('.v3-section-heading'));panels.ventas.appendChild(v51El('te41FilterArea'));panels.ventas.appendChild(normalTableContainer);panels.ventas.appendChild(totalFinalBox);panels.ventas.appendChild(v51El('pagination'));panels.caja.insertAdjacentHTML('beforeend','<p class="v51-muted">Caja completa por fecha y sucursal, independiente de la búsqueda o vendedor. Efectivo esperado provisional: no incluye retiros no registrados en esta fuente.</p><div class="v51-cash-grid" id="v51CashCards"></div>');panels.analisis.insertAdjacentHTML('beforeend','<div id="v53Analysis"></div><div class="v51-grid" id="v51AnalysisGrid"><div class="v51-card"><h3>Ventas por hora</h3><div id="v51Hours"></div></div></div><p class="v51-muted">Productos: número de apariciones en los detalles registrados, no unidades físicas. Las fotos corresponden a la ficha actual de ITEMS.</p>');v51El('v51AnalysisGrid').appendChild(cards[1]);panels.analisis.appendChild(cards[2]);panels.liquidez.insertAdjacentHTML('beforeend','<p class="v51-muted">Ingresos por ventas registradas, no saldo disponible ni ganancia. Usa Día, Semana o Mes en el selector superior. Toca una fecha para ver sus operaciones.</p>');legacy.appendChild(root.querySelector('.liquidity-buttons'));panels.liquidez.appendChild(liquidityCalendarDiv);legacy.appendChild(day);legacy.appendChild(root.querySelector('.stats'));legacy.appendChild(dash);legacy.appendChild(mobileSummary);legacy.appendChild(root.querySelector('.final-space'));backToTableBtn.textContent='Ver ventas';backToTableBtn.addEventListener('click',function(){v51Section('ventas');});v51El('v51Seller').addEventListener('change',filterData);v51Section('resumen');v51PhotoStatus();v53Setup();}
 
 document.addEventListener('click',function(e){var el=e.target.closest('[data-v51-view]');if(el)v51Section(el.getAttribute('data-v51-view'));if(e.target.id==='v51PhotoRetry')v51LoadPhotos(true);var b=e.target.closest('button[data-v51-src]');if(b&&!b.disabled){v51LastPhotoButton=b;v51El('v51PhotoLarge').src=b.getAttribute('data-v51-src');v51El('v51PhotoCaption').textContent=b.getAttribute('data-v51-name')+' · Foto actual de ITEMS';v51El('v51PhotoModal').hidden=false;v51El('v51PhotoClose').focus();}if(e.target.id==='v51PhotoClose'||e.target.id==='v51PhotoModal')v51ClosePhoto();});
 function v51ClosePhoto(){v51El('v51PhotoModal').hidden=true;v51El('v51PhotoLarge').removeAttribute('src');if(v51LastPhotoButton&&document.contains(v51LastPhotoButton))v51LastPhotoButton.focus();}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!v51El('v51PhotoModal').hidden)v51ClosePhoto();});
 document.addEventListener('error',function(e){var img=e.target;if(img.tagName!=='IMG')return;var b=img.parentNode;if(!b||!b.hasAttribute('data-v51-src'))return;var alt=b.getAttribute('data-v51-alt');if(alt){b.setAttribute('data-v51-alt','');b.setAttribute('data-v51-src',alt);img.src=alt;}else{b.disabled=true;b.textContent='Sin foto';}},true);
+
+
+// V5.3: periodo compartido, calendario táctil y análisis temporal.
+var v53CalendarDate=null,v53LastFocus=null;
+function v53SetDate(s){if(!teDateValid(s)||s>v53Today())return;ventasElements.dateFilter.value=s;filterData();}
+function v53GoToday(){quickRange='personalizado';v53SetDate(v53Today());}
+function v53GoYesterday(){quickRange='personalizado';var d=new Date(v53Today()+'T12:00:00');d.setDate(d.getDate()-1);v53SetDate(v51Date(d));}
+function v53OpenCalendar(){v53LastFocus=document.activeElement;v53CalendarDate=v53Anchor();v53CalendarDate.setDate(1);v51El('v53Calendar').hidden=false;v53DrawCalendar();v51El('v53CalClose').focus();}
+function v53CloseCalendar(){v51El('v53Calendar').hidden=true;if(v53LastFocus)v53LastFocus.focus();}
+function v53DrawCalendar(){var d=v53CalendarDate,y=d.getFullYear(),m=d.getMonth(),today=v53Today(),anchor=v51Date(v53Anchor()),p=v51Period(),months=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];var years=allData.map(function(r){return Number(String(r.fechaFiltro).slice(0,4));}).filter(function(n){return n>=1900&&n<=Number(today.slice(0,4));});var maxYear=Number(today.slice(0,4)),minYear=Math.min.apply(null,years.concat([maxYear-10,y]));var yr=v51El('v53CalYear'),mo=v51El('v53CalMonth');yr.innerHTML='';for(var i=maxYear;i>=minYear;i--){var o=document.createElement('option');o.value=i;o.textContent=i;yr.appendChild(o);}yr.value=y;mo.innerHTML=months.map(function(n,i){return '<option value="'+i+'"'+(v51Date(new Date(y,i,1,12))>today?' disabled':'')+'>'+n+'</option>';}).join('');mo.value=m;v51El('v53CalNext').disabled=v51Date(new Date(y,m+1,1,12))>today;var html=['L','M','X','J','V','S','D'].map(function(n){return '<span>'+n+'</span>';}).join('');for(var j=0;j<(d.getDay()+6)%7;j++)html+='<span></span>';var days=new Date(y,m+1,0).getDate();for(var day=1;day<=days;day++){var date=v51Date(new Date(y,m,day,12));html+='<button type="button" data-v53-day="'+date+'" class="'+(date===anchor?'selected':date>=p.a&&date<=p.b?'inperiod':'')+'" aria-label="'+v51DateLabel(date)+'"'+(date===anchor?' aria-current="date"':'')+(date>today?' disabled':'')+'>'+day+'</button>';}v51El('v53CalGrid').innerHTML=html;v51El('v53CalHint').textContent=v53Mode()==='mes'?'Elige cualquier día del mes que deseas consultar.':v53Mode()==='semana'?'Elige cualquier día de la semana (lunes a domingo).':'Elige el día que deseas consultar.';}
+function v53CalendarShift(n){v53CalendarDate.setMonth(v53CalendarDate.getMonth()+n);v53DrawCalendar();}
+function v53Setup(){var modal=document.createElement('div');modal.id='v53Calendar';modal.className='v53-calendar';modal.hidden=true;modal.innerHTML='<div class="v53-calendar-inner" role="dialog" aria-modal="true" aria-labelledby="v53CalTitle"><div class="v53-cal-head"><h2 id="v53CalTitle">Elegir fecha</h2><button id="v53CalClose" type="button" aria-label="Cerrar calendario">✕</button></div><div class="v53-cal-nav"><button id="v53CalPrev" type="button" aria-label="Mes anterior">‹</button><select id="v53CalMonth" aria-label="Mes"></select><select id="v53CalYear" aria-label="Año"></select><button id="v53CalNext" type="button" aria-label="Mes siguiente">›</button></div><div class="v53-cal-grid" id="v53CalGrid"></div><p id="v53CalHint"></p><button type="button" id="v53CalToday" style="width:100%">Ir a hoy</button></div>';document.body.appendChild(modal);v51El('v53OpenDate').addEventListener('click',v53OpenCalendar);v51El('v53CalClose').addEventListener('click',v53CloseCalendar);v51El('v53CalPrev').addEventListener('click',function(){v53CalendarShift(-1);});v51El('v53CalNext').addEventListener('click',function(){v53CalendarShift(1);});['v53CalMonth','v53CalYear'].forEach(function(id){v51El(id).addEventListener('change',function(){var y=Number(v51El('v53CalYear').value),m=Number(v51El('v53CalMonth').value),today=new Date(v53Today()+'T12:00:00');if(y===today.getFullYear())m=Math.min(m,today.getMonth());v53CalendarDate=new Date(y,m,1,12);v53DrawCalendar();});});v51El('v53CalToday').addEventListener('click',function(){v53CloseCalendar();v53SetDate(v53Today());});modal.addEventListener('click',function(e){if(e.target===modal){v53CloseCalendar();return;}var b=e.target.closest('[data-v53-day]');if(b&&!b.disabled){v53CloseCalendar();v53SetDate(b.dataset.v53Day);}});document.addEventListener('keydown',function(e){if(modal.hidden)return;if(e.key==='Escape'){e.preventDefault();v53CloseCalendar();}if(e.key==='Tab'){var a=Array.prototype.slice.call(modal.querySelectorAll('button:not([disabled]),select'));if(e.shiftKey&&document.activeElement===a[0]){e.preventDefault();a[a.length-1].focus();}else if(!e.shiftKey&&document.activeElement===a[a.length-1]){e.preventDefault();a[0].focus();}}});document.addEventListener('click',function(e){var b=e.target.closest('[data-v53-detail]');if(b){quickRange='personalizado';te41PaymentFilter='todos';v53SetDate(b.dataset.v53Detail);v51Section('ventas');}});}
+function v53Ready(){return !v51LoadingSales&&(currentSheet==='ambas'?['comercial','feria']:[currentSheet]).every(function(k){return teLastQuery[k]&&!teLastError[k];});}
+function v53Aggregate(rows){return rows.reduce(function(o,r){var p=paymentV3(r);o.total+=r.total;o.ef+=p.ef;o.qr+=p.qr;o.n++;if(p.warning||Math.abs(p.ef+p.qr-r.total)>.011)o.warn++;return o;},{total:0,ef:0,qr:0,n:0,warn:0});}
+function v53Days(p,rows){var by={};rows.forEach(function(r){(by[r.fechaFiltro]||(by[r.fechaFiltro]=[])).push(r);});var result=[],d=new Date(p.a+'T12:00:00');while(v51Date(d)<=p.b&&result.length<32){var key=v51Date(d);result.push({date:key,stats:v53Aggregate(by[key]||[])});d.setDate(d.getDate()+1);}return result;}
+function v53Kpis(t){return '<div class="v53-kpis">'+[['Ventas registradas',v51Money(t.total)],['Efectivo de ventas',v51Money(t.ef)],['QR de ventas',v51Money(t.qr)],['Operaciones de venta',String(t.n)]].map(function(a){return '<div class="v51-card"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></div>';}).join('')+'</div>';}
+function v53Quality(t){return (!v53Ready()?'<p class="v53-notice">'+(v51LoadingSales?'Consultando datos…':'Lectura incompleta: cifras de los registros disponibles, no totales definitivos.')+'</p>':'')+(t.warn?'<p class="v53-notice">'+t.warn+' venta(s) con desglose de pago incompleto o inconsistente. Efectivo y QR pueden no coincidir con el total.</p>':'');}
+function v53RenderAnalysis(){var el=v51El('v53Analysis');if(!el)return;var p=v51Period(),rows=te41DateBase.filter(isSaleV3),t=v53Aggregate(rows),days=v53Days(p,rows),mode=v53Mode(),title=mode==='mes'?'Ventas por día del mes':mode==='semana'?'Ventas por día de la semana':'Ventas del día';var html=v53Kpis(t)+v53Quality(t);var seller=v51El('v51Seller').value,search=ventasElements.searchInput.value.trim(),prev=v51ScopeRows(allData,p.pa,p.pb).filter(isSaleV3).filter(function(r){return (!seller||teNorm(r.usuario)===seller)&&(!search||matchesSearch(r,search));}),before=v53Aggregate(prev);html+='<div class="v51-card v53-analysis-chart"><h3>Comparación con '+(mode==='mes'?'mes anterior':mode==='semana'?'semana anterior':'día anterior')+'</h3><div class="v51-compare"><div><small>'+v51DateLabel(p.a)+' – '+v51DateLabel(p.b)+'</small><strong>'+v51Money(t.total)+'</strong></div><div><small>'+v51DateLabel(p.pa)+' – '+v51DateLabel(p.pb)+'</small><strong>'+(v53Ready()?v51Money(before.total):'Sin verificar')+'</strong></div></div><p>'+(v53Ready()&&before.total>0?'Variación: '+((t.total-before.total)/before.total*100).toFixed(1)+'%':v53Ready()?'Sin base anterior para calcular variación.':'Comparación pendiente de lectura completa.')+'</p></div>';if(mode!=='personalizado'){var max=Math.max.apply(null,days.map(function(x){return x.stats.total;}).concat([1]));html+='<div class="v51-card v53-analysis-chart"><h3>'+title+'</h3>'+days.map(function(x){return '<div class="v51-bar"><span>'+v51DateLabel(x.date).slice(0,5)+'</span><div class="v51-track"><span style="width:'+Math.max(0,x.stats.total/max*100)+'%"></span></div><b>'+v51Money(x.stats.total)+'</b></div>';}).join('')+'<p>Los días sin ventas registradas se muestran en cero; no indican cierre de la tienda.</p></div>';}el.innerHTML=html;}
+function v53RenderLiquidity(){if(!v51El('v51Scope'))return;var p=v51Period(),rows=te41DateBase.filter(isSaleV3),t=v53Aggregate(rows),days=v53Days(p,rows),mode=v53Mode();liquidityTitle.textContent='Ingresos '+(mode==='mes'?'del mes':mode==='semana'?'de la semana':'del día')+' · '+v51DateLabel(p.a)+(p.a!==p.b?' – '+v51DateLabel(p.b):'');periodSelectorDiv.innerHTML='';calendarGrid.className='v53-rows';calendarGrid.innerHTML='<div class="v53-liq-total">'+v53Kpis(t)+v53Quality(t)+'</div>'+days.map(function(x){var st=x.stats,day=daysOfWeek[new Date(x.date+'T12:00:00').getDay()];return '<div class="v53-liq-row"><div class="v53-liq-date">'+day+' '+v51DateLabel(x.date).slice(0,5)+'<span>'+st.n+' venta(s)</span></div><div><small>Total ventas</small><b>'+v51Money(st.total)+'</b></div><div><small>Efectivo</small><b>'+v51Money(st.ef)+'</b></div><div><small>QR</small><b>'+v51Money(st.qr)+'</b></div><button type="button" class="v53-daylink" data-v53-detail="'+x.date+'">Ver ventas</button></div>';}).join('');liquiditySummaryDiv.innerHTML='<p class="v51-muted">Los importes excluyen aperturas, cierres y sencillo. Pagos mixtos se separan según sus montos registrados. No representa efectivo disponible, utilidad ni saldo bancario.</p>';}
 
 </script>
 </body>
