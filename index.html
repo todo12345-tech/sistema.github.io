@@ -1551,7 +1551,7 @@ body { max-width:100%; overflow-x:clip; }
             <div id="camposCambio" class="cambio-section" style="display: none;">
                 <h4><i class="fas fa-calculator"></i> Cálculo de Cambio</h4>
                 <div class="form-group"><label for="montoRecibido">Monto Recibido (Bs):</label><input type="number" id="montoRecibido" step="0.01" min="0" placeholder="Monto recibido"></div>
-                <div id="resultadoCambio" class="resumen-pago" style="display: none;"></div><div class="form-group" id="medioCambioWrap" style="display:none;margin-top:12px"><label><b>¿Cómo entregarás el cambio?</b></label><select id="medioCambio" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px"><option value="EFECTIVO">Todo en efectivo</option><option value="QR">Todo por QR</option><option value="MIXTO">Mixto: efectivo + QR</option></select><div id="cambioMixtoMontoWrapV2633" style="display:none;margin-top:10px"><label for="cambioEfectivoParcialV2633">Cambio devuelto en efectivo (Bs)</label><input id="cambioEfectivoParcialV2633" type="number" min="0" step="0.01" value="0" inputmode="decimal"><p id="cambioMixtoDesgloseV2633" style="font-size:12px;margin-top:6px"></p></div></div>
+                <div id="resultadoCambio" class="resumen-pago" style="display: none;"></div><div class="form-group" id="medioCambioWrap" style="display:none;margin-top:12px"><label><b>¿Cómo entregarás el cambio?</b></label><select id="medioCambio" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px"><option value="EFECTIVO">Sin cambio o cambio en efectivo</option><option value="QR">Todo por QR</option><option value="MIXTO">Mixto: efectivo + QR</option></select><div id="cambioQRDirecto124" style="display:none;margin-top:10px"><label for="cambioQRMonto124">Importe devuelto por QR (Bs)</label><input id="cambioQRMonto124" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej.: 5"><small>El efectivo recibido se calcula automáticamente. También puedes escribirlo arriba.</small></div><div id="cambioMixtoMontoWrapV2633" style="display:none;margin-top:10px"><label for="cambioEfectivoParcialV2633">Cambio devuelto en efectivo (Bs)</label><input id="cambioEfectivoParcialV2633" type="number" min="0" step="0.01" value="0" inputmode="decimal"><p id="cambioMixtoDesgloseV2633" style="font-size:12px;margin-top:6px"></p></div><div id="cambioFlujos124" class="teus124-flow" style="display:none" aria-live="polite"></div></div>
             </div>
             <div class="modal-actions"><button class="form-btn btn-cancel" id="cancelMetodoPago"><i class="fas fa-times"></i> Cancelar</button><button class="form-btn btn-save" id="confirmMetodoPago"><i class="fas fa-check"></i> Confirmar</button></div>
         </div>
@@ -2104,6 +2104,30 @@ let total = 0;
 let ventasDelDia = [];
 let currentUser = null;
 let teus98Auth = null;
+let teus124Generacion=0;
+function teusAdminAuth124(editor){
+  if(!currentUser||!esAdministrador()||currentUser.username!==editor)return null;
+  if(teus98Auth&&teus98Auth.usuario===editor&&teus98Auth.password)return {usuario:editor,password:teus98Auth.password};
+  try{const s=JSON.parse(sessionStorage.getItem('teusAdminEdicion124')||'null');if(s&&s.usuario===editor&&s.expira>Date.now()&&s.token)return {usuario:editor,token:s.token};}catch(_){}
+  return null;
+}
+function teusRevocarAdmin124(){
+  teus124Generacion++;
+  try{const s=JSON.parse(sessionStorage.getItem('teusAdminEdicion124')||'null');sessionStorage.removeItem('teusAdminEdicion124');if(s&&s.token)backendV26('revocar_admin_edicion124',{token:s.token}).catch(()=>{});}catch(_){}
+}
+async function teusPrepararAdmin124(auth){
+  const generacion=teus124Generacion;
+  if(!auth||!auth.password||!currentUser||!esAdministrador()||currentUser.username!==auth.usuario)return;
+  try{const r=await backendV26('autorizar_admin_edicion124',{usuario:auth.usuario,autorizacion_editor:auth});
+    if(generacion!==teus124Generacion||!currentUser||currentUser.username!==auth.usuario||!esAdministrador()){if(r.token)backendV26('revocar_admin_edicion124',{token:r.token}).catch(()=>{});return;}
+    if(r.token)sessionStorage.setItem('teusAdminEdicion124',JSON.stringify({usuario:auth.usuario,token:r.token,expira:Date.now()+Math.min(21600,Number(r.expiresIn)||0)*1000}));
+  }catch(_){}
+}
+async function teusPedirAuth124(editor){
+  const a=await Swal.fire({title:'Autorizar gestión de venta',text:'Confirma la contraseña de tu cuenta.',input:'password',inputLabel:'Cuenta: '+editor,inputAttributes:{autocomplete:'current-password'},showCancelButton:true,confirmButtonText:'Continuar',cancelButtonText:'Cancelar',inputValidator:x=>!x?'Ingresa tu contraseña':undefined});
+  if(!a.isConfirmed)return null;
+  return {usuario:editor,password:a.value};
+}
 let cajaAbierta = false;
 let estadoCajaHoyV2620='SIN_ABRIR';
 let horaAperturaCaja = null;
@@ -3852,7 +3876,7 @@ function mostrarEstadoSincronizacionV2619(mensaje,esError=false){
 async function regularizarStockUI108(index,btn,authGestion=null){
  const v=ventasDelDia[index];if(!v||!v.id_venta||!currentUser||!['admin','encargado'].includes(normalizarRolSistema(currentUser.rol)))return;
  const editor=currentUser.username,sucursal=sucursalSeleccionada;
- let auth=authGestion&&authGestion.usuario===editor?authGestion:(normalizarRolSistema(currentUser.rol)==='admin'&&typeof teus98Auth!=='undefined'&&teus98Auth&&teus98Auth.usuario===editor)?{usuario:editor,password:teus98Auth.password}:null;
+ let auth=authGestion&&authGestion.usuario===editor?authGestion:teusAdminAuth124(editor);
  btn.disabled=true;
  try{
   if(!auth){const a=await Swal.fire({title:'Autorizar regularización',input:'password',inputLabel:'Contraseña de '+editor,showCancelButton:true,confirmButtonText:'Continuar',cancelButtonText:'Cancelar',inputValidator:x=>!x?'Ingresa tu contraseña':undefined});if(!a.isConfirmed)return;auth={usuario:editor,password:a.value};}
@@ -4000,6 +4024,7 @@ function filaVentaDesdeCSV(headers, vals) {
         monto_qr: get('monto_qr'),
         estado_venta: get('estado_venta'),
         efectivo_recibido: get('efectivo_recibido'),
+        qr_recibido_v109: get('qr_recibido_v109'),
         cambio_efectivo: get('cambio_efectivo'),
         cambio_qr: get('cambio_qr','devuelto_qr'),
         devuelto_qr: get('devuelto_qr'),
@@ -4543,8 +4568,8 @@ async function guardarVentaCompleta() {
     if(montoRecibido.closest('.form-group'))montoRecibido.closest('.form-group').style.display='';
     totalMixto.textContent = total.toFixed(2).replace(/\.00$/,'');
     montoRecibido.value = String(Number(total)||0);
-    medioCambio.value='EFECTIVO';cambioEfectivoParcialV2633.value='0';
-    resultadoCambio.style.display = 'none'; if(medioCambioWrap) medioCambioWrap.style.display='none';
+    medioCambio.value='EFECTIVO';cambioEfectivoParcialV2633.value='0';document.getElementById('cambioQRMonto124').value='';
+    resultadoCambio.style.display = 'none'; refrescarCambioV2633();
 }
 
 // V26.33: cálculo del vuelto por efectivo, QR o combinado (sin movimientos todavía).
@@ -4557,6 +4582,10 @@ function desgloseCambioV2633(){
   const efectivoCent=Math.round(efectivo*100),qrCent=Math.round(qr*100);
   if(efectivoCent+qrCent<totalCent)throw new Error('El cliente aún debe '+((totalCent-efectivoCent-qrCent)/100).toFixed(2).replace(/\.00$/,'')+' Bs.');
   const vueltoCent=efectivoCent+qrCent-totalCent;
+  if(metodoPagoSeleccionado==='Efectivo'&&medioCambio.value==='QR'){
+    const campo=document.getElementById('cambioQRMonto124'),n=Number(campo.value);
+    if(!campo.value.trim()||!Number.isFinite(n)||n<=0||!campo.checkValidity()||Math.round(n*100)!==vueltoCent)throw new Error('Indica un cambio por QR válido o selecciona efectivo si no hay cambio.');
+  }
   const medio=vueltoCent>0?medioCambio.value:'EFECTIVO';
   let vueltoEfectivoCent=0;
   if(medio==='EFECTIVO')vueltoEfectivoCent=vueltoCent;
@@ -4575,7 +4604,7 @@ function desgloseCambioV2633(){
   // El movimiento real de caja se calcula con efectivo_recibido - cambio_efectivo.
   const creditoQR=Math.min(qrCent,totalCent), creditoCash=totalCent-creditoQR;
   return {monto_efectivo:creditoCash/100,monto_qr:creditoQR/100,
-    efectivo_recibido:efectivoCent/100,cambio_efectivo:vueltoEfectivoCent/100,
+    efectivo_recibido:efectivoCent/100,qr_recibido_v109:qrCent/100,cambio_efectivo:vueltoEfectivoCent/100,
     cambio_qr:vueltoQRCent/100,devuelto_qr:vueltoQRCent/100,
     cambio_total:vueltoCent/100};
 }
@@ -4583,7 +4612,15 @@ function refrescarCambioV2633(){
   const pagoCash=metodoPagoSeleccionado==='Mixto'?Number(montoEfectivoMixto.value||0):metodoPagoSeleccionado==='Efectivo'?Number(montoRecibido.value||0):0;
   const pagoQR=metodoPagoSeleccionado==='Mixto'?Number(montoQRMixto.value||0):metodoPagoSeleccionado==='QR'?Number(total):0;
   const excedente=Math.round((pagoCash+pagoQR-Number(total))*100)/100;
-  if(medioCambioWrap)medioCambioWrap.style.display=excedente>0?'block':'none';
+  if(medioCambioWrap)medioCambioWrap.style.display=(metodoPagoSeleccionado==='Efectivo'||(metodoPagoSeleccionado==='Mixto'&&excedente>0))?'block':'none';
+  const directo=document.getElementById('cambioQRDirecto124'),campo=document.getElementById('cambioQRMonto124'),flujos=document.getElementById('cambioFlujos124');
+  const mostrar=metodoPagoSeleccionado==='Efectivo'&&medioCambio.value==='QR';
+  directo.style.display=mostrar?'block':'none';
+  if(mostrar&&document.activeElement!==campo)campo.value=excedente>0?String(excedente):'';
+  if(!mostrar)campo.value='';
+  flujos.style.display='none';
+  if(excedente>0){try{const p=desgloseCambioV2633(),f=n=>Number(n).toFixed(2).replace(/\.00$/,'');flujos.innerHTML='<span>Efectivo neto <b>'+f(p.efectivo_recibido-p.cambio_efectivo)+' Bs</b></span><span>QR neto <b>'+f(p.qr_recibido_v109-p.devuelto_qr)+' Bs</b></span><span>Venta <b>'+f(total)+' Bs</b></span>';flujos.style.display='flex';}catch(_){}}
+
   if(cambioMixtoMontoWrapV2633)cambioMixtoMontoWrapV2633.style.display=excedente>0&&medioCambio.value==='MIXTO'?'block':'none';
   if(cambioMixtoDesgloseV2633&&medioCambio.value==='MIXTO'){
     const cash=Math.max(0,Number(cambioEfectivoParcialV2633.value)||0);
@@ -4591,6 +4628,13 @@ function refrescarCambioV2633(){
   }
 }
 medioCambio.addEventListener('change',refrescarCambioV2633);
+document.getElementById('cambioQRMonto124').addEventListener('input',function(){
+  if(metodoPagoSeleccionado!=='Efectivo'||medioCambio.value!=='QR')return;
+  const n=Number(this.value);
+  if(!Number.isFinite(n)||n<0||!this.checkValidity()){document.getElementById('cambioFlujos124').style.display='none';return;}
+  montoRecibido.value=String((Math.round(Number(total)*100)+Math.round(n*100))/100);
+  calcularCambio();
+});
 cambioEfectivoParcialV2633.addEventListener('input',refrescarCambioV2633);
 montoEfectivoMixto.addEventListener('input',refrescarCambioV2633);
 montoQRMixto.addEventListener('input',refrescarCambioV2633);
@@ -4681,7 +4725,7 @@ function guardarVentaLocal() {
     const pagoCalculado=desgloseCambioV2633();
     let metodoPagoData = {metodo_pago:metodoPagoSeleccionado,
       monto_efectivo:pagoCalculado.monto_efectivo,monto_qr:pagoCalculado.monto_qr,
-      efectivo_recibido:pagoCalculado.efectivo_recibido,cambio_efectivo:pagoCalculado.cambio_efectivo,
+      efectivo_recibido:pagoCalculado.efectivo_recibido,qr_recibido_v109:pagoCalculado.qr_recibido_v109,cambio_efectivo:pagoCalculado.cambio_efectivo,
       cambio_qr:pagoCalculado.cambio_qr,devuelto_qr:pagoCalculado.devuelto_qr};
     const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
     const diaSemana = dias[new Date().getDay()];
@@ -4762,9 +4806,10 @@ function configurarEventListeners() {
         if(!usuariosCargados){ Notificaciones.mostrar('Verificando usuarios...', 'info'); await cargarUsuariosLogin(); }
         if (!usuariosCargados) { Notificaciones.mostrar('No se pudo conectar con el Sheet de login', 'error'); return; }
         if (usuarios[username] && usuarios[username].password === password) {
-            teus98Auth = {usuario:username,password};
+            teusRevocarAdmin124();teus98Auth = {usuario:username,password};
             currentUser = normalizarUsuarioSesion({ username: username, nombre: usuarios[username].nombre, rol: usuarios[username].rol });
             localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            teusPrepararAdmin124(teus98Auth);
             mostrarPantallaSeleccionSucursal();
         } else Notificaciones.mostrar('Usuario o contraseña incorrectos', 'error');
     });
@@ -4881,7 +4926,7 @@ function configurarEventListeners() {
                 localStorage.removeItem('montoApertura'); localStorage.removeItem('montoCierre');
                 localStorage.removeItem('cajaAbierta'); localStorage.removeItem('horaAperturaCaja');
                 localStorage.removeItem('ventasCajaActual');
-                teus98Auth=null; currentUser = null; sucursalSeleccionada = Object.keys(sucursales)[0];
+                teusRevocarAdmin124();teus98Auth=null; currentUser = null; sucursalSeleccionada = Object.keys(sucursales)[0];
                 mainScreen.style.display = 'none'; loginScreen.style.display = 'block';
                 usernameInput.value = ''; passwordInput.value = '';
             }
@@ -5212,7 +5257,7 @@ async function editarVentaSeguraV2631(index,authGestion=null){
   if(!currentUser || !['admin','encargado'].includes(normalizarRolSistema(currentUser.rol))){Notificaciones.mostrar('Solo ADMIN o ENCARGADO pueden editar ventas.','warning');return;}
   const venta=ventasDelDia[index]; if(!venta)return;
   const editor=currentUser.username, sucursalEdicion=sucursalSeleccionada;
-  const authSesion=authGestion&&authGestion.usuario===editor?authGestion:(normalizarRolSistema(currentUser.rol)==='admin' && teus98Auth && teus98Auth.usuario===editor ? teus98Auth : null);
+  const authSesion=authGestion&&authGestion.usuario===editor?authGestion:teusAdminAuth124(editor);
   const id=String(venta.id_venta||'').trim();
   // Para ventas históricas se usa una huella verificada en servidor, nunca una fila supuesta.
   const huellaLegada=id?null:{fecha:String(venta.fecha||''),hora:String(venta.hora||''),cliente:String(venta.id||''),productos:String(venta.productos||''),total_venta:String(venta.total_venta||'')};
@@ -5316,10 +5361,10 @@ async function editarVentaSeguraV2631(index,authGestion=null){
       }
       data.productos=activas.map(l=>teus97LineaGuardada(l)).join(' | ');
       data.montos=activas.map(l=>Number(l.monto).toFixed(2)).join(' | ');
-      const claveEditor=authSesion?authSesion.password:document.getElementById('ev31_clave').value;
-      if(!claveEditor){Swal.showValidationMessage('Ingresa tu contraseña para autorizar la edición');return false;}
+      const claveEditor=authSesion||{usuario:editor,password:document.getElementById('ev31_clave').value};
+      if(!claveEditor.password&&!claveEditor.token){Swal.showValidationMessage('Ingresa tu contraseña para autorizar la edición');return false;}
       if(!currentUser||currentUser.username!==editor||sucursalSeleccionada!==sucursalEdicion){Swal.showValidationMessage('Cambió la sesión o sucursal. Abre nuevamente la venta.');return false;}
-      data.autorizacion_editor={usuario:editor,password:claveEditor};
+      data.autorizacion_editor=claveEditor;
       data.motivo=motivo;
       const nuevoTotal=activas.reduce((a,l)=>a+Number(l.monto),0);
       const original=Number(venta.total_venta||0);
@@ -5806,7 +5851,7 @@ async function eliminarVenta(index, autorizacionAdmin = null) {
         const res=await backendV26('eliminar_venta_definitiva',{ 
             id_venta:id,huella_legacy:huella,sucursal:venta.sucursal||sucursalSeleccionada,
             usuario:currentUser?.username||currentUser?.nombre||'',rol:currentUser?.rol||'',
-            autorizacion_admin: autorizacionAdmin ? {usuario:autorizacionAdmin.usuario, password:autorizacionAdmin.password} : null,
+            autorizacion_admin: autorizacionAdmin || null,
             tipo_eliminacion:tipo.value, confirmar_reposicion:true,
             motivo:String(confirm.value||'').trim()
         });
@@ -5991,7 +6036,19 @@ function imprimirNotaVenta() {
 }
 </style>
 
-</body></html>`);
+</body><style id="teus-v26124-edicion">
+.teus124-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.teus124-grid button{min-height:76px;grid-template-columns:25px minmax(0,1fr) 10px;padding:11px 9px}
+.teus124-grid button small{font-size:11px;line-height:1.3}
+.teus124-gestion .teus109-resumen{margin-top:2px}
+#cambioQRDirecto124{background:#eef5fc;border:1px solid #d5e4ef;border-radius:8px;padding:10px}
+#cambioQRDirecto124 small{display:block;color:#51677b;font-size:12px;margin-top:6px}
+.teus124-flow{margin-top:9px;background:#f1f7f4;border-radius:8px;padding:9px;gap:8px;flex-wrap:wrap;text-align:left}
+.teus124-flow span{flex:1 1 80px;font-size:11px;color:#385668}
+.teus124-flow b{display:block;font-size:15px}
+@media(max-width:360px){.teus124-grid{gap:5px}.teus124-grid button{padding:8px 5px;grid-template-columns:18px minmax(0,1fr);gap:5px;min-height:68px}.teus124-grid button>i:last-child{display:none}.teus124-grid button b{font-size:13px}.teus124-grid button small{font-size:10px}}
+</style>
+</html>`);
     iframeDoc.close();
     setTimeout(() => { try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch (e) {} setTimeout(() => { if (document.body.contains(iframe)) document.body.removeChild(iframe); }, 1000); }, 500);
 }
@@ -6714,13 +6771,14 @@ async function cambiarUsuario() {
     const montoAperturaGuardado = montoApertura;
     const montoCierreGuardado = montoCierre;
 
-    teus98Auth = {usuario:nuevoUsuario,password:nuevaPassword};
+    teusRevocarAdmin124();teus98Auth = {usuario:nuevoUsuario,password:nuevaPassword};
     currentUser = normalizarUsuarioSesion({
         username: nuevoUsuario,
         nombre: u.nombre,
         rol: u.rol
     });
 
+    teusPrepararAdmin124(teus98Auth);
     cajaAbierta = cajaAbiertaGuardada;
     horaAperturaCaja = horaAperturaGuardada;
     ventasCajaActual = ventasCajaGuardadas;
@@ -6766,6 +6824,14 @@ function teusV2693Pago(v){
  else desconocido=total;
  return {total,cash,qr,tarjeta,desconocido,mixto};
 }
+function teusFlujos124(v){
+ const p=teusV2693Pago(v),n=numeroCajaV2617,has=k=>v[k]!==undefined&&v[k]!==null&&String(v[k]).trim()!=='';
+ const dq=has('devuelto_qr')?n(v.devuelto_qr):n(v.cambio_qr),e=has('efectivo_recibido')&&(n(v.efectivo_recibido)>0||p.cash===0)?n(v.efectivo_recibido):p.cash;
+ const de=has('cambio_efectivo')?n(v.cambio_efectivo):Math.max(0,e-p.cash-dq);
+ const q=has('qr_recibido_v109')?n(v.qr_recibido_v109):Math.max(0,p.total+de+dq-e-p.tarjeta-p.desconocido);
+ const red=x=>Math.round(x*100)/100;
+ return {efectivoRecibido:e,qrRecibido:q,devueltoE:de,devueltoQR:dq,cashNeto:red(e-de),qrNeto:red(q-dq),verificado:Math.abs(e-de+q-dq+p.tarjeta+p.desconocido-p.total)<0.011&&de<=e};
+}
 function teusV2693Unidad(v){
  // Detectar SOLO unidades sueltas como presentación inicial. "paquete de 12 unidades" NO es unitario.
  const lineas=String(v.productos||'').split(/\s*\|\s*/);
@@ -6783,17 +6849,17 @@ function teusResumenContableV2693(soloTurno=false, fechaConsulta){
  const incluidos=soloTurno?(apertura?orden.filter(v=>(horaVentaV2617(v)??-1)>=desde&&(hasta===null||(horaVentaV2617(v)??-1)<=hasta)):[]):orden;
  const normales=incluidos.filter(v=>!esAperturaV2617(v)&&!esCierreV2617(v)&&!esMonedasV2620(v));
  const monedas=incluidos.filter(esMonedasV2620).reduce((s,v)=>s+numeroCajaV2617(v.INGRESO_EFECTIVO),0);
- const r={apertura,fin:ultimoCierre,desde, hasta, ventas:normales.length, total:0,cash:0,qr:0,tarjeta:0,desconocido:0,mixtas:0,soloEfectivo:0,soloQR:0,soloTarjeta:0,unitarias:0,monedas,pendientes:0,turno:soloTurno,aperturaMonto:apertura?numeroCajaV2617(apertura.monto_efectivo):0,registros:normales};
- for(const v of normales){const p=teusV2693Pago(v);r.total+=p.total;r.cash+=p.cash;r.qr+=p.qr;r.tarjeta+=p.tarjeta;r.desconocido+=p.desconocido;if(p.mixto)r.mixtas++;else if(p.cash)r.soloEfectivo++;else if(p.qr)r.soloQR++;else if(p.tarjeta)r.soloTarjeta++;if(teusV2693Unidad(v))r.unitarias++;if(v.sincronizada===false)r.pendientes++;}
+ const r={apertura,fin:ultimoCierre,desde, hasta, ventas:normales.length, total:0,cash:0,qr:0,tarjeta:0,desconocido:0,mixtas:0,soloEfectivo:0,soloQR:0,soloTarjeta:0,unitarias:0,cashNeto:0,qrNeto:0,devueltoQR:0,devueltoE:0,flujosSinCuadrar:0,monedas,pendientes:0,turno:soloTurno,aperturaMonto:apertura?numeroCajaV2617(apertura.monto_efectivo):0,registros:normales};
+ for(const v of normales){const p=teusV2693Pago(v),fl=teusFlujos124(v);r.cashNeto+=fl.cashNeto;r.qrNeto+=fl.qrNeto;r.devueltoQR+=fl.devueltoQR;r.devueltoE+=fl.devueltoE;if(!fl.verificado)r.flujosSinCuadrar++;r.total+=p.total;r.cash+=p.cash;r.qr+=p.qr;r.tarjeta+=p.tarjeta;r.desconocido+=p.desconocido;if(p.mixto)r.mixtas++;else if(p.cash)r.soloEfectivo++;else if(p.qr)r.soloQR++;else if(p.tarjeta)r.soloTarjeta++;if(teusV2693Unidad(v))r.unitarias++;if(v.sincronizada===false)r.pendientes++;}
  const manual=historica?estadoCajaHistorica121(fechaConsulta):cajaManualV2617;
  const manualOk=manual.estado==='ok' && (historica?manual.fecha===fechaConsulta:manual.fecha===diaLocalV2617()) && manual.sucursal===String(sucursalSeleccionada);
  const enTurno=v=>(horaVentaV2617(v)??-1)>=desde&&(hasta===null||(horaVentaV2617(v)??-1)<=hasta);
  const retiros=manualOk&&apertura?manual.movimientos.filter(x=>x.tipo==='RETIRO_EFECTIVO'&&enTurno(x)).reduce((s,x)=>s+numeroCajaV2617(x.monto),0):0;
- r.retiros=retiros;r.movimientosVerificados=manualOk;r.efectivoEsperado=r.aperturaMonto+r.cash+r.monedas-r.retiros;
+ r.retiros=retiros;r.movimientosVerificados=manualOk;r.efectivoEsperado=r.aperturaMonto+r.cashNeto+r.monedas-r.retiros;
  // El saldo de una caja histórica se calcula desde su última apertura, no desde ventas de otro turno.
  if(historica){
    const turno=apertura?orden.filter(enTurno):[];
-   const efectivoTurno=turno.filter(v=>!esAperturaV2617(v)&&!esCierreV2617(v)&&!esMonedasV2620(v)).reduce((n,v)=>n+teusV2693Pago(v).cash,0);
+   const efectivoTurno=turno.filter(v=>!esAperturaV2617(v)&&!esCierreV2617(v)&&!esMonedasV2620(v)).reduce((n,v)=>n+teusFlujos124(v).cashNeto,0);
    const monedasTurno=turno.filter(esMonedasV2620).reduce((n,v)=>n+numeroCajaV2617(v.INGRESO_EFECTIVO),0);
    r.efectivoEsperado=r.aperturaMonto+efectivoTurno+monedasTurno-retiros;
    r.retirosDia=manualOk?manual.movimientos.filter(x=>x.tipo==='RETIRO_EFECTIVO').reduce((n,v)=>n+numeroCajaV2617(v.monto),0):null;
@@ -6809,7 +6875,7 @@ function teusPintarPreCierreV2693(){
  const r=teusResumenContableV2693(true),f=teusV2693Moneda,valor=montoCierreCaja.value;
  const contado=String(valor).trim()===''?null:numeroCajaV2617(valor);
  const diferencia=contado===null?'Escribe el efectivo contado':(r.movimientosVerificados?f(contado-r.efectivoEsperado):'Provisional · retiros sin verificar');
- el.innerHTML='<b>Resumen del turno verificado</b><div><span>Ventas: '+r.ventas+'</span><strong>'+f(r.total)+'</strong></div><div><span>QR recibido</span><strong>'+f(r.qr)+'</strong></div><div><span>Efectivo de ventas</span><strong>'+f(r.cash)+'</strong></div><div><span>Operaciones mixtas / con unidades sueltas</span><strong>'+r.mixtas+' / '+r.unitarias+'</strong></div><div><span>Monedas ingresadas</span><strong>'+f(r.monedas)+'</strong></div><div><span>Retiros</span><strong>'+(r.movimientosVerificados?f(r.retiros):'Sin verificar')+'</strong></div><div><span>Efectivo esperado</span><strong>'+f(r.efectivoEsperado)+(r.movimientosVerificados?'':' (provisional)')+'</strong></div><div><span>Diferencia con lo contado</span><strong>'+diferencia+'</strong></div>'+(r.pendientes?'<p>⚠ '+r.pendientes+' ventas sin sincronizar.</p>':'');
+ el.innerHTML='<b>Resumen del turno verificado</b><div><span>Ventas: '+r.ventas+'</span><strong>'+f(r.total)+'</strong></div><div><span>QR neto</span><strong>'+f(r.qrNeto)+'</strong></div><div><span>Devuelto por QR</span><strong>'+f(r.devueltoQR)+'</strong></div><div><span>Efectivo neto</span><strong>'+f(r.cashNeto)+'</strong></div><div><span>Operaciones mixtas / con unidades sueltas</span><strong>'+r.mixtas+' / '+r.unitarias+'</strong></div><div><span>Monedas ingresadas</span><strong>'+f(r.monedas)+'</strong></div><div><span>Retiros</span><strong>'+(r.movimientosVerificados?f(r.retiros):'Sin verificar')+'</strong></div><div><span>Efectivo esperado</span><strong>'+f(r.efectivoEsperado)+(r.movimientosVerificados?'':' (provisional)')+'</strong></div><div><span>Diferencia con lo contado</span><strong>'+diferencia+'</strong></div>'+(r.pendientes?'<p>⚠ '+r.pendientes+' ventas sin sincronizar.</p>':'');
 }
 // V26.121 · Lectura histórica aislada de la caja actual. Sin escrituras ni cambios de sesión.
 var cajaHistorica121;
@@ -6847,6 +6913,8 @@ function teusActualizarReporteDiarioV2693(){
   metrica(historica?'Ventas de la fecha':'Ventas de hoy',f(r.total),r.ventas+' venta(s)','teus120-principal'),
   metrica(historica?'QR de la fecha':'QR de hoy',f(r.qr),r.soloQR+' solo QR','teus120-principal'),
   metrica('Efectivo de ventas',f(r.cash),r.soloEfectivo+' solo efectivo','teus120-principal'),
+  metrica('Efectivo neto',f(r.cashNeto),'Dinero físico de ventas'),
+  metrica('QR neto',f(r.qrNeto),'Devuelto por QR: '+f(r.devueltoQR)),
   metrica('Estado de caja',estado,'','teus120-principal'),
   metrica('Mixtas / unidades sueltas',r.mixtas+' / '+r.unitarias,'Operaciones'),
   metrica('Promedio por venta',f(r.ventas?r.total/r.ventas:0)),
@@ -6855,7 +6923,7 @@ function teusActualizarReporteDiarioV2693(){
   metrica('Retiros registrados',r.movimientosVerificados?'- '+f(historica?r.retirosDia:r.retiros):r.estadoMovimientos==='cargando'?'Consultando…':'No verificados'),
   metrica('Efectivo esperado',r.apertura?f(r.efectivoEsperado):caja,(r.ultimoTurno?'Último turno · ':'')+(r.apertura&&!r.movimientosVerificados?'Provisional · sin verificar retiros':'No incluye QR'),'teus120-principal'),
   metrica('Cierre contado',r.cierreRegistrado===null?'Sin cierre':f(r.cierreRegistrado))
- ].join('')+'</div><p class="teus120-nota">'+legible+' · Esta sucursal · Sin anulaciones. QR y efectivo incluyen su parte de pagos mixtos. Las unidades sueltas no se cuentan como otra venta.'+(r.pendientes?' <strong>⚠ '+r.pendientes+' venta(s) sin sincronizar.</strong>':'')+(r.desconocido?' <strong>⚠ '+f(r.desconocido)+' sin método de pago identificable.</strong>':'')+'</p>';
+ ].join('')+'</div><p class="teus120-nota">'+legible+' · Esta sucursal · Sin anulaciones. QR y efectivo incluyen su parte de pagos mixtos. Las unidades sueltas no se cuentan como otra venta.'+(r.pendientes?' <strong>⚠ '+r.pendientes+' venta(s) sin sincronizar.</strong>':'')+(r.desconocido?' <strong>⚠ '+f(r.desconocido)+' sin método de pago identificable.</strong>':'')+(r.flujosSinCuadrar?' <strong>⚠ '+r.flujosSinCuadrar+' venta(s) con cobro por revisar.</strong>':'')+'</p>';
 
 }
 function mostrarResumenCierre(r){
@@ -6864,8 +6932,8 @@ function mostrarResumenCierre(r){
  const diferencia=r.movimientosVerificados?(Math.abs(dif)<0.01?'Caja cuadrada':dif>0?'Sobrante de '+f(dif):'Faltante de '+f(-dif)):'Diferencia provisional: movimientos manuales no verificados';
  const html=`<div class="teus-v2693-cierre">
  <p class="teus-v2693-nota"><b>Sucursal:</b> ${esc(sucursalSeleccionada)} · <b>Apertura:</b> ${teusV2693Fecha(r.apertura?.timestamp||r.apertura?.fecha)} · <b>Cierre:</b> ${teusV2693Fecha(r.horaCierre)} · ${r.ventas} venta(s) del turno</p>
- <div class="teus-v2693-grid"><div class="teus-v2693-metric"><span>Total ventas</span><strong>${f(r.total)}</strong><small>${r.ventas} operaciones</small></div><div class="teus-v2693-metric"><span>Cobrado por QR</span><strong>${f(r.qr)}</strong><small>${r.soloQR} pagos solo QR</small></div><div class="teus-v2693-metric"><span>Efectivo por ventas</span><strong>${f(r.cash)}</strong><small>${r.soloEfectivo} pagos solo efectivo</small></div><div class="teus-v2693-metric"><span>Ventas mixtas / unitarias</span><strong>${r.mixtas} / ${r.unitarias}</strong><small>Operaciones incluidas en el total</small></div></div>
- <div class="teus-v2693-concilia"><div><span>Apertura</span><b>${f(r.aperturaMonto)}</b></div><div><span>+ Efectivo de ventas</span><b>${f(r.cash)}</b></div><div><span>+ Sencillo ingresado</span><b>${f(r.monedas)}</b></div><div><span>− Retiros</span><b>${r.movimientosVerificados?f(r.retiros):'No verificados'}</b></div><div><span>Efectivo esperado</span><b>${f(r.efectivoEsperado)} ${r.movimientosVerificados?'':'(provisional)'}</b></div><div><span>Efectivo contado al cerrar</span><b>${f(contado)}</b></div><div class="teus-v2693-diferencia"><span>Resultado</span><b>${esc(diferencia)}</b></div></div>
+ <div class="teus-v2693-grid"><div class="teus-v2693-metric"><span>Total ventas</span><strong>${f(r.total)}</strong><small>${r.ventas} operaciones</small></div><div class="teus-v2693-metric"><span>QR neto</span><strong>${f(r.qrNeto)}</strong><small>Devuelto por QR: ${f(r.devueltoQR)}</small></div><div class="teus-v2693-metric"><span>Efectivo neto</span><strong>${f(r.cashNeto)}</strong><small>${r.soloEfectivo} pagos solo efectivo</small></div><div class="teus-v2693-metric"><span>Ventas mixtas / unitarias</span><strong>${r.mixtas} / ${r.unitarias}</strong><small>Operaciones incluidas en el total</small></div></div>
+ <div class="teus-v2693-concilia"><div><span>Apertura</span><b>${f(r.aperturaMonto)}</b></div><div><span>+ Efectivo neto de ventas</span><b>${f(r.cashNeto)}</b></div><div><span>+ Sencillo ingresado</span><b>${f(r.monedas)}</b></div><div><span>− Retiros</span><b>${r.movimientosVerificados?f(r.retiros):'No verificados'}</b></div><div><span>Efectivo esperado</span><b>${f(r.efectivoEsperado)} ${r.movimientosVerificados?'':'(provisional)'}</b></div><div><span>Efectivo contado al cerrar</span><b>${f(contado)}</b></div><div class="teus-v2693-diferencia"><span>Resultado</span><b>${esc(diferencia)}</b></div></div>
  <p class="teus-v2693-nota">QR no es efectivo físico; no se suma a lo esperado en caja. ${r.desconocido?'Pagos sin clasificar: '+f(r.desconocido)+'. ':''}Los registros pendientes de sincronizar se excluyeron del cierre.</p>
  <button type="button" id="teusCerrarReporteV2693" style="background:#234a6b;width:100%;padding:11px;margin-top:12px">Cerrar resumen</button></div>`;
  Swal.fire({title:'Cierre de caja · Resumen del turno',html,width:880,showCloseButton:true,showConfirmButton:false,didOpen:()=>document.getElementById('teusCerrarReporteV2693')?.addEventListener('click',()=>Swal.close())});
@@ -6955,12 +7023,13 @@ function imprimirResumenVentasDia(fechaSolicitada) {
     if (ventasHoy.length === 0) { Notificaciones.mostrar('No hay ventas para la fecha seleccionada', 'warning'); return; }
     let resumen = { efectivo: 0, qr: 0, mixto: 0, total: 0, numeroVentas: ventasHoy.length };
     ventasHoy.forEach(venta => { const monto = Number(String(venta.total_venta || '0').replace(',','.')) || 0; const tipo=String(venta.metodo_pago||'').trim().toLowerCase(); resumen.total += monto; if(tipo==='efectivo') resumen.efectivo+=monto; else if(tipo==='qr') resumen.qr+=monto; else if(tipo==='mixto'){resumen.mixto+=monto; resumen.efectivo+=Number(String(venta.monto_efectivo||'0').replace(',','.'))||0; resumen.qr+=Number(String(venta.monto_qr||'0').replace(',','.'))||0;}  });
+    const flujos124=ventasHoy.reduce((a,v)=>{const f=teusFlujos124(v);a.cash+=f.cashNeto;a.qr+=f.qrNeto;a.devuelto+=f.devueltoQR;return a;},{cash:0,qr:0,devuelto:0});
     const iframe = document.createElement('iframe');
     iframe.style.position = 'absolute'; iframe.style.left = '-9999px';
     document.body.appendChild(iframe);
     const html = `<!DOCTYPE html><html><head><title>Resumen</title><style>body{font-family:Arial,sans-serif;padding:20px;font-size:14px;}.header{text-align:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:20px;}.totales{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;}.total{padding:15px;border:1px solid #000;border-radius:8px;text-align:center;}.valor{font-size:20px;font-weight:bold;}
 
-</style></head><body><div class="header"><h1>TODOENUNO_STORE</h1><h2>Resumen del Día: ${hoy}</h2><p>Sucursal: ${sucursalSeleccionada}</p></div><div class="totales"><div class="total"><div>Efectivo</div><div class="valor">${resumen.efectivo.toFixed(2).replace(/\.00$/,'')} Bs</div></div><div class="total"><div>QR</div><div class="valor">${resumen.qr.toFixed(2).replace(/\.00$/,'')} Bs</div></div><div class="total"><div>Mixto</div><div class="valor">${resumen.mixto.toFixed(2).replace(/\.00$/,'')} Bs</div></div><div class="total"><div>Total</div><div class="valor">${resumen.total.toFixed(2).replace(/\.00$/,'')} Bs</div></div></div><p style="margin-top:20px"><strong>Número de Ventas:</strong> ${resumen.numeroVentas}</p><p><strong>Generado por:</strong> ${currentUser.nombre}</p>
+</style></head><body><div class="header"><h1>TODOENUNO_STORE</h1><h2>Resumen del Día: ${hoy}</h2><p>Sucursal: ${sucursalSeleccionada}</p></div><div class="totales"><div class="total"><div>Efectivo</div><div class="valor">${resumen.efectivo.toFixed(2).replace(/\.00$/,'')} Bs</div></div><div class="total"><div>QR</div><div class="valor">${resumen.qr.toFixed(2).replace(/\.00$/,'')} Bs</div></div><div class="total"><div>Mixto</div><div class="valor">${resumen.mixto.toFixed(2).replace(/\.00$/,'')} Bs</div></div><div class="total"><div>Total</div><div class="valor">${resumen.total.toFixed(2).replace(/\.00$/,'')} Bs</div></div></div><p style="margin-top:20px"><strong>Movimientos reales:</strong> Efectivo neto ${teusV2693Moneda(flujos124.cash)} · QR neto ${teusV2693Moneda(flujos124.qr)} · Devuelto por QR ${teusV2693Moneda(flujos124.devuelto)}</p><p><strong>Número de Ventas:</strong> ${resumen.numeroVentas}</p><p><strong>Generado por:</strong> ${currentUser.nombre}</p>
 <style id="teus-v2682-ventas-ipad-sin-deslizar">
 /* V26.82: tabla completa en iPads y portátiles compactos.
    No oculta datos ni botones; reordena SOLO la visualización de cada fila. */
@@ -7486,14 +7555,9 @@ function pintarCajaDesdeVentasV2617(){
   const ingresos=monedas.reduce((s,x)=>s+numeroCajaV2617(x.INGRESO_EFECTIVO),0);
   let efectivo=0,cambioEfectivo=0;
   for(const v of normales){
-    const metodo=normalizarTextoCatalogo(v.metodo_pago||'');
-    const ventaEfectivo=numeroCajaV2617(v.monto_efectivo);
-    const recibido=numeroCajaV2617(v.efectivo_recibido);
-    const devueltoQR=numeroCajaV2617(v.devuelto_qr||v.cambio_qr);
-    let cambioCash=(v.cambio_efectivo!==undefined&&v.cambio_efectivo!==''&&v.cambio_efectivo!==null)?numeroCajaV2617(v.cambio_efectivo):Math.max(0,recibido-ventaEfectivo-devueltoQR);
-    const base=metodo==='qr'?0:(recibido||ventaEfectivo);
-    efectivo+=base;
-    cambioEfectivo+=cambioCash;
+    const f=teusFlujos124(v);
+    efectivo+=f.efectivoRecibido;
+    cambioEfectivo+=f.devueltoE;
   }
   const confirmado=cajaVentasLeidasV2617 || operaciones.some(v=>v.sincronizada===true);
   const manualOk=cajaManualV2617.estado==='ok'&&cajaManualV2617.sucursal===String(sucursalSeleccionada)&&cajaManualV2617.fecha===diaLocalV2617();
@@ -7840,39 +7904,60 @@ let gestion111Activa=false;
 function gestion111Cargando(titulo){
   Swal.fire({title:titulo,text:'Comprobando información en Google Sheets…',allowOutsideClick:false,allowEscapeKey:false,showConfirmButton:false,didOpen:()=>Swal.showLoading()});
 }
+// V26.124: menú instantáneo desde la fila local; cada acción consulta su dato y verifica permisos.
+const teus124Opciones=[
+ ['productos','fa-box-open','Productos','Importes, agregar o corregir líneas'],
+ ['pago','fa-wallet','Cobro y cambio','Efectivo, QR, mixto y vuelto'],
+ ['stock','fa-warehouse','Origen de stock','Salidas y pendientes'],
+ ['devolucion','fa-undo','Devoluciones','Corrección monetaria'],
+ ['cliente','fa-user','Cliente','Datos del comprador'],
+ ['historial','fa-history','Historial','Cambios y movimientos']
+];
+async function teusMenuGestion124(s,opciones,titulo,volver=false){
+ const seleccion=await Swal.fire({title:titulo,width:620,html:`<div class="teus124-gestion"><div class="teus109-resumen"><b>${teusEsc(s.nombre_cliente||s.id||'Cliente General')}</b><span>Bs ${teusEsc(s.total_venta)}</span><small>${teusEsc(s.hora||'')} · ${teusEsc(s.estado_stock||'Stock sin estado')}</small></div><div class="teus109-menu teus124-grid">${opciones.map(([k,ico,t,d])=>`<button type="button" data-gestion109="${k}"><i class="fas ${ico}"></i><span><b>${t}</b><small>${d}</small></span><i class="fas fa-chevron-right"></i></button>`).join('')}</div></div>`,showConfirmButton:false,showCancelButton:volver,cancelButtonText:'Volver al menú',showCloseButton:true,closeButtonAriaLabel:'Cerrar edición',allowOutsideClick:true,allowEscapeKey:true,focusCancel:false,didOpen:()=>{const popup=Swal.getPopup(),buttons=[...popup.querySelectorAll('[data-gestion109]')];buttons.forEach((b,i)=>{b.onclick=()=>{popup.dataset.elegido109=b.dataset.gestion109;Swal.clickConfirm();};b.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const d=e.key==='ArrowUp'?-2:e.key==='ArrowDown'?2:e.key==='ArrowLeft'?-1:1;buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+d+buttons.length)%buttons.length].focus();}});});if(buttons[0])buttons[0].focus();},preConfirm:()=>Swal.getPopup().dataset.elegido109});
+ return seleccion.isConfirmed?seleccion.value:'';
+}
 async function gestionarVenta109(index,inicial=''){
  if(gestion111Activa)return;
  const v=ventasDelDia[index];if(!v)return;
  if(!puedeTrabajarSinCajaV2670()){Notificaciones.mostrar('Solo ADMIN o ENCARGADO pueden gestionar ventas.','warning');return;}
- if(v.sincronizada===false){if(inicial==='eliminar'&&esAdministrador())return eliminarVenta(index);Notificaciones.mostrar('Primero confirma la venta con Subir esta. No descartes una venta sin verificar Sheets.','warning');return;}
+ if(v.sincronizada===false){if(inicial==='eliminar'&&esAdministrador())return eliminarVenta(index);Notificaciones.mostrar('Primero confirma la venta con Subir esta.','warning');return;}
  const editor=currentUser.username,sucursal=sucursalSeleccionada,id=String(v.id_venta||'');
  const valido=()=>!!currentUser&&currentUser.username===editor&&sucursalSeleccionada===sucursal&&puedeTrabajarSinCajaV2670();
  let auth=null;gestion111Activa=true;
  try{
-  if(esAdministrador()&&teus98Auth&&teus98Auth.usuario===editor)auth={usuario:editor,password:teus98Auth.password};
-  if(!auth){const a=await Swal.fire({title:'Autorizar gestión de venta',html:'<p>Ingresa tu contraseña para acceder a todas las opciones de esta venta.</p>',input:'password',inputLabel:'Cuenta: '+editor,inputAttributes:{autocomplete:'current-password'},showCancelButton:true,confirmButtonText:'Entrar',cancelButtonText:'Cancelar',inputValidator:x=>!x?'Ingresa tu contraseña':undefined});if(!a.isConfirmed)return;auth={usuario:editor,password:a.value};}
-  if(!valido())return;
+  auth=teusAdminAuth124(editor)||await teusPedirAuth124(editor);
+  if(!auth||!valido())return;
   if(!id){const i=ventasDelDia.indexOf(v);if(i<0)return;if(inicial==='eliminar')await eliminarVenta(i,auth);else await editarVentaSeguraV2631(i,auth);return;}
   const base={id_venta:id,sucursal,usuario:editor,autorizacion_editor:auth};
-  const opciones=[['productos','fa-box-open','Productos e importes','Corregir precios o revisar cantidades y productos.'],['agregar','fa-plus-circle','Agregar producto a la venta','Buscar en ITEMS, elegir presentación y origen real.'],['stock','fa-warehouse','Origen de Stock','Ver salidas, ubicación y regularizar pendientes.'],['pago','fa-wallet','Cobro, QR y efectivo','Corregir dinero recibido y medio de pago.'],['cambio','fa-coins','Monedas y cambio','Corregir cambio entregado en efectivo o QR.'],['devolucion','fa-undo','Devoluciones','Registrar diferencia monetaria; retorno físico requiere conciliación.'],['cliente','fa-truck','Cliente, envío y observaciones','Editar datos sin alterar caja ni inventario.'],['historial','fa-history','Historial de modificaciones','Consultar auditoría y movimientos de la venta.'],['eliminar','fa-trash','Eliminar venta','Anular registro, con motivo y conciliación de Stock y caja.']];
   let modo=inicial;
   while(valido()){
-   gestion111Cargando('Ingresando a gestión de venta');
-   const data=await backendV26('gestion_venta_leer109',base);Swal.close();
+   const fila=ventasDelDia.find(a=>String(a.id_venta)===id)||v;
+   if(!modo){modo=await teusMenuGestion124(fila,teus124Opciones,'Editar venta');if(!modo)return;}
    if(!valido())return;
-   if(!modo){const s=data.venta;
-    const seleccion=await Swal.fire({title:'Gestionar venta',width:680,html:`<div style="text-align:left"><div class="teus109-resumen"><b>${teusEsc(s.id||'Cliente')}</b><span>Bs ${teusEsc(s.total_venta)}</span><small>${teusEsc(s.hora||'')} · ${teusEsc(s.estado_stock||'Stock sin estado')}</small><small>✓ Sesión autorizada · ${teusEsc(editor)}</small></div><div class="teus109-menu">${opciones.map(([k,ico,t,d])=>`<button type="button" data-gestion109="${k}" ${k==='eliminar'?'class="teus111-danger"':''}><i class="fas ${ico}"></i><span><b>${t}</b><small>${d}</small></span><i class="fas fa-chevron-right"></i></button>`).join('')}</div></div>`,showConfirmButton:false,showCancelButton:true,cancelButtonText:'Salir de edición',allowOutsideClick:false,focusCancel:false,didOpen:()=>{const popup=Swal.getPopup(),buttons=[...popup.querySelectorAll('[data-gestion109]')];buttons.forEach((b,i)=>{b.onclick=()=>{popup.dataset.elegido109=b.dataset.gestion109;Swal.clickConfirm();};b.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus();}});});buttons[0]?.focus();},preConfirm:()=>Swal.getPopup().dataset.elegido109});
-    if(!seleccion.isConfirmed||!seleccion.value)return;modo=seleccion.value;
+   if(modo==='productos'){
+    modo=await teusMenuGestion124(fila,[['precios','fa-tag','Corregir importes','Precio final por producto'],['agregar','fa-plus-circle','Agregar producto','Buscar artículo y elegir origen'],['cantidades','fa-list','Cantidades y líneas','Editor con reglas de stock']],'Productos',true);
+    if(!modo)continue;
+   }
+   if(modo==='eliminar'){const i=ventasDelDia.findIndex(a=>String(a.id_venta)===id);if(i>=0)await eliminarVenta(i,auth);return;}
+   if(modo==='cantidades'){const i=ventasDelDia.findIndex(a=>String(a.id_venta)===id);if(i>=0&&valido())await editarVentaSeguraV2631(i,auth);modo='';continue;}
+   const detalle124=modo==='stock'?'stock':modo==='historial'?'historial':'basico';
+   let data;
+   try{
+    gestion111Cargando('Abriendo '+(modo==='pago'?'cobro y cambio':'opción'));
+    data=await backendV26('gestion_venta_leer109',{...base,detalle124});Swal.close();
+   }catch(e){
+    Swal.close();
+    if(!auth.token||!String(e.message||e).includes('SESION_ADMIN_VENCIDA124'))throw e;
+    teusRevocarAdmin124();auth=await teusPedirAuth124(editor);if(!auth||!valido())return;base.autorizacion_editor=auth;continue;
    }
    if(!valido())return;
-   if(modo==='eliminar'){
-    const i=ventasDelDia.findIndex(a=>String(a.id_venta)===id);if(i<0)return;
-    await eliminarVenta(i,auth);
-    if(!ventasDelDia.some(a=>String(a.id_venta)===id))return;
-   }else await gestionSeccion111(modo,base,data,auth,valido,id);
+   // Solo se conserva la credencial en memoria después de que el servidor la verificó.
+   if(esAdministrador()&&auth.password&&(!teus98Auth||teus98Auth.usuario!==editor)){teus98Auth=auth;teusPrepararAdmin124(auth);}
+   await gestionSeccion111(modo,base,data,auth,valido,id);
    modo='';
   }
- }catch(e){await Swal.fire({title:'No se pudo abrir la gestión',text:String(e.message||e)+' · No repitas una operación de escritura sin comprobar su resultado.',icon:'warning'});}
+ }catch(e){await Swal.fire({title:'No se pudo abrir la gestión',text:String(e.message||e),icon:'warning'});}
  finally{auth=null;gestion111Activa=false;}
 }
 async function gestionSeccion111(modo,base,data,auth,valido,id){
@@ -7886,14 +7971,10 @@ async function gestionSeccion111(modo,base,data,auth,valido,id){
    const pend=data.pendientes.map(x=>`<div class="teus109-line"><b>${esc(x.nombre||x.item||'Producto pendiente')}</b><small>${esc(x.origen)} · ${fis(x.fis)} · ${esc(x.motivo||'')}</small></div>`).join('');
    const hist=data.hist.map(x=>`<div class="teus109-line"><b>${esc(x.accion)} · ${esc(x.estado)}</b><small>${esc(x.fecha)} ${esc(x.hora)} · ${esc(x.usuario)}</small><small>${esc(x.motivo)}</small><details><summary>Ver cambio</summary><small>${esc(x.anterior)} → ${esc(x.nuevo)}</small></details></div>`).join('')||'<p>Sin eventos registrados.</p>';
    const pendiente=['PENDIENTE','PARCIAL'].includes(s.estado_stock);
-   const r=await Swal.fire({title:modo==='stock'?'Origen y movimientos de Stock':'Historial de la venta',width:700,html:`<div class="teus109-form"><p><b>${val('estado_stock')}</b> · ${val('resumen_stock')}</p>${mov}${pend}${modo==='historial'?'<h3>Auditoría</h3>'+hist:''}${modo==='stock'?'<p>Las salidas ya aplicadas no se repiten. Cambiar un origen que ya fue descontado requiere conciliación física controlada.</p>':''}</div>`,showCancelButton:modo==='stock'&&pendiente,confirmButtonText:modo==='stock'&&pendiente?'Regularizar pendiente':'Volver al menú',cancelButtonText:'Volver al menú',allowOutsideClick:false});
+   const r=await Swal.fire({title:modo==='stock'?'Origen y movimientos de Stock':'Historial de la venta',width:700,html:`<div class="teus109-form"><p><b>${val('estado_stock')}</b> · ${val('resumen_stock')}</p>${mov}${pend}${modo==='historial'?'<h3>Auditoría</h3>'+hist:''}${modo==='stock'?'<p>Las salidas ya aplicadas no se repiten. Cambiar un origen que ya fue descontado requiere conciliación física controlada.</p>':''}</div>`,showCancelButton:modo==='stock'&&pendiente,confirmButtonText:modo==='stock'&&pendiente?'Regularizar pendiente':'Volver al menú',cancelButtonText:'Volver al menú',showCloseButton:true,allowOutsideClick:true,allowEscapeKey:true});
    if(modo==='stock'&&pendiente&&r.isConfirmed&&valido()){const i=ventasDelDia.findIndex(a=>String(a.id_venta)===id);if(i>=0)await regularizarStockUI108(i,{disabled:false},auth);}return;
   }
-  if(modo==='productos'){
-   const r=await Swal.fire({title:'Editar productos',text:'Los precios se pueden corregir sin tocar Stock. El editor de cantidades y productos conserva las restricciones de conciliación física.',showDenyButton:true,showCancelButton:true,confirmButtonText:'Corregir importes',denyButtonText:'Agregar / quitar / cantidades',cancelButtonText:'Volver al menú',allowOutsideClick:false});
-   if(r.isDenied){const i=ventasDelDia.findIndex(a=>String(a.id_venta)===id);if(i>=0&&valido())return editarVentaSeguraV2631(i,auth);return;}if(!r.isConfirmed)return;
-  }
-  const pago=data.pago, esPrecio=modo==='productos'||modo==='devolucion', esAgregar=modo==='agregar';
+  const pago=data.pago, esPrecio=modo==='precios'||modo==='devolucion', esAgregar=modo==='agregar';
   if(esAgregar){await cargarCatalogo();await cargarStockInventario();if(!valido())throw Error('La sesión cambió.');}
   const lineas=String(s.productos||'').split(/\s*\|\s*/),importes=String(s.montos||'').split(/\s*\|\s*/);
   let html='';
@@ -7901,7 +7982,9 @@ async function gestionSeccion111(modo,base,data,auth,valido,id){
   else{
    html=(esAgregar?`<p>Agrega una línea nueva a esta venta. Elige el origen real; el servidor descuenta lo disponible y deja pendiente el faltante.</p><label>Buscar producto en ITEMS</label><input id="g109buscar" placeholder="Nombre o código ITEM" autocomplete="off"><select id="g109item" size="5" style="width:100%"></select><div id="g109foto"></div><label>Presentación</label><select id="g109pres"></select><label>Cantidad</label><input id="g109cant" type="number" min="1" step="1" value="1"><label>Importe adicional (Bs)</label><input id="g109extra" type="number" min="0.01" step="0.01"><label>Origen real</label><select id="g109origen"><option value="PENDIENTE">Pendiente de confirmar</option></select><label class="teus109-check"><input type="checkbox" id="g109externo">Confirmo mercadería externa (solo el faltante si elegí Stock).</label><label class="teus109-check"><input type="checkbox" id="g109dinero">Confirmo que cobré el importe adicional.</label>`:esPrecio?`<p>Corrección monetaria del importe, sin devolver unidades al inventario. Para devolución física debe verificarse el retorno y su origen.</p>${lineas.map((l,i)=>`<div class="teus109-line"><b>${esc(l)}</b><label>Importe final (Bs)</label><input data-importe109 type="number" min="0" step="0.01" value="${esc(importes[i]||'')}"></div>`).join('')}<label class="teus109-check"><input id="g109dinero" type="checkbox">Confirmo que ya cobré o devolví la diferencia indicada, si corresponde.</label>`:'')+`<p>Total original: <b>Bs ${val('total_venta')}</b>${!pago.verificado?' · Revisa el cobro original: los datos anteriores no cuadran.':''}</p><div class="teus109-pago">${[['efectivo_recibido','Efectivo recibido',pago.efectivo],['qr_recibido','QR recibido',pago.qr],['cambio_efectivo','Efectivo devuelto',pago.cambioE],['devuelto_qr','QR devuelto',pago.cambioQR]].map(([k,t,n])=>`<div><label>${t} (Bs)</label><input id="g109_${k}" type="number" min="0" step="0.01" value="${esc(n)}"></div>`).join('')}</div><div id="g109resumen" class="teus109-resumen"></div><label class="teus109-check"><input id="g109confirmar" type="checkbox">Confirmo que los cobros y devoluciones indicados ocurrieron realmente. No se envía dinero desde este sistema.</label>`;
   }
-  const r=await Swal.fire({title:modo==='cliente'?'Cliente y envío':esAgregar?'Agregar producto a venta existente':esPrecio?'Corregir importes / devolución monetaria':modo==='cambio'?'Monedas y cambio entregado':'Corregir cobro',width:660,html:`<div class="teus109-form">${html}${motivo}</div>`,showCancelButton:true,confirmButtonText:'Guardar corrección',cancelButtonText:'Volver al menú',allowOutsideClick:false,didOpen:()=>{if(modo==='cliente')return;if(esAgregar){const p=Swal.getPopup(),buscar=p.querySelector('#g109buscar'),itemsEl=p.querySelector('#g109item'),pres=p.querySelector('#g109pres'),cant=p.querySelector('#g109cant'),extra=p.querySelector('#g109extra'),origen=p.querySelector('#g109origen');const productos=Array.isArray(catalogoProductos)?catalogoProductos:[];let elegido=null;const precio=()=>{if(!elegido)return;const op=pres.options[pres.selectedIndex];extra.value=op?String(Math.round(Number(op.dataset.precio)*Number(cant.value||0)*100)/100):'';};const pick=()=>{elegido=productos[Number(itemsEl.value)];if(!elegido||!itemsEl.value)return;const ops=[['unidades',elegido.precioUnidad,elegido.disponibleUnidad],['paquetes',elegido.precioPaqueteReal,elegido.disponiblePaquete],['cajas',elegido.precioCaja,elegido.disponibleCaja]].filter(x=>x[2]&&Number(x[1])>0);pres.innerHTML=ops.map(x=>`<option value="${x[0]}" data-precio="${Number(x[1])}">${x[0]} · Bs ${Number(x[1])}</option>`).join('');p.querySelector('#g109foto').innerHTML=teus97Img(convertirImagenDrive(elegido.imagen||''));origen.innerHTML='<option value="PENDIENTE">Pendiente de confirmar</option>'+stockCache.filter(r=>String(r.id_item).toUpperCase()===String(elegido.id_item).toUpperCase()&&r.id_stock).map(r=>`<option value="${esc(r.id_stock)}">${esc(r.ubicacion)} · ${esc(r.codigo_caja||'')} · ${Number(r.cajas||0)} cajas, ${Number(r.paquetes||0)} paquetes, ${Number(r.unidades||0)} unidades</option>`).join('')+'<option value="EXTERNO">Toda la mercancía es externa</option>';p.querySelector('#g109externo').checked=false;precio();};const search=()=>{const q=normalizarTextoCatalogo(buscar.value);itemsEl.innerHTML=productos.map((x,i)=>({x,i})).filter(({x})=>x.id_item&&q.length>=2&&q.split(/\s+/).every(k=>normalizarTextoCatalogo(x.nombre+' '+x.id_item).includes(k))).slice(0,35).map(({x,i})=>`<option value="${i}">${esc(x.nombre)} · ${esc(x.id_item)}</option>`).join('');itemsEl.selectedIndex=-1;pres.innerHTML='';extra.value='';p.querySelector('#g109foto').innerHTML='';elegido=null;};buscar.addEventListener('input',search);itemsEl.addEventListener('change',()=>{pick();update();});pres.addEventListener('change',()=>{precio();update();});cant.addEventListener('input',()=>{precio();update();});origen.addEventListener('change',()=>p.querySelector('#g109externo').checked=false);search();}const update=()=>{const p=Swal.getPopup(),n=k=>Math.round(Number(p.querySelector('#g109_'+k).value||0)*100),t=esAgregar?Math.round(Number(s.total_venta)*100)+Math.round(Number(p.querySelector('#g109extra').value||0)*100):esPrecio?[...p.querySelectorAll('[data-importe109]')].reduce((a,b)=>a+Math.round(Number(b.value||0)*100),0):Math.round(Number(s.total_venta)*100),e=n('efectivo_recibido')-n('cambio_efectivo'),q=n('qr_recibido')-n('devuelto_qr');p.querySelector('#g109resumen').textContent=`Total: Bs ${t/100} · Efectivo neto: Bs ${e/100} · QR neto: Bs ${q/100} · ${e+q===t?'Cuadra':'Diferencia: Bs '+(e+q-t)/100}`;};Swal.getPopup().addEventListener('input',update);update();},preConfirm:()=>{const p=Swal.getPopup(),mot=p.querySelector('#g109motivo').value.trim();if(mot.length<3){Swal.showValidationMessage('Indica el motivo.');return false;}if(modo==='cliente')return {motivo:mot,...Object.fromEntries([...p.querySelectorAll('[data-cl109]')].map(e=>[e.dataset.cl109,e.value]))};const out={motivo:mot,confirmacion_pago:p.querySelector('#g109confirmar').checked};for(const k of ['efectivo_recibido','qr_recibido','cambio_efectivo','devuelto_qr']){const e=p.querySelector('#g109_'+k);if(e.value===''||!e.checkValidity()){Swal.showValidationMessage('Revisa los importes de dinero.');return false;}out[k]=Number(e.value);}if(esAgregar){const el=p.querySelector('#g109item'),prod=el.value!==''&&catalogoProductos[Number(el.value)],pres=p.querySelector('#g109pres').value,qty=Number(p.querySelector('#g109cant').value),importe=Number(p.querySelector('#g109extra').value);if(!prod||!pres||!Number.isSafeInteger(qty)||qty<1||!Number.isFinite(importe)||importe<=0||!p.querySelector('#g109dinero').checked){Swal.showValidationMessage('Selecciona producto, presentación y cantidad y confirma cobro.');return false;}Object.assign(out,{item:prod.id_item,nombre:prod.nombre,presentacion:pres,cantidad:qty,importe,origen:p.querySelector('#g109origen').value,externo_confirmado:p.querySelector('#g109externo').checked,confirmacion_dinero:true});}if(esPrecio){const campos=[...p.querySelectorAll('[data-importe109]')];if(campos.some(e=>e.value===''||!e.checkValidity())){Swal.showValidationMessage('Revisa cada importe.');return false;}out.importes=campos.map(e=>Number(e.value));out.confirmacion_dinero=p.querySelector('#g109dinero').checked;}if(!out.confirmacion_pago){Swal.showValidationMessage('Confirma el movimiento real de dinero.');return false;}return out;}});
+   let modificado124=false;
+   const descartar124=()=>!modificado124||window.confirm('¿Descartar los cambios sin guardar?');
+  const r=await Swal.fire({title:modo==='cliente'?'Cliente y envío':esAgregar?'Agregar producto a venta existente':esPrecio?(modo==='devolucion'?'Devolución monetaria':'Corregir importes'):'Cobro y cambio',width:660,html:`<div class="teus109-form">${html}${motivo}</div>`,showCancelButton:true,confirmButtonText:'Guardar corrección',cancelButtonText:'Volver al menú',showCloseButton:true,allowOutsideClick:descartar124,allowEscapeKey:descartar124,didOpen:()=>{const popup124=Swal.getPopup();popup124.addEventListener('input',()=>{modificado124=true;});popup124.addEventListener('change',()=>{modificado124=true;});popup124.addEventListener('click',e=>{if(e.target.closest('.swal2-close,.swal2-cancel')&&!descartar124()){e.preventDefault();e.stopImmediatePropagation();}},true);if(modo==='cliente')return;if(esAgregar){const p=Swal.getPopup(),buscar=p.querySelector('#g109buscar'),itemsEl=p.querySelector('#g109item'),pres=p.querySelector('#g109pres'),cant=p.querySelector('#g109cant'),extra=p.querySelector('#g109extra'),origen=p.querySelector('#g109origen');const productos=Array.isArray(catalogoProductos)?catalogoProductos:[];let elegido=null;const precio=()=>{if(!elegido)return;const op=pres.options[pres.selectedIndex];extra.value=op?String(Math.round(Number(op.dataset.precio)*Number(cant.value||0)*100)/100):'';};const pick=()=>{elegido=productos[Number(itemsEl.value)];if(!elegido||!itemsEl.value)return;const ops=[['unidades',elegido.precioUnidad,elegido.disponibleUnidad],['paquetes',elegido.precioPaqueteReal,elegido.disponiblePaquete],['cajas',elegido.precioCaja,elegido.disponibleCaja]].filter(x=>x[2]&&Number(x[1])>0);pres.innerHTML=ops.map(x=>`<option value="${x[0]}" data-precio="${Number(x[1])}">${x[0]} · Bs ${Number(x[1])}</option>`).join('');p.querySelector('#g109foto').innerHTML=teus97Img(convertirImagenDrive(elegido.imagen||''));origen.innerHTML='<option value="PENDIENTE">Pendiente de confirmar</option>'+stockCache.filter(r=>String(r.id_item).toUpperCase()===String(elegido.id_item).toUpperCase()&&r.id_stock).map(r=>`<option value="${esc(r.id_stock)}">${esc(r.ubicacion)} · ${esc(r.codigo_caja||'')} · ${Number(r.cajas||0)} cajas, ${Number(r.paquetes||0)} paquetes, ${Number(r.unidades||0)} unidades</option>`).join('')+'<option value="EXTERNO">Toda la mercancía es externa</option>';p.querySelector('#g109externo').checked=false;precio();};const search=()=>{const q=normalizarTextoCatalogo(buscar.value);itemsEl.innerHTML=productos.map((x,i)=>({x,i})).filter(({x})=>x.id_item&&q.length>=2&&q.split(/\s+/).every(k=>normalizarTextoCatalogo(x.nombre+' '+x.id_item).includes(k))).slice(0,35).map(({x,i})=>`<option value="${i}">${esc(x.nombre)} · ${esc(x.id_item)}</option>`).join('');itemsEl.selectedIndex=-1;pres.innerHTML='';extra.value='';p.querySelector('#g109foto').innerHTML='';elegido=null;};buscar.addEventListener('input',search);itemsEl.addEventListener('change',()=>{pick();update();});pres.addEventListener('change',()=>{precio();update();});cant.addEventListener('input',()=>{precio();update();});origen.addEventListener('change',()=>p.querySelector('#g109externo').checked=false);search();}const update=()=>{const p=Swal.getPopup(),n=k=>Math.round(Number(p.querySelector('#g109_'+k).value||0)*100),t=esAgregar?Math.round(Number(s.total_venta)*100)+Math.round(Number(p.querySelector('#g109extra').value||0)*100):esPrecio?[...p.querySelectorAll('[data-importe109]')].reduce((a,b)=>a+Math.round(Number(b.value||0)*100),0):Math.round(Number(s.total_venta)*100),e=n('efectivo_recibido')-n('cambio_efectivo'),q=n('qr_recibido')-n('devuelto_qr');p.querySelector('#g109resumen').textContent=`Total: Bs ${t/100} · Efectivo neto: Bs ${e/100} · QR neto: Bs ${q/100} · ${e+q===t?'Cuadra':'Diferencia: Bs '+(e+q-t)/100}`;};Swal.getPopup().addEventListener('input',update);update();},preConfirm:()=>{const p=Swal.getPopup(),mot=p.querySelector('#g109motivo').value.trim();if(mot.length<3){Swal.showValidationMessage('Indica el motivo.');return false;}if(modo==='cliente')return {motivo:mot,...Object.fromEntries([...p.querySelectorAll('[data-cl109]')].map(e=>[e.dataset.cl109,e.value]))};const out={motivo:mot,confirmacion_pago:p.querySelector('#g109confirmar').checked};for(const k of ['efectivo_recibido','qr_recibido','cambio_efectivo','devuelto_qr']){const e=p.querySelector('#g109_'+k);if(e.value===''||!e.checkValidity()){Swal.showValidationMessage('Revisa los importes de dinero.');return false;}out[k]=Number(e.value);}if(esAgregar){const el=p.querySelector('#g109item'),prod=el.value!==''&&catalogoProductos[Number(el.value)],pres=p.querySelector('#g109pres').value,qty=Number(p.querySelector('#g109cant').value),importe=Number(p.querySelector('#g109extra').value);if(!prod||!pres||!Number.isSafeInteger(qty)||qty<1||!Number.isFinite(importe)||importe<=0||!p.querySelector('#g109dinero').checked){Swal.showValidationMessage('Selecciona producto, presentación y cantidad y confirma cobro.');return false;}Object.assign(out,{item:prod.id_item,nombre:prod.nombre,presentacion:pres,cantidad:qty,importe,origen:p.querySelector('#g109origen').value,externo_confirmado:p.querySelector('#g109externo').checked,confirmacion_dinero:true});}if(esPrecio){const campos=[...p.querySelectorAll('[data-importe109]')];if(campos.some(e=>e.value===''||!e.checkValidity())){Swal.showValidationMessage('Revisa cada importe.');return false;}out.importes=campos.map(e=>Number(e.value));out.confirmacion_dinero=p.querySelector('#g109dinero').checked;}if(!out.confirmacion_pago){Swal.showValidationMessage('Confirma el movimiento real de dinero.');return false;}return out;}});
   if(!r.isConfirmed)return;if(!valido())throw Error('La sesión cambió.');
   gestion111Cargando('Guardando corrección');
   const resultado109=await backendV26('gestion_venta_editar109',{...base,revision:data.revision,modo:modo==='cliente'?'cliente':esAgregar?'agregar':esPrecio?'precios':'pago',...r.value});
