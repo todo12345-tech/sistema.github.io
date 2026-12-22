@@ -5,7 +5,7 @@
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="#152b43" name="theme-color"/>
   <title>
-   Todoenuno Store · Visualizador de reposición V7.4
+   Todoenuno Store · Visualizador de reposición V7.5
   </title>
   <style>
    :root {
@@ -672,7 +672,7 @@ body.pm-photo-open{overflow:hidden}
 #pmPdfProgress{position:fixed;right:14px;top:74px;z-index:2000;width:min(320px,calc(100vw - 28px));background:white;border:1px solid #d4e2ea;border-radius:12px;padding:12px;box-shadow:0 6px 20px #10243b30;color:#23465e;font-size:13px;pointer-events:none}
 #pmPdfProgress .pm-progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}#pmPdfProgress progress{width:100%;height:8px;accent-color:#19784f;margin:8px 0}#pmPdfProgress small{display:block;color:#607a8b;line-height:1.5}
 @media(max-width:650px){#pmAdd .pm-dialog{padding:11px;max-height:92vh}.pm-add-grid{grid-template-columns:minmax(0,1fr);gap:8px}.pm-add-basket{position:static}.pm-add-results{max-height:35vh}.pm-add-filter{grid-template-columns:1fr}.pm-add-row{grid-template-columns:40px minmax(0,1fr) 58px 32px;gap:5px}.pm-add-row .pm-tile-slot{width:40px;height:40px}.pm-hist-op{grid-column:2/4}.pm-hist-op .btn{flex:1}.pm-add-foot .btn{width:100%}}
-@media print{#pmAdd,#pmProductEdit,#pmPdfProgress{display:none!important}}
+@media print{#pmAdd,#pmProductEdit,#pmPdfProgress{display:none!important} body.reposicion-autorizado main > :not(#reposicionPdf){display:none!important} #reposicionPdf{display:block!important}}
 </style>
 
 </head>
@@ -899,7 +899,7 @@ body.pm-photo-open{overflow:hidden}
        ⬇ Descargar PDF carta con fotos
       </button>
       <button class="btn primary" id="sharePdf" type="button" hidden>📤 Compartir / guardar PDF</button>
-      <button class="btn" id="printBrowser" type="button">🖨 Imprimir (alternativa)</button>
+      <button class="btn" id="printBrowser" type="button">🖨 Imprimir / guardar PDF con fotos</button>
        <button class="btn" id="exportCsv">
        Exportar lista CSV
       </button>
@@ -1082,7 +1082,12 @@ function getCol(headers, ...names) { for (const name of names) {
         return at;
 } return -1; }
 function c(row, i) { return i < 0 ? '' : String(row[i] ?? '').trim(); }
-function imageUrl(x) { let v = String(x || '').trim(), m = v.match(/\/d\/([^/?]+)/) || v.match(/[?&]id=([^&]+)/); return m ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(m[1]) + '&sz=w750' : v; }
+function imageUrl(x) {
+    const v=String(x||'').trim(), id=pmDriveImageId(v);
+    if(!id)return v;
+    let key='';try{const u=new URL(v);key=u.searchParams.get('resourcekey')||'';}catch(_){}
+    return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w750'+(key?'&resourcekey='+encodeURIComponent(key):'');
+}
 function itemRows(rows) { const h = rows[0].map(norm), get = (r, ...names) => c(r, getCol(h, ...names)); const arr = []; for (const r of rows.slice(1)) {
     let name = get(r, 'nombre');
     if (!name)
@@ -1166,32 +1171,30 @@ function render() { refreshStats(); let q = norm($('search').value), f = $('stat
     root.appendChild(t);
 } }
 // V3: informe imprimible con fotos de tamaño grande, nombres y cantidades.
-function renderReposicionPdf(prepared) {
-    const entries = prepared||[...cart.values()];
-    const root = $('reposicionPdfList');
+function renderReposicionPdf(prepared,pedido=window.pedidoMilanActual||prepararNombrePedidoMilan(false)) {
+    const entries=prepared||[...cart.values()], root=$('reposicionPdfList');
     root.replaceChildren();
-    if (!window.pedidoMilanActual) window.pedidoMilanActual = prepararNombrePedidoMilan(false);
-    $('reposicionPdfTitle').textContent = window.pedidoMilanActual.nombreVisible;
-    $('reposicionPdfDate').textContent = 'Fecha: ' + window.pedidoMilanActual.fechaVisible + ' · ' + entries.length + ' productos';
-    $('reposicionPdfCount').textContent = entries.length + ' producto(s)';
-    const totals = { cajas:0 };
-    entries.forEach((it, index) => {
-        totals.cajas += Number(it.qty) || 0;
-        const row = document.createElement('article');
-        row.className = 'reposicion-pdf-item';
-        // No insertar enlaces de fotos ni texto de usuarios sin escapar.
-        row.innerHTML = '<div class="reposicion-pdf-photo ' + (it.photo ? '' : 'missing') + '">' +
-           (it.photo ? '<img alt="Foto del producto" src="' + esc(String(it.photo).replace(/([?&]sz=)w\d+/,'$1w800')) + '">' : '') +
-           '<span class="reposicion-pdf-placeholder">SIN FOTO</span></div>' +
-           '<div><div class="reposicion-pdf-name">' + (index+1) + '. ' + esc(it.name) + '</div>' +
-           '<div class="reposicion-pdf-meta">' + esc(it.section) + '</div>' +
-           '<div class="reposicion-pdf-meta">Motivo: ' + esc(it.why) + '</div>' + (it.description ? '<div class="reposicion-pdf-meta">Descripción: ' + esc(it.description) + '</div>' : '') + '</div>' +
-           '<div class="reposicion-pdf-quantity"><strong>' + esc(it.qty) + '</strong><span>' + esc(Number(it.qty)===1?'caja':'cajas') + '</span></div>';
-        const img = row.querySelector('img');
-        if (img) img.addEventListener('error', function(){ this.parentNode.classList.add('missing'); });
+    $('reposicionPdfTitle').textContent=pedido.nombreVisible;
+    $('reposicionPdfDate').textContent=(pedido.numero==='BORRADOR'?'BORRADOR':'Pedido N.º '+pedido.numero)+' · Realizado: '+pedido.fechaVisible+' '+(pedido.hora||'')+' · Última modificación: '+pmShowStamp(pedido.modificacion);
+    const total=entries.reduce((s,it)=>s+(Number(it.qty)||0),0);
+    $('reposicionPdfCount').textContent=entries.length+' productos · '+total+' cajas';
+    entries.forEach((it,index)=>{
+        const row=document.createElement('article');
+        row.className='reposicion-pdf-item';
+        row.innerHTML='<div class="reposicion-pdf-photo '+(it.photo?'':'missing')+'">'+
+           (it.photo?'<img alt="Foto del producto" src="'+esc(it.photo)+'">':'')+
+           '<span class="reposicion-pdf-placeholder">SIN FOTO</span></div>'+
+           '<div><div class="reposicion-pdf-name">'+(index+1)+'. '+esc(it.name)+'</div>'+
+           '<div class="reposicion-pdf-meta">'+esc(it.section||'')+'</div>'+
+           '<div class="reposicion-pdf-meta">'+esc(it.why||'')+'</div>'+
+           (it.description?'<div class="reposicion-pdf-meta">Descripción: '+esc(it.description)+'</div>':'')+
+           (it.photoReferencia&&it.photo?'<div class="reposicion-pdf-meta">Foto actual del catálogo (referencia)</div>':'')+'</div>'+
+           '<div class="reposicion-pdf-quantity"><strong>'+esc(it.qty)+'</strong><span>'+esc(Number(it.qty)===1?'caja':'cajas')+'</span></div>';
+        const img=row.querySelector('img');
+        if(img){img.onload=()=>img.parentNode.classList.remove('missing');img.onerror=()=>img.parentNode.classList.add('missing');}
         root.appendChild(row);
     });
-    $('reposicionPdfSummary').textContent = 'TOTAL SOLICITADO: ' + totals.cajas + ' cajas';
+    $('reposicionPdfSummary').textContent='TOTAL SOLICITADO: '+total+' cajas';
 }
 function esperarFotosPdf(maxMs) {
     const photos = Array.from(document.querySelectorAll('#reposicionPdfList img'));
@@ -1306,97 +1309,176 @@ window.addEventListener('afterprint', function(){
     document.title = tituloOriginalReposicion;
     window.pedidoMilanActual = null;
 });
-// V7.3: PDF verdadero compacto con jsPDF, no depende de window.print() en iPhone.
-// Las imágenes cargadas manualmente se convierten a JPEG localmente; imágenes
-// remotas requieren permiso CORS de su servidor para incrustarse en un PDF.
-// V7.3: preferir las fotos recuperadas del servidor cuando Drive no permite canvas.
-function convertirImagenParaPdf(url) {
-    return new Promise(function(resolve){
+// V7.5: resolver la imagen real del catálogo sin depender del redirect de Drive.
+function pmDriveImageId(value){
+    try{
+        const u=new URL(String(value||'')), host=u.hostname.toLowerCase();
+        if(u.protocol!=='https:')return '';
+        let id='';
+        if(host==='drive.google.com'||host==='drive.usercontent.google.com'){
+            const m=u.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)(?:\/|$)/);
+            id=m?m[1]:u.searchParams.get('id')||'';
+        }else if(/^lh[0-9]+\.googleusercontent\.com$/.test(host)){
+            const m=u.pathname.match(/^\/d\/([A-Za-z0-9_-]+)(?:=|\/|$)/);id=m?m[1]:'';
+        }
+        return /^[A-Za-z0-9_-]{10,200}$/.test(id)?id:'';
+    }catch(_){return '';}
+}
+function pmImageUrls(value,width=640){
+    const s=pmSafeImage(value)||(/^data:image\/gif;base64,[A-Za-z0-9+/=]+$/i.test(String(value||''))?value:'');
+    if(!s)return [];
+    const id=pmDriveImageId(s);
+    if(!id)return [s];
+    let key='';try{key=new URL(s).searchParams.get('resourcekey')||'';}catch(_){}
+    const thumb='https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+width+(key?'&resourcekey='+encodeURIComponent(key):'');
+    const direct='https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=w'+width;
+    return [...new Set(key?[thumb,direct]:[direct,thumb])];
+}
+function pmPdfCatalogItem(it){
+    const id=String(it.id_item||'').trim().toUpperCase();
+    let matches=id?inventory.filter(x=>String(x.id_item||'').trim().toUpperCase()===id):[];
+    if(matches.length!==1)matches=inventory.filter(x=>norm(it.name)===norm(x.name)&&norm(it.section)===norm(x.section));
+    return matches.length===1?matches[0]:null;
+}
+function pmPdfSources(it){
+    const entries=[],used=new Set();
+    const add=(u,ref)=>{
+        for(const src of pmImageUrls(u)){if(!used.has(src)){used.add(src);entries.push({src,referencia:!!ref});}}
+    };
+    add(it.photo,!!it.photoReferencia);
+    add(it.photoAlt,!!it.photoReferencia);
+    const matched=pmPdfCatalogItem(it);
+    if(matched){add(matched.photo,!!it.id_pedido);add(matched.photoAlt,!!it.id_pedido);}
+    return entries;
+}
+function convertirImagenParaPdf(url,maxMs=9000) {
+    return new Promise(resolve=>{
         if(!pmSafeImage(url)&&!/^data:image\/gif;base64,[A-Za-z0-9+/=]+$/.test(String(url||''))){resolve(null);return;}
-        var img=new Image(),terminado=false;
+        const img=new Image();let terminado=false;
         function acabar(data){if(terminado)return;terminado=true;clearTimeout(reloj);img.onload=null;img.onerror=null;resolve(data);}
-        var reloj=setTimeout(function(){acabar(null);},5500);
+        const reloj=setTimeout(()=>acabar(null),maxMs);
         if(!/^data:/i.test(url))img.crossOrigin='anonymous';
         img.onload=function(){
-          try{
-            var cv=document.createElement('canvas'),ratio=Math.min(1,640/Math.max(img.naturalWidth,img.naturalHeight));
-            cv.width=Math.max(1,Math.round(img.naturalWidth*ratio));cv.height=Math.max(1,Math.round(img.naturalHeight*ratio));
-            var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);
-            acabar({data:cv.toDataURL('image/jpeg',.86),w:cv.width,h:cv.height});
-          }catch(_){acabar(null);}
+            try{
+                const cv=document.createElement('canvas'),ratio=Math.min(1,640/Math.max(img.naturalWidth,img.naturalHeight));
+                cv.width=Math.max(1,Math.round(img.naturalWidth*ratio));cv.height=Math.max(1,Math.round(img.naturalHeight*ratio));
+                const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);
+                const data=cv.toDataURL('image/jpeg',.88);
+                if(!/^data:image\/jpeg;base64,/.test(data))throw Error('Imagen no convertible');
+                acabar({data,w:cv.width,h:cv.height,format:'JPEG'});
+            }catch(_){
+                // Un PNG/JPEG ya recibido en base64 puede entrar a jsPDF sin pasar por canvas.
+                if(/^data:image\/(jpeg|png);base64,/i.test(url))acabar({data:url,w:img.naturalWidth,h:img.naturalHeight,format:/^data:image\/png/i.test(url)?'PNG':'JPEG'});
+                else acabar(null);
+            }
         };
-        img.onerror=function(){acabar(null);};img.src=url;
+        img.onerror=()=>acabar(null);img.src=url;
+    });
+}
+// Cargar como fotografía normal (sin CORS ni canvas), igual que el catálogo editable.
+function pmVisibleImage(url,maxMs=12000){
+    return new Promise(resolve=>{
+        const img=new Image();let done=false;
+        const end=ok=>{if(done)return;done=true;clearTimeout(timer);img.onload=img.onerror=null;resolve(ok?url:'');};
+        const timer=setTimeout(()=>end(false),maxMs);
+        img.onload=()=>end(img.naturalWidth>0);img.onerror=()=>end(false);img.src=url;
     });
 }
 function pdfTextoSeguro(texto){return String(texto==null?'':texto).normalize('NFC').replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');}
 async function pmPdfPool(values,limit,fn){
     let next=0;await Promise.all(Array.from({length:Math.min(limit,values.length)},async()=>{while(next<values.length){const v=values[next++];await fn(v);}}));
 }
-async function pmPreparePdfPhotos(entries){
-    const gen=pmGeneration,token=pmToken,saved=!!(entries[0]&&entries[0].id_pedido),out=entries.map(()=>({foto:null,referencia:false}));
-    const ids=entries.map((_,i)=>i),isDrive=u=>/^https:\/\/drive\.google\.com\//i.test(String(u||''));
-    // Locales y externos compatibles primero, sin esperar una foto por otra.
-    await pmPdfPool(ids,6,async i=>{
-        const it=entries[i];
-        if(it.photo&&!isDrive(it.photo)){out[i].foto=await convertirImagenParaPdf(it.photo);out[i].referencia=!!it.photoReferencia;}
-        if(!out[i].foto&&!saved&&it.photoAlt&&!isDrive(it.photoAlt))out[i].foto=await convertirImagenParaPdf(it.photoAlt);
-        if(out[i].foto)pmPdfMark(i,true);
-    });
-    if(gen!==pmGeneration)throw Error('La sesión cambió.');
-    const missing=ids.filter(i=>!out[i].foto),batches=[];
-    for(let i=0;i<missing.length;i+=6)batches.push(missing.slice(i,i+6));
-    let unavailable=false;const failed=[];
-    if(token&&batches.length){
-        await pmPdfPool(batches,2,async batch=>{
-            if(unavailable||gen!==pmGeneration)return;
-            let timer;
-            try{
-                const request=saved?pmApi('fotos',{id_pedido:entries[0].id_pedido,lineas:batch.map(i=>entries[i].id_linea)},token):
-                    pmApi('fotos_catalogo',{items:batch.map(i=>({key:String(i),id_item:entries[i].id_item||'',producto:entries[i].name,seccion:entries[i].section}))},token);
-                const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Tiempo de espera de fotos')),35000);})]);
-                if(gen!==pmGeneration)throw Error('La sesión cambió.');
-                await pmPdfPool(batch,4,async i=>{
-                    const key=saved?entries[i].id_linea:String(i),data=response.fotos&&response.fotos[key];
-                    if(data){const f=await convertirImagenParaPdf(data);if(f){out[i].foto=f;out[i].referencia=!!(response.referencias&&response.referencias[key]);pmPdfMark(i,true);}}
-                });
-            }catch(e){
-                if(String(e.message||e).includes('SESION_VENCIDA'))throw e;
-                if(/Acción desconocida/i.test(String(e.message||e)))unavailable=true;else failed.push(...batch);
-            }finally{clearTimeout(timer);}
-        });
+async function pmPreparePdfPhotos(entries,visibleOnly=false){
+    const gen=pmGeneration,token=pmToken,saved=!!(entries[0]&&entries[0].id_pedido);
+    const out=entries.map(()=>({foto:null,visible:'',referencia:false})),ids=entries.map((_,i)=>i);
+    const sources=entries.map(pmPdfSources);
+    const check=()=>{if(gen!==pmGeneration)throw Error('La sesión cambió.');};
+    async function trySource(i,source,ms){
+        if(visibleOnly){
+            const url=await pmVisibleImage(source.src,ms);
+            if(url){out[i].visible=url;out[i].referencia=source.referencia;return true;}
+        }else{
+            const f=await convertirImagenParaPdf(source.src,ms);
+            if(f){out[i].foto=f;out[i].visible=f.data;out[i].referencia=source.referencia;return true;}
+        }
+        return false;
     }
-    if(gen!==pmGeneration)throw Error('La sesión cambió.');
-    if(token&&!unavailable&&failed.length){
-        const rest=failed.filter(i=>!out[i].foto),groups=[];
-        for(let j=0;j<rest.length;j+=3)groups.push(rest.slice(j,j+3));
-        await pmPdfPool(groups,2,async batch=>{
+    // Primero la foto guardada, incluyendo la URL directa de Google. La carpeta privada sigue usando el servidor.
+    await pmPdfPool(ids,6,async i=>{
+        check();
+        const it=entries[i],first=sources[i][0];
+        if(first&&(!saved||!first.referencia)&&await trySource(i,first,8000))pmPdfMark(i,true);
+    });
+    check();
+    let unavailable=false;
+    async function serverBatches(indices,size){
+        const batches=[];
+        for(let i=0;i<indices.length;i+=size)batches.push(indices.slice(i,i+size));
+        await pmPdfPool(batches,2,async batch=>{
+            check();if(unavailable||!token)return;
             let timer;
             try{
                 const req=saved?pmApi('fotos',{id_pedido:entries[0].id_pedido,lineas:batch.map(i=>entries[i].id_linea)},token):
                     pmApi('fotos_catalogo',{items:batch.map(i=>({key:String(i),id_item:entries[i].id_item||'',producto:entries[i].name,seccion:entries[i].section}))},token);
-                const r=await Promise.race([req,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Tiempo de espera')),22000);})]);
-                if(gen!==pmGeneration)return;
-                await pmPdfPool(batch,4,async i=>{const key=saved?entries[i].id_linea:String(i),data=r.fotos&&r.fotos[key];if(data){const f=await convertirImagenParaPdf(data);if(f){out[i].foto=f;out[i].referencia=!!(r.referencias&&r.referencias[key]);pmPdfMark(i,true);}}});
-            }catch(e){if(String(e.message||e).includes('SESION_VENCIDA'))throw e;}finally{clearTimeout(timer);}
+                const response=await Promise.race([req,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Tiempo de espera de fotos')),30000);})]);
+                check();
+                await pmPdfPool(batch,4,async i=>{
+                    const key=saved?entries[i].id_linea:String(i),data=response.fotos&&response.fotos[key],ref=!!(response.referencias&&response.referencias[key]);
+                    if(data){
+                        const source={src:data,referencia:ref};
+                        if(await trySource(i,source,12000))pmPdfMark(i,true);
+                        else if(!sources[i].some(x=>x.src===data))sources[i].unshift(source);
+                    }
+                });
+            }catch(e){check();if(String(e.message||e).includes('SESION_VENCIDA'))throw e;if(/Acción desconocida/i.test(String(e.message||e)))unavailable=true;}
+            finally{clearTimeout(timer);}
         });
     }
-    if(gen!==pmGeneration)throw Error('La sesión cambió.');
-    // Si una URL pública funciona directamente en el navegador, aún puede servir de respaldo.
-    await pmPdfPool(missing.filter(i=>!out[i].foto),6,async i=>{
-        const it=entries[i];
-        for(const url of [it.photo,it.photoAlt]){
-            if(isDrive(url)){const f=await convertirImagenParaPdf(url);if(f){out[i].foto=f;out[i].referencia=!!it.photoReferencia;break;}}
-        }
-        if(saved&&!out[i].foto){
-            let matched=inventory.filter(x=>it.id_item&&x.id_item&&String(it.id_item).toUpperCase()===String(x.id_item).toUpperCase());
-            if(matched.length!==1)matched=inventory.filter(x=>norm(it.name)===norm(x.name)&&norm(it.section)===norm(x.section));
-            const item=matched.length===1?matched[0]:null;
-            if(item)for(const url of [item.photo,item.photoAlt]){const f=await convertirImagenParaPdf(url);if(f){out[i].foto=f;out[i].referencia=true;break;}}
-        }
-        pmPdfMark(i,!!out[i].foto);
+    const missing=()=>ids.filter(i=>visibleOnly?!out[i].visible:!out[i].foto);
+    await serverBatches(missing(),6);
+    check();
+    // Probar siempre el resto de las rutas, incluso cuando Apps Script responde OK pero devuelve una foto vacía.
+    await pmPdfPool(missing(),6,async i=>{
+        check();
+        for(const source of sources[i])if(await trySource(i,source,9000)){pmPdfMark(i,true);break;}
     });
+    check();
+    // Reintentar únicamente las pendientes; lotes pequeños, sin duplicar ni modificar el pedido.
+    if(!unavailable&&token)await serverBatches(missing(),2);
+    check();
+    if(!visibleOnly){
+        // La foto puede verse perfectamente aunque el navegador no permita convertirla a bytes.
+        if(pmPdfProgressState){pmPdfProgressState.phase='Verificando fotos visibles del catálogo…';pmPdfTick();}
+        await pmPdfPool(missing(),6,async i=>{
+            check();
+            for(const source of sources[i]){
+                const url=await pmVisibleImage(source.src,12000);
+                if(url){out[i].visible=url;out[i].referencia=source.referencia;break;}
+            }
+        });
+    }
+    check();
+    out.forEach((p,i)=>pmPdfMark(i,!!(p.foto||p.visible)));pmPdfFinalPhase();return out;
+}
+async function pmPrintPrepared(entries,pedido,photos){
+    const gen=pmGeneration;
+    const prepared=entries.map((it,i)=>Object.assign({},it,{photo:photos[i].visible||(photos[i].foto&&photos[i].foto.data)||'',photoReferencia:photos[i].referencia}));
+    renderReposicionPdf(prepared,pedido);
+    await esperarFotosPdf(20000);
     if(gen!==pmGeneration)throw Error('La sesión cambió.');
-    out.forEach((p,i)=>pmPdfMark(i,!!p.foto));pmPdfFinalPhase();return out;
+    const missing=[...$('reposicionPdfList').querySelectorAll('.reposicion-pdf-photo')].map((el,i)=>el.classList.contains('missing')?entries[i].name:null).filter(Boolean);
+    if(missing.length&&!confirm('No se pudieron cargar '+missing.length+' fotografías:\n'+missing.slice(0,12).join('\n')+(missing.length>12?'\n…':'')+'\n\n¿Continuar con las demás?'))return false;
+    document.title=pedido.archivo;
+    window.print();return true;
+}
+async function pmPreferPrint(result,entries,pedido,view){
+    if(!result.sinFoto)return false;
+    const recovered=result.missingIndices.filter(i=>!!result.photos[i].visible).length;
+    if(!recovered)return false;
+    if(!confirm('Se recuperaron '+recovered+' fotos que el PDF directo no puede incrustar.\n\nPulsa Aceptar para guardar el PDF con estas fotos desde la impresión del navegador (elige Guardar como PDF).\nCancelar descarga el PDF directo con las fotos que pudo incrustar.'))return false;
+    if(view&&!view.closed)view.close();
+    await pmPrintPrepared(entries,pedido,result.photos);
+    return true;
 }
 async function crearPdfReposicion(entradas=Array.from(cart.values()),pedido=window.pedidoMilanActual) {
     if(!window.jspdf || !window.jspdf.jsPDF)throw Error('La librería PDF no cargó. Comprueba tu conexión a Internet.');
@@ -1404,7 +1486,7 @@ async function crearPdfReposicion(entradas=Array.from(cart.values()),pedido=wind
     const doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'pt',format:'letter',compress:true});
     const izq=32,der=580,infoX=128,textW=348,qtyX=537,bodyEnd=733;
     const total=entradas.reduce((sum,it)=>sum+Number(it.qty||0),0);
-    let pagina=0,y=0,sinFoto=0;
+    let pagina=0,y=0,sinFoto=0,missingIndices=[];
     function nuevaPagina(){
         if(pagina)doc.addPage();pagina++;
         doc.setTextColor(21,43,67);doc.setFont('helvetica','bold');doc.setFontSize(15);
@@ -1436,9 +1518,9 @@ async function crearPdfReposicion(entradas=Array.from(cart.values()),pedido=wind
         let ok=false;
         if(photo.foto){try{
             const f=photo.foto,k=Math.min((photoW-6)/f.w,(photoH-6)/f.h),w=f.w*k,h=f.h*k;
-            doc.addImage(f.data,'JPEG',izq+(photoW-w)/2,top+5+(photoH-h)/2,w,h,undefined,'FAST');ok=true;
+            doc.addImage(f.data,f.format||'JPEG',izq+(photoW-w)/2,top+5+(photoH-h)/2,w,h,undefined,'FAST');ok=true;
         }catch(_){}}
-        if(!ok){sinFoto++;doc.setTextColor(100,113,128);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('SIN FOTO',izq+photoW/2,top+48,{align:'center'});}
+        if(!ok){sinFoto++;missingIndices.push(i);doc.setTextColor(100,113,128);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('SIN FOTO',izq+photoW/2,top+48,{align:'center'});}
         const linePage=pagina,qtyY=top+38;
         doc.setFont('helvetica','bold');doc.setFontSize(18);doc.setTextColor(22,77,115);doc.text(String(it.qty),qtyX,qtyY,{align:'center'});
         doc.setFontSize(10);doc.text(Number(it.qty)===1?'CAJA':'CAJAS',qtyX,qtyY+14,{align:'center'});
@@ -1460,7 +1542,7 @@ async function crearPdfReposicion(entradas=Array.from(cart.values()),pedido=wind
         if(sinFoto)doc.text(sinFoto+' de '+entradas.length+' fotografías no disponibles.',izq,770);
         doc.text('Página '+pi+' de '+totalPages,der,770,{align:'right'});
     }
-    return {blob:doc.output('blob'),fileName:pedido.archivo+'.pdf',sinFoto,totalFotos:entradas.length-sinFoto};
+    return {blob:doc.output('blob'),fileName:pedido.archivo+'.pdf',sinFoto,totalFotos:entradas.length-sinFoto,photos,missingIndices};
 }
 $('printPdf').onclick=async function(){
     if(!cart.size||this.disabled||!pmPdfBegin(cart.size))return;
@@ -1471,7 +1553,9 @@ $('printPdf').onclick=async function(){
     if(vista){try{vista.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:sans-serif;padding:22px">Preparando PDF de tu pedido...</body></html>');}catch(e){}}
     try{
       window.pedidoMilanActual=prepararNombrePedidoMilan(false);
-      var resultado=await crearPdfReposicion();
+      const entries=[...cart.values()].map(x=>Object.assign({},x)),pedido=window.pedidoMilanActual;
+      var resultado=await crearPdfReposicion(entries,pedido);
+      if(await pmPreferPrint(resultado,entries,pedido,vista))return;
       
       var enlace=URL.createObjectURL(resultado.blob);
       window.__ultimoPdfReposicion={blob:resultado.blob,nombre:resultado.fileName,url:enlace};
@@ -1499,10 +1583,8 @@ $('printBrowser').onclick=async function(){
   const bt=this,original=bt.textContent;bt.disabled=true;bt.textContent='Preparando impresión…';
   try{
     const entries=[...cart.values()].map(x=>Object.assign({},x));
-    const photos=await pmPreparePdfPhotos(entries);
-    entries.forEach((it,i)=>{if(photos[i].foto)it.photo=photos[i].foto.data;});
-    renderReposicionPdf(entries);await esperarFotosPdf(6000);
-    document.title=window.pedidoMilanActual.archivo;window.print();
+    const photos=await pmPreparePdfPhotos(entries,true);
+    await pmPrintPrepared(entries,window.pedidoMilanActual,photos);
   }catch(e){if(!pmSessionError(e))alert('No se pudo preparar la impresión: '+e.message);}
   finally{pmPdfFinish();bt.disabled=false;bt.textContent=original;}
 };
@@ -1697,6 +1779,7 @@ function pmRenderHistory(){
      const content=document.createElement('div');content.className='pm-detail';
      const act=document.createElement('div');act.className='pm-actions';act.innerHTML='<button type="button" class="btn primary">Descargar PDF con fotos</button><button type="button" class="btn">Excel de este pedido</button>';
      const pdfBtn=act.children[0];pdfBtn.disabled=rows.every(r=>r.estado==='CANCELADO');pdfBtn.onclick=()=>pmHistoryPdf(rows,pdfBtn);act.children[1].onclick=()=>pmExportXlsx(rows,pmSavedName(rows).archivo);
+     const printBtn=document.createElement('button');printBtn.type='button';printBtn.className='btn';printBtn.textContent='Imprimir / guardar PDF con fotos';printBtn.disabled=pdfBtn.disabled;printBtn.onclick=()=>pmHistoryPdf(rows,printBtn,true);act.appendChild(printBtn);
      if(pmCanAdd(rows)||(pmAddPending&&pmAddPending.id_pedido===a.id_pedido)){const add=document.createElement('button');add.type='button';add.className='btn pm-add-btn';add.textContent=pmAddPending&&pmAddPending.id_pedido===a.id_pedido?'Reintentar productos':'+ Agregar productos';add.onclick=()=>pmAddOpen(rows);act.insertBefore(add,act.firstChild);}
      if(!rows.every(r=>r.estado==='CANCELADO')&&!rows.some(r=>Number(r.cajas_recibidas)>0)){const cancel=document.createElement('button');cancel.type='button';cancel.className='btn pm-cancel-btn';cancel.textContent='Eliminar pedido';cancel.onclick=()=>pmCancelOrder(a.id_pedido);act.appendChild(cancel);}
      content.appendChild(act);
@@ -1759,12 +1842,16 @@ function pmCloseEdit(){if(!$('pmEditSubmit').disabled)$('pmEdit').hidden=true;}
 function pmSavedName(rows){
  const a=rows[0];return {fecha:a.fecha_pedido,fechaVisible:pmDate(a.fecha_pedido),numero:a.numero_pedido,hora:a.hora_pedido,modificacion:pmActualModification(rows),nombreVisible:pmOrderLabel(a),archivo:pmOrderLabel(a).replace(/\//g,'-')+' - Pedido '+a.numero_pedido};
 }
-async function pmHistoryPdf(rows,btn){
+async function pmHistoryPdf(rows,btn,printOnly=false){
  const activeRows=rows.filter(r=>r.estado!=='CANCELADO');if(btn.disabled||!activeRows.length||!pmPdfBegin(activeRows.length))return;btn.disabled=true;const label=btn.textContent;btn.textContent='Preparando PDF…';
- const gen=pmGeneration;const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),view=ios?window.open('','_blank'):null;
+ const gen=pmGeneration;const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),view=ios&&!printOnly?window.open('','_blank'):null;
  try{
    if(view)view.document.write('<p style="font-family:sans-serif">Preparando pedido…</p>');
-   const result=await crearPdfReposicion(activeRows.map(x=>({name:x.producto,section:x.seccion,description:x.descripcion,why:x.motivo,qty:Number(x.cajas_pedidas),photo:pmPhoto(x)||x.foto_url,id_item:x.id_item,id_linea:x.id_linea,id_pedido:x.id_pedido,photoReferencia:pmPhotoRefs.has(x.id_linea)})),pmSavedName(rows));
+   const entries=activeRows.map(x=>({name:x.producto,section:x.seccion,description:x.descripcion,why:x.motivo,qty:Number(x.cajas_pedidas),photo:pmPhoto(x)||x.foto_url,id_item:x.id_item,id_linea:x.id_linea,id_pedido:x.id_pedido,photoReferencia:pmPhotoRefs.has(x.id_linea)})),pedido=pmSavedName(rows);
+   if(printOnly){const photos=await pmPreparePdfPhotos(entries,true);if(gen!==pmGeneration)throw Error('La sesión cambió.');await pmPrintPrepared(entries,pedido,photos);return;}
+   const result=await crearPdfReposicion(entries,pedido);
+   if(gen!==pmGeneration)throw Error('La sesión cambió.');
+   if(await pmPreferPrint(result,entries,pedido,view))return;
    if(gen!==pmGeneration)throw Error('La sesión cambió.');
    const url=URL.createObjectURL(result.blob);if(view&&!view.closed)view.location.href=url;else pmDownload(result.blob,result.fileName,url);
    setTimeout(()=>URL.revokeObjectURL(url),600000);
@@ -1870,7 +1957,7 @@ function pmSafeImage(v){if(!v)return '';const s=String(v).trim();return /^https?
 function pmLargeImage(url){const s=pmSafeImage(url);if(!s)return '';try{const u=new URL(s);if(u.hostname==='drive.google.com'&&u.pathname==='/thumbnail'){u.searchParams.set('sz','w1600');return u.toString();}}catch(_){}return s;}
 function pmPhotoChoices(url,alt='',large=false){
  const main=pmSafeImage(url),second=pmSafeImage(alt),urls=[];
- for(const value of [main,second])if(value){if(large)urls.push(pmLargeImage(value));urls.push(value);}
+ for(const value of [main,second])if(value){urls.push(...pmImageUrls(value,large?1200:640));if(large)urls.push(pmLargeImage(value));urls.push(value);}
  return [...new Set(urls.filter(Boolean))];
 }
 function pmTile(title,url,alt='',placeholder='Sin foto',gallery=null,index=0,tag='',onResolved=null){
@@ -1913,7 +2000,7 @@ function pmHistoryPhoto(row){
  const raw=String(row.foto_url||''),isPrivate=/^https:\/\/drive.google.com\/file\/d\//.test(raw),cached=pmPhotoCache.get(row.id_linea);
  if(cached)return {title:row.producto,url:cached,alt:'',tag:pmPhotoRefs.has(row.id_linea)?'Foto actual de ITEMS (no es la foto histórica)':''};
  if(!isPrivate&&pmSafeImage(raw))return {title:row.producto,url:raw,alt:'',tag:''};
- const it=inventory.find(x=>pmMatchItem(row,x));
+ const it=pmPdfCatalogItem({id_item:row.id_item,name:row.producto,section:row.seccion});
  if((!isPrivate||pmPhotoCache.has(row.id_linea))&&it&&(it.photo||it.photoAlt))return {title:row.producto,url:it.photo,alt:it.photoAlt,tag:'Foto actual de ITEMS (no es la foto histórica)'};
  return {title:row.producto,url:'',alt:'',tag:'',placeholder:isPrivate&&!pmPhotoCache.has(row.id_linea)?'Cargando foto…':'Sin foto guardada'};
 }
