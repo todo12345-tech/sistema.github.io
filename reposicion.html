@@ -5,7 +5,7 @@
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="#152b43" name="theme-color"/>
   <title>
-   Todoenuno Store · Visualizador de reposición V6
+   Todoenuno Store · Visualizador de reposición V7
   </title>
   <style>
    :root {
@@ -582,7 +582,38 @@ body.reposicion-autorizado .login-screen  {
  .order-description{margin-top:5px;color:#466074;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
  @media(max-width:580px){.nuevo-producto-form{grid-template-columns:minmax(0,1fr)}.nuevo-producto-form .wide{grid-column:auto}.nuevo-producto-form .btn{width:100%}}
  </style>
- </head>
+ 
+<style id="milan-v7">
+[hidden]{display:none!important}
+#pmOpenHistory{background:#fff;color:#193b57}
+#pmSave{background:#147747;color:white}
+#pmHistory{scroll-margin-top:12px}
+.pm-summary{background:#e8f1f6;color:#234861;border-radius:9px;padding:11px 13px;margin:8px 0 13px;font-size:13px;font-weight:650}
+.pm-filter{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 12px}
+.pm-filter .control{min-width:125px;flex:1}
+.pm-filter .pm-search{flex:2;min-width:180px}
+.pm-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.pm-list{display:grid;gap:9px;margin:10px 0}
+.pm-history-card{border:1px solid #d5e0e9;border-radius:12px;overflow:hidden;background:#fff}
+.pm-card-head{width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,1fr) 18px;gap:12px;align-items:center;border:0;background:#f8fbfd;color:#193b57;padding:12px;text-align:left}
+.pm-card-head small,.pm-line small{display:block;font-size:12px;margin:4px 0;color:#65798b;overflow-wrap:anywhere}
+.pm-badge{display:inline-flex;width:fit-content;padding:5px 9px;font-size:11px;font-weight:750;border-radius:6px;background:#e5edf5;color:#275473}
+.pm-badge.PEDIDO{background:#fff0ce;color:#80570b}.pm-badge.EN_CAMINO{background:#deefff;color:#1c5fa0}.pm-badge.PARCIAL{background:#fdf0d9;color:#99530b}.pm-badge.RECIBIDO{background:#e1f3e8;color:#207247}.pm-badge.CANCELADO{background:#fde8e8;color:#a73432}.pm-badge.CERRADO{background:#e4e9ee;color:#40566a}
+.pm-detail{padding:12px}.pm-line{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(68px,auto) auto;gap:10px;align-items:center;border-top:1px solid #e1e7eb;padding:11px 0}
+.pm-line-info{min-width:0;overflow-wrap:anywhere}.pm-line-qty{text-align:center}.pm-line-qty b{font-size:20px;color:#1d4864}
+.pm-photo{width:64px;height:64px;background:#edf3f6;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#687e8d;font-size:10px;overflow:hidden}.pm-photo img{width:100%;height:100%;object-fit:contain}
+.pm-x{border:0;background:#ebf0f5;font-size:23px;color:#25415b;border-radius:8px;width:38px;height:38px;line-height:1}
+.pm-message{color:#266140;background:#e6f3eb;border:1px solid #c6e3cf;border-radius:9px;padding:10px;font-size:13px}.pm-message.error{color:#9f2631;background:#fff0f0;border-color:#f5c6cd}
+.pm-message:empty{display:none}.pm-message button{margin-left:8px}
+#pmFeedback:not(:empty){position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:1500;width:min(94vw,640px);box-shadow:0 4px 17px #0002;pointer-events:none}
+.pm-overlay{position:fixed;inset:0;z-index:1700;background:#0f294d77;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.pm-dialog{width:min(100%,440px);max-height:90vh;overflow:auto;background:#fff;padding:18px;border-radius:13px;display:grid;gap:12px;box-shadow:0 8px 32px #0003}
+.pm-dialog textarea{font:inherit;font-size:16px;border:1px solid #ced8e1;border-radius:9px;padding:10px;resize:vertical}
+.pm-cart-locked .caja-selector,.pm-cart-locked #orderList button,.pm-cart-locked #orderList input,.pm-cart-locked #nuevoProductoForm{pointer-events:none;opacity:.65}
+@media(max-width:600px){.pm-card-head{grid-template-columns:1fr auto;gap:6px}.pm-card-head>span:nth-child(3){grid-column:1/2}.pm-card-head>span:last-child{text-align:right}.pm-line{grid-template-columns:50px minmax(0,1fr) 62px;gap:7px}.pm-photo{width:50px;height:50px}.pm-line>button{grid-column:2/4;width:100%;padding:8px}.pm-line-qty b{font-size:16px}.pm-filter .control{min-width:100px}.pm-filter input,.pm-filter select{min-width:0;width:100%;font-size:16px}.pm-filter .pm-search{flex-basis:100%}}
+@media print{#pmHistory,#pmEdit,#pmFeedback{display:none!important}}
+</style>
+</head>
  <body>
   <div class="login-screen" id="loginScreen">
    <form autocomplete="on" class="login-card" id="loginForm">
@@ -624,6 +655,7 @@ body.reposicion-autorizado .login-screen  {
     </div>
     <span class="headstatus" id="adminName">
     </span>
+    <button class="btn" id="pmOpenHistory" type="button">Historial de pedidos</button>
     <button class="btn" id="logout" type="button">
      Cerrar sesión
     </button>
@@ -764,7 +796,7 @@ body.reposicion-autorizado .login-screen  {
    </section>
     <section class="panel no-print" id="nuevoProductoPanel">
       <h2>➕ Añadir producto nuevo al pedido</h2>
-      <p>Para productos que todavía no figuran en ITEMS. Solo se agregan a esta lista y al PDF; no se guardan en Google Sheets.</p>
+      <p>Para productos que todavía no figuran en ITEMS. Se guardan en el historial del pedido, sin crear artículos en ITEMS ni alterar el Stock.</p>
       <form id="nuevoProductoForm" class="nuevo-producto-form">
         <label>Nombre del producto *<input id="nuevoNombre" required maxlength="180" placeholder="Ej.: ENVASE DISPENSADOR 100 ML"></label>
         <label>Categoría o sección<input id="nuevoSeccion" maxlength="100" placeholder="Ej.: ENVASES"></label>
@@ -789,20 +821,21 @@ body.reposicion-autorizado .login-screen  {
      </p>
     </div>
     <p class="no-print">
-     Pulsa + para agregar cajas. En tu pedido podrás aumentar, disminuir, quitar o añadir una fotografía si falta. La lista no modifica ninguna hoja.
+     Pulsa + para agregar cajas. En tu pedido podrás aumentar, disminuir, quitar o añadir una fotografía si falta. La lista no modifica ITEMS ni Stock. Pulsa Guardar pedido para archivarla con fecha y número.
     </p>
     <div class="pedido-resumen" id="pedidoResumen"><span>Pedido para proveedor</span><strong id="pedidoTotalCajas">0 cajas</strong></div>
     <div class="orderlist" id="orderList">
     </div>
     <div class="rowhead" id="orderButtons" style="margin-top:13px">
      <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn primary" id="pmSave" type="button">Guardar pedido</button>
       <button class="btn yellow" id="printPdf">
        ⬇ Descargar PDF carta con fotos
       </button>
       <button class="btn primary" id="sharePdf" type="button" hidden>📤 Compartir / guardar PDF</button>
       <button class="btn" id="printBrowser" type="button">🖨 Imprimir (alternativa)</button>
        <button class="btn" id="exportCsv">
-       Exportar CSV
+       Exportar lista CSV
       </button>
       <button class="btn dark" id="copyList">
        Copiar lista
@@ -812,14 +845,34 @@ body.reposicion-autorizado .login-screen  {
       Limpiar lista
      </button>
     </div>
-    <p class="feedback no-print">
-     El PDF tendrá fotos al doble de tamaño y el nombre Pedido Milan a pedir + fecha + número. El consecutivo empieza en 1 cada día y se guarda en este navegador. Para PDF en color y hoja carta, al pulsar descargar selecciona
-     <b>
-      Guardar como PDF
-     </b>
-     . No necesitas instalar librerías.
-    </p>
+    <p class="feedback no-print">Guarda el pedido para asignarle número y fecha. El PDF de una lista aún no guardada se identifica como borrador. Desde el historial puedes repetir la descarga sin duplicar el pedido.</p>
+    <div id="pmRetryNote" class="pm-message error" hidden>Pedido sin confirmar. Reintenta el guardado con la misma referencia. No cierres ni recargues la pestaña.
+    <button id="pmPendingCancel" class="btn" type="button">Cómo reintentar</button></div>
    </section>
+    <section class="panel no-print" id="pmHistory" hidden>
+      <div class="rowhead"><h2>Historial de pedidos <small class="sub" id="pmHistoryCount"></small></h2><button class="pm-x" id="pmCloseHistory" type="button" aria-label="Cerrar historial">×</button></div>
+      <p id="pmStats" class="pm-summary">Consultando pedidos…</p>
+      <div class="pm-filter">
+        <label class="control pm-search">Buscar pedido o producto<input id="pmSearch" placeholder="Ej.: Tinkle, Pedido 3"></label>
+        <label class="control">Desde<input type="date" id="pmFrom"></label>
+        <label class="control">Hasta<input type="date" id="pmTo"></label>
+        <label class="control">Estado<select id="pmStatus"><option value="">Todos</option><option value="PEDIDO">Pedido</option><option value="EN_CAMINO">En camino</option><option value="PARCIAL">Parcial</option><option value="RECIBIDO">Recibido</option><option value="CANCELADO">Cancelado</option><option value="CERRADO">Cerrado (mixto)</option></select></label>
+      </div>
+      <div class="pm-actions"><button class="btn primary" id="pmRefresh" type="button">Actualizar historial</button><button class="btn dark" id="pmExcel" type="button">Descargar Excel (.xlsx)</button></div>
+      <div id="pmHistoryList" class="pm-list"></div>
+    </section>
+    <div class="pm-message no-print" id="pmFeedback" role="status" aria-live="polite"></div>
+    <div class="pm-overlay no-print" id="pmEdit" hidden>
+      <form class="pm-dialog" id="pmEditForm">
+        <div class="rowhead"><h2>Actualizar recepción</h2><button class="pm-x" id="pmEditClose" type="button" aria-label="Cerrar">×</button></div>
+        <strong id="pmEditTitle"></strong><p id="pmEditMax" class="sub"></p>
+        <label class="control">Estado<select id="pmEditState"><option value="PEDIDO">Pedido realizado</option><option value="EN_CAMINO">En camino</option><option value="PARCIAL">Recibido parcialmente</option><option value="RECIBIDO">Recibido</option><option value="CANCELADO">Cancelado</option></select></label>
+        <label class="control">Cajas recibidas<input id="pmEditReceived" inputmode="numeric" type="number" min="0" step="1" required></label>
+        <label class="control">Observaciones<textarea id="pmEditObs" maxlength="1200" rows="3" placeholder="Ej.: llegaron 2 cajas, faltan 3"></textarea></label>
+        <p class="pm-message error" id="pmEditError" role="alert"></p>
+        <button class="btn primary" id="pmEditSubmit" type="submit">Guardar recepción</button>
+      </form>
+    </div>
     <section id="reposicionPdf" class="reposicion-pdf" aria-label="Lista de reposición para imprimir">
       <div class="reposicion-pdf-head">
         <div><h1 id="reposicionPdfTitle">PEDIDO MILAN A PEDIR</h1><p id="reposicionPdfDate"></p></div>
@@ -832,7 +885,7 @@ body.reposicion-autorizado .login-screen  {
     </section>
    </main>
    <div class="footer">
-   Panel independiente de solo lectura · ITEMS + stock todoenuno · Ninguna actualización de inventario ni de ventas
+   Panel de reposición · Sólo guarda en PEDIDOS_MILAN · Sin cambios en ITEMS, Stock ni ventas
   </div>
   <script>
    'use strict';
@@ -920,7 +973,7 @@ function itemRows(rows) { const h = rows[0].map(norm), get = (r, ...names) => c(
     let pd = disabled(paquete), ud = disabled(unidad), precioPaquete = n(get(r, 'precio de paquete'));
     let publicado = norm(pub) === 'si';
     let noDisponibleCatalogo = !publicado || pd || precioPaquete <= 0;
-    arr.push({ key: section + '|' + name, name, section, packFactor: factor, packText: amount || '', agotado: pd && ud, paqueteAgotado: pd, unidadAgotada: ud, noDisponibleCatalogo, precioPaquete, publicado, photo: imageUrl(get(r, 'imagen_editada') || get(r, 'imagen_original')), stock: [], sum: 0, stocks: 0 });
+    arr.push({ key: section + '|' + name, id_item: get(r, 'id_item', 'id item'), name, section, packFactor: factor, packText: amount || '', agotado: pd && ud, paqueteAgotado: pd, unidadAgotada: ud, noDisponibleCatalogo, precioPaquete, publicado, photo: imageUrl(get(r, 'imagen_editada') || get(r, 'imagen_original')), stock: [], sum: 0, stocks: 0 });
 } return arr; }
 function stockRows(rows) { const h = rows[0].map(norm), col = (...x) => getCol(h, ...x); let out = []; for (const r of rows.slice(1)) {
     const name = c(r, col('nombre'));
@@ -958,13 +1011,14 @@ function render() { refreshStats(); let q = norm($('search').value), f = $('stat
     div.className = 'product ' + s;
     let badges = `<span class="chip ${it.noDisponibleCatalogo ? 'red' : 'green'}">${it.noDisponibleCatalogo ? '🔴 NO DISPONIBLE EN CATÁLOGO' : 'Disponible en catálogo'}</span>${!it.publicado ? '<span class="chip red">No publicado</span>' : ''}<span class="chip ${it.paqueteAgotado ? 'red' : 'green'}">Paquete: ${it.paqueteAgotado ? 'Agotado' : 'Disponible'}</span><span class="chip ${it.unidadAgotada ? 'red' : 'green'}">Unidad: ${it.unidadAgotada ? 'Agotada' : 'Disponible'}</span><span class="chip ${!it.stocks ? 'orange' : it.sum > 0 ? 'green' : 'red'}">${!it.stocks ? 'Stock: no registrado' : it.sum > 0 ? 'Stock: con existencias' : 'Stock: cero'}</span>${low(it) ? '<span class="chip orange">⚠ Stock bajo</span>' : ''}`;
     let loc = it.stock.length ? it.stock.map(x => esc(x.where) + ': ' + x.ca + ' caj. · ' + x.pa + ' paq. · ' + x.un + ' un.').join('<br>') : 'Sin ubicaciones físicas registradas';
-    div.innerHTML = `<div class="prodtop">${it.photo ? `<img class="thumb" alt="" loading="lazy" src="${esc(it.photo)}" onerror="this.style.display='none'">` : '<div class="emptythumb">📦</div>'}<div><div class="name">${esc(it.name)}</div><div class="category">${esc(it.section)}</div></div></div><div class="chips">${badges}</div><div class="metric"><b>${esc(labelStock(it))}</b><span class="sub">${it.variation ? '⚠ Equivalencias distintas entre registros: revisar antes de pedir.' : 'Paquete de catálogo: ' + esc(it.packText || it.packFactor + ' unidades')}</span></div><div class="locations">${loc}</div><div class="buyrow"><div class="caja-selector"><button type="button" class="caja-menos" aria-label="Quitar una caja">−</button><strong class="caja-num">${selected ? selected.qty : 0}</strong><span class="pedido-unidad">cajas a pedir</span><button type="button" class="caja-mas" aria-label="Agregar una caja">+</button>${selected ? '<button type="button" class="caja-reset" aria-label="Quitar del pedido">Quitar</button>' : ''}</div></div>`;
+    div.innerHTML = `<div class="prodtop">${it.photo ? `<img class="thumb" alt="" loading="lazy" src="${esc(it.photo)}" onerror="this.style.display='none'">` : '<div class="emptythumb">📦</div>'}<div><div class="name">${esc(it.name)}</div><div class="category">${esc(it.section)}</div></div></div><div class="chips">${badges}${pmPendingBadge(it)}</div><div class="metric"><b>${esc(labelStock(it))}</b><span class="sub">${it.variation ? '⚠ Equivalencias distintas entre registros: revisar antes de pedir.' : 'Paquete de catálogo: ' + esc(it.packText || it.packFactor + ' unidades')}</span></div><div class="locations">${loc}</div><div class="buyrow"><div class="caja-selector"><button type="button" class="caja-menos" aria-label="Quitar una caja">−</button><strong class="caja-num">${selected ? selected.qty : 0}</strong><span class="pedido-unidad">cajas a pedir</span><button type="button" class="caja-mas" aria-label="Agregar una caja">+</button>${selected ? '<button type="button" class="caja-reset" aria-label="Quitar del pedido">Quitar</button>' : ''}</div></div>`;
     function setCantidad(cantidad){
+        if(pmSaving||pmPending)return;
         cantidad = Math.max(0, Math.min(99999, Math.floor(Number(cantidad)||0)));
         if(cantidad === 0){ cart.delete(key); }
         else {
             const previous = cart.get(key);
-            cart.set(key,{name:it.name,section:it.section,photo:previous && previous.photo ? previous.photo : it.photo,qty:cantidad,type:'cajas',why:it.noDisponibleCatalogo?'No disponible en catálogo':low(it)?'Stock bajo':it.sum===0?'Sin existencias físicas':'Reposición'});
+            cart.set(key,{id_item:it.id_item||'',name:it.name,section:it.section,photo:previous && previous.photo ? previous.photo : it.photo,qty:cantidad,type:'cajas',why:it.noDisponibleCatalogo?'No disponible en catálogo':low(it)?'Stock bajo':it.sum===0?'Sin existencias físicas':'Reposición'});
         }
         div.querySelector('.caja-num').textContent=String(cantidad);
         const reset = div.querySelector('.caja-reset');
@@ -1030,13 +1084,14 @@ function esperarFotosPdf(maxMs) {
 // El botón de PDF crea el informe y espera las fotos antes de imprimir.
 function orderText() { return 'TODOENUNO STORE — PEDIDO DE REPOSICIÓN\nGenerado: ' + new Date().toLocaleString('es-BO') + '\nTotal: '+[...cart.values()].reduce((v,x)=>v+x.qty,0)+' cajas\n\n' + [...cart.values()].map((x, i) => `${i + 1}. ${x.name}\n   ${x.qty} cajas | ${x.why} | ${x.section}${x.description ? '\n   Descripción: '+x.description : ''}`).join('\n\n'); }
 function cambiarCantidadPedido(key,delta){
+    if(pmSaving||pmPending)return;
     const existing=cart.get(key);if(!existing)return;
     const next=existing.qty+delta;
     if(next<=0)cart.delete(key);else existing.qty=Math.min(99999,next);
     render(); renderOrder();
 }
 function cargarFotoPedido(file,key){
-    if(!file)return;
+    if(pmSaving||pmPending||!file)return;
     if(!/^image\//.test(file.type)){alert('Selecciona una fotografía PNG, JPG o WEBP.');return;}
     const reader=new FileReader();
     reader.onerror=function(){alert('No fue posible leer la fotografía.');};
@@ -1047,7 +1102,7 @@ function cargarFotoPedido(file,key){
           const canvas=document.createElement('canvas'); const factor=Math.min(1,850/Math.max(photo.width,photo.height));
           canvas.width=Math.max(1,Math.round(photo.width*factor)); canvas.height=Math.max(1,Math.round(photo.height*factor));
           const ctx=canvas.getContext('2d'); ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(photo,0,0,canvas.width,canvas.height);
-          const chosen=cart.get(key);if(!chosen)return;
+          const chosen=cart.get(key);if(!chosen||pmSaving||pmPending)return;
           chosen.photo=canvas.toDataURL('image/jpeg',.86);
           renderOrder();
         }catch(e){alert('La imagen no pudo prepararse para el PDF.');}
@@ -1071,11 +1126,11 @@ function renderOrder(){
         row.innerHTML='<div>'+photo+empty+'</div><div class="order-info"><b>'+(i+1)+'. '+esc(it.name)+'</b><div class="sub">'+esc(it.section)+' · '+esc(it.why)+'</div>'+(it.description?'<div class="order-description">'+esc(it.description)+'</div>':'')+'<label class="order-photo-change">📷 '+(it.photo?'Cambiar foto':'Añadir foto')+'<input type="file" accept="image/png,image/jpeg,image/webp"></label></div><div class="pedido-side"><div class="pedido-cantidad"><button type="button" class="menos" aria-label="Quitar una caja">−</button><strong>'+it.qty+'<small>cajas</small></strong><button type="button" class="mas" aria-label="Agregar una caja">+</button></div><button type="button" class="pedido-remove">Quitar</button></div>';
         row.querySelector('.menos').onclick=function(){cambiarCantidadPedido(key,-1)};
         row.querySelector('.mas').onclick=function(){cambiarCantidadPedido(key,1)};
-        row.querySelector('.pedido-remove').onclick=function(){cart.delete(key);render();renderOrder();};
+        row.querySelector('.pedido-remove').onclick=function(){if(pmSaving||pmPending)return;cart.delete(key);render();renderOrder();};
         row.querySelector('input[type=file]').onchange=function(){cargarFotoPedido(this.files[0],key)};
         list.appendChild(row);
     });
-    $('printPdf').disabled=$('exportCsv').disabled=$('copyList').disabled=!all.length;
+    $('printPdf').disabled=$('exportCsv').disabled=$('copyList').disabled=!all.length;pmLock();
 }
 async function reload() { const bt = $('refresh'); bt.disabled = true; $('loadStatus').textContent = 'Consultando ITEMS y Stock…'; $('feedback').textContent = 'Leyendo hojas de Google Sheets (sin modificar ningún registro)…'; try {
     const [i, s] = await Promise.allSettled([readSheet(ITEMS_ID, 'item'), readSheet(STOCK_ID, 'stock')]);
@@ -1112,37 +1167,10 @@ $('refresh').onclick = reload;
 $('catalogoQuick').onclick = () => { $('statusFilter').value = 'catalogo'; render(); document.querySelector('.products-panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 ['search', 'statusFilter', 'sectionFilter', 'lowLimit'].forEach(id => $(id).addEventListener(id === 'search' ? 'input' : 'change', render));
 document.querySelectorAll('.stat').forEach(b => b.onclick = () => { $('statusFilter').value = b.dataset.filter; render(); });
-// V5: un número correlativo por fecha en ESTE navegador.
-// Ejemplo: Pedido Milan a pedir - 2026-11-16 - Pedido 3
-// La fecha local y el número figuran en la hoja y en el nombre sugerido al Guardar como PDF.
-// Aviso: como se usa el diálogo de impresión del navegador, no es posible saber
-// si el usuario guardó el PDF o canceló. Se numera al pulsar el botón Imprimir.
-function prepararNombrePedidoMilan(reservar) {
-    var now = new Date();
-    var dd = String(now.getDate()).padStart(2,'0');
-    var mm = String(now.getMonth()+1).padStart(2,'0');
-    var yy = String(now.getFullYear());
-    var fecha = yy + '-' + mm + '-' + dd;
-    var clave = 'teus_pedido_milan_a_pedir_' + fecha;
-    var numero = 1;
-    try {
-        var actual = parseInt(localStorage.getItem(clave) || '0',10) || 0;
-        numero = actual + 1;
-        if (reservar) localStorage.setItem(clave, String(numero));
-    } catch (e) {
-        if (!window.pedidoMilanFallback || window.pedidoMilanFallback.fecha !== fecha) {
-            window.pedidoMilanFallback = {fecha:fecha, numero:0};
-        }
-        numero = window.pedidoMilanFallback.numero + 1;
-        if (reservar) window.pedidoMilanFallback.numero = numero;
-    }
-    return {
-       fecha: fecha,
-       fechaVisible: dd + '/' + mm + '/' + yy,
-       numero: numero,
-       nombreVisible: 'PEDIDO MILAN A PEDIR · PEDIDO ' + numero,
-       archivo: 'Pedido Milan a pedir - ' + fecha + ' - Pedido ' + numero
-    };
+// V7: los borradores no reservan un número. El correlativo se asigna en Sheets al confirmar.
+function prepararNombrePedidoMilan(){
+    const fecha=pmLocalDate();
+    return {fecha,fechaVisible:pmDate(fecha),numero:'BORRADOR',nombreVisible:'PEDIDO MILAN A PEDIR · BORRADOR',archivo:'Pedido Milan - Borrador - '+fecha};
 }
 var tituloOriginalReposicion = document.title;
 window.addEventListener('afterprint', function(){
@@ -1173,12 +1201,11 @@ function convertirImagenParaPdf(url) {
     });
 }
 function pdfTextoSeguro(texto){return String(texto||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"');}
-async function crearPdfReposicion() {
+async function crearPdfReposicion(entradas=Array.from(cart.values()),pedido=window.pedidoMilanActual) {
     if(!window.jspdf || !window.jspdf.jsPDF)throw Error('La librería PDF no cargó. Comprueba tu conexión a Internet.');
     var PDF=window.jspdf.jsPDF,doc=new PDF({orientation:'portrait',unit:'pt',format:'letter',compress:true});
     var pagina=0,ancho=612,alto=792,izq=36,der=576,y=0;
-    var entradas=Array.from(cart.values());
-    var pedido=window.pedidoMilanActual;
+
     function nuevaPagina(){
       if(pagina)doc.addPage();pagina++;y=38;
       doc.setTextColor(21,43,67);doc.setFont('helvetica','bold');doc.setFontSize(16);
@@ -1282,7 +1309,7 @@ $('nuevoFoto').addEventListener('change',function(){
   };lector.readAsDataURL(archivo);
 });
 $('nuevoProductoForm').addEventListener('submit',function(ev){
-  ev.preventDefault();var nombre=$('nuevoNombre').value.trim(),seccion=$('nuevoSeccion').value.trim()||'PRODUCTOS NUEVOS';
+  ev.preventDefault();if(pmSaving||pmPending)return;var nombre=$('nuevoNombre').value.trim(),seccion=$('nuevoSeccion').value.trim()||'PRODUCTOS NUEVOS';
   var descripcion=$('nuevoDescripcion').value.trim(),cantidad=Number($('nuevoCajas').value);
   if(!nombre||!Number.isSafeInteger(cantidad)||cantidad<1||cantidad>99999){alert('Escribe el nombre y una cantidad válida de cajas.');return;}
   var key='NUEVO_MANUAL_'+Date.now()+'_'+Math.floor(Math.random()*100000);
@@ -1295,83 +1322,275 @@ $('copyList').onclick = () => { if (navigator.clipboard)
     navigator.clipboard.writeText(orderText()).then(() => alert('Lista copiada')).catch(() => alert('No se pudo copiar; abre el sitio mediante HTTPS'));
 else
     alert('Copiar requiere HTTPS'); };
-$('exportCsv').onclick = () => { let rows = [['Producto', 'Sección', 'Cajas a pedir', 'Motivo', 'Descripción'], ...[...cart.values()].map(x => [x.name, x.section, x.qty, x.why, x.description || ''])]; let csv = '\uFEFF' + rows.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n'); let url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); let a = document.createElement('a'); a.href = url; a.download = 'Lista_reposicion_Todoenuno.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000); };
-$('clearOrder').onclick = () => { if (!cart.size)
+$('exportCsv').onclick = () => { let rows = [['Producto', 'Sección', 'Cajas a pedir', 'Motivo', 'Descripción'], ...[...cart.values()].map(x => [x.name, x.section, x.qty, x.why, x.description || ''])]; let csv = '\uFEFF' + rows.map(row => row.map(v => '"' + (/^[=+\-@\t\r]/.test(String(v))?"'"+String(v):String(v)).replace(/"/g, '""') + '"').join(',')).join('\r\n'); let url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); let a = document.createElement('a'); a.href = url; a.download = 'Lista_reposicion_Todoenuno.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000); };
+$('clearOrder').onclick = () => { if (pmSaving||pmPending||!cart.size)
     return; if (confirm('¿Vaciar la lista para pedir?')) {
     cart.clear();
     render();
     renderOrder();
 } };
-renderOrder();
-// ================================================================
-// ACCESO ADMINISTRATIVO — MISMA HOJA DE USUARIOS DE VENTAS POR MAYOR
-// ================================================================
-// Nota: la validación en un HTML estático es una barrera de interfaz,
-// NO sustituye una API con autenticación del lado servidor.
-const LOGIN_SHEET_ID = '1blxokXYIGCs7brVwfVlyrYocrVk8B-2aPsY7X-maqok';
-const ADMIN_ROLES = new Set(['admin', 'administrador']);
-async function authenticateAdmin(username, password) {
-    const url = `https://docs.google.com/spreadsheets/d/${LOGIN_SHEET_ID}/export?format=csv&_=${Date.now()}`;
-    const response = await fetch(url, { cache: 'no-store', credentials: 'omit' });
-    if (!response.ok)
-        throw new Error('No se pudo consultar la hoja de usuarios');
-    const rows = csvParse(await response.text());
-    if (rows.length < 2)
-        throw new Error('No hay usuarios disponibles');
-    const headers = rows[0].map(norm);
-    const userCol = getCol(headers, 'usuario', 'user', 'username', 'nombre de usuario', 'nombre_usuario');
-    const passCol = getCol(headers, 'contrasena', 'contraseña', 'clave', 'password', 'pass');
-    const roleCol = getCol(headers, 'rol', 'tipo', 'cargo', 'perfil');
-    const nameCol = getCol(headers, 'nombre', 'nombre completo', 'nombre_completo', 'vendedor');
-    if ([userCol, passCol, roleCol].some(index => index < 0)) {
-        throw new Error('Faltan columnas de usuario, contraseña o rol en la hoja');
-    }
-    const user = rows.slice(1).find(row => norm(c(row, userCol)) === norm(username) &&
-        c(row, passCol) === password);
-    if (!user)
-        throw new Error('Usuario o contraseña incorrectos');
-    if (!ADMIN_ROLES.has(norm(c(user, roleCol)))) {
-        throw new Error('Acceso exclusivo para administradores');
-    }
-    return nameCol >= 0 ? c(user, nameCol) || c(user, userCol) : c(user, userCol);
+// V7: historial privado y Excel. Pega aquí la URL /exec de tu nueva aplicación web.
+const PEDIDOS_API = 'https://script.google.com/macros/s/AKfycbygWkJeHzzhCRLO0qdt9yU4RorE7SrzyabqE-5chloBjXMvizdH1J7cBEPQsOeoUrLR/exec';
+const PM_HEADERS=['id_pedido','numero_pedido','fecha_pedido','hora_pedido','id_linea','id_item','producto','seccion','cajas_pedidas','cajas_recibidas','estado','fecha_recepcion','foto_url','descripcion','motivo','usuario','observaciones'];
+const PM_LABEL={PEDIDO:'Pedido realizado',EN_CAMINO:'En camino',PARCIAL:'Recibido parcialmente',RECIBIDO:'Recibido',CANCELADO:'Cancelado',CERRADO:'Cerrado (recibido y cancelado)'};
+let pmToken='',pmUsuario='',pmHistory=[],pmLoaded=false,pmLoading=false,pmSaving=false,pmPending=null,pmSelected='',pmGeneration=0,pmPhotoCache=new Map(),pmPhotoBusy=new Set();
+let pmListEpoch=0,pmDraftStored=false,pmExpiredUser='';
+try{
+ const old=JSON.parse(sessionStorage.getItem('teus-pm7-pending')||'null');
+ if(old&&old.usuario&&typeof old.id_pedido==='string'&&Array.isArray(old.items)&&old.items.length){pmPending=old;pmDraftStored=true;old.items.forEach((x,i)=>cart.set('PM-RECUPERADO-'+i,{id_item:x.id_item,name:x.producto,section:x.seccion,qty:x.cajas_pedidas,photo:x.foto,description:x.descripcion,why:x.motivo}));}
+}catch(_){}
+function pmStorePending(){try{if(pmPending){sessionStorage.setItem('teus-pm7-pending',JSON.stringify(pmPending));pmDraftStored=true;}else{sessionStorage.removeItem('teus-pm7-pending');pmDraftStored=false;}}catch(_){pmDraftStored=false;}}
+
+function pmId(){return 'PM-'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2));}
+function pmDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(String(s))?s.split('-').reverse().join('/'):s||'—';}
+function pmLocalDate(){const d=new Date(Date.now()-4*60*60*1000);return d.toISOString().slice(0,10);}
+let pmNoticeTimer;function pmToast(msg,error=false){clearTimeout(pmNoticeTimer);$('pmFeedback').textContent=msg;$('pmFeedback').className='pm-message'+(error?' error':'');if(!error)pmNoticeTimer=setTimeout(()=>{$('pmFeedback').textContent='';},8500);}
+function pmActive(){return !!pmToken&&document.body.classList.contains('reposicion-autorizado');}
+async function pmApi(action,payload={},token=pmToken){
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(PEDIDOS_API))throw Error('Falta pegar la URL /exec del Apps Script en PEDIDOS_API.');
+ const r=await fetch(PEDIDOS_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:action,token,...payload}),cache:'no-store',redirect:'follow'});
+ const txt=await r.text();let result;try{result=JSON.parse(txt);}catch(_){throw Error('Apps Script no devolvió datos válidos. Revisa la implementación y su acceso.');}
+ if(!result.ok)throw Error(result.error||'No se pudo completar la operación.');
+ return result;
 }
-const loginForm = $('loginForm');
-loginForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const loginButton = $('loginSubmit');
-    const errorBox = $('loginError');
-    errorBox.hidden = true;
-    loginButton.disabled = true;
-    loginButton.textContent = 'Verificando…';
-    try {
-        const adminName = await authenticateAdmin($('loginUser').value.trim(), $('loginPassword').value);
-        $('loginPassword').value = '';
-        $('adminName').textContent = 'Administrador: ' + adminName;
-        document.body.classList.add('reposicion-autorizado');
-        await reload();
-    }
-    catch (error) {
-        errorBox.textContent = error.message || 'No se pudo iniciar sesión';
-        errorBox.hidden = false;
-    }
-    finally {
-        loginButton.disabled = false;
-        loginButton.textContent = 'Ingresar';
-    }
+function pmSessionError(e){
+ if(!String(e.message||e).includes('SESION_VENCIDA'))return false;
+ alert('Tu sesión de administrador venció. Vuelve a ingresar; el pedido sin confirmar se conserva en esta pestaña.');
+ pmLogout(true);return true;
+}
+function pmLock(){
+ const locked=pmSaving||!!pmPending;
+ document.body.classList.toggle('pm-cart-locked',locked);
+ $('pmSave').disabled=pmSaving||(!cart.size&&!pmPending)||!pmActive();
+ $('pmSave').textContent=pmSaving?'Guardando en Sheets…':pmPending?'Reintentar guardar pedido':'Guardar pedido';
+ $('pmRetryNote').hidden=!pmPending;
+ ['clearOrder','printPdf','printBrowser','exportCsv','copyList'].forEach(id=>{if($(id))$(id).disabled=locked||!cart.size;});
+ $('pmPendingCancel').hidden=!pmPending||pmSaving;
+}
+function pmDraftItems(){return [...cart.values()].map(x=>({id_item:x.id_item||'',producto:String(x.name||''),seccion:String(x.section||''),cajas_pedidas:Number(x.qty),foto:x.photo||'',descripcion:x.description||'',motivo:x.why||'',observaciones:''}));}
+function pmGroups(){
+ const groups=new Map();for(const x of pmHistory){if(!groups.has(x.id_pedido))groups.set(x.id_pedido,[]);groups.get(x.id_pedido).push(x);}
+ return [...groups.values()].sort((a,b)=>(String(b[0].fecha_pedido)+' '+String(b[0].hora_pedido)).localeCompare(String(a[0].fecha_pedido)+' '+String(a[0].hora_pedido))||Number(b[0].numero_pedido)-Number(a[0].numero_pedido));
+}
+function pmMatchItem(row,it){
+ if(row.id_item&&it.id_item)return String(row.id_item).toUpperCase()===String(it.id_item).toUpperCase();
+ return norm(row.producto)===norm(it.name)&&norm(row.seccion)===norm(it.section);
+}
+function pmPendingBadge(it){
+ if(!pmLoaded)return '';
+ const matching=pmHistory.filter(r=>pmMatchItem(r,it)&&!['RECIBIDO','CANCELADO'].includes(r.estado));
+ const count=matching.reduce((a,r)=>a+Math.max(0,Number(r.cajas_pedidas)-Number(r.cajas_recibidas)),0);
+ if(!count)return '';
+ const date=matching.map(x=>x.fecha_pedido).sort().pop();
+ return '<span class="chip orange">📦 '+count+' caja(s) pendientes de recibir · '+esc(pmDate(date))+'</span>';
+}
+async function pmRefresh(quiet=false){
+ if(pmLoading||!pmActive())return;
+ const gen=pmGeneration,epoch=++pmListEpoch;pmLoading=true;$('pmRefresh').disabled=true;
+ if(!quiet)pmToast('Consultando pedidos guardados…');
+ try{
+  const r=await pmApi('listar');if(gen!==pmGeneration||epoch!==pmListEpoch||!pmActive())return;
+  pmHistory=Array.isArray(r.filas)?r.filas:[];pmLoaded=true;pmRenderHistory();if(ready)render();
+  pmToast(pmHistory.length?pmGroups().length+' pedido(s) guardados.':'Aún no hay pedidos guardados.');
+ }catch(e){if(gen===pmGeneration&&epoch===pmListEpoch&&!pmSessionError(e))pmToast('No se pudo consultar el historial: '+e.message,true);}
+ finally{if(gen===pmGeneration&&epoch===pmListEpoch){pmLoading=false;$('pmRefresh').disabled=false;}}
+}
+function pmSaveSnapshot(){
+ const items=pmDraftItems();if(!items.length)return null;
+ if(items.length>300)throw Error('Máximo 300 productos por pedido.');
+ const obj={id_pedido:pmId(),items,usuario:pmUsuario};
+ if(JSON.stringify(obj).length>11500000)throw Error('El pedido pesa demasiado. Reduce las fotos manuales o divide el pedido.');
+ // Se conserva la misma referencia durante cualquier reintento en esta pestaña.
+ return obj;
+}
+async function pmSaveOrder(){
+ if(pmSaving||!pmActive())return;
+ if(!pmPending){
+   if(!cart.size)return;
+   const duplicates=[...cart.values()].filter(x=>x.id_item||x.name).filter(x=>pmHistory.some(r=>pmMatchItem(r,x)&&!['RECIBIDO','CANCELADO'].includes(r.estado)&&Number(r.cajas_recibidas)<Number(r.cajas_pedidas)));
+   if(!confirm('¿Guardar este pedido de '+cart.size+' productos y '+[...cart.values()].reduce((a,x)=>a+x.qty,0)+' cajas?'+(!pmLoaded?'\nAún no se verificó el historial de pedidos pendientes.': '')+(duplicates.length?'\nHay '+duplicates.length+' producto(s) con pedidos pendientes de recibir. Revisa que no estés duplicando la compra.':'')))return;
+   try{pmPending=pmSaveSnapshot();pmStorePending();}catch(e){pmToast(e.message,true);return;}
+ }
+ if(pmPending.usuario!==pmUsuario){pmToast('El pedido pendiente pertenece a otra cuenta. Inicia sesión con esa cuenta.',true);return;}
+ const gen=pmGeneration,snapshot=pmPending;
+ pmSaving=true;pmLock();pmToast('Guardando el pedido y sus fotografías…');
+ try{
+  const r=await pmApi('guardar',{id_pedido:snapshot.id_pedido,items:snapshot.items});if(gen!==pmGeneration||!pmActive())return;
+  const rows=r.filas||[];if(!rows.length||rows.some(x=>x.id_pedido!==snapshot.id_pedido))throw Error('No se pudo comprobar la confirmación del pedido.');
+  pmHistory=pmHistory.filter(x=>x.id_pedido!==snapshot.id_pedido).concat(rows);pmSelected=snapshot.id_pedido;pmPending=null;pmStorePending();cart.clear();pmListEpoch++;pmLoading=false;pmHistory=pmHistory.slice();render();renderOrder();pmShowHistory();pmRenderHistory();
+  pmToast('Pedido '+rows[0].numero_pedido+' del '+pmDate(rows[0].fecha_pedido)+' guardado correctamente.');
+  // La interfaz ya muestra el resultado confirmado; consulta el conjunto completo en segundo plano.
+  pmRefresh(true);
+ }catch(e){if(gen===pmGeneration&&!pmSessionError(e))pmToast('No se pudo confirmar el guardado: '+e.message+' · El pedido no se perdió. Reintenta con la misma referencia.',true);}
+ finally{if(gen===pmGeneration){pmSaving=false;pmLock();}}
+}
+async function pmCancelPending(){
+ if(pmSaving||!pmPending||!pmActive()||pmPending.usuario!==pmUsuario)return;
+ // No liberar la referencia tras un error incierto; reenviar el mismo ID es la opción segura.
+ alert('Para evitar duplicados, pulsa «Reintentar guardar pedido». Si ya llegó a Sheets, se recuperará sin crear otro registro.'+(pmDraftStored?' El intento se conserva si recargas esta misma pestaña.':' No recargues la pestaña: el intento solo está en memoria debido al tamaño o al navegador.'));
+}
+function pmShowHistory(){
+ $('pmHistory').hidden=false;$('pmOpenHistory').classList.add('active');$('pmHistory').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function pmGroupStatus(rows){
+ const states=[...new Set(rows.map(r=>r.estado))];
+ if(states.length===1)return states[0];
+ if(rows.every(r=>['RECIBIDO','CANCELADO'].includes(r.estado)))return 'CERRADO';
+ if(rows.some(r=>Number(r.cajas_recibidas)>0))return 'PARCIAL';
+ return states.includes('EN_CAMINO')?'EN_CAMINO':'PEDIDO';
+}
+function pmVisibleGroups(){
+ const q=norm($('pmSearch').value),from=$('pmFrom').value,to=$('pmTo').value,estado=$('pmStatus').value;
+ return pmGroups().filter(rows=>{
+   const a=rows[0],s=pmGroupStatus(rows);
+   return (!from||a.fecha_pedido>=from)&&(!to||a.fecha_pedido<=to)&&(!estado||s===estado)&&(!q||norm('Pedido '+a.numero_pedido+' '+a.fecha_pedido+' '+rows.map(x=>x.producto+' '+x.id_item+' '+x.usuario).join(' ')).includes(q));
+ });
+}
+function pmRenderHistory(){
+ const groups=pmVisibleGroups(),root=$('pmHistoryList');
+ $('pmHistoryCount').textContent=groups.length+' pedido(s)';
+ const all=pmHistory,boxes=all.reduce((s,x)=>s+Number(x.cajas_pedidas||0),0),pending=all.filter(x=>x.estado!=='CANCELADO').reduce((s,x)=>s+Math.max(0,Number(x.cajas_pedidas||0)-Number(x.cajas_recibidas||0)),0);
+ $('pmStats').textContent=pmGroups().length+' pedidos · '+boxes+' cajas solicitadas · '+pending+' pendientes de recibir';
+ root.replaceChildren();
+ if(!groups.length){root.textContent=pmLoaded?'No hay pedidos que coincidan con tu búsqueda.':'Pulsa Actualizar historial.';return;}
+ for(const rows of groups){
+   const a=rows[0],st=pmGroupStatus(rows),total=rows.reduce((s,x)=>s+Number(x.cajas_pedidas||0),0),rec=rows.reduce((s,x)=>s+Number(x.cajas_recibidas||0),0);
+   const box=document.createElement('article');box.className='pm-history-card';
+   const open=pmSelected===a.id_pedido;
+   box.innerHTML='<button class="pm-card-head" type="button" aria-expanded="'+open+'"><span><b>Pedido '+esc(a.numero_pedido)+'</b><small>'+esc(pmDate(a.fecha_pedido))+' · '+esc(a.hora_pedido)+' · '+esc(a.usuario)+'</small></span><span class="pm-badge '+esc(st)+'">'+esc(PM_LABEL[st]||st)+'</span><span><b>'+total+' cajas</b><small>'+rows.length+' productos · '+rec+' recibidas</small></span><span>'+(open?'−':'+')+'</span></button>';
+   box.firstElementChild.onclick=()=>{pmSelected=open?'':a.id_pedido;pmRenderHistory();};
+   if(open){
+     const content=document.createElement('div');content.className='pm-detail';
+     const act=document.createElement('div');act.className='pm-actions';act.innerHTML='<button type="button" class="btn primary">Descargar PDF con fotos</button><button type="button" class="btn">Excel de este pedido</button>';
+     act.children[0].onclick=()=>pmHistoryPdf(rows,act.children[0]);act.children[1].onclick=()=>pmExportXlsx(rows,'Pedido Milan - '+a.fecha_pedido+' - Pedido '+a.numero_pedido);
+     content.appendChild(act);
+     for(const r of rows)content.appendChild(pmLine(r));
+     box.appendChild(content);
+   }
+   root.appendChild(box);
+ }
+ if(pmSelected&&groups.some(x=>x[0].id_pedido===pmSelected))pmLoadPhotos(groups.find(x=>x[0].id_pedido===pmSelected));
+}
+function pmPhoto(row){
+ if(pmPhotoCache.has(row.id_linea))return pmPhotoCache.get(row.id_linea);
+ // Las fotos subidas a la carpeta privada se consultan con el token de administrador.
+ if(/^https:\/\/drive.google.com\/file\/d\//.test(row.foto_url||''))return '';
+ return /^https?:\/\//i.test(row.foto_url||'')?row.foto_url:'';
+}
+function pmLine(r){
+ const el=document.createElement('div');el.className='pm-line';
+ const photo=pmPhoto(r),p=Number(r.cajas_pedidas),rec=Number(r.cajas_recibidas);
+ el.innerHTML='<div class="pm-photo">'+(photo?'<img loading="lazy" alt="" src="'+esc(photo)+'" onerror="this.hidden=true">':'<span>Sin foto</span>')+'</div><div class="pm-line-info"><b>'+esc(r.producto)+'</b><small>'+esc(r.seccion)+(r.id_item?' · '+esc(r.id_item):'')+'</small><small>'+esc(r.motivo||'')+(r.descripcion?' · '+esc(r.descripcion):'')+'</small><span class="pm-badge '+esc(r.estado)+'">'+esc(PM_LABEL[r.estado]||r.estado)+'</span></div><div class="pm-line-qty"><b>'+rec+' / '+p+'</b><small>cajas recibidas</small>'+(r.fecha_recepcion?'<small>'+esc(pmDate(r.fecha_recepcion))+'</small>':'')+'</div><button type="button" class="btn">Actualizar</button>';
+ el.lastElementChild.onclick=()=>pmEditLine(r);
+ return el;
+}
+async function pmLoadPhotos(rows){
+ const id=rows[0]&&rows[0].id_pedido;
+ if(!id||pmPhotoBusy.has(id))return;
+ const need=rows.filter(x=>/^https:\/\/drive.google.com\/file\/d\//.test(x.foto_url||'')&&!pmPhotoCache.has(x.id_linea));
+ if(!need.length)return;
+ const gen=pmGeneration;pmPhotoBusy.add(id);
+ try{
+   for(let i=0;i<need.length;i+=12){
+     const slice=need.slice(i,i+12),resp=await pmApi('fotos',{id_pedido:id,lineas:slice.map(x=>x.id_linea)});if(gen!==pmGeneration)return;
+     slice.forEach(x=>pmPhotoCache.set(x.id_linea,resp.fotos&&resp.fotos[x.id_linea]||''));
+   }
+ }catch(e){if(gen===pmGeneration)pmSessionError(e);}
+ finally{if(gen===pmGeneration){pmPhotoBusy.delete(id);if(pmSelected===id&&need.every(x=>pmPhotoCache.has(x.id_linea)))pmRenderHistory();}}
+}
+function pmEditLine(r){
+ const modal=$('pmEdit'),form=$('pmEditForm');$('pmEditTitle').textContent=r.producto;
+ $('pmEditState').value=r.estado;$('pmEditReceived').value=r.cajas_recibidas||0;$('pmEditReceived').max=r.cajas_pedidas;$('pmEditObs').value=r.observaciones||'';$('pmEditMax').textContent='Pedidas: '+r.cajas_pedidas+' cajas';$('pmEditError').textContent='';
+ const st=$('pmEditState'),received=$('pmEditReceived'),btn=$('pmEditSubmit');btn.disabled=false;
+ st.onchange=()=>{if(st.value==='RECIBIDO')received.value=r.cajas_pedidas;else if(['PEDIDO','EN_CAMINO','CANCELADO'].includes(st.value))received.value=0;else if(Number(received.value)>=Number(r.cajas_pedidas)||Number(received.value)<=0)received.value=Number(r.cajas_pedidas)>1?1:0;};
+ received.oninput=()=>{const n=Number(received.value);if(n===Number(r.cajas_pedidas))st.value='RECIBIDO';else if(n>0&&n<Number(r.cajas_pedidas))st.value='PARCIAL';else if(n===0&&['RECIBIDO','PARCIAL'].includes(st.value))st.value='PEDIDO';};
+ form.onsubmit=async e=>{
+   e.preventDefault();if(btn.disabled)return;
+   if((st.value==='CANCELADO'||Number(received.value)<Number(r.cajas_recibidas))&&!confirm('¿Confirmas esta corrección? No modifica el stock físico.'))return;
+   btn.disabled=true;const gen=pmGeneration;
+   try{
+     const res=await pmApi('estado',{id_pedido:r.id_pedido,id_linea:r.id_linea,estado:st.value,cajas_recibidas:Number(received.value),observaciones:$('pmEditObs').value,estado_anterior:r.estado,recibidas_anteriores:Number(r.cajas_recibidas),observaciones_anteriores:r.observaciones||''});
+     if(gen!==pmGeneration)return;
+     Object.assign(r,{estado:res.estado,cajas_recibidas:res.cajas_recibidas,fecha_recepcion:res.fecha_recepcion,observaciones:res.observaciones});
+     modal.hidden=true;pmRenderHistory();if(ready)render();pmToast('Recepción actualizada. No se modificó Stock.');
+   }catch(e){if(gen===pmGeneration&&!pmSessionError(e))$('pmEditError').textContent=e.message;}
+   finally{if(gen===pmGeneration)btn.disabled=false;}
+ };
+ modal.hidden=false;
+}
+function pmCloseEdit(){if(!$('pmEditSubmit').disabled)$('pmEdit').hidden=true;}
+function pmSavedName(a){return {fecha:a.fecha_pedido,fechaVisible:pmDate(a.fecha_pedido),numero:a.numero_pedido,nombreVisible:'PEDIDO MILAN A PEDIR · PEDIDO '+a.numero_pedido,archivo:'Pedido Milan a pedir - '+a.fecha_pedido+' - Pedido '+a.numero_pedido};}
+async function pmHistoryPdf(rows,btn){
+ if(btn.disabled)return;btn.disabled=true;const label=btn.textContent;btn.textContent='Preparando PDF…';
+ const gen=pmGeneration;const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),view=ios?window.open('','_blank'):null;
+ try{
+   if(view)view.document.write('<p style="font-family:sans-serif">Preparando pedido…</p>');
+   const need=rows.filter(x=>/^https:\/\/drive.google.com\/file\/d\//.test(x.foto_url||'')&&!pmPhoto(x));
+   const local=new Map();for(let i=0;i<need.length;i+=12){const s=need.slice(i,i+12),r=await pmApi('fotos',{id_pedido:rows[0].id_pedido,lineas:s.map(x=>x.id_linea)});for(const x of s)if(r.fotos&&r.fotos[x.id_linea])local.set(x.id_linea,r.fotos[x.id_linea]);}
+   if(gen!==pmGeneration)throw Error('La sesión cambió.');
+   const result=await crearPdfReposicion(rows.map(x=>({name:x.producto,section:x.seccion,description:x.descripcion,why:x.motivo,qty:Number(x.cajas_pedidas),photo:local.get(x.id_linea)||pmPhoto(x)})),pmSavedName(rows[0]));
+   if(gen!==pmGeneration)throw Error('La sesión cambió.');
+   const url=URL.createObjectURL(result.blob);if(view&&!view.closed)view.location.href=url;else pmDownload(result.blob,result.fileName,url);
+   setTimeout(()=>URL.revokeObjectURL(url),600000);
+   if(result.sinFoto)pmToast('PDF descargado; '+result.sinFoto+' foto(s) no se pudieron incrustar.',true);
+ }catch(e){if(view&&!view.closed)view.close();if(gen===pmGeneration&&!pmSessionError(e))pmToast('No se pudo generar PDF: '+e.message,true);}
+ finally{btn.disabled=false;btn.textContent=label;}
+}
+function pmDownload(blob,name,url){const own=!url;url=url||URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();if(own)setTimeout(()=>URL.revokeObjectURL(url),60000);}
+// Excel OOXML sin librerías externas: ZIP sin compresión, celdas de texto explícitas e importes numéricos.
+function pmUtf(s){if(window.TextEncoder)return new TextEncoder().encode(s);const u=unescape(encodeURIComponent(s));return Uint8Array.from(u,c=>c.charCodeAt(0));}
+function pmXml(v){return String(v==null?'':v).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function pmCRC(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
+function pmZip(files){
+ let offset=0,centralSize=0,parts=[],central=[];
+ for(const [name,body] of Object.entries(files)){
+  const nameb=pmUtf(name),b=pmUtf(body),crc=pmCRC(b),l=new Uint8Array(30+nameb.length),d=new DataView(l.buffer);
+  d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x800,true);d.setUint32(14,crc,true);d.setUint32(18,b.length,true);d.setUint32(22,b.length,true);d.setUint16(26,nameb.length,true);l.set(nameb,30);parts.push(l,b);
+  const z=new Uint8Array(46+nameb.length),v=new DataView(z.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x800,true);v.setUint32(16,crc,true);v.setUint32(20,b.length,true);v.setUint32(24,b.length,true);v.setUint16(28,nameb.length,true);v.setUint32(42,offset,true);z.set(nameb,46);central.push(z);centralSize+=z.length;offset+=l.length+b.length;
+ }
+ const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,central.length,true);v.setUint16(10,central.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);
+ return new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function pmXlsx(rows){
+ const cols=PM_HEADERS,all=[cols,...rows.map(r=>cols.map(k=>['numero_pedido','cajas_pedidas','cajas_recibidas'].includes(k)?Number(r[k]||0):r[k]||''))];
+ const col=i=>{let n=i+1,s='';while(n){n--;s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26);}return s;};
+ const sheetRows=all.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((x,j)=>{const at=col(j)+(i+1);return typeof x==='number'&&Number.isFinite(x)?'<c r="'+at+'"><v>'+x+'</v></c>':'<c r="'+at+'" t="inlineStr"><is><t xml:space="preserve">'+pmXml(x)+'</t></is></c>';}).join('')+'</row>').join('');
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/package/2006/relationships',docrel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ return pmZip({
+  '[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+  '_rels/.rels':'<?xml version="1.0"?><Relationships xmlns="'+rel+'"><Relationship Id="rId1" Type="'+docrel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+  'xl/workbook.xml':'<?xml version="1.0"?><workbook xmlns="'+ns+'" xmlns:r="'+docrel+'"><sheets><sheet name="PEDIDOS_MILAN" sheetId="1" r:id="rId1"/></sheets></workbook>',
+  'xl/_rels/workbook.xml.rels':'<?xml version="1.0"?><Relationships xmlns="'+rel+'"><Relationship Id="rId1" Type="'+docrel+'/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
+  'xl/worksheets/sheet1.xml':'<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="'+ns+'"><dimension ref="A1:Q'+all.length+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+cols.map((k,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+(['producto','descripcion','foto_url','observaciones','id_pedido','id_linea'].includes(k)?34:17)+'" customWidth="1"/>').join('')+'</cols><sheetData>'+sheetRows+'</sheetData><autoFilter ref="A1:Q'+all.length+'"/></worksheet>'
+ });
+}
+function pmExportXlsx(rows,name){if(!rows.length){pmToast('No hay pedidos guardados para exportar.',true);return;}try{pmDownload(pmXlsx(rows),name+'.xlsx');}catch(e){pmToast('No se pudo exportar Excel: '+e.message,true);}}
+function pmLogout(expired=false){
+ const token=pmToken;if(expired)pmExpiredUser=pmUsuario;pmToken='';pmUsuario='';pmGeneration++;pmHistory=[];pmLoaded=false;pmLoading=false;pmSaving=false;pmSelected='';pmPhotoCache.clear();pmPhotoBusy.clear();
+ if(!expired){pmPending=null;pmStorePending();cart.clear();pmExpiredUser='';}
+ document.body.classList.remove('reposicion-autorizado');$('loginPassword').value='';$('adminName').textContent='';$('loadStatus').textContent='Sin cargar';$('pmHistory').hidden=true;$('pmHistoryList').replaceChildren();$('pmEdit').hidden=true;
+ inventory=[];ready=false;$('products').replaceChildren();renderOrder();pmLock();$('loginUser').focus();
+ if(token)pmApi('logout',{},token).catch(()=>{});
+}
+$('pmSave').onclick=pmSaveOrder;$('pmPendingCancel').onclick=pmCancelPending;$('pmOpenHistory').onclick=()=>{pmShowHistory();pmRefresh();};
+$('pmRefresh').onclick=()=>pmRefresh();$('pmExcel').onclick=()=>pmExportXlsx(pmVisibleGroups().flat(),'Historial Pedidos Milan - '+pmLocalDate());
+$('pmCloseHistory').onclick=()=>{$('pmHistory').hidden=true;$('pmOpenHistory').classList.remove('active');};
+['pmSearch','pmFrom','pmTo','pmStatus'].forEach(x=>$(x).addEventListener(x==='pmSearch'?'input':'change',pmRenderHistory));
+$('pmEditClose').onclick=pmCloseEdit;$('pmEdit').addEventListener('click',e=>{if(e.target===$('pmEdit'))pmCloseEdit();});
+const loginForm=$('loginForm');
+loginForm.addEventListener('submit',async event=>{
+ event.preventDefault();const bt=$('loginSubmit'),error=$('loginError');if(bt.disabled)return;bt.disabled=true;bt.textContent='Verificando…';error.hidden=true;
+ try{
+   const result=await pmApi('login',{usuario:$('loginUser').value.trim(),password:$('loginPassword').value},'');
+   if(pmPending&&pmPending.usuario!==result.usuario){await pmApi('logout',{},result.token).catch(()=>{});throw Error('Hay un pedido sin confirmar de otra cuenta. Ingresa con la cuenta original.');}
+   if(pmExpiredUser&&pmExpiredUser!==result.usuario&&!pmPending){cart.clear();renderOrder();}pmExpiredUser='';pmToken=result.token;pmUsuario=result.usuario;pmGeneration++;$('loginPassword').value='';$('adminName').textContent='Administrador: '+result.nombre;document.body.classList.add('reposicion-autorizado');
+   pmLock();pmRefresh(true);await reload();
+ }catch(e){error.textContent=e.message||'No se pudo ingresar';error.hidden=false;}
+ finally{bt.disabled=false;bt.textContent='Ingresar';}
 });
-$('logout').addEventListener('click', () => {
-    document.body.classList.remove('reposicion-autorizado');
-    $('loginPassword').value = '';
-    $('adminName').textContent = '';
-    $('loadStatus').textContent = 'Sin cargar';
-    // No conservar existencias ni lista en pantalla después de salir.
-    inventory = [];
-    ready = false;
-    cart.clear();
-    $('products').replaceChildren();
-    renderOrder();
-    $('loginUser').focus();
-});
+$('logout').onclick=()=>{if(pmSaving){alert('Espera a que termine el guardado.');return;}if(pmPending){alert('Hay un pedido sin confirmar. Reintenta guardarlo antes de cerrar sesión.');return;}if(cart.size&&!confirm('Cerrar sesión descartará el pedido que aún no guardaste. ¿Continuar?'))return;pmLogout();};
+window.addEventListener('beforeunload',e=>{if(cart.size||pmPending){e.preventDefault();e.returnValue='';}});
+renderOrder();pmLock();
   </script>
  </body>
 </html>
