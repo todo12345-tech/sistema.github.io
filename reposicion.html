@@ -5,7 +5,7 @@
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="#152b43" name="theme-color"/>
   <title>
-   Todoenuno Store · Visualizador de reposición V7.2
+   Todoenuno Store · Visualizador de reposición V7.3
   </title>
   <style>
    :root {
@@ -413,8 +413,8 @@ header {
   .reposicion-pdf-head p { margin:0; color:#526477; font-size:10px; }
   .reposicion-pdf-count { text-align:right; font-size:12px; font-weight:700; color:#152b43; }
   .reposicion-pdf-list { display:block; }
-  .reposicion-pdf-item { display:grid; grid-template-columns:88mm minmax(0,1fr) 28mm; gap:3mm; min-height:91mm; padding:3mm 0; border-bottom:1px solid #dbe3eb; break-inside:avoid; page-break-inside:avoid; align-items:center; }
-  .reposicion-pdf-photo { width:86mm; height:86mm; border:1px solid #dce4ed; border-radius:7px; display:flex; justify-content:center; align-items:center; overflow:hidden; background:#f7f9fb; }
+  .reposicion-pdf-item { display:grid; grid-template-columns:29mm minmax(0,1fr) 23mm; gap:3mm; min-height:31mm; padding:1.5mm 0; border-bottom:1px solid #dbe3eb; break-inside:avoid; page-break-inside:avoid; align-items:center; }
+  .reposicion-pdf-photo { width:28mm; height:28mm; border:1px solid #dce4ed; border-radius:7px; display:flex; justify-content:center; align-items:center; overflow:hidden; background:#f7f9fb; }
   .reposicion-pdf-photo img { display:block; width:100%; height:100%; object-fit:contain; }
   .reposicion-pdf-placeholder { display:none; font-size:10px; color:#6b7786; text-align:center; padding:6px; }
   .reposicion-pdf-photo.missing img { display:none!important; }
@@ -1092,8 +1092,8 @@ function render() { refreshStats(); let q = norm($('search').value), f = $('stat
     root.appendChild(t);
 } }
 // V3: informe imprimible con fotos de tamaño grande, nombres y cantidades.
-function renderReposicionPdf() {
-    const entries = [...cart.values()];
+function renderReposicionPdf(prepared) {
+    const entries = prepared||[...cart.values()];
     const root = $('reposicionPdfList');
     root.replaceChildren();
     if (!window.pedidoMilanActual) window.pedidoMilanActual = prepararNombrePedidoMilan(false);
@@ -1102,7 +1102,7 @@ function renderReposicionPdf() {
     $('reposicionPdfCount').textContent = entries.length + ' producto(s)';
     const totals = { cajas:0 };
     entries.forEach((it, index) => {
-        if (Object.prototype.hasOwnProperty.call(totals, it.type)) totals[it.type] += Number(it.qty) || 0;
+        totals.cajas += Number(it.qty) || 0;
         const row = document.createElement('article');
         row.className = 'reposicion-pdf-item';
         // No insertar enlaces de fotos ni texto de usuarios sin escapar.
@@ -1112,7 +1112,7 @@ function renderReposicionPdf() {
            '<div><div class="reposicion-pdf-name">' + (index+1) + '. ' + esc(it.name) + '</div>' +
            '<div class="reposicion-pdf-meta">' + esc(it.section) + '</div>' +
            '<div class="reposicion-pdf-meta">Motivo: ' + esc(it.why) + '</div>' + (it.description ? '<div class="reposicion-pdf-meta">Descripción: ' + esc(it.description) + '</div>' : '') + '</div>' +
-           '<div class="reposicion-pdf-quantity"><strong>' + esc(it.qty) + '</strong><span>' + esc(it.type) + '</span></div>';
+           '<div class="reposicion-pdf-quantity"><strong>' + esc(it.qty) + '</strong><span>' + esc(Number(it.qty)===1?'caja':'cajas') + '</span></div>';
         const img = row.querySelector('img');
         if (img) img.addEventListener('error', function(){ this.parentNode.classList.add('missing'); });
         root.appendChild(row);
@@ -1231,80 +1231,142 @@ window.addEventListener('afterprint', function(){
     document.title = tituloOriginalReposicion;
     window.pedidoMilanActual = null;
 });
-// V6: PDF verdadero con jsPDF, no depende de window.print() en iPhone.
+// V7.3: PDF verdadero compacto con jsPDF, no depende de window.print() en iPhone.
 // Las imágenes cargadas manualmente se convierten a JPEG localmente; imágenes
 // remotas requieren permiso CORS de su servidor para incrustarse en un PDF.
+// V7.3: preferir las fotos recuperadas del servidor cuando Drive no permite canvas.
 function convertirImagenParaPdf(url) {
     return new Promise(function(resolve){
-        if(!url){resolve(null);return;}
-        var img=new Image(); var terminado=false;
-        function acabar(data){if(terminado)return;terminado=true;clearTimeout(reloj);resolve(data);}
-        var reloj=setTimeout(function(){acabar(null);},8000);
-        img.crossOrigin='anonymous';
+        if(!pmSafeImage(url)&&!/^data:image\/gif;base64,[A-Za-z0-9+/=]+$/.test(String(url||''))){resolve(null);return;}
+        var img=new Image(),terminado=false;
+        function acabar(data){if(terminado)return;terminado=true;clearTimeout(reloj);img.onload=null;img.onerror=null;resolve(data);}
+        var reloj=setTimeout(function(){acabar(null);},5500);
+        if(!/^data:/i.test(url))img.crossOrigin='anonymous';
         img.onload=function(){
-          try {
-            var cv=document.createElement('canvas');
-            var ratio=Math.min(1,1000/Math.max(img.naturalWidth,img.naturalHeight));
+          try{
+            var cv=document.createElement('canvas'),ratio=Math.min(1,640/Math.max(img.naturalWidth,img.naturalHeight));
             cv.width=Math.max(1,Math.round(img.naturalWidth*ratio));cv.height=Math.max(1,Math.round(img.naturalHeight*ratio));
             var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);
             acabar({data:cv.toDataURL('image/jpeg',.86),w:cv.width,h:cv.height});
-          }catch(e){acabar(null);}
+          }catch(_){acabar(null);}
         };
-        img.onerror=function(){acabar(null);};
-        img.src=url;
+        img.onerror=function(){acabar(null);};img.src=url;
     });
 }
-function pdfTextoSeguro(texto){return String(texto||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"');}
+function pdfTextoSeguro(texto){return String(texto==null?'':texto).normalize('NFC').replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');}
+async function pmPdfPool(values,limit,fn){
+    let next=0;await Promise.all(Array.from({length:Math.min(limit,values.length)},async()=>{while(next<values.length){const v=values[next++];await fn(v);}}));
+}
+async function pmPreparePdfPhotos(entries){
+    const gen=pmGeneration,token=pmToken,saved=!!(entries[0]&&entries[0].id_pedido),out=entries.map(()=>({foto:null,referencia:false}));
+    const ids=entries.map((_,i)=>i),isDrive=u=>/^https:\/\/drive\.google\.com\//i.test(String(u||''));
+    // Locales y externos compatibles primero, sin esperar una foto por otra.
+    await pmPdfPool(ids,6,async i=>{
+        const it=entries[i];
+        if(it.photo&&!isDrive(it.photo)){out[i].foto=await convertirImagenParaPdf(it.photo);out[i].referencia=!!it.photoReferencia;}
+        if(!out[i].foto&&!saved&&it.photoAlt&&!isDrive(it.photoAlt))out[i].foto=await convertirImagenParaPdf(it.photoAlt);
+    });
+    if(gen!==pmGeneration)throw Error('La sesión cambió.');
+    const missing=ids.filter(i=>!out[i].foto),batches=[];
+    for(let i=0;i<missing.length;i+=8)batches.push(missing.slice(i,i+8));
+    let unavailable=false;
+    if(token&&batches.length){
+        await pmPdfPool(batches,2,async batch=>{
+            if(unavailable||gen!==pmGeneration)return;
+            let timer;
+            try{
+                const request=saved?pmApi('fotos',{id_pedido:entries[0].id_pedido,lineas:batch.map(i=>entries[i].id_linea)},token):
+                    pmApi('fotos_catalogo',{items:batch.map(i=>({key:String(i),id_item:entries[i].id_item||'',producto:entries[i].name,seccion:entries[i].section}))},token);
+                const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Tiempo de espera de fotos')),35000);})]);
+                if(gen!==pmGeneration)throw Error('La sesión cambió.');
+                await pmPdfPool(batch,4,async i=>{
+                    const key=saved?entries[i].id_linea:String(i),data=response.fotos&&response.fotos[key];
+                    if(data){const f=await convertirImagenParaPdf(data);if(f){out[i].foto=f;out[i].referencia=!!(response.referencias&&response.referencias[key]);}}
+                });
+            }catch(e){
+                if(String(e.message||e).includes('SESION_VENCIDA'))throw e;
+                unavailable=true;
+            }finally{clearTimeout(timer);}
+        });
+    }
+    if(gen!==pmGeneration)throw Error('La sesión cambió.');
+    // Si una URL pública funciona directamente en el navegador, aún puede servir de respaldo.
+    await pmPdfPool(missing.filter(i=>!out[i].foto),6,async i=>{
+        const it=entries[i];
+        for(const url of [it.photo,it.photoAlt]){
+            if(isDrive(url)){const f=await convertirImagenParaPdf(url);if(f){out[i].foto=f;out[i].referencia=!!it.photoReferencia;break;}}
+        }
+        if(saved&&!out[i].foto){
+            const matched=inventory.filter(x=>pmMatchItem({id_item:it.id_item,producto:it.name,seccion:it.section},x));
+            const item=matched.length===1?matched[0]:null;
+            if(item)for(const url of [item.photo,item.photoAlt]){const f=await convertirImagenParaPdf(url);if(f){out[i].foto=f;out[i].referencia=true;break;}}
+        }
+    });
+    if(gen!==pmGeneration)throw Error('La sesión cambió.');
+    return out;
+}
 async function crearPdfReposicion(entradas=Array.from(cart.values()),pedido=window.pedidoMilanActual) {
     if(!window.jspdf || !window.jspdf.jsPDF)throw Error('La librería PDF no cargó. Comprueba tu conexión a Internet.');
-    var PDF=window.jspdf.jsPDF,doc=new PDF({orientation:'portrait',unit:'pt',format:'letter',compress:true});
-    var pagina=0,ancho=612,alto=792,izq=36,der=576,y=0;
-
+    const photos=await pmPreparePdfPhotos(entradas);
+    const doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'pt',format:'letter',compress:true});
+    const izq=32,der=580,infoX=128,textW=348,qtyX=537,bodyEnd=733;
+    const total=entradas.reduce((sum,it)=>sum+Number(it.qty||0),0);
+    let pagina=0,y=0,sinFoto=0;
     function nuevaPagina(){
-      if(pagina)doc.addPage();pagina++;y=38;
-      doc.setTextColor(21,43,67);doc.setFont('helvetica','bold');doc.setFontSize(16);
-      doc.text('TODOENUNO STORE - PEDIDO DE REPOSICION',izq,y);y+=19;
-      doc.setFont('helvetica','normal');doc.setFontSize(10);
-      doc.text(pdfTextoSeguro(pedido.nombreVisible+' | '+pedido.fechaVisible),izq,y);y+=14;
-      doc.setDrawColor(45,77,102);doc.line(izq,y,der,y);y+=17;
+        if(pagina)doc.addPage();pagina++;
+        doc.setTextColor(21,43,67);doc.setFont('helvetica','bold');doc.setFontSize(15);
+        doc.text('TODOENUNO STORE - PEDIDO DE REPOSICIÓN',izq,32);
+        doc.setFont('helvetica','normal');doc.setFontSize(9);
+        doc.text(pdfTextoSeguro(pedido.nombreVisible+' | '+pedido.fechaVisible),izq,47);
+        doc.setFont('helvetica','bold');doc.setFontSize(10);
+        doc.text(entradas.length+' productos | '+total+' cajas',der,62,{align:'right'});
+        doc.setDrawColor(110,137,155);doc.line(izq,67,der,67);y=73;
     }
     nuevaPagina();
-    var sinFoto=0;
-    for(var i=0;i<entradas.length;i++){
-      var it=entradas[i];
-      if(y+247>alto-58)nuevaPagina();
-      var x=izq,top=y,photoW=214,photoH=214;
-      doc.setFillColor(246,249,252);doc.roundedRect(x,top,photoW,photoH,6,6,'F');
-      var foto=await convertirImagenParaPdf(it.photo);if(!foto&&it.photoAlt&&it.photoAlt!==it.photo)foto=await convertirImagenParaPdf(it.photoAlt);
-      if(foto){
-        var k=Math.min((photoW-10)/foto.w,(photoH-10)/foto.h),w=foto.w*k,h=foto.h*k;
-        doc.addImage(foto.data,'JPEG',x+(photoW-w)/2,top+(photoH-h)/2,w,h,undefined,'FAST');
-      } else {
-        sinFoto++;doc.setTextColor(100,113,128);doc.setFontSize(13);doc.text('SIN FOTO',x+photoW/2,top+photoH/2,{align:'center'});
-      }
-      var infoX=264,textW=215;doc.setTextColor(25,43,62);doc.setFont('helvetica','bold');doc.setFontSize(12);
-      var nombre=doc.splitTextToSize(pdfTextoSeguro((i+1)+'. '+it.name),textW);doc.text(nombre,infoX,top+15);
-      var yy=top+18+nombre.length*14;doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(80,99,119);
-      var metadatos=[it.section || 'SIN CATEGORIA',it.why || 'Producto nuevo'];
-      metadatos.forEach(function(t){var ls=doc.splitTextToSize(pdfTextoSeguro(t),textW);doc.text(ls,infoX,yy);yy+=ls.length*12+5;});
-      if(it.description){
-        doc.setTextColor(40,65,85);doc.setFontSize(9);var d=doc.splitTextToSize(pdfTextoSeguro('Descripcion: '+it.description),textW);
-        var permitidas=Math.max(1,Math.floor((top+175-yy)/11));doc.text(d.slice(0,permitidas),infoX,yy);yy+=d.slice(0,permitidas).length*11;
-      }
-      doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(22,77,115);
-      doc.text(String(it.qty)+' CAJAS',infoX,top+204);
-      y=top+230;doc.setDrawColor(224,232,240);doc.line(izq,y,der,y);y+=14;
+    entradas.forEach((it,i)=>{
+        const photo=photos[i],lines=[];
+        function addLines(t,size,bold,color){
+            if(!t)return;doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);
+            const parts=doc.splitTextToSize(pdfTextoSeguro(t),textW);
+            parts.forEach(t=>lines.push({t,size,bold,color,h:size+3}));
+        }
+        addLines((i+1)+'. '+it.name,11,true,[25,43,62]);
+        addLines(it.section||'SIN CATEGORÍA',8.5,false,[80,99,119]);
+        addLines(it.why||'Producto nuevo',8.5,false,[80,99,119]);
+        if(it.description)addLines('Descripción: '+it.description,9,false,[40,65,85]);
+        if(photo.referencia&&photo.foto)addLines('Foto actual del catálogo (referencia)',8,false,[104,110,115]);
+        const rowH=Math.max(93,lines.reduce((a,l)=>a+l.h,0)+16);
+        if(y+rowH>bodyEnd&&y>73)nuevaPagina();
+        const top=y,photoW=81,photoH=81;
+        doc.setDrawColor(225,232,237);doc.roundedRect(izq,top+5,photoW,photoH,3,3,'S');
+        let ok=false;
+        if(photo.foto){try{
+            const f=photo.foto,k=Math.min((photoW-6)/f.w,(photoH-6)/f.h),w=f.w*k,h=f.h*k;
+            doc.addImage(f.data,'JPEG',izq+(photoW-w)/2,top+5+(photoH-h)/2,w,h,undefined,'FAST');ok=true;
+        }catch(_){}}
+        if(!ok){sinFoto++;doc.setTextColor(100,113,128);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('SIN FOTO',izq+photoW/2,top+48,{align:'center'});}
+        const linePage=pagina,qtyY=top+38;
+        doc.setFont('helvetica','bold');doc.setFontSize(18);doc.setTextColor(22,77,115);doc.text(String(it.qty),qtyX,qtyY,{align:'center'});
+        doc.setFontSize(10);doc.text(Number(it.qty)===1?'CAJA':'CAJAS',qtyX,qtyY+14,{align:'center'});
+        let yy=top+14;
+        lines.forEach(l=>{
+            if(yy>bodyEnd-8){nuevaPagina();yy=y+12;}
+            doc.setFont('helvetica',l.bold?'bold':'normal');doc.setFontSize(l.size);doc.setTextColor.apply(doc,l.color);
+            doc.text(l.t,infoX,yy);yy+=l.h;
+        });
+        y=pagina===linePage?top+rowH:Math.max(y+15,yy+6);
+        doc.setDrawColor(225,232,237);doc.line(izq,y-1,der,y-1);
+    });
+    const totalPages=doc.internal.getNumberOfPages();
+    for(let pi=1;pi<=totalPages;pi++){
+        doc.setPage(pi);doc.setDrawColor(110,137,155);doc.line(izq,742,der,742);
+        doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(22,65,95);
+        doc.text('TOTAL DEL PEDIDO: '+total+' CAJAS',izq,756);
+        doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(95,111,126);
+        if(sinFoto)doc.text(sinFoto+' de '+entradas.length+' fotografías no disponibles.',izq,770);
+        doc.text('Página '+pi+' de '+totalPages,der,770,{align:'right'});
     }
-    if(y+68>alto-38)nuevaPagina();
-    doc.setFont('helvetica','bold');doc.setTextColor(22,65,95);doc.setFontSize(12);
-    doc.text('TOTAL: '+entradas.reduce(function(sum,it){return sum+Number(it.qty||0);},0)+' CAJAS',izq,y+5);
-    doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(95,111,126);
-    doc.text('Lista de compra. No modifica el inventario ni las ventas.',izq,y+22);
-    if(sinFoto)doc.text(sinFoto+' foto(s) no se pudieron incrustar. Carga fotografias propias para incluirlas.',izq,y+35);
-    for(var pi=1;pi<=doc.internal.getNumberOfPages();pi++){
-      doc.setPage(pi);doc.setFontSize(8);doc.text('Pagina '+pi+' de '+doc.internal.getNumberOfPages(),der,765,{align:'right'});
-    }
-    return {blob:doc.output('blob'),fileName:pedido.archivo+'.pdf',sinFoto:sinFoto};
+    return {blob:doc.output('blob'),fileName:pedido.archivo+'.pdf',sinFoto,totalFotos:entradas.length-sinFoto};
 }
 $('printPdf').onclick=async function(){
     if(!cart.size||this.disabled)return;
@@ -1323,9 +1385,9 @@ $('printPdf').onclick=async function(){
       $('sharePdf').hidden=false;
       if(vista&&!vista.closed){vista.location.href=enlace;}
       else {var a=document.createElement('a');a.href=enlace;a.download=resultado.fileName;document.body.appendChild(a);a.click();a.remove();}
-      if(resultado.sinFoto){alert('PDF generado. '+resultado.sinFoto+' fotografía(s) externas no permitieron incorporarse; si las necesitas, usa Cambiar foto y vuelve a descargar.');}
+      if(resultado.sinFoto){alert('PDF generado con '+resultado.totalFotos+' fotos. '+resultado.sinFoto+' no estaban disponibles. Puedes añadir una foto manualmente y volver a descargar.');}
       setTimeout(function(){if(window.__ultimoPdfReposicion && window.__ultimoPdfReposicion.url===enlace){window.__ultimoPdfReposicion=null;$('sharePdf').hidden=true;}URL.revokeObjectURL(enlace);},600000);
-    }catch(e){if(vista&&!vista.closed)vista.close();alert('No se pudo generar el PDF: '+e.message+'\nUsa el botón Imprimir como alternativa.');}
+    }catch(e){if(vista&&!vista.closed)vista.close();if(!pmSessionError(e))alert('No se pudo generar el PDF: '+e.message+'\nUsa el botón Imprimir como alternativa.');}
     finally{bt.disabled=false;bt.textContent=original;}
 };
 $('sharePdf').onclick=async function(){
@@ -1341,9 +1403,15 @@ $('sharePdf').onclick=async function(){
 $('printBrowser').onclick=async function(){
   if(!cart.size)return;
   window.pedidoMilanActual=prepararNombrePedidoMilan(false);
-  renderReposicionPdf();await esperarFotosPdf(6000);
-  window.pedidoMilanActual=prepararNombrePedidoMilan(true);renderReposicionPdf();
-  document.title=window.pedidoMilanActual.archivo;window.print();
+  const bt=this,original=bt.textContent;bt.disabled=true;bt.textContent='Preparando impresión…';
+  try{
+    const entries=[...cart.values()].map(x=>Object.assign({},x));
+    const photos=await pmPreparePdfPhotos(entries);
+    entries.forEach((it,i)=>{if(photos[i].foto)it.photo=photos[i].foto.data;});
+    renderReposicionPdf(entries);await esperarFotosPdf(6000);
+    document.title=window.pedidoMilanActual.archivo;window.print();
+  }catch(e){if(!pmSessionError(e))alert('No se pudo preparar la impresión: '+e.message);}
+  finally{bt.disabled=false;bt.textContent=original;}
 };
 
 // El formulario permite agregar productos nuevos SOLO al pedido local actual.
@@ -1387,7 +1455,7 @@ $('clearOrder').onclick = () => { if (pmSaving||pmPending||!cart.size)
 const PEDIDOS_API = 'https://script.google.com/macros/s/AKfycbygWkJeHzzhCRLO0qdt9yU4RorE7SrzyabqE-5chloBjXMvizdH1J7cBEPQsOeoUrLR/exec';
 const PM_HEADERS=['id_pedido','numero_pedido','fecha_pedido','hora_pedido','id_linea','id_item','producto','seccion','cajas_pedidas','cajas_recibidas','estado','fecha_recepcion','foto_url','descripcion','motivo','usuario','observaciones'];
 const PM_LABEL={PEDIDO:'Pedido realizado',EN_CAMINO:'En camino',PARCIAL:'Recibido parcialmente',RECIBIDO:'Recibido',CANCELADO:'Cancelado',CERRADO:'Cerrado (recibido y cancelado)'};
-let pmToken='',pmUsuario='',pmHistory=[],pmLoaded=false,pmLoading=false,pmSaving=false,pmPending=null,pmSelected='',pmGeneration=0,pmPhotoCache=new Map(),pmPhotoBusy=new Set();
+let pmToken='',pmUsuario='',pmHistory=[],pmLoaded=false,pmLoading=false,pmSaving=false,pmPending=null,pmSelected='',pmGeneration=0,pmPhotoCache=new Map(),pmPhotoBusy=new Set(),pmPhotoRefs=new Set();
 let pmListEpoch=0,pmDraftStored=false,pmExpiredUser='';
 try{
  const old=JSON.parse(sessionStorage.getItem('teus-pm7-pending')||'null');
@@ -1568,7 +1636,7 @@ async function pmLoadPhotos(rows){
  try{
    for(let i=0;i<need.length;i+=12){
      const slice=need.slice(i,i+12),resp=await pmApi('fotos',{id_pedido:id,lineas:slice.map(x=>x.id_linea)});if(gen!==pmGeneration)return;
-     slice.forEach(x=>pmPhotoCache.set(x.id_linea,resp.fotos&&resp.fotos[x.id_linea]||''));
+     slice.forEach(x=>{pmPhotoCache.set(x.id_linea,resp.fotos&&resp.fotos[x.id_linea]||'');if(resp.referencias&&resp.referencias[x.id_linea])pmPhotoRefs.add(x.id_linea);else pmPhotoRefs.delete(x.id_linea);});
    }
  }catch(e){if(gen===pmGeneration&&!pmSessionError(e))pmToast('No se pudieron cargar algunas fotos del historial. Pulsa Actualizar historial.',true);}
  finally{if(gen===pmGeneration){pmPhotoBusy.delete(id);if(pmSelected===id&&need.every(x=>pmPhotoCache.has(x.id_linea)))pmRenderHistory();}}
@@ -1600,14 +1668,11 @@ async function pmHistoryPdf(rows,btn){
  const gen=pmGeneration;const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),view=ios?window.open('','_blank'):null;
  try{
    if(view)view.document.write('<p style="font-family:sans-serif">Preparando pedido…</p>');
-   const need=rows.filter(x=>/^https:\/\/drive.google.com\/file\/d\//.test(x.foto_url||'')&&!pmPhoto(x));
-   const local=new Map();for(let i=0;i<need.length;i+=12){const s=need.slice(i,i+12),r=await pmApi('fotos',{id_pedido:rows[0].id_pedido,lineas:s.map(x=>x.id_linea)});for(const x of s)if(r.fotos&&r.fotos[x.id_linea])local.set(x.id_linea,r.fotos[x.id_linea]);}
-   if(gen!==pmGeneration)throw Error('La sesión cambió.');
-   const result=await crearPdfReposicion(rows.map(x=>({name:x.producto,section:x.seccion,description:x.descripcion,why:x.motivo,qty:Number(x.cajas_pedidas),photo:local.get(x.id_linea)||pmPhoto(x)})),pmSavedName(rows[0]));
+   const result=await crearPdfReposicion(rows.map(x=>({name:x.producto,section:x.seccion,description:x.descripcion,why:x.motivo,qty:Number(x.cajas_pedidas),photo:pmPhoto(x)||x.foto_url,id_item:x.id_item,id_linea:x.id_linea,id_pedido:x.id_pedido,photoReferencia:pmPhotoRefs.has(x.id_linea)})),pmSavedName(rows[0]));
    if(gen!==pmGeneration)throw Error('La sesión cambió.');
    const url=URL.createObjectURL(result.blob);if(view&&!view.closed)view.location.href=url;else pmDownload(result.blob,result.fileName,url);
    setTimeout(()=>URL.revokeObjectURL(url),600000);
-   if(result.sinFoto)pmToast('PDF descargado; '+result.sinFoto+' foto(s) no se pudieron incrustar.',true);
+   if(result.sinFoto)pmToast('PDF descargado con '+result.totalFotos+' fotos; '+result.sinFoto+' no estaban disponibles.',true);
  }catch(e){if(view&&!view.closed)view.close();if(gen===pmGeneration&&!pmSessionError(e))pmToast('No se pudo generar PDF: '+e.message,true);}
  finally{btn.disabled=false;btn.textContent=label;}
 }
@@ -1641,7 +1706,7 @@ function pmXlsx(rows){
 }
 function pmExportXlsx(rows,name){if(!rows.length){pmToast('No hay pedidos guardados para exportar.',true);return;}try{pmDownload(pmXlsx(rows),name+'.xlsx');}catch(e){pmToast('No se pudo exportar Excel: '+e.message,true);}}
 function pmLogout(expired=false){
- const token=pmToken;if(expired)pmExpiredUser=pmUsuario;pmToken='';pmUsuario='';pmGeneration++;pmHistory=[];pmLoaded=false;pmLoading=false;pmSaving=false;pmSelected='';pmPhotoCache.clear();pmPhotoBusy.clear();
+ const token=pmToken;if(expired)pmExpiredUser=pmUsuario;pmToken='';pmUsuario='';pmGeneration++;pmHistory=[];pmLoaded=false;pmLoading=false;pmSaving=false;pmSelected='';pmPhotoCache.clear();pmPhotoBusy.clear();pmPhotoRefs.clear();
  if(!expired){pmPending=null;pmStorePending();cart.clear();pmExpiredUser='';}
  pmDrawer(false);pmClosePhoto();document.body.classList.remove('reposicion-autorizado');$('loginPassword').value='';$('adminName').textContent='';$('loadStatus').textContent='Sin cargar';$('pmHistory').hidden=true;$('pmHistoryList').replaceChildren();$('pmEdit').hidden=true;
  inventory=[];ready=false;$('products').replaceChildren();renderOrder();pmLock();$('loginUser').focus();
@@ -1749,7 +1814,7 @@ function pmToggleZoom(){if($('pmLargePhoto').hidden)return;pmZoom=pmZoom===1?2:1
 function pmItemPhoto(i){return {title:i.name,url:i.photo||'',alt:i.photoAlt||'',tag:''};}
 function pmHistoryPhoto(row){
  const raw=String(row.foto_url||''),isPrivate=/^https:\/\/drive.google.com\/file\/d\//.test(raw),cached=pmPhotoCache.get(row.id_linea);
- if(isPrivate&&cached)return {title:row.producto,url:cached,alt:'',tag:''};
+ if(isPrivate&&cached)return {title:row.producto,url:cached,alt:'',tag:pmPhotoRefs.has(row.id_linea)?'Foto actual de ITEMS (no es la foto histórica)':''};
  if(!isPrivate&&pmSafeImage(raw))return {title:row.producto,url:raw,alt:'',tag:''};
  const it=inventory.find(x=>pmMatchItem(row,x));
  if((!isPrivate||pmPhotoCache.has(row.id_linea))&&it&&(it.photo||it.photoAlt))return {title:row.producto,url:it.photo,alt:it.photoAlt,tag:'Foto actual de ITEMS (no es la foto histórica)'};
